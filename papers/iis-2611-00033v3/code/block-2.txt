@@ -1,0 +1,7 @@
+'Balanced2n.balanced_nonlinearity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2n.balanced_affine_distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2n.exists_balanced_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2n.near_bent_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2n.forbidden_bent_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2n.quadratic_classify_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced2n.section_3_1_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]

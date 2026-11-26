@@ -1,0 +1,27 @@
+Cube-root-of-two prime race | Reviewed release | 25 November 2026
+
+Circulation copy
+  cubic-prime-race-reviewer-final-2026-11-25.zip
+  SHA-256  c22f90951f64c94a8d4720019416d660bb0a8093ac558401f3af53833a276b4e
+  Size     865293 bytes
+
+The independent reviewer reported checking all 13 manifest entries,
+matching the four original published files byte for byte, running
+replay.py with both supplied checkers, and reviewing the mathematical
+deduction and rendered PDFs. The reviewer confirmed the central-zero
+exclusion and closed the review with no further corrections.
+
+For the smoothed excess of no-root primes over twice the three-root
+primes, with weight (log p) exp(-p/X) for primes p > 3, the public
+bound is D(X) >= 0.09 sqrt(X). It holds for every real X from 10^50
+through 10^110 unconditionally and through 10^147 with the additional
+7/8 zero-free input for the cubic factor. The respective checked
+lower bounds for D(X)/sqrt(X) are 0.16362 and 0.16203.
+
+The review covers a Python interval-arithmetic replay and hand review
+of the proof. It uses Tollis's published zero verification. Priority
+remains provisional and RH for the cubic field remains open.
+
+This disposition records the reviewer's final message. The archive
+above is identified by its hash so the reviewed bytes can be circulated
+with this later disposition recorded separately.
