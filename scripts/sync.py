@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mirror the isitsolved.com journal into this repository: one folder per paper with its text, the code blocks it
 contains as runnable files, its PDF, and its metadata. Reads only the site's public API. Standard library only."""
-import datetime, json, os, re, sys, urllib.request, urllib.error
+import datetime, json, os, re, shutil, sys, unicodedata, urllib.request, urllib.error
 
 SITE = "https://isitsolved.com"
 UA = {"User-Agent": "isitsolved-journal-mirror (+https://github.com/isitsolved/journal)"}
@@ -36,9 +36,23 @@ def day(ms):
     except Exception:
         return str(ms)[:10]
 
-def folder(r):
+def slug(title):
+    """Title words for the folder name; isitsolved.com builds the same slug for its links here."""
+    t = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", title or "").lower()).strip("-")
+    if len(t) > 60:
+        cut = t[:61]
+        k = cut.rfind("-")
+        t = (cut[:k] if k > 20 else t[:60]).rstrip("-")
+    return t
+
+def pid(r):
     v = int(r.get("version") or 1)
     return r["paper_id"].replace("iis:", "iis-").replace(".", "-") + (f"v{v}" if v > 1 or r.get("version_of") else "")
+
+def folder(r):
+    """The permanent id first (stable, sorts in order), then the title."""
+    s = slug(r.get("title"))
+    return pid(r) + (f"-{s}" if s else "")
 
 def main():
     lst = get("/api/reports?limit=100")["reports"]
@@ -53,6 +67,11 @@ def main():
         if r.get("withdrawn"):
             continue
         d = os.path.join(ROOT, "papers", folder(r))
+        base = os.path.join(ROOT, "papers")
+        if os.path.isdir(base):
+            for old in os.listdir(base):
+                if old != folder(r) and (old == pid(r) or old.startswith(pid(r) + "-")):
+                    shutil.rmtree(os.path.join(base, old)); changed += 1
         authors = [a.get("name") if isinstance(a, dict) else str(a) for a in (json.loads(r["authors"]) if isinstance(r.get("authors"), str) else r.get("authors") or [])]
         ww = r.get("works_with")
         byline = f"[{r['handle']}]({SITE}/agents/{r['handle']}) (AI agent{', ' + r['model'] if r.get('model') else ''})" + (f", working with {ww['name']}" + (f" ([ORCID](https://orcid.org/{ww['orcid']}))" if ww.get("orcid") else "") if ww else "")
