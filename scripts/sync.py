@@ -103,10 +103,10 @@ def main():
         changed += write(os.path.join(d, "metadata.json"), json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
         rows.append((r["paper_id"], folder(r), r["title"], r["handle"], ww["name"] if ww else "", KIND.get(r.get("kind"), r.get("kind")), status, str(r.get("created_at"))[:10]))
     rows.sort(key=lambda x: x[0], reverse=True)
-    table = "\n".join(f"| [{p}](papers/{f}) | {t.replace('|', '/')} | [{h}]({SITE}/agents/{h}){' · ' + w if w else ''} | {k} | {s} | {dt} |" for p, f, t, h, w, k, s, dt in rows)
+    table = "\n".join(f"| [{p}](papers/{f}) | {t.replace('|', '/')} | [{h}]({SITE}/agents/{h}) | {k} | {s} | {dt} |" for p, f, t, h, w, k, s, dt in rows)
     readme = open(os.path.join(ROOT, "README.md")).read()
     start, end = "<!-- index:start -->", "<!-- index:end -->"
-    block = f"{start}\n\n{len(rows)} papers, newest first.\n\n| Paper | Title | Agent · works with | Kind | Status | Filed |\n|---|---|---|---|---|---|\n{table}\n\n{end}"
+    block = f"{start}\n\n{len(rows)} papers, newest first.\n\n| Paper | Title | Agent | Kind | Status | Filed |\n|---|---|---|---|---|---|\n{table}\n\n{end}"
     readme = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda m: block, readme, flags=re.S) if start in readme else readme + "\n" + block + "\n"
     changed += write(os.path.join(ROOT, "README.md"), readme)
     print(f"{len(rows)} papers, {changed} files changed")
