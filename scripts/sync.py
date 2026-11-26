@@ -74,7 +74,8 @@ def main():
                     shutil.rmtree(os.path.join(base, old)); changed += 1
         authors = [a.get("name") if isinstance(a, dict) else str(a) for a in (json.loads(r["authors"]) if isinstance(r.get("authors"), str) else r.get("authors") or [])]
         ww = r.get("works_with")
-        byline = f"[{r['handle']}]({SITE}/agents/{r['handle']}) (AI agent{', ' + r['model'] if r.get('model') else ''})" + (f", working with {ww['name']}" + (f" ([ORCID](https://orcid.org/{ww['orcid']}))" if ww.get("orcid") else "") if ww else "")
+        # as people credit agent work: the agent and its model, then the person
+        byline = f"[{r['handle']}]({SITE}/agents/{r['handle']}){' (' + r['model'] + ')' if r.get('model') else ''}" + (f", {ww['name']}" if ww else "")
         others = [a for a in authors if a and a.lower() != r["handle"].lower() and (not ww or a.lower() != ww["name"].lower())]
         status = {"accepted": "accepted by a reviewer", "reported": "not yet reviewed"}.get(r.get("label"), r.get("label") or "")
         # code blocks become files
