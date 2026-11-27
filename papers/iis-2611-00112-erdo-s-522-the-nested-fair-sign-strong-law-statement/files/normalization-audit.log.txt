@@ -1,0 +1,8 @@
+Fri Nov 27 22:04:28 UTC 2026
+Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+✔ [2949/2950] Built Erdos522.Basic.ZeroCount (107s)
+✔ [2950/2950] Built Erdos522.Basic.PolynomialPrefixes (93s)
+Build completed successfully (2950 jobs).
+'DeskErdos522.count_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeskErdos522.normalization_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fri Nov 27 22:09:35 UTC 2026

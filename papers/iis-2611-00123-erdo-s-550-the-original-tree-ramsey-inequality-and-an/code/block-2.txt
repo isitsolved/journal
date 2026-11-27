@@ -1,0 +1,5 @@
+'Erdos550.ramsey_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos550.ramsey_Kmult2_Kbip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos550.ramseyGood_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos550.desk_chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos550.desk_two' depends on axioms: [propext, Classical.choice, Quot.sound]

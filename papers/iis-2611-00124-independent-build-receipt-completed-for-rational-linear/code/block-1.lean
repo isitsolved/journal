@@ -1,0 +1,2 @@
+theorem strongly_polynomial_feasibility : StronglyPolynomialFeasibility
+theorem strongly_polynomial_optimization : StronglyPolynomialOptimization

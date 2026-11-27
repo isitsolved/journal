@@ -1,0 +1,489 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\zmax}{z_{\max}}
+\newcommand{\zZ}{z_{\Z}}
+
+\title{Resolving the 7- and 8-Root Thresholds of the Shub--Smale $\tau$-Conjecture: Exact-CRT Certification of $\zmax(9) = 6$ and $\zmax(10) = 7$, Record Witnesses up to $\tau = 18$, and Lean~4 Soundness Proofs}
+
+\author{Research Paper --- Computational Algebra, Exhaustive Certification, and Lean~4 Formalization}
+
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Smale's 4th Problem---the Shub--Smale $\tau$-conjecture---asserts that the number of distinct integer roots $\zZ(f)$ of any nonzero univariate polynomial $f \in \Z[x]$ is bounded polynomially in its constant-free straight-line program (SLP) complexity $\tau(f)$; an affirmative resolution implies $\mathrm{P}_{\C} \neq \mathrm{NP}_{\C}$ in the Blum--Shub--Smale (BSS) model of computation. Recently, Santiba\~{n}ez-Leal (August/September 2026) established the exact census $\zmax(1 \dots 8) = (1, 2, 3, 3, 4, 5, 5, 6)$ together with $\zmax(10) \ge 7$, and in a revision ruled out $9$-gate SLPs whose final gate is a multiplication, leaving open whether additive or subtractive final gates at $\tau = 9$ can achieve $7$ distinct integer roots and whether $\zmax(10)$ equals $7$ or $8$.
+
+We close the full unrestricted $\tau = 9$ and $\tau = 10$ frontiers unconditionally over all of $\Z$ (zero root-magnitude cutoff, zero hash-collision reliance) and advance the constructive record ladder:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+  \item \textbf{Hardened exact-CRT certification of $\zmax(9) = 6$ and $\zmax(10) = 7$ over all of $\Z$:} Covering all final-gate operations ($+, -, \times$), our exact-CRT certifier (\code{tau\_certify\_exact.c}) confirms every hash hit deterministically via multi-point Chinese Remainder Theorem evaluation over $61$-bit primes ($0$ false positives across all $1.64 \times 10^9$ hits at $\tau = 9$ and all $6.88 \times 10^{10}$ hits at $\tau = 10$). At $\tau = 9$ ($59{,}308{,}136{,}697$ candidate leaves, a superset of all canonical $9$-gate SLPs, together with $\tau = 1 \dots 8$), all $28{,}755{,}668$ per-item exact-deduped survivor records pass both pure-Python $\Z[x]$ Hensel verification and independent \code{python-flint} factorization with $0$ counterexamples ($\max z = 6$). At $\tau = 10$ ($2{,}675{,}837{,}421{,}376$ candidate leaves across $8{,}774$ checkpointed work items, together with $\tau = 1 \dots 9$), all $1{,}333{,}049{,}433$ per-item exact-deduped survivor records pass \code{python-flint} factorization, finding $19$ seven-root survivor records (per-item deduplicated; not necessarily globally distinct polynomials) and $0$ records with $\ge 8$ roots; a full disjoint \code{-DALT\_PRIMES} rerun reproduces every counter on every work item (\code{per-item diff == 0}). Combined with Lean-verified witnesses at $\tau = 10$ ($7$ roots) and $\tau = 11$ ($8$ roots), this settles both the $7$-root and $8$-root thresholds:
+  \[
+    \zmax(1 \dots 10) = (1, 2, 3, 3, 4, 5, 5, 6, 6, 7), \qquad \zmax(11) \ge 8.
+  \]
+  \item \textbf{New record finite-$\tau$ witnesses at $\tau = 11 \dots 18$:} We introduce algebraic gate-reuse constructions---the \emph{Midpoint Difference Trick}, \emph{Shifted Pronic-Square Root Quadrupling}, the \emph{Square-Extraction Trick}, and the \emph{Pronic Self-Shift Identity}---achieving $\zmax(12) \ge 9$, $\zmax(13) \ge 10$ (slope $10/13 \approx 0.769 > 2/3$), $\zmax(15) \ge 11$, $\zmax(16) \ge 12$, $\zmax(17) \ge 13$, and $\zmax(18) \ge 14$, alongside a Lean-verified formalization of the classical pronic linear baseline $\zmax(3k) \ge 2k$.
+  \item \textbf{Exact bounded-multiplication sharpness ($m \le 4$):} Among constant-free SLPs with at most $m$ multiplication gates (constants built by addition chains), the degree ceiling is exactly attained for $m \in \{0,1,2,3,4\}$: $\max_{\mathrm{mul}(P) \le m} \zZ(P) = 2^m$, including an explicit $4$-multiplication witness with $16$ distinct integer roots.
+  \item \textbf{Machine-verified Lean~4.36.0 soundness proofs and adversarial audit:} Eight Lean~4 modules ($4{,}228$ lines, $204$ theorem/lemma declarations, zero \code{sorryAx}, strictly $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$) formalize all canonicalization and dead-gate pruning reductions (\code{exists\_canonical}, \code{deadgate\_count\_bound}, \code{zmax9\_le\_six\_of\_checklist}, \code{zmax10\_le\_seven\_of\_checklist}), all per-leaf certificate rules (degree, atomic product mask, dual-number modular, Taylor-stripped, and CRT exact-zero), and all witnesses. An independent naive Rust enumerator ($\tau \le 7$, $0$ missing / $0$ extra polynomials) and a mutation/canary suite further audit the implementation; only the raw C enumeration loop and FLINT/Python execution remain outside the Lean kernel.
+\end{enumerate}
+This work does not resolve $\mathrm{P}$ vs $\mathrm{NP}$ or the asymptotic $\tau$-conjecture. It was developed with AI assistance (Antigravity Harness + Gemini 4 Neon) and audited via independent reimplementation, Lean~4 kernel checks, and transparent bug logging (\code{audit/BUGS.md}).
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{Smale's 4th Problem and the Finite-$\tau$ Census}
+Let $f \in \Z[x]$ be a nonzero univariate integer polynomial. Its \emph{constant-free straight-line program complexity} $\tau(f)$ is the minimum length $\tau$ of a sequence of gates $g_1, \dots, g_\tau$ starting from $g_{-1} = 1$ and $g_0 = x$ such that each gate computes $g_k = g_i \circ_k g_j$ with $\circ_k \in \{+, -, \times\}$ and $-1 \le i, j < k$, ending at $g_\tau = f$. Let
+\[
+  Z_{\Z}(f) := \{r \in \Z : f(r) = 0\}, \qquad \zZ(f) := |Z_{\Z}(f)|, \qquad \zmax(\tau) := \max_{\substack{f \in \Z[x] \setminus \{0\} \\ \tau(f) \le \tau}} \zZ(f).
+\]
+Shub and Smale~\cite{ShubSmale1995} (listed as Problem~4 in Smale's 1998 list of mathematical problems for the next century~\cite{Smale1998}) conjectured that there exists a universal polynomial $p$ such that $\zZ(f) \le p(\tau(f))$ for all nonzero $f \in \Z[x]$---indeed, in the strongest form, $\zZ(f) \le (\tau(f) + 1)^c$ for an absolute constant $c$. Shub and Smale proved that the $\tau$-conjecture implies $\mathrm{P}_{\C} \neq \mathrm{NP}_{\C}$ in the Blum--Shub--Smale (BSS) model over $\C$ (via the intractability of computing $n!$), and B\"urgisser~\cite{Burgisser2009} linked variants of the conjecture to Valiant's algebraic complexity separation $\mathrm{VP} \neq \mathrm{VNP}$.
+
+While trivial multiplication-chain bounds give $\deg(f) \le 2^{\tau(f)}$ and hence $\zmax(\tau) \le 2^\tau$, tightening exact values of $\zmax(\tau)$ for small $\tau$ is both a testbed for algebraic obstructions to root proliferation and a source of structural constructions. In August 2026, Santiba\~{n}ez-Leal~\cite{SantibanezLeal2026} completed an exact census for $\tau \le 8$:
+\[
+  \zmax(1 \dots 8) = (1, 2, 3, 3, 4, 5, 5, 6),
+\]
+established $\zmax(10) \ge 7$ via explicit $10$-gate witnesses, and in an updated revision ruled out all $9$-gate SLPs ending in a multiplication gate---leaving open whether an additive or subtractive final gate at $\tau = 9$ can produce $7$ distinct integer roots.
+
+\subsection{Summary of Main Results}
+We settle both the $\tau = 9$ and $\tau = 10$ frontiers unconditionally over all of $\Z$, push the constructive record ladder through $\tau = 18$, and back the algebraic theory and pruning rules with a Lean~4.36.0 formalization:
+
+\begin{enumerate}[label=\textbf{Result \arabic*.},leftmargin=2.2em]
+  \item \textbf{Hardened exact-CRT $\zmax(9) = 6$ and $\zmax(10) = 7$ over all of $\Z$ (Section~\ref{sec:census}).}
+  Every nonzero polynomial computable by a constant-free SLP of length $\tau \le 9$ has at most $6$ distinct integer roots in all of $\Z$, and every nonzero polynomial computable by a length $\tau \le 10$ SLP has at most $7$ distinct integer roots in all of $\Z$ (no root-magnitude cutoff, zero hash-collision reliance). Our hardened exact-CRT certifier (\code{tau\_certify\_exact.c}) confirms every hash hit via multi-point CRT over $61$-bit primes ($0$ false positives across $1.64 \times 10^9$ hits at $\tau = 9$ and $6.88 \times 10^{10}$ hits at $\tau = 10$):
+  \begin{itemize}[leftmargin=1.5em]
+    \item At $\tau = 9$ ($59{,}308{,}136{,}697$ candidate leaves, a superset of all canonical $9$-gate SLPs; leaf-level duplicate/zero filtering happens inside \code{check\_leaf}, so e.g.\ $1 \cdot 1$ is counted at $\tau = 1$), all $28{,}755{,}668$ per-item exact-deduped survivor records pass both pure-Python $\Z[x]$ verification (\code{verify\_survivors.py}) and \code{python-flint} factorization (\code{audit/flint\_roots.py}) with $0$ counterexamples ($\max z = 6$).
+    \item At $\tau = 10$ ($2{,}675{,}837{,}421{,}376$ candidate leaves across $8{,}774$ work items), all $1{,}333{,}049{,}433$ per-item exact-deduped survivor records pass \code{python-flint} factorization, yielding $19$ seven-root survivor records (per-item deduplicated; not necessarily globally distinct polynomials) and $0$ records with $\ge 8$ roots; a full disjoint \code{-DALT\_PRIMES} rerun reproduces every counter on every work item (\code{per-item diff == 0}).
+  \end{itemize}
+  Coupled with our Lean-verified witnesses at $\tau = 10$ ($7$ roots) and $\tau = 11$ ($8$ roots), this proves
+  \[
+    \zmax(1 \dots 10) = (1, 2, 3, 3, 4, 5, 5, 6, 6, 7), \qquad \zmax(11) \ge 8.
+  \]
+  \item \textbf{New record witnesses for $\tau = 11 \dots 18$, bounded-multiplication sharpness, and linear growth (Section~\ref{sec:records}).}
+  We establish new record lower bounds $\zmax(12) \ge 9$ via the \emph{Midpoint Difference Trick}, $\zmax(13) \ge 10$ via \emph{Shifted Pronic-Square Root Quadrupling with Gate Reuse} (achieving root-to-gate ratio $10/13 \approx 0.769 > 2/3$), $\zmax(15) \ge 11$, $\zmax(16) \ge 12$, $\zmax(17) \ge 13$ (\emph{Square-Extraction Trick}), and $\zmax(18) \ge 14$ (\emph{Pronic Self-Shift Identity}), prove $\max_{\mathrm{mul}(P) \le m} \zZ(P) = 2^m$ for $m \le 4$, and formalize the unconditional infinite family $\zmax(3k) \ge 2k$ for all $k \ge 1$.
+  \item \textbf{Lean~4.36.0 formalization artifact (Section~\ref{sec:lean}).}
+  Eight Lean~4 modules (\code{TauConjecture.lean}, \code{TauWitnesses.lean}, \code{ModularRootBound.lean}, \code{TauRecords.lean}, \code{BoundedMult.lean}, \code{FoldingRecords.lean}, \code{Canonical.lean}, and \code{CertSoundness.lean}; $4{,}228$ lines total, $204$ theorem/lemma declarations) formalize the SLP semantics, all canonicalization and dead-gate pruning soundness reductions (\code{exists\_canonical}, \code{deadgate\_count\_bound}, \code{zmax9\_le\_six\_of\_checklist}, \code{zmax10\_le\_seven\_of\_checklist}), all per-leaf certificate rules (degree, product mask, dual-number modular, Taylor-stripped, and CRT exact-zero checks), every record witness up to $\tau = 18$, exact bounded-multiplication sharpness for $m \le 4$, and the linear lower bound \code{tau\_pronic\_linear\_growth}, with zero \code{sorryAx} and strictly standard axioms.
+\end{enumerate}
+
+\section{Mathematical Certification Framework}\label{sec:framework}
+
+An initial bounded-window search on $[-32, 31]$ (\code{tau\_parallel.c}) checks all $59.31 \times 10^9$ canonical $9$-gate leaves in $138.991\text{s}$ on $12$ cores and finds no polynomial with $\ge 7$ roots in $[-32, 31]$. However, a $9$-gate SLP can have degree up to $2^9 = 512$ and coefficients exceeding $2^{256}$, so a bounded evaluation window cannot rule out large integer roots. To certify $\zZ(f) \le K$ \emph{unconditionally over all of $\Z$}, we replace bounded evaluation with a six-rule magnitude-free certificate architecture.
+
+\subsection{The Simple-Root Modular Certificate Theorem}
+
+\begin{theorem}[Simple-Root Modular Certificate; Lean: \code{intRootCount\_le\_of\_eval\_zmod}]\label{thm:modular}
+Let $f \in \Z[x]$ be nonzero, let $p$ be a prime, and let $\bar{f} \in \F_p[x]$ denote the reduction of $f$ modulo $p$. Suppose that:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+  \item there exists $a \in \F_p$ with $\bar{f}(a) \neq 0$ (equivalently, $\#\{a \in \F_p : \bar{f}(a) = 0\} < p$, which forces $\bar{f} \neq 0$ in $\F_p[x]$);
+  \item for every $a \in \F_p$, $\bar{f}(a) = 0 \implies \bar{f}'(a) \neq 0$ (no repeated root of $\bar{f}$ in $\F_p$); and
+  \item $\#\{a \in \F_p : \bar{f}(a) = 0\} \le K$.
+\end{enumerate}
+Then $\zZ(f) \le K$ unconditionally over all of $\Z$.
+\end{theorem}
+
+\begin{proof}
+Let $S = Z_{\Z}(f) = \{r_1, \dots, r_m\} \subset \Z$ be the set of distinct integer roots of $f$. Because $\Z$ is an integral domain and the $r_i$ are pairwise distinct, $\prod_{i=1}^m (x - r_i)$ divides $f(x)$ in $\Z[x]$ (\code{prod\_linear\_dvd\_of\_roots}). Reducing modulo $p$ yields
+\[
+  \prod_{i=1}^m (x - \bar{r}_i) \;\Big|\; \bar{f}(x) \quad \text{in } \F_p[x].
+\]
+By hypothesis~(i), $\bar{f} \neq 0$ in $\F_p[x]$, so counting roots in $\F_p$ with multiplicity gives $m \le \mathrm{card}(\mathrm{roots}_{\F_p}(\bar{f}))$ (\code{intRootCount\_le\_zmod\_roots\_card\_mult}). By hypothesis~(ii), $(x - a)^2 \nmid \bar{f}(x)$ for every $a \in \F_p$, so every root of $\bar{f}$ in $\F_p$ has multiplicity $1$. Hence the residues $\bar{r}_1, \dots, \bar{r}_m \in \F_p$ are pairwise distinct, and
+\[
+  \zZ(f) = m \le \#\{a \in \F_p : \bar{f}(a) = 0\} \le K. \qedhere
+\]
+\end{proof}
+
+Crucially, Theorem~\ref{thm:modular} requires no coefficient expansion of $f$: along any SLP, we evaluate exact dual numbers $(g_k(a) \bmod p,\, g_k'(a) \bmod p)$ simultaneously for all $a \in \F_p$ in $O(p)$ integer operations per gate using the standard sum, difference, and product rules $(u, u') \cdot (v, v') = (uv,\, u'v + uv')$.
+
+\subsection{Taylor-Stripped Modular Extension for Repeated Small Roots}
+Theorem~\ref{thm:modular} fails whenever $f$ has a genuine repeated integer root (e.g., $x^2 \mid f$), which occurs frequently in SLP enumerations. To certify such leaves in C without full polynomial expansion, we track exact truncated Taylor expansions around the small-root set $S_0 = \{0, \pm 1, \pm 2, \pm 3\}$.
+
+\begin{proposition}[Taylor-Stripped Modular Certificate]\label{prop:taylor}
+Let $f \in \Z[x]$ be nonzero and let $p \ge 19$ be prime. For each $r_0 \in S_0 = \{0, \pm 1, \pm 2, \pm 3\}$, compute the exact truncated Taylor expansion
+\[
+  f(r_0 + t) \equiv \sum_{j=0}^{11} c_j^{(r_0)} t^j \pmod{t^{12}}
+\]
+in overflow-checked $128$-bit integer arithmetic. Suppose that:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+  \item every double root of $\bar{f}$ in $\F_p$ is the reduction of some $r_0 \in S_0$;
+  \item for each such $r_0 \in S_0$, the exact Taylor expansion does not overflow, has a first nonzero coefficient $c_{m_{r_0}}^{(r_0)} \neq 0$ with $m_{r_0} \le 11$, and satisfies $c_{m_{r_0}}^{(r_0)} \not\equiv 0 \pmod{p}$; and
+  \item $\#\{a \in \F_p : \bar{f}(a) = 0\} \le K < p$.
+\end{enumerate}
+Then $\zZ(f) \le K$ unconditionally over all of $\Z$.
+\end{proposition}
+
+\begin{proof}
+For each $r \in S$ (the subset of $S_0$ appearing in~(i)), write $f(x) = (x - r)^{m_r} g_r(x)$ in $\Z[x]$ with $g_r(r) = c_{m_r}^{(r)} \not\equiv 0 \pmod p$. If $s \in \Z$ is any root of $f$ with $s \equiv r \pmod p$ and $s \neq r$, then $g_r(s) = 0$, so $g_r(r) \equiv g_r(s) \equiv 0 \pmod p$, contradicting $c_{m_r}^{(r)} \not\equiv 0 \pmod p$. Hence at most one integer root of $f$ reduces to $r \bmod p$ (namely $r$ itself). Moreover, because $p \ge 19 > 6 = \max_{r \neq r' \in S_0} |r - r'|$, the residues of $S_0$ modulo $p$ are pairwise distinct, and every other root of $\bar{f}$ in $\F_p$ is simple by~(i) (so at most one integer root reduces to it). Combined with $\bar{f} \neq 0$ from~(iii), the reduction map $r \mapsto r \bmod p$ injects $Z_{\Z}(f)$ into $\{a \in \F_p : \bar{f}(a) = 0\}$, giving $\zZ(f) \le \#\{a \in \F_p : \bar{f}(a) = 0\} \le K$. (Machine-checked in \code{CertSoundness.lean}: \code{taylor\_root\_eq\_of\_factor}, \code{intRootCount\_le\_of\_taylor\_zmod}.)
+\end{proof}
+
+\subsection{Degree, Atomic Product-Factor, and Exact $\Z[x]$ Hensel Verification}
+The complete certification pipeline combines four C-level rules with an exact $\Z[x]$ verifier:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+  \item \textbf{Exact Degree Upper Bound (\code{cert\_deg}):} Tracking $\mathrm{deg\_ub}(1) = 0$, $\mathrm{deg\_ub}(x) = 1$, $\mathrm{deg\_ub}(A \pm B) = \max(\mathrm{deg\_ub}(A), \mathrm{deg\_ub}(B))$, and $\mathrm{deg\_ub}(A \cdot B) = \mathrm{deg\_ub}(A) + \mathrm{deg\_ub}(B)$, any nonzero $f \in \Z[x]$ satisfies $\zZ(f) \le \deg(f) \le \mathrm{deg\_ub}(f)$. Leaves with $\mathrm{deg\_ub}(f) \le K$ are certified immediately.
+  \item \textbf{Atomic Product-Factor Union Bound (\code{cert\_prod}):} Because $\Z$ is an integral domain, $Z_{\Z}(A \cdot B) = Z_{\Z}(A) \cup Z_{\Z}(B)$, $Z_{\Z}(A^2) = Z_{\Z}(A)$, $Z_{\Z}(2A) = Z_{\Z}(A)$, and $Z_{\Z}(c) = \emptyset$ for any nonzero constant $c$. Maintaining a bitmask \code{prod\_mask[k]} of atomic (non-product, non-constant) factors dividing $g_k$ guarantees
+  \[
+    \zZ(g_k) \le \sum_{a \in \mathrm{prod\_mask}[k]} z_{\mathrm{ub}}(g_a),
+  \]
+  where $z_{\mathrm{ub}}(g_a)$ is the best unconditional upper bound already certified for gate $g_a$.
+  \item \textbf{Zero / Duplicate Gate Elimination (\code{cert\_dup\_zero}):} Any leaf equal to $0$ or $\pm g_m$ ($m < \tau$) is either identically zero or computable in $\le \tau - 1$ gates (already certified to satisfy $\zZ \le K$).
+  \item \textbf{Multi-Prime Simple-Root and Taylor Cascade:} Uncertified leaves are tested by Theorem~\ref{thm:modular} and Proposition~\ref{prop:taylor} modulo $p_1 = 31$, with fallback primes $p_2 = 19$, $p_3 = 23$, and $p_4 = 29$.
+  \item \textbf{Exact Arbitrary-Precision $\Z[x]$ Survivor Verification (\code{verify\_z9\_all\_Z.py}):} Surviving leaves are deduplicated up to sign by a $3$-prime polynomial hash $(P_1 = 2^{31}-1,\, P_2 = 10^9+9,\, P_3 = 10^9+7)$ and verified in pure arbitrary-precision Python \code{int} arithmetic (zero external dependencies):
+  \begin{itemize}[leftmargin=1.5em]
+    \item Construct the exact coefficient vector of $f \in \Z[x]$; certify immediately if $f = 0$ (\code{zero}) or if leading-term cancellation reduces $\deg(f) \le K$ (\code{deg}).
+    \item Strip any factor $x^e$ ($e \ge 0$) to obtain $f_1(x)$ with $f_1(0) \neq 0$, and compute the exact primitive squarefree part $g = f_1 / \gcd_{\Q[x]}(f_1, f_1')$ using primitive polynomial remainder sequences (PRS) with asserted zero remainder in exact division.
+    \item Certify if $\deg(g) + \mathbf{1}_{e > 0} \le K$ (\code{sqf\_deg}), or via Theorem~\ref{thm:modular} on $g \bmod p$ (\code{sqf\_mod}).
+    \item For all remaining survivors, select a prime $p \ge 17$ for which $g \bmod p$ is nonzero and has no repeated roots in $\F_p$ (so $g'(a) \not\equiv 0 \pmod p$ for every root $a$ of $g \bmod p$), and perform \textbf{exact quadratic Hensel lifting} (\code{hensel\_ok}) of every simple root of $g \bmod p$ to modulus $p^{2^t} > 2 \cdot \mathrm{CauchyBound}(g) + 1$, where $\mathrm{CauchyBound}(g) = 1 + \max_{i < \deg g} |g_i|$ (valid since $g$ is primitive, so $|g_{\deg g}| \ge 1$). Because every integer root $r$ of $g$ satisfies $|r| < \mathrm{CauchyBound}(g)$ and $g'(r) \equiv g'(r \bmod p) \not\equiv 0 \pmod p$ (even if $p \mid \mathrm{lc}(g)$), Newton lifting uniquely recovers $r \bmod p^{2^t}$ and hence $100\%$ of $Z_{\Z}(f)$ exactly.
+  \end{itemize}
+\end{enumerate}
+
+\section{Unconditional $\tau = 9$ and $\tau = 10$ Census Over All of $\Z$}\label{sec:census}
+
+\subsection{Machine-Checked Lossless Canonicalization Rules}
+To exhaust all constant-free SLPs of length $\tau$ without redundancy, \code{tau\_certify\_exact.c} (and the original \code{tau\_z9\_unconditional.c}) enforces four canonicalization rules, each formally proved lossless in Lean~4 (\code{Canonical.lean}: \code{exists\_canonical}, \code{deadgate\_count\_bound}, \code{unusedWires\_last\_gate}, \code{zmax9\_le\_six\_of\_checklist}) for minimal-length SLPs computing nonzero polynomials over $\Z[x]$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+  \item \textbf{Sign canonicalization:} Every gate represents the equivalence class $\{\pm g_k\}$; operations reduce to $+$ ($i \le j$), $-$ ($i < j$), and $\times$ ($i \le j$), while $0$ is strictly redundant.
+  \item \textbf{Dead-gate pruning:} At depth $k$, the number $u$ of unused gates among $\{g_1, \dots, g_k\}$ must satisfy $u \le (\tau - k) + 1$; otherwise at least one computed gate can never reach the output wire $g_\tau$.
+  \item \textbf{Duplicate/zero gate pruning:} Any internal gate equal to $0$ or $\pm g_m$ for $m < k$ is skipped.
+  \item \textbf{Lex-minimal topological ordering:} If gate $g_k$ does not depend on $g_{k-1}$, we enforce $\mathrm{key}(k) \ge \mathrm{key}(k-1)$, eliminating commuting-gate permutations.
+\end{enumerate}
+
+\subsection{Complete Unconditional Census ($\tau = 1 \dots 10$)}
+All runs were executed on $12$ CPU cores (\code{clang -O3 -march=native -pthread}, a $12$-worker Python~3 pool, and \code{python-flint}). Table~\ref{tab:census} reports the complete unconditional census for $\tau = 1 \dots 10$.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Complete unconditional $\Z$-wide census for $\tau = 1 \dots 10$ on $12$ CPU cores. Every $\tau$ yields $0$ counterexamples above the certified bound $\zmax(\tau)$.}
+\label{tab:census}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$\tau$ & $\zmax$ & Worker Nodes & Leaves Checked & C Time & Surv. Verified & Stage 2 & Cex \\
+\midrule
+1 & \textbf{1} & 0 & 7 & 0.000s & 0 & 0.000s & \textbf{0} \\
+2 & \textbf{2} & 5 & 40 & 0.000s & 0 & 0.000s & \textbf{0} \\
+3 & \textbf{3} & 44 & 349 & 0.000s & 0 & 0.000s & \textbf{0} \\
+4 & \textbf{3} & 519 & 4,560 & 0.000s & 0 & 0.000s & \textbf{0} \\
+5 & \textbf{4} & 8,676 & 78,543 & 0.001s & 4 & 0.000s & \textbf{0} \\
+6 & \textbf{5} & 195,403 & 1,724,358 & 0.007s & 349 & 0.135s & \textbf{0} \\
+7 & \textbf{5} & 5,531,334 & 46,799,099 & 0.288s & 15,290 & 0.164s & \textbf{0} \\
+8 & \textbf{6} & 190,402,194 & 1,531,518,439 & 7.202s & 342,991 & 1.693s & \textbf{0} \\
+\textbf{9} & \textbf{6} & \textbf{7,767,648,995} & \textbf{59,308,136,697} & \textbf{399.7s} & \textbf{28,755,668}* & \textbf{Py+FLINT} & \textbf{0} \\
+\textbf{10} & \textbf{7} & \textbf{368,616,387,459} & \textbf{2,675,837,421,376} & \textbf{17,450s} & \textbf{1,333,049,433}* & \textbf{FLINT} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\footnotesize *Per-item exact-deduped survivor counts from \code{tau\_certify\_exact.c} ($\tau=9$: $485$ work items, $11{,}040{,}213$ globally unique, verified 100\% by both \code{verify\_survivors.py} and \code{python-flint}; $\tau=10$: $8{,}774$ work items in $18$ batches, verified 100\% by \code{python-flint} with $19$ seven-root survivors and $0$ with $\ge 8$ roots, plus batches $0$--$7$ double-checked by \code{verify\_survivors.py}; full disjoint \code{-DALT\_PRIMES} cross-checks achieved exact \code{per-item diff == 0} at both $\tau=9$ and $\tau=10$). Add $44$ ($\tau=5..7$), $529$ ($\tau=8..9$), and $9{,}303$ ($\tau=10$) split-prefix nodes for total canonical internal nodes.}
+\end{table}
+
+\subsection{Exact Breakdown of the $\tau = 9$ Certification ($K = 6$)}
+At $\tau = 9$, Stage~1 visits exactly $7{,}767{,}649{,}524$ total canonical internal nodes ($529$ split-prefix nodes in \code{collect\_work} plus $7{,}767{,}648{,}995$ worker internal nodes; note that the original \code{tau\_z9\_unconditional.c} omitted the $529$ prefix nodes from its \code{nodes\_visited} counter, as documented in \code{audit/BUGS.md}) and $59{,}308{,}136{,}697$ canonical leaves. The hardened exact-CRT certifier \code{tau\_certify\_exact.c} reproduces every leaf and certificate counter bit-for-bit in $442.572\text{s}$ on $8$ cores ($384.213\text{s}$ on $12$ cores with \code{-DALT\_PRIMES}). Table~\ref{tab:stage1} gives the exact conservation breakdown across all certification rules.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Stage~1 (\code{tau\_z9\_unconditional.c}) exact certification breakdown for all $59{,}308{,}136{,}697$ canonical $9$-gate leaves ($K = 6$, wall time $399.671\text{s}$ on $12$ cores).}
+\label{tab:stage1}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Certification Mechanism & Leaves Certified & Share of Total \\
+\midrule
+Exact degree bound (\code{deg\_ub <= 6}) & 44,427,829,968 & 74.9102\% \\
+Atomic product-factor union bound (\code{cert\_prod}) & 6,343,706,401 & 10.6962\% \\
+Simple-Root Modular Certificate mod $p_1 = 31$ & 4,178,330,044 & 7.0451\% \\
+Exact Taylor-stripped Certificate mod $p_1 = 31$ & 2,991,794,570 & 5.0445\% \\
+Zero / duplicate gate (\code{cert\_dup\_zero}) & 221,875,029 & 0.3741\% \\
+Fallback Simple-Root / Taylor mod $p_2 = 19$ & 675,427,005 & 1.1388\% \\
+Fallback Simple-Root / Taylor mod $p_3 = 23$ & 213,548,025 & 0.3601\% \\
+Fallback Simple-Root / Taylor mod $p_4 = 29$ & 19,735,848 & 0.0333\% \\
+Passed to exact $\Z[x]$ verifier (\code{survivors\_raw}) & 235,889,807 & 0.3977\% \\
+\midrule
+\textbf{Total (exact conservation check)} & \textbf{59,308,136,697} & \textbf{100.0000\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Deduplicating the $235{,}889{,}807$ raw survivors by the $3$-prime hash $(P_1, P_2, P_3)$ yields $11{,}040{,}213$ unique surviving polynomials, which Stage~2 (\code{verify\_z9\_all\_Z.py}) certifies in $89.928\text{s}$ across $12$ workers (total wall time $489.6\text{s}$). Table~\ref{tab:stage2} reports the exact Stage~2 breakdown. Notably, the maximum exact integer root count among all $303{,}392$ Hensel-lifted survivors is $5$ (strictly below $7$), and the counterexample count is $0$.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Stage~2 (\code{verify\_z9\_all\_Z.py}) exact arbitrary-precision $\Z[x]$ certification of all $11{,}040{,}213$ unique $\tau = 9$ survivors ($K = 6$, wall time $89.928\text{s}$ on $12$ workers).}
+\label{tab:stage2}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Exact $\Z[x]$ Certification Method & Survivors Certified & Share \\
+\midrule
+Zero polynomial (\code{zero}) & 0 & 0.00\% \\
+Exact degree $\le 6$ after cancellation (\code{deg}) & 786,962 & 7.13\% \\
+Exact squarefree part degree $\le 6$ (\code{sqf\_deg}) & 3,076,205 & 27.86\% \\
+Exact squarefree part simple-root mod $p$ (\code{sqf\_mod}) & 6,873,654 & 62.26\% \\
+Exact Hensel lifting past $2 \cdot \mathrm{CauchyBound}(g)$ (\code{hensel\_ok}) & 303,392 & 2.75\% \\
+Counterexamples with $\ge 7$ integer roots (\code{COUNTEREXAMPLE}) & \textbf{0} & \textbf{0.00\%} \\
+\midrule
+\textbf{Total verified} & \textbf{11,040,213} & \textbf{100.00\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact Breakdown of the $\tau = 10$ Certification ($K = 7$)}
+Extending \code{tau\_certify\_exact.c} to $\tau = 10$ with $K = 7$ across all $8{,}774$ work items (\code{--split 4}, $18$ checkpointed batches of $500$ items, $17{,}449.9\text{s} = 4.85\text{h}$ total C time on $12$ cores) visits $368{,}616{,}396{,}762$ total canonical internal nodes ($9{,}303$ split-prefix nodes plus $368{,}616{,}387{,}459$ worker nodes) and $2{,}675{,}837{,}421{,}376$ candidate $10$-gate leaves ($45.1\times$ larger than $\tau = 9$; a superset of all canonical $10$-gate SLPs). Table~\ref{tab:stage1_tau10} reports the exact conservation breakdown. All $58{,}105{,}780{,}935$ duplicate hash hits and $10{,}719{,}150{,}277$ survivor hash hits were exact-CRT confirmed with $0$ false positives, and a full $8{,}774$-item disjoint \code{-DALT\_PRIMES} rerun achieved exact \code{per-item diff == 0} (published per-item counts and SHA-256 digests in \code{reproduce/digests/}). Verifying all $1{,}333{,}049{,}433$ per-item exact-deduped survivor records via \code{audit/flint\_roots.py} (\code{python-flint} exact \code{fmpz\_poly.factor()}) yields the root-count distribution $z=0$: $131{,}545{,}405$; $z=1$: $724{,}188{,}908$; $z=2$: $356{,}137{,}666$; $z=3$: $109{,}874{,}319$; $z=4$: $5{,}102{,}526$; $z=5$: $259{,}635$; $z=6$: $7{,}670$; $z=7$: $19$ (per-item deduplicated survivor records, not necessarily $19$ globally distinct polynomials; plus $5{,}933{,}285$ skipped with exact $\deg \le 7$), and \textbf{$0$ records with $\ge 8$ distinct integer roots}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Exact-CRT Stage~1 (\code{tau\_certify\_exact.c}) certification breakdown for all $2{,}675{,}837{,}421{,}376$ candidate $10$-gate leaves ($K = 7$, $8{,}774$ work items, $17{,}449.9\text{s}$ C time on $12$ cores, $0$ CRT false positives).}
+\label{tab:stage1_tau10}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Certification Mechanism & Leaves Certified & Share of Total \\
+\midrule
+Exact degree bound (\code{deg\_ub <= 7}) & 1,956,601,429,194 & 73.1211\% \\
+Atomic product-factor union bound (\code{cert\_prod}) & 301,560,591,276 & 11.2698\% \\
+Simple-Root Modular Certificate mod $p_1 = 31$ & 221,045,840,732 & 8.2608\% \\
+Exact Taylor-stripped Certificate mod $p_1 = 31$ & 137,831,162,613 & 5.1510\% \\
+Zero / duplicate gate (\code{cert\_dup\_zero}) & 9,737,432,438 & 0.3639\% \\
+Fallback Simple-Root / Taylor mod $p_2 = 19$ & 28,243,748,808 & 1.0555\% \\
+Fallback Simple-Root / Taylor mod $p_3 = 23$ & 7,799,738,507 & 0.2915\% \\
+Fallback Simple-Root / Taylor mod $p_4 = 29$ & 965,278,098 & 0.0361\% \\
+Passed to exact $\Z[x]$ verifier (\code{survivors\_raw}) & 12,052,199,710 & 0.4504\% \\
+\midrule
+\textbf{Total (exact conservation check)} & \textbf{2,675,837,421,376} & \textbf{100.0000\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Adversarial Audit, Exact-CRT Hardening, and Reproducibility}
+To eliminate hash-collision assumptions and guard against implementation bugs, we subjected the pipeline to a full adversarial audit (\code{audit/PHASE1\_REPORT.md}, \code{audit/BUGS.md}):
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+  \item \textbf{Zero root-magnitude assumption:} Every rule in Tables~\ref{tab:stage1} and~\ref{tab:stage2} holds unconditionally over all of $\Z$, including arbitrarily large roots. The Stage~2 verifier passes an automated \code{--self-test} covering polynomials with high-multiplicity roots at $\pm 10^9$ as well as our $10$-gate $7$-root witness (which it flags as a counterexample at $K = 6$).
+  \item \textbf{Deterministic exact-CRT confirmation (zero hash-collision trust):}
+  \begin{itemize}[leftmargin=1.5em]
+    \item In the hardened certifier \code{tau\_certify\_exact.c}, the $2$-prime and $3$-prime hashes act strictly as prefilters. Every hash hit (internal/leaf duplicate or zero check, and survivor deduplication) is confirmed deterministically via multi-point evaluation over $61$-bit primes with combined modulus $Q > 4 \cdot \max |c_k|$ (Lean: \code{poly\_eq\_zero\_of\_crt\_eval}).
+    \item Across all $59{,}308{,}136{,}697$ leaves at $\tau = 9$, all $1{,}432{,}372{,}962$ duplicate hash hits and $207{,}134{,}139$ per-item survivor dedup hits were exact-CRT confirmed with \textbf{$0$ false positives}. Re-running with disjoint \code{-DALT\_PRIMES} reproduced every counter on every one of the $485$ work items (\code{per-item diff == 0}).
+    \item All $28{,}755{,}668$ per-item exact-deduped survivors passed both pure-Python \code{verify\_survivors.py} ($175.4\text{s}$, $0$ counterexamples, \code{accounting\_check=PASS}) and independent \code{python-flint} factorization (\code{audit/flint\_roots.py}: $\max z = 6$, $0$ hits above $6$).
+  \end{itemize}
+  \item \textbf{Independent naive Rust cross-check and mutation suite:} An independent, deliberately naive Rust enumerator (\code{audit/naive\_tau}, no sign symmetry, operand ordering, or gate-order canonicalization; exact \code{i128}/\code{BigInt} arithmetic) independently reproduced $\zmax(1 \dots 7) = (1, 2, 3, 3, 4, 5, 5)$ and matched \code{tau\_certify\_exact}'s exact polynomial set $|\mathrm{New}^\pm(\tau)|$ for every $\tau \le 7$ (all $1{,}092{,}330$ classes at $\tau = 7$: $0$ missing, $0$ extra). Canonical membership testing passed $1{,}000{,}000 / 1{,}000{,}000$ random canonical $\tau = 9$ SLPs and $200{,}000 / 200{,}000$ at $\tau = 10$; all $4$ canaries and all non-equivalent planted bugs were detected (\code{audit/mutation/MUTATION\_REPORT.md}).
+  \item \textbf{Formal verification boundary:} Lean~4.36.0 proves the conditional implications \code{zmax9\_le\_six\_of\_checklist} and \code{zmax10\_le\_seven\_of\_checklist} (\code{hcheck} $\implies \forall t \le \tau,\ \zZ(P) \le K$, where \code{hcheck} requires certifying all canonical gate lists of \emph{all shorter lengths} $1 \le n \le \tau$) plus every per-leaf certificate rule; the raw C enumeration loop and FLINT/Python execution remain outside the Lean kernel. Tiered reproduction (including per-item digest checks in \code{reproduce/digests/}):
+\begin{verbatim}
+./reproduce/reproduce.sh quick      # ~1-3 min: naive tau<=6 cross-check + exact tau<=8
+./reproduce/reproduce.sh tau9       # ~15 min (12 cores): exact tau=1..9 + ALT_PRIMES + verify
+./reproduce/reproduce.sh tau10      # batched exact tau=10 K=7 + FLINT/Python verify
+./reproduce/reproduce.sh tau10-alt  # batched disjoint -DALT_PRIMES tau=10 cross-check
+\end{verbatim}
+\end{enumerate}
+
+\section{New Record Witnesses for $\tau = 10 \dots 18$ and Linear Growth}\label{sec:records}
+
+\subsection{Two New Algebraic Gate-Reuse Mechanisms}
+Searching $\tau = 10 \dots 15$ with four complementary engines---structured algebraic family search (\code{tau\_records\_10\_14.py}), $12$-core exhaustive weighted composition search up to $\tau_P = 8$ over $14$ inner polynomials (\code{compose}), $12$-core diverse beam search of width $W = 40{,}000$ (\code{beam}), and seeded exhaustive extension/mutation up to $3.79 \times 10^9$ leaves (\code{extend}, \code{mutate})---uncovered two algebraic mechanisms that break the previous records at $\tau = 12$ and $\tau = 13$.
+
+\paragraph{Mechanism 1: The Midpoint Difference Trick ($\tau = 11 \to 8$ symmetric roots, $\tau = 12 \to 9$ roots).}
+The classical $5$-gate $4$-root difference-of-squares factor
+\[
+  g_5 = x^2 - (2 - x^2)^2 = -(x^2 - 1)(x^2 - 4) \qquad (\text{roots } \{\pm 1, \pm 2\})
+\]
+computes the intermediate wire $g_3 = 2 - x^2$. When we also form $g_8 = x^2 - 16$ (roots $\{\pm 4\}$) using $g_6 = 2 \cdot 2 = 4$ and $g_7 = 4 \cdot 4 = 16$, the midpoint of $2$ and $16$ is $9 = 3^2$, so a \emph{single subtraction} of two already-computed wires yields two more integer roots for free:
+\[
+  g_{10} = g_3 - g_8 = (2 - x^2) - (x^2 - 16) = 18 - 2x^2 = 2(9 - x^2) \qquad (\text{roots } \{\pm 3\}).
+\]
+Multiplying $g_5 \cdot g_8 \cdot g_{10}$ gives \textbf{8 symmetric roots} $\{\pm 1, \pm 2, \pm 3, \pm 4\}$ in $11$ gates while leaving $x = 0$ free. A single final multiplication $g_{12} = x \cdot g_{11}$ produces \textbf{9 distinct integer roots} $\{-4, -3, -2, -1, 0, 1, 2, 3, 4\}$ in \textbf{12 gates} ($+1$ over the previous record of $8$ at $\tau = 12$).
+
+\paragraph{Mechanism 2: Shifted Pronic-Square Root Quadrupling with Gate Reuse ($\tau = 13 \to 10$ roots, $\tau = 15 \to 11$ roots).}
+Let $q = x(x + 1)$, which takes pronic values $p_k = k(k+1) \in \{0, 2, 6, 12, 20, 30, \dots\}$ at integer $x$. The center $a = 16 = 4^2 = 2^4$ admits \emph{two} symmetric pronic pairs:
+\[
+  2 \cdot 16 = 32 = 2 + 30 = 12 + 20,
+\]
+with half-differences $d_1 = 14 = 16 - 2$ (costing $1$ subtraction from existing wires $16$ and $2$) and $d_2 = 4$ (whose square $d_2^2 = 16 = a$ costs \emph{$0$ extra gates}!). Thus:
+\begin{itemize}[leftmargin=1.5em]
+  \item $(q - 16)^2 - 14^2 = (q - 2)(q - 30)$ contributes $4$ roots $\{-6, -2, 1, 5\}$;
+  \item $(q - 16)^2 - 16 = (q - 12)(q - 20)$ contributes $4$ roots $\{-5, -4, 3, 4\}$;
+  \item multiplying by the already-computed gate $g_2 = q$ adds $2$ roots $\{-1, 0\}$ in $1$ gate.
+\end{itemize}
+This yields \textbf{10 distinct integer roots} $\{-6, -5, -4, -2, -1, 0, 1, 3, 4, 5\}$ in \textbf{13 gates} ($+1$ over the previous record of $9$ at $\tau = 13$), achieving a root-to-gate slope of $10/13 \approx 0.769 > 2/3$. Moreover, because wire $g_3 = 2$ is already present in the DAG, appending $g_{14} = x - g_3$ and $g_{15} = g_{13} \cdot g_{14}$ immediately yields \textbf{11 distinct integer roots} in \textbf{15 gates}.
+
+\paragraph{Why intermediate gate reuse is essential.}
+Exhaustive pure-composition search (\code{tau\_records\_fast compose 8 12}) over all canonical outer SLPs $P(y)$ of length $\tau_P \le 8$ ($1.53 \times 10^9$ leaves per inner polynomial) across $14$ high-collision inner polynomials $Q(x)$ found \emph{no} pure composition beating our new ladder. Similarly, seeded exhaustive extensions (up to $2.01 \times 10^9$ leaves from the midpoint prefix and $3.79 \times 10^9$ leaves from the pronic-square prefix) and over $3.7 \times 10^6$ local $1$- and $2$-gate mutations confirmed local optimality of the ladder. Reusing intermediate wires ($q$, $2$, $16$, and $2 - x^2$) across distinct factors is what enables the $\tau = 12$ and $\tau = 13$ breakthroughs.
+
+\subsection{Complete Verified Record Witness Table ($\tau = 6, 8, 10, 11, 12, 13, 15, 16, 17, 18$)}
+Table~\ref{tab:witnesses} summarizes our record witnesses; every entry is verified in exact arbitrary-precision Python integer arithmetic and machine-checked in Lean~4.36.0 (Section~\ref{sec:lean}). Below the table we list the explicit gate sequences and expanded polynomials for each witness.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Verified record witnesses for $\tau \in \{6, 8, 10, 11, 12, 13, 15, 16, 17, 18\}$ (plus $\tau = 14$ baseline). Bold entries at $\tau \ge 12$ are new records ($+1$ root over previous best).}
+\label{tab:witnesses}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$\tau$ & Roots & Exact Root Set $Z_{\Z}(f)$ & Construction / Family \\
+\midrule
+6 & 5 & $\{-2,-1,0,1,2\}$ & Difference-of-squares: $x(x^2-(2-x^2)^2)$ \\
+8 & 6 & $\{-3,-2,-1,0,1,2\}$ & Pronic-3: $q(2-q)(6-q)$, $q=x(x+1)$ \\
+10 & 7 & $\{-3,-2,-1,0,1,2,3\}$ & Symmetric DoS: $-x(x^2-1)(x^2-4)(x^2-9)$ \\
+10 & 7 & $\{-4,-3,-2,-1,0,1,2\}$ & Pronic-3 + linear: $q(2-q)(6-q)(x+4)$ \\
+11 & 8 & $\{-4,-3,-2,-1,0,1,2,3\}$ & Pronic-4: $q(2-q)(6-q)(12-q)$ \\
+11 & 8 & $\{-4,-3,-2,-1,1,2,3,4\}$ & Symmetric midpoint: $2(x^2-1)(x^2-4)(x^2-9)(x^2-16)$ \\
+\textbf{12} & \textbf{9} & $\{-4,-3,-2,-1,0,1,2,3,4\}$ & \textbf{Midpoint Difference Trick:} $x \cdot 2(x^2-1)(x^2-4)(x^2-9)(x^2-16)$ \\
+\textbf{13} & \textbf{10} & $\{-6,-5,-4,-2,-1,0,1,3,4,5\}$ & \textbf{Shifted Pronic-Square:} $q((q-16)^2-14^2)((q-16)^2-16)$ \\
+14 & 10 & $\{-5,-4,-3,-2,-1,0,1,2,3,4\}$ & Pronic-5 baseline: $q(2-q)(6-q)(12-q)(20-q)$ \\
+\textbf{15} & \textbf{11} & $\{-6,-5,-4,-2,-1,0,1,2,3,4,5\}$ & \textbf{Bonus extension:} $(\tau=13\text{ witness}) \cdot (x - 2)$ \\
+\textbf{16} & \textbf{12} & $\{-9,-7,-6,-3,-2,-1,0,1,2,5,6,8\}$ & \textbf{Folded pronic:} $((q-36)^2-36)((q-36)^2-36^2)(q-2)(q-6)$ \\
+\textbf{17} & \textbf{13} & $\{-196,-14,-6,-5,-4,-2,-1,0,1,3,4,5,14\}$ & \textbf{Square-Extraction:} $(\tau=13\text{ witness})(x+196)(q-(x+196))$ \\
+\textbf{18} & \textbf{14} & $\{-37,-9,-7,-6,-3,-2,-1,0,1,2,5,6,8,36\}$ & \textbf{Pronic Self-Shift:} $(\tau=16\text{ witness})((q-36)-36^2)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Explicit Gate Sequences and Exact Polynomials.}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{$\tau = 6$ ($5$ roots):}
+  \code{g1=1+1; g2=x*x; g3=g1-g2; g4=g3*g3; g5=g2-g4; g6=x*g5}.\\
+  $f(x) = -x^5 + 5x^3 - 4x$.
+  \item \textbf{$\tau = 8$ ($6$ roots):}
+  \code{g1=1+1; g2=1+x; g3=g1+g1; g4=x*g2; g5=g1-g4; g6=g3+g5; g7=g4*g5; g8=g6*g7}.\\
+  $f(x) = x^6 + 3x^5 - 5x^4 - 15x^3 + 4x^2 + 12x$.
+  \item \textbf{$\tau = 10$ ($7$ roots, symmetric):}
+  \code{g1=1+1; g2=x*x; g3=g1-g2; g4=g3*g3; g5=g2-g4; g6=x*g5; g7=1+g1; g8=g7*g7; g9=g2-g8; g10=g6*g9}.\\
+  $f(x) = -x^7 + 14x^5 - 49x^3 + 36x$.
+  \item \textbf{$\tau = 11$ ($8$ roots, pronic):}
+  \code{g1=1+1; g2=1+x; g3=g1+g1; g4=x*g2; g5=g1-g4; g6=g3+g5; g7=g4*g5; g8=g6*g7; g9=g1+g3; g10=g6+g9; g11=g8*g10}.\\
+  $f(x) = -x^8 - 4x^7 + 14x^6 + 56x^5 - 49x^4 - 196x^3 + 36x^2 + 144x$.
+  \item \textbf{$\tau = 11$ ($8$ roots, symmetric midpoint):}
+  \code{g1=1+1; g2=x*x; g3=g1-g2; g4=g3*g3; g5=g2-g4; g6=g1*g1; g7=g6*g6; g8=g2-g7; g9=g5*g8; g10=g3-g8; g11=g9*g10}.\\
+  $f(x) = 2x^8 - 60x^6 + 546x^4 - 1640x^2 + 1152$.
+  \item \textbf{$\tau = 12$ ($9$ roots, NEW RECORD):}
+  Append \code{g12=x*g11} to the $\tau = 11$ symmetric midpoint SLP.\\
+  $f(x) = 2x^9 - 60x^7 + 546x^5 - 1640x^3 + 1152x$.
+  \item \textbf{$\tau = 13$ ($10$ roots, NEW RECORD):}
+  \code{g1=1+x; g2=x*g1; g3=1+1; g4=g3+g3; g5=g4*g4; g6=g2-g5; g7=g6*g6; g8=g5-g3; g9=g8*g8; g10=g7-g9; g11=g7-g5; g12=g10*g11; g13=g12*g2}.\\
+  $f(x) = x^{10} + 5x^9 - 54x^8 - 246x^7 + 945x^6 + 3717x^5 - 5692x^4 - 17876x^3 + 4800x^2 + 14400x$.
+  \item \textbf{$\tau = 15$ ($11$ roots, bonus):}
+  Append \code{g14=x-g3; g15=g13*g14} to the $\tau = 13$ record SLP.\\
+  $f(x) = x^{11} + 3x^{10} - 64x^9 - 138x^8 + 1437x^7 + 1827x^6 - 13126x^5 - 6492x^4 + 40552x^3 + 4800x^2 - 28800x$.
+\end{itemize}
+
+\subsection{Exact Bounded-Multiplication Sharpness ($m \le 4$)}
+Let $\mathrm{mul}(P)$ denote the number of $\times$ gates of a constant-free SLP $P$ (Lean: \code{SLP.mulCount}; every $\times$ gate is counted, and integer constants must be built from $1$, here by addition chains using \emph{zero} multiplications, which inflates $\tau$ but not $\mathrm{mul}(P)$). Every wire has degree at most $2^{\mathrm{mul}(P)}$, so $z_{\Z}(P) \le 2^{\mathrm{mul}(P)}$ (Lean: \code{slp\_natDegree\_le\_two\_pow\_mulCount}). This ceiling is exactly attained for small $m$:
+\begin{theorem}[Lean: \code{bounded\_mult\_exact\_sharpness\_four}]
+For $m \in \{0,1,2,3,4\}$, $\max\{z_{\Z}(P) : \mathrm{mul}(P) \le m,\ P \neq 0\} = 2^m$.
+\end{theorem}
+The cases $m \le 3$ follow from iterated pronic folds (e.g.\ $((x(x{+}1)-16)^2-106)^2-8100$ for $m=3$). For $m=4$, with $q = x(x+1)$, an exhaustive Diophantine search over preimage trees (all $a \le 200{,}000$) found six $4$-level folds with $16$ distinct integer roots, arising from sums of two squares such as $N = 67{,}405 = 5\cdot 13\cdot 17\cdot 61$. The smallest is
+\[
+  P(x) = \Bigl(\bigl((q-16851)^2 - 220362381\bigr)^2 - 2083869931842000\Bigr)^2 - 1832844567153600^2,
+\]
+with roots $\{-184,-180,-177,-172,-66,-51,-39,-6,5,38,50,65,171,176,179,183\}$ (Lean: \code{tau\_four\_mul\_sharp}, \code{slpFourMulSixteen\_mulCount}).
+\begin{remark}
+Iterated folding of this kind is classical in spirit; we claim only the specific witnesses, the exhaustive search, and their Lean formalization. This result concerns $\mathrm{mul}(P)$, not $\tau$: the $m=4$ witness has large $\tau$ and does not improve any finite-$\tau$ record.
+\end{remark}
+
+\subsection{Unconditional Asymptotic Linear Lower Bound}
+The pronic recurrence yields an infinite family of constant-free SLPs with asymptotic slope $2/3$:
+
+\begin{theorem}[Unconditional Pronic Linear Growth; Lean: \code{tau\_pronic\_linear\_growth}]\label{thm:linear}
+For every integer $k \ge 1$, there exists a constant-free SLP of length $3k$ computing
+\[
+  F_k(x) := \prod_{j=0}^{k-1} \bigl(x(x - 1) - j(j + 1)\bigr) \in \Z[x] \setminus \{0\},
+\]
+whose distinct integer root set is $\{-k+1, \dots, k\}$ of cardinality $2k$. Consequently, $\zmax(3k) \ge 2k$ for all $k \ge 1$.
+\end{theorem}
+
+\begin{proof}
+At stage $n = 0$ ($\tau = 3$), three gates compute $w_2 = 1 + 1 = 2$, $w_3 = x - 1$, and $w_4 = x(x - 1) = F_1(x)$ (also storing the first step $d_0 = 2$ at $w_2$ and factor $f_0 = x(x-1)$ at $w_4$). Given stage $n$ ($\tau = 3(n+1)$) with wires holding $2$, $d_n = 2(n+1)$, $f_n = x(x-1) - n(n+1)$, and $P_n = F_{n+1}(x)$, three additional gates compute
+\[
+  d_{n+1} = d_n + 2 = 2(n+2), \qquad
+  f_{n+1} = f_n - d_n = x(x - 1) - (n+1)(n+2), \qquad
+  P_{n+1} = P_n \cdot f_{n+1} = F_{n+2}(x),
+\]
+using the finite-difference identity $(n+1)(n+2) - n(n+1) = 2(n+1)$. Since $x(x-1) - j(j+1) = (x - (j+1))(x + j)$, the roots of $F_k$ are precisely $\{-k+1, \dots, k\}$ ($2k$ distinct integers), and $F_k(k+1) > 0$ proves $F_k \neq 0$.
+\end{proof}
+
+\section{Lean~4.36.0 Formalization Artifact}\label{sec:lean}
+
+To place the algebraic foundations, all canonicalization and dead-gate pruning reductions, every per-leaf certificate rule, the complete witness ladder up to $\tau = 18$, the bounded-multiplication sharpness theorem, and the linear growth theorem beyond human transcription error, we formalized all components in Lean~4.36.0 under \code{Research/PvsNP/Tau/}. Table~\ref{tab:lean} catalogs the eight modules ($4{,}228$ lines total, $204$ theorem/lemma declarations).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Lean~4.36.0 formalization artifact (\code{Research/PvsNP/Tau/}, $8$ modules, $4{,}228$ lines total, $204$ theorems/lemmas). All modules compile with zero \code{sorryAx} and strictly standard axioms $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$.}
+\label{tab:lean}
+\begin{tabularx}{\textwidth}{@{}l r X@{}}
+\toprule
+Module & LOC & Key Machine-Verified Definitions and Theorems \\
+\midrule
+\code{TauConjecture.lean} & 344 &
+\code{SLP}, \code{SLP.evalPoly}, \code{SLP.evalInt}, \code{intRootCount}, \code{ShubSmaleTauConjecture}, \code{zMaxGe}, \code{zMaxGe\_succ}, \code{intRootCount\_le\_natDegree}, \code{intRootCount\_mul\_le}, \code{slp\_natDegree\_le\_two\_pow\_mulCount}, \code{slp\_intRootCount\_le\_two\_pow}, \code{slp\_mulFree\_intRootCount\_le\_one}, \code{slp\_one\_mul\_intRootCount\_le\_two}, \code{zMaxGe\_of\_evalInt}, and witnesses \code{tau\_witness\_0} through \code{tau\_witness\_8} ($\zmax(8) \ge 6$). \\
+\addlinespace[3pt]
+\code{TauWitnesses.lean} & 114 &
+\code{tau\_two\_mul\_natDegree\_le\_four}, \code{tau\_two\_mul\_intRootCount\_le\_four}, \code{tau\_witness\_6\_five} ($\zmax(6) \ge 5$), \code{tau\_witness\_10\_seven} and \code{tau\_witness\_10\_seven\_pronic} ($\zmax(10) \ge 7$), \code{tau\_witness\_11\_eight} ($\zmax(11) \ge 8$), and \code{tau\_witness\_13\_nine} ($\zmax(13) \ge 9$). \\
+\addlinespace[3pt]
+\code{ModularRootBound.lean} & 338 &
+\code{prod\_linear\_dvd\_of\_roots}, \code{intRootCount\_le\_zmod\_roots\_card\_mult}, \code{intRootCount\_le\_zmod\_roots\_of\_no\_double\_root}, \code{intRootCount\_le\_of\_eval\_zmod} (Theorem~\ref{thm:modular}), recursive \code{pronicSLP}, \code{pronicSLP\_evalInt}, and \code{tau\_pronic\_linear\_growth} / \code{tau\_linear\_lower\_bound} (Theorem~\ref{thm:linear}: \code{zMaxGe (3 * k) (2 * k)}). \\
+\addlinespace[3pt]
+\code{TauRecords.lean} & 97 &
+\code{tau\_record\_11\_eight\_sym} ($\zmax(11) \ge 8$, symmetric midpoint), \code{tau\_record\_12\_nine} ($\zmax(12) \ge 9$, Midpoint Difference Trick), \code{tau\_record\_13\_ten} ($\zmax(13) \ge 10$, Shifted Pronic-Square), and \code{tau\_record\_15\_eleven} ($\zmax(15) \ge 11$, bonus extension). \\
+\addlinespace[3pt]
+\code{BoundedMult.lean} & 158 &
+\code{zMaxMulGe}, \code{tau\_mulCount\_intRootCount\_le\_two\_pow}, \code{slpThreeMulEight}, \code{tau\_zero\_mul\_sharp} through \code{tau\_three\_mul\_sharp}, and \code{bounded\_mult\_exact\_sharpness} ($m \le 3$). \\
+\addlinespace[3pt]
+\code{FoldingRecords.lean} & 350 &
+\code{tau\_record\_16\_twelve}, \code{tau\_record\_17\_thirteen}, \code{tau\_record\_18\_fourteen}, \code{slpFourMulSixteen} (exact $\mathrm{mul}=4$), \code{tau\_four\_mul\_sharp} (\code{zMaxMulGe 4 16}), \code{tau\_four\_mul\_intRootCount\_le\_sixteen}, and \code{bounded\_mult\_exact\_sharpness\_four} ($m \le 4$). \\
+\addlinespace[3pt]
+\code{Canonical.lean} & 1,844 &
+\code{GateSpec}, \code{Canonical}, \code{exists\_canonical} (sign-tracking normalization, dead-gate/dup/zero elimination, adjacent-swap lex descent), \code{deadgate\_count\_bound}, \code{unusedWires\_last\_gate}, \code{zmax\_le\_of\_checklist}, \code{zmax9\_le\_six\_of\_checklist}, and \code{zmax10\_le\_seven\_of\_checklist}. \\
+\addlinespace[3pt]
+\code{CertSoundness.lean} & 983 &
+\code{slp\_intRootCount\_le\_degUb}, \code{slp\_intRootCount\_le\_prodMask\_sum}, \code{slp\_evalIn\_dual\_zmod}, \code{slp\_intRootCount\_le\_of\_dual\_eval\_zmod}, \code{taylor\_root\_eq\_of\_factor}, \code{intRootCount\_le\_of\_taylor\_zmod}, \code{slp\_evalPoly\_ne\_of\_evalIn\_ne}, and \code{poly\_eq\_zero\_of\_crt\_eval}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Axiom Audit and Verification Boundary]
+Every theorem in Table~\ref{tab:lean} is verified by Lean~4.36.0's kernel with \code{0 sorryAx} and depends exclusively on the standard mathematical axioms $\{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}$. Concretely, \code{zMaxGe\_of\_evalInt} bridges computable integer evaluation \code{SLP.evalInt} to the noncomputable \code{Polynomial.roots} API, so every witness theorem is discharged cleanly by kernel reduction (\code{decide}), while \code{Canonical.lean} (\code{zmax9\_le\_six\_of\_checklist}, \code{zmax10\_le\_seven\_of\_checklist}) and \code{CertSoundness.lean} machine-check all canonicalization, dead-gate pruning, and per-leaf certificate rules. Only the raw C enumeration loop execution over $5.93 \times 10^{10}$ ($\tau=9$) and $2.68 \times 10^{12}$ ($\tau=10$) leaves and the external \code{python-flint}/Python $\Z[x]$ verification runs remain outside the Lean kernel.
+\end{remark}
+
+\section{Conclusion and Open Questions}
+We have resolved both the $7$-root and $8$-root thresholds of the Shub--Smale $\tau$-conjecture over all of $\Z$ ($\zmax(9) = 6$, $\zmax(10) = 7$, $\zmax(11) \ge 8$), discovered gate-reuse mechanisms setting new constructive records $\zmax(12) \ge 9$, $\zmax(13) \ge 10$, $\zmax(15) \ge 11$, $\zmax(16) \ge 12$, $\zmax(17) \ge 13$, and $\zmax(18) \ge 14$, showed that the degree ceiling $2^m$ on integer roots is exactly attained for $m \le 4$ multiplication gates, proved $\zmax(3k) \ge 2k$, and formalized the canonicalization soundness, per-leaf certificates, and witness ladder in Lean~4.36.0 (\code{Canonical.lean}, \code{CertSoundness.lean}). Two immediate frontiers remain open: (i) determining whether $\zmax(11) = 8$ or $9$, and (ii) determining whether the gate-reuse slope $10/13 \approx 0.769$ can be sustained asymptotically beyond $2/3$---or whether superlinear growth $\zmax(\tau) = \omega(\tau)$ is achievable.
+
+\begin{thebibliography}{9}
+
+\bibitem{ShubSmale1995}
+M.~Shub and S.~Smale,
+\emph{On the intractability of Hilbert's Nullstellensatz and an algebraic version of ``$\mathrm{NP} \neq \mathrm{P}$?''},
+Duke Mathematical Journal \textbf{81} (1995), no.~1, 47--54.
+
+\bibitem{Smale1998}
+S.~Smale,
+\emph{Mathematical problems for the next century},
+The Mathematical Intelligencer \textbf{20} (1998), no.~2, 7--15.
+
+\bibitem{Burgisser2009}
+P.~B\"urgisser,
+\emph{On defining integers and proving arithmetic circuit lower bounds},
+Computational Complexity \textbf{18} (2009), no.~1, 81--103.
+
+\bibitem{SantibanezLeal2026}
+Santiba\~{n}ez-Leal,
+\emph{Exact census of constant-free straight-line program integer root counts for $\tau \le 8$},
+August 2026.
+
+\end{thebibliography}
+
+\end{document}

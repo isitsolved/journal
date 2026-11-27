@@ -1,0 +1,28 @@
+Fri Nov 27 21:19:31 UTC 2026
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+✔ [1924/1937] Built NewtonBridge973 (59s)
+✔ [2965/2977] Built TransformedRoots973 (49s)
+✔ [2967/2977] Built ZeroSeparation973 (58s)
+✔ [2968/2978] Built HigherMoments973 (47s)
+✔ [2969/2978] Built MomentObstruction973 (47s)
+✔ [2973/2984] Built Statement973 (60s)
+✔ [2976/2984] Built Decay973 (57s)
+✔ [2977/2984] Built PolynomialBounds973 (103s)
+✔ [2978/2984] Built TaylorResidual973 (96s)
+✔ [2979/2984] Built Normalization973 (97s)
+✔ [2980/2984] Built ExteriorPowerSums973 (92s)
+ℹ [2981/2984] Built Solution (89s)
+info: Solution.lean:61:0: 'Erdos973.Palomar.not_erdos_973' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:62:0: 'Erdos973.Palomar.eventually_exterior_power_sum_strict_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2983/2984] Built AxiomAudit (87s)
+info: AxiomAudit.lean:3:0: 'Erdos973.Palomar.not_erdos_973' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AxiomAudit.lean:4:0: 'Erdos973.Palomar.eventually_exterior_power_sum_strict_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2984 jobs).
+'Erdos973.Palomar.not_erdos_973' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos973.Palomar.eventually_exterior_power_sum_strict_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

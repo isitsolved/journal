@@ -1,0 +1,10 @@
+Fri Nov 27 21:55:38 UTC 2026
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+'DeskLargestFactor.f_is_least_published_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos390.WholePaper.FormalConjecturesBridge.formalF_eq_wholePaper_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos390.WholePaper.FormalConjecturesBridge.problem_shape_of_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Fri Nov 27 21:56:34 UTC 2026

@@ -1,0 +1,3 @@
+Fri Nov 27 21:40:47 UTC 2026
+'DeskAudit.negative_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fri Nov 27 21:42:20 UTC 2026

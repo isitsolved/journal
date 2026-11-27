@@ -1,0 +1,4 @@
+Checked the full inductive construction on 73295 alphabets.
+Checked 77770 pairwise coprime dense triples through M=150.
+{'even-edge': 1313, 'even-generic': 16588, 'even-ten': 99, 'movers': 3062, 'odd-generic': 49155, 'odd-middle': 3342, 'odd-minus-two': 1748, 'odd-spacing-1': 72, 'odd-spacing-2': 71, 'odd-two': 2320}
+All designated budgets, residue frames, and subset-sum runs passed.

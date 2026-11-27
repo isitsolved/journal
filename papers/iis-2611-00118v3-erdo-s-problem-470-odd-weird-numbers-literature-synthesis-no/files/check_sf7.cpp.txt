@@ -1,0 +1,203 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cstdint>
+#include <cmath>
+#include <numeric>
+
+using u64 = uint64_t;
+using u128 = unsigned __int128;
+
+bool is_prime_u64(u64 n) {
+    if (n < 2) return false;
+    if (n % 2 == 0) return n == 2;
+    if (n % 3 == 0) return n == 3;
+    for (u64 i = 5; i * i <= n; i += 6) {
+        if (n % i == 0 || n % (i + 2) == 0) return false;
+    }
+    return true;
+}
+
+// Check if (num/den) * prod_{j=0}^{k-1} (p+2j+1)/(p+2j) >= 2
+bool can_reach_2(u128 num, u128 den, u64 p_start, int k) {
+    for (int j = 0; j < k; ++j) {
+        u64 q = p_start + 2 * j;
+        num *= (q + 1);
+        den *= q;
+        u128 g = std::gcd(num, den);
+        num /= g;
+        den /= g;
+    }
+    return num >= 2 * den;
+}
+
+struct Interval {
+    u64 l, r;
+};
+
+int main() {
+    const u64 SIEVE_MAX = 100000;
+    std::vector<bool> is_p(SIEVE_MAX + 1, true);
+    is_p[0] = is_p[1] = false;
+    for (u64 i = 2; i * i <= SIEVE_MAX; ++i) {
+        if (is_p[i]) for (u64 j = i * i; j <= SIEVE_MAX; j += i) is_p[j] = false;
+    }
+    std::vector<u64> primes;
+    for (u64 n = 3; n <= SIEVE_MAX; n += 2) {
+        if (is_p[n]) primes.push_back(n);
+    }
+
+    u64 count_6 = 0;
+    u64 max_p7_overall = 0;
+    size_t max_intervals = 0;
+    u64 prime_p7_hits = 0;
+    u64 weird_hits = 0;
+
+    for (size_t i1 = 0; i1 < primes.size(); ++i1) {
+        u64 p1 = primes[i1];
+        if (p1 > 3) break; // prod_{j=0}^6 (5+2j+1)/(5+2j) < 2
+        u128 n1 = p1 + 1, d1 = p1;
+        for (size_t i2 = i1 + 1; i2 < primes.size(); ++i2) {
+            u64 p2 = primes[i2];
+            if (!can_reach_2(n1, d1, p2, 6)) break;
+            u128 n2 = n1 * (p2 + 1), d2 = d1 * p2;
+            u128 g2 = std::gcd(n2, d2); n2 /= g2; d2 /= g2;
+
+            for (size_t i3 = i2 + 1; i3 < primes.size(); ++i3) {
+                u64 p3 = primes[i3];
+                if (!can_reach_2(n2, d2, p3, 5)) break;
+                u128 n3 = n2 * (p3 + 1), d3 = d2 * p3;
+                u128 g3 = std::gcd(n3, d3); n3 /= g3; d3 /= g3;
+
+                for (size_t i4 = i3 + 1; i4 < primes.size(); ++i4) {
+                    u64 p4 = primes[i4];
+                    if (!can_reach_2(n3, d3, p4, 4)) break;
+                    u128 n4 = n3 * (p4 + 1), d4 = d3 * p4;
+                    u128 g4 = std::gcd(n4, d4); n4 /= g4; d4 /= g4;
+                    if (n4 >= 2 * d4) continue; // omega=4 abundant (never happens)
+
+                    for (size_t i5 = i4 + 1; i5 < primes.size(); ++i5) {
+                        u64 p5 = primes[i5];
+                        if (!can_reach_2(n4, d4, p5, 3)) break;
+                        u128 n5 = n4 * (p5 + 1), d5 = d4 * p5;
+                        u128 g5 = std::gcd(n5, d5); n5 /= g5; d5 /= g5;
+                        if (n5 >= 2 * d5) continue; // omega=5 already abundant (pseudoperfect by Thm 1)
+
+                        for (size_t i6 = i5 + 1; i6 < primes.size(); ++i6) {
+                            u64 p6 = primes[i6];
+                            if (!can_reach_2(n5, d5, p6, 2)) break;
+                            u128 n6 = n5 * (p6 + 1), d6 = d5 * p6;
+                            u128 g6 = std::gcd(n6, d6); n6 /= g6; d6 /= g6;
+                            if (n6 >= 2 * d6) continue; // omega=6 already abundant (pseudoperfect by Thm 1)
+
+                            u64 max_p7 = (u64)(n6 / (2 * d6 - n6));
+                            if (max_p7 <= p6) break;
+                            count_6++;
+                            if (max_p7 > max_p7_overall) max_p7_overall = max_p7;
+
+                            u64 ps[6] = {p1, p2, p3, p4, p5, p6};
+                            std::vector<u64> divs = {1};
+                            for (int k = 0; k < 6; ++k) {
+                                size_t sz = divs.size();
+                                for (size_t idx = 0; idx < sz; ++idx) divs.push_back(divs[idx] * ps[k]);
+                            }
+                            std::sort(divs.begin(), divs.end());
+                            u64 m = divs.back();
+                            u64 sig = 0;
+                            for (u64 d : divs) sig += d;
+                            u64 D = 2 * m - sig;
+
+                            // Compute reachable intervals of Sigma(divs(m))
+                            std::vector<Interval> ivs = {{0, 0}};
+                            std::vector<Interval> merged;
+                            for (u64 d : divs) {
+                                merged.clear();
+                                size_t a = 0, b = 0;
+                                while (a < ivs.size() || b < ivs.size()) {
+                                    Interval nxt;
+                                    if (b == ivs.size() || (a < ivs.size() && ivs[a].l <= ivs[b].l + d)) {
+                                        nxt = ivs[a++];
+                                    } else {
+                                        nxt = {ivs[b].l + d, ivs[b].r + d};
+                                        b++;
+                                    }
+                                    if (merged.empty() || nxt.l > merged.back().r + 1) {
+                                        merged.push_back(nxt);
+                                    } else if (nxt.r > merged.back().r) {
+                                        merged.back().r = nxt.r;
+                                    }
+                                }
+                                ivs.swap(merged);
+                            }
+                            if (ivs.size() > max_intervals) max_intervals = ivs.size();
+
+                            // Check every gap g in [1, sig - p6 - 1]
+                            for (size_t k = 0; k + 1 < ivs.size(); ++k) {
+                                u64 gl = ivs[k].r + 1;
+                                u64 gr = ivs[k + 1].l - 1;
+                                if (gl >= sig - p6) break;
+                                if (gr >= sig - p6) gr = sig - p6 - 1;
+                                // Find g in [gl, gr] with (sig - g) % D == 0
+                                u64 rem = (sig - gl) % D;
+                                u64 g_first = gl + rem;
+                                for (u64 g = g_first; g <= gr; g += D) {
+                                    u64 p7 = (sig - g) / D;
+                                    if (p7 > p6 && is_prime_u64(p7)) {
+                                        prime_p7_hits++;
+                                        // Check if m * p7 is pseudoperfect using divisors involving p7
+                                        // Note: g = A(m*p7) is NOT in Sigma(divs(m)).
+                                        // Check if g is a subset sum of proper divisors of m*p7 (i.e. divs(m) U {d*p7 : d in divs(m), d < m})
+                                        // Since g < sig < 2m and p7 > p6, any d*p7 <= g can be used!
+                                        std::vector<u64> small_divs;
+                                        for (u64 d : divs) {
+                                            if (d <= g) small_divs.push_back(d);
+                                            if (d < m && (u128)d * p7 <= g) small_divs.push_back(d * p7);
+                                        }
+                                        std::sort(small_divs.begin(), small_divs.end());
+                                        // Check with interval / greedy / DP
+                                        u64 rem_g = g;
+                                        for (auto it = small_divs.rbegin(); it != small_divs.rend(); ++it) {
+                                            if (*it <= rem_g) rem_g -= *it;
+                                        }
+                                        if (rem_g != 0) {
+                                            // Exact interval check on small_divs capped at g
+                                            std::vector<Interval> iv2 = {{0, 0}}, m2;
+                                            for (u64 sd : small_divs) {
+                                                m2.clear();
+                                                size_t a = 0, b = 0;
+                                                while (a < iv2.size() || b < iv2.size()) {
+                                                    Interval nxt;
+                                                    if (b == iv2.size() || (a < iv2.size() && iv2[a].l <= iv2[b].l + sd)) {
+                                                        nxt = iv2[a++];
+                                                    } else {
+                                                        nxt = {iv2[b].l + sd, std::min(g, iv2[b].r + sd)};
+                                                        b++;
+                                                    }
+                                                    if (nxt.l > g) continue;
+                                                    if (m2.empty() || nxt.l > m2.back().r + 1) m2.push_back(nxt);
+                                                    else if (nxt.r > m2.back().r) m2.back().r = nxt.r;
+                                                }
+                                                iv2.swap(m2);
+                                            }
+                                            bool found = false;
+                                            for (auto& iv : iv2) if (iv.l <= g && g <= iv.r) { found = true; break; }
+                                            if (!found) {
+                                                weird_hits++;
+                                                std::cout << "WEIRD OMEGA=7: " << p1 << " " << p2 << " " << p3 << " " << p4 << " " << p5 << " " << p6 << " " << p7 << " A=" << g << "\n";
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    std::cout << "Done! Checked " << count_6 << " deficient 6-tuples (max_p7=" << max_p7_overall
+              << ", max_intervals=" << max_intervals << ", prime_p7_hits=" << prime_p7_hits
+              << ", weird_hits=" << weird_hits << ")\n";
+    return 0;
+}

@@ -1,0 +1,49 @@
+Speiser.SpeiserStatement : Prop
+Speiser.SpeiserAbove (T₀ : ℝ) : Prop
+Speiser.SpeiserBelow (T₀ : ℝ) : Prop
+Speiser.SpeiserBand (a b : ℝ) : Prop
+Speiser.speiser_of_RH (hRH : RiemannHypothesis) : Speiser.SpeiserStatement
+Speiser.Band.speiserBand : Speiser.SpeiserBand (5 / 2) 7
+Speiser.speiserAbove_of_RH (hRH : RiemannHypothesis) : Speiser.SpeiserAbove 7
+Speiser.speiserBelow_of_RH (hRH : RiemannHypothesis) : Speiser.SpeiserBelow (5 / 2)
+Speiser.speiser_of_RH_of_band (hRH : RiemannHypothesis) (hM : Speiser.SpeiserBand (5 / 2) 7) : Speiser.SpeiserStatement
+Speiser.speiser_of_RH_of_below (hRH : RiemannHypothesis) (hB : Speiser.SpeiserBelow 7) : Speiser.SpeiserStatement
+Speiser.Band.deriv_ne_zero_of_coverOK (k : ℕ) {s0 s1 t0 t1 : ℤ} :
+  SpeiserCompute.coverOK s0 s1 t0 t1 k = true →
+    ∀ {s : ℂ},
+      ↑s0 / Speiser.Band.δ ≤ s.re →
+        s.re ≤ ↑s1 / Speiser.Band.δ →
+          ↑t0 / Speiser.Band.δ ≤ s.im → s.im ≤ ↑t1 / Speiser.Band.δ → deriv riemannZeta s ≠ 0
+Speiser.Band.deriv_ne_zero_of_cellOK {s0 s1 t0 t1 : ℤ} (h : SpeiserCompute.cellOK s0 s1 t0 t1 = true) {s : ℂ}
+  (hs0 : ↑s0 / Speiser.Band.δ ≤ s.re) (hs1 : s.re ≤ ↑s1 / Speiser.Band.δ) (ht0 : ↑t0 / Speiser.Band.δ ≤ s.im)
+  (ht1 : s.im ≤ ↑t1 / Speiser.Band.δ) : deriv riemannZeta s ≠ 0
+Speiser.re_logDeriv_xiZeta_nonpos (hRH : RiemannHypothesis) {z : ℂ} (hz : Erdos985.Analytic.xiZeta z ≠ 0)
+  (hre : z.re ≤ 1 / 2) : (deriv Erdos985.Analytic.xiZeta z / Erdos985.Analytic.xiZeta z).re ≤ 0
+Speiser.re_archimedean_pos {s : ℂ} (h0 : 0 < s.re) (h1 : s.re ≤ 1 / 2) (ht : 7 ≤ |s.im|) :
+  0 < (1 / s + 1 / (s - 1) + (-(1 / 2) * ↑(Real.log Real.pi) + 1 / 2 * (s / 2).digamma)).re
+Speiser.re_archimedean_lt {s : ℂ} (h0 : 0 < s.re) (h1 : s.re ≤ 1 / 2) (ht : |s.im| ≤ 5 / 2) :
+  (1 / s + 1 / (s - 1) + (-(1 / 2) * ↑(Real.log Real.pi) + 1 / 2 * (s / 2).digamma)).re < -0.3
+Speiser.im_sq_ge_of_RH (hRH : RiemannHypothesis) (ρ : { ρ // Erdos985.Analytic.xiZeta ρ = 0 }) : 16 ≤ (↑ρ).im ^ 2
+
+'Speiser.speiser_of_RH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Speiser.Band.coverOK_lower._native.native_decide.ax_1_1,
+ Speiser.Band.coverOK_upper._native.native_decide.ax_1_1]
+'Speiser.Band.speiserBand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Speiser.Band.coverOK_lower._native.native_decide.ax_1_1,
+ Speiser.Band.coverOK_upper._native.native_decide.ax_1_1]
+'Speiser.speiserAbove_of_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speiser.speiserBelow_of_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speiser.speiser_of_RH_of_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speiser.speiser_of_RH_of_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speiser.Band.deriv_ne_zero_of_coverOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speiser.Band.deriv_ne_zero_of_cellOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speiser.re_logDeriv_xiZeta_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speiser.re_archimedean_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speiser.re_archimedean_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speiser.im_sq_ge_of_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speiser.Band.coverOK_upper' depends on axioms: [Speiser.Band.coverOK_upper._native.native_decide.ax_1_1]
+'Speiser.Band.coverOK_lower' depends on axioms: [Speiser.Band.coverOK_lower._native.native_decide.ax_1_1]

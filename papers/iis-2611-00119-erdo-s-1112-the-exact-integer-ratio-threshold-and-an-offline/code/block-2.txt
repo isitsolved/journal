@@ -1,0 +1,7 @@
+Fri Nov 27 22:36:40 UTC 2026
+Lean (version 4.27.0, x86_64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+'Erdos1112.erdos_1112_existence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1112.question_iff_questionInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1112.desk_gap_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1112.Proof.strong_nonexistence_of_tailCovering' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fri Nov 27 22:37:26 UTC 2026

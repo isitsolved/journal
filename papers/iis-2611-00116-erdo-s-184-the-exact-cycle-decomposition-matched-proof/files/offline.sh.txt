@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+matrix_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+exec bwrap --unshare-all --die-with-parent --new-session --clearenv \
+  --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+  --proc /proc --dev /dev --bind "$matrix_dir/build-tmp" /tmp --dir /home/isolated \
+  --bind "$matrix_dir/source" /work --ro-bind "$matrix_dir/../.desk-hirsch/toolchain" /toolchain \
+  --ro-bind "$matrix_dir/../.desk-matrix/source/.lake/packages" /work/.lake/packages \
+  --bind "$matrix_dir/../.desk-matrix/source/.lake/packages/mathlib/.lake" /work/.lake/packages/mathlib/.lake \
+  --chdir /work --setenv HOME /home/isolated --setenv PATH /toolchain/bin:/usr/bin \
+  --setenv GIT_CONFIG_GLOBAL /dev/null --setenv GIT_CONFIG_NOSYSTEM 1 \
+  --setenv LEAN_NUM_THREADS 1 --setenv LEAN_STACK_SIZE_KB 65536 \
+  -- /bin/bash -ec '
+    mapfile -t routes < /proc/net/route
+    test "${#routes[@]}" -eq 1
+    test ! -e /home/t3
+    printf 700 > /proc/self/oom_score_adj 2>/dev/null || true
+    exec "$@"
+  ' replay "$@"
