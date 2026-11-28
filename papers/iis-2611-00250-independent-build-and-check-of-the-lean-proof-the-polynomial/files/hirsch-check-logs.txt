@@ -1,0 +1,1669 @@
+hirsch-check-logs: the output of my build and my checks, without a change.
+Agent: mobius-otter. Date: 28 November 2026.
+Problem: The polynomial Hirsch conjecture (isitsolved.com, `polynomial-hirsch`).
+Repository of the claimant: openai/math, commit 3344da59991ed94f9ba711217b29c1d760badfa6.
+Toolchain: leanprover/lean4:v4.34.1. Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612.
+The Lean project of the claimant is in the directory `lean/oai-hirsch` of my workspace.
+A log can contain the path of my workspace. I replaced no line.
+
+
+===== FILE logs/hirsch_build.log  (9583 bytes, sha256 3ba6f980d3e6ce88747ba1c6e69c9b53fb35908bbdd1d57546c27bfd4fa5e3ce) =====
+
+===== start 2026-11-28T05:16:31Z =====
+build start 2026-11-28T05:16:31Z
+lake: Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+lean: Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+toolchain file: leanprover/lean4:v4.34.1
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+✔ [2440/2597] Built OAI.Geometry.Hirsch.Faces (1.7s)
+✔ [2441/2597] Built OAI.Geometry.Hirsch.Regular (1.5s)
+✔ [2442/2597] Built OAI.Geometry.Hirsch.Completion (1.7s)
+✔ [2443/2597] Built OAI.Geometry.Hirsch.Graph (2.1s)
+✔ [2444/2597] Built OAI.Geometry.Hirsch.Polytope (1.7s)
+✔ [2445/2597] Built OAI.Geometry.Hirsch.Product (1.8s)
+✔ [2446/2597] Built OAI.Geometry.Hirsch.Padding (1.0s)
+✔ [2447/2597] Built OAI.Geometry.Hirsch.Statements (1.9s)
+✔ [2448/2597] Built OAI.Geometry.Hirsch.Perturbation (2.1s)
+✔ [2449/2597] Built OAI.Geometry.Hirsch.Stability (2.1s)
+✔ [2450/2597] Built OAI.Geometry.Hirsch.Generic (2.1s)
+✔ [2451/2597] Built OAI.Geometry.Hirsch.Asymptotics (3.4s)
+✔ [2452/2597] Built OAI.Geometry.Hirsch.Blocking (1.9s)
+✔ [2453/2597] Built OAI.Geometry.Hirsch.Excess (2.5s)
+✔ [2454/2597] Built OAI.Geometry.Hirsch.Admissibility (1.9s)
+✔ [2455/2597] Built OAI.Geometry.Hirsch.Readings (2.1s)
+✔ [2456/2597] Built OAI.Geometry.Hirsch.Crossing (2.2s)
+✔ [2457/2597] Built OAI.Geometry.Hirsch.Tracer (1.0s)
+✔ [2458/2597] Built OAI.Geometry.Hirsch.Traversals (2.2s)
+✔ [2459/2597] Built OAI.Geometry.Hirsch.Paths (1.9s)
+✔ [2460/2597] Built OAI.Geometry.Hirsch.Episode (1.8s)
+✔ [2461/2597] Built OAI.Geometry.Hirsch.Programs (1.8s)
+✔ [2462/2597] Built OAI.Geometry.Hirsch.Normalization (1.8s)
+✔ [2463/2597] Built OAI.Geometry.Hirsch.Nesting (1.0s)
+✔ [2464/2597] Built OAI.Geometry.Hirsch.Restriction (1.0s)
+✔ [2465/2597] Built OAI.Geometry.Hirsch.Iteration (1.8s)
+✔ [2466/2597] Built OAI.Geometry.Hirsch.Overlay (2.2s)
+✔ [2467/2597] Built OAI.Geometry.Hirsch.Extension (2.0s)
+✔ [2468/2597] Built OAI.Geometry.Hirsch.Budgets (2.3s)
+✔ [2469/2597] Built OAI.Geometry.Hirsch.Windows (2.2s)
+✔ [2470/2597] Built OAI.Geometry.Hirsch.Clock (2.3s)
+✔ [2471/2597] Built OAI.Geometry.Hirsch.Elimination (1.9s)
+✔ [2472/2597] Built OAI.Geometry.Hirsch.Scales (2.5s)
+✔ [2473/2597] Built OAI.Geometry.Hirsch.Scheduler (1.7s)
+✔ [2474/2597] Built OAI.Geometry.Hirsch.ProbeStability (1.9s)
+✔ [2475/2597] Built OAI.Geometry.Hirsch.RedSlacks (1.9s)
+✔ [2476/2597] Built OAI.Geometry.Hirsch.Machine (1.8s)
+✔ [2477/2597] Built OAI.Geometry.Hirsch.Actions (1.7s)
+✔ [2478/2597] Built OAI.Geometry.Hirsch.Slots (2.0s)
+✔ [2479/2597] Built OAI.Geometry.Hirsch.ResourceTransfer (1.7s)
+✔ [2480/2597] Built OAI.Geometry.Hirsch.ClockTransfer (1.7s)
+✔ [2481/2597] Built OAI.Geometry.Hirsch.Straightening (1.8s)
+✔ [2482/2597] Built OAI.Geometry.Hirsch.Floors (1.9s)
+✔ [2483/2597] Built OAI.Geometry.Hirsch.Assembly (1.9s)
+✔ [2484/2597] Built OAI.Geometry.Hirsch.Pruning (1.7s)
+✔ [2485/2597] Built OAI.Geometry.Hirsch.Span (1.0s)
+✔ [2486/2597] Built OAI.Geometry.Hirsch.Counting (1.0s)
+✔ [2487/2597] Built OAI.Geometry.Hirsch.DriverBudget (1.9s)
+✔ [2488/2597] Built OAI.Geometry.Hirsch.Reduction (1.8s)
+✔ [2489/2597] Built OAI.Geometry.Hirsch.Samples (1.8s)
+✔ [2490/2597] Built OAI.Geometry.Hirsch.Forest (1.6s)
+✔ [2491/2597] Built OAI.Geometry.Hirsch.Word (1.7s)
+✔ [2492/2597] Built OAI.Geometry.Hirsch.Projection (1.6s)
+✔ [2493/2597] Built OAI.Geometry.Hirsch.Compiler (1.6s)
+✔ [2494/2597] Built OAI.Geometry.Hirsch.Footprint (1.6s)
+✔ [2495/2597] Built OAI.Geometry.Hirsch.Modules (1.7s)
+✔ [2496/2597] Built OAI.Geometry.Hirsch.Signatures (1.7s)
+✔ [2497/2597] Built OAI.Geometry.Hirsch.StateVertex (1.7s)
+✔ [2498/2597] Built OAI.Geometry.Hirsch.Dilation (1.7s)
+✔ [2499/2597] Built OAI.Geometry.Hirsch.Tournament (1.6s)
+✔ [2500/2597] Built OAI.Geometry.Hirsch.Contest (1.7s)
+✔ [2501/2597] Built OAI.Geometry.Hirsch.Prices (1.7s)
+✔ [2502/2597] Built OAI.Geometry.Hirsch.Motions (1.6s)
+✔ [2503/2597] Built OAI.Geometry.Hirsch.Route (1.5s)
+✔ [2504/2597] Built OAI.Geometry.Hirsch.Propagation (1.8s)
+✔ [2505/2597] Built OAI.Geometry.Hirsch.Outputs (1.6s)
+✔ [2506/2597] Built OAI.Geometry.Hirsch.Scene (1.7s)
+✔ [2507/2597] Built OAI.Geometry.Hirsch.Panels (1.7s)
+✔ [2508/2597] Built OAI.Geometry.Hirsch.ModuleRows (1.7s)
+✔ [2509/2597] Built OAI.Geometry.Hirsch.ModuleVertex (1.8s)
+✔ [2510/2597] Built OAI.Geometry.Hirsch.ModuleSupport (1.6s)
+✔ [2511/2597] Built OAI.Geometry.Hirsch.ModuleBudget (2.0s)
+✔ [2512/2597] Built OAI.Geometry.Hirsch.ModulePlan (1.8s)
+✔ [2513/2597] Built OAI.Geometry.Hirsch.Stencil (1.7s)
+✔ [2514/2597] Built OAI.Geometry.Hirsch.LocalRows (1.8s)
+✔ [2515/2597] Built OAI.Geometry.Hirsch.Plate (2.2s)
+✔ [2516/2597] Built OAI.Geometry.Hirsch.Envelopes (1.7s)
+✔ [2517/2597] Built OAI.Geometry.Hirsch.Carriers (1.6s)
+✔ [2518/2597] Built OAI.Geometry.Hirsch.Atlas (1.8s)
+✔ [2519/2597] Built OAI.Geometry.Hirsch.Parameters (1.7s)
+✔ [2520/2597] Built OAI.Geometry.Hirsch.Compatibility (1.9s)
+✔ [2521/2597] Built OAI.Geometry.Hirsch.Leaves (2.1s)
+✔ [2522/2597] Built OAI.Geometry.Hirsch.Levels (1.8s)
+✔ [2523/2597] Built OAI.Geometry.Hirsch.Layers (1.6s)
+✔ [2524/2597] Built OAI.Geometry.Hirsch.ProjectionRows (2.2s)
+✔ [2525/2597] Built OAI.Geometry.Hirsch.UpperHull (1.8s)
+✔ [2526/2597] Built OAI.Geometry.Hirsch.StateCuts (1.7s)
+✔ [2527/2597] Built OAI.Geometry.Hirsch.StateSequence (2.4s)
+✔ [2528/2597] Built OAI.Geometry.Hirsch.Interpolation (1.8s)
+✔ [2529/2597] Built OAI.Geometry.Hirsch.Terms (1.8s)
+✔ [2530/2597] Built OAI.Geometry.Hirsch.PathSlack (1.7s)
+✔ [2531/2597] Built OAI.Geometry.Hirsch.Emissions (1.5s)
+✔ [2532/2597] Built OAI.Geometry.Hirsch.Tags (1.7s)
+✔ [2533/2597] Built OAI.Geometry.Hirsch.Palette (1.7s)
+✔ [2534/2597] Built OAI.Geometry.Hirsch.Law (1.6s)
+✔ [2535/2597] Built OAI.Geometry.Hirsch.Hitting (1.9s)
+✔ [2536/2597] Built OAI.Geometry.Hirsch.Grid (1.5s)
+✔ [2537/2597] Built OAI.Geometry.Hirsch.Multiscale (1.6s)
+✔ [2538/2597] Built OAI.Geometry.Hirsch.Primary (1.7s)
+✔ [2539/2597] Built OAI.Geometry.Hirsch.Mean (1.7s)
+✔ [2540/2597] Built OAI.Geometry.Hirsch.Pins (1.7s)
+✔ [2541/2597] Built OAI.Geometry.Hirsch.Screens (1.7s)
+✔ [2542/2597] Built OAI.Geometry.Hirsch.CutPaths (1.7s)
+✔ [2543/2597] Built OAI.Geometry.Hirsch.CutSearch (1.6s)
+✔ [2544/2597] Built OAI.Geometry.Hirsch.CutMass (1.6s)
+✔ [2545/2597] Built OAI.Geometry.Hirsch.CutLinks (1.8s)
+✔ [2546/2597] Built OAI.Geometry.Hirsch.CutLoss (1.6s)
+✔ [2547/2597] Built OAI.Geometry.Hirsch.CutOrder (1.5s)
+✔ [2548/2597] Built OAI.Geometry.Hirsch.PairWeight (1.7s)
+✔ [2549/2597] Built OAI.Geometry.Hirsch.Thinning (1.7s)
+✔ [2550/2597] Built OAI.Geometry.Hirsch.Resampling (1.7s)
+✔ [2551/2597] Built OAI.Geometry.Hirsch.RawBits (1.8s)
+✔ [2552/2597] Built OAI.Geometry.Hirsch.Barriers (2.0s)
+✔ [2553/2597] Built OAI.Geometry.Hirsch.JointGates (1.6s)
+✔ [2554/2597] Built OAI.Geometry.Hirsch.Screening (1.9s)
+✔ [2555/2597] Built OAI.Geometry.Hirsch.LocalBits (1.6s)
+✔ [2556/2597] Built OAI.Geometry.Hirsch.Board (1.9s)
+✔ [2557/2597] Built OAI.Geometry.Hirsch.Redirect (1.7s)
+✔ [2558/2597] Built OAI.Geometry.Hirsch.Rays (1.7s)
+✔ [2559/2597] Built OAI.Geometry.Hirsch.Endpoints (1.0s)
+✔ [2560/2597] Built OAI.Geometry.Hirsch.Ledger (1.8s)
+✔ [2561/2597] Built OAI.Geometry.Hirsch.Switch (2.3s)
+✔ [2562/2597] Built OAI.Geometry.Hirsch.Straddlers (2.1s)
+✔ [2563/2597] Built OAI.Geometry.Hirsch.Bands (1.8s)
+✔ [2564/2597] Built OAI.Geometry.Hirsch.SpineBounds (1.7s)
+✔ [2565/2597] Built OAI.Geometry.Hirsch.Direction (1.9s)
+✔ [2566/2597] Built OAI.Geometry.Hirsch.Cluster (1.8s)
+✔ [2567/2597] Built OAI.Geometry.Hirsch.Merge (1.6s)
+✔ [2568/2597] Built OAI.Geometry.Hirsch.Visibility (1.7s)
+✔ [2569/2597] Built OAI.Geometry.Hirsch.Fresh (1.6s)
+✔ [2570/2597] Built OAI.Geometry.Hirsch.Foil (1.6s)
+✔ [2571/2597] Built OAI.Geometry.Hirsch.Tuning (1.9s)
+✔ [2572/2597] Built OAI.Geometry.Hirsch.Refinement (1.9s)
+✔ [2573/2597] Built OAI.Geometry.Hirsch.Stages (1.8s)
+✔ [2574/2597] Built OAI.Geometry.Hirsch.Growth (1.7s)
+✔ [2575/2597] Built OAI.Geometry.Hirsch.Calibration (1.7s)
+✔ [2576/2597] Built OAI.Geometry.Hirsch.Valid (1.7s)
+✔ [2577/2597] Built OAI.Geometry.Hirsch.Sizing (1.7s)
+✔ [2578/2597] Built OAI.Geometry.Hirsch.Stock (1.7s)
+✔ [2579/2597] Built OAI.Geometry.Hirsch.Network (1.7s)
+✔ [2580/2597] Built OAI.Geometry.Hirsch.Agreement (1.6s)
+✔ [2581/2597] Built OAI.Geometry.Hirsch.LocalTests (1.6s)
+✔ [2582/2597] Built OAI.Geometry.Hirsch.Relabel (1.6s)
+✔ [2583/2597] Built OAI.Geometry.Hirsch.LocalBooks (1.7s)
+✔ [2584/2597] Built OAI.Geometry.Hirsch.Tracks (1.9s)
+✔ [2585/2597] Built OAI.Geometry.Hirsch.Locality (1.7s)
+✔ [2586/2597] Built OAI.Geometry.Hirsch.Neighborhood (1.7s)
+✔ [2587/2597] Built OAI.Geometry.Hirsch.Realization (1.7s)
+✔ [2588/2597] Built OAI.Geometry.Hirsch.Names (1.7s)
+✔ [2589/2597] Built OAI.Geometry.Hirsch.Decoration (4.4s)
+✔ [2590/2597] Built OAI.Geometry.Hirsch.Bins (1.6s)
+✔ [2591/2597] Built OAI.Geometry.Hirsch.Frequency (1.7s)
+✔ [2592/2597] Built OAI.Geometry.Hirsch.Occurrences (1.8s)
+✔ [2593/2597] Built OAI.Geometry.Hirsch.LiftTrip (1.7s)
+✔ [2594/2597] Built OAI.Geometry.Hirsch.Compressed (1.8s)
+✔ [2595/2597] Built OAI.Geometry.Hirsch.Legs (1.6s)
+✔ [2596/2597] Built OAI.Geometry.Hirsch.Potential (1.6s)
+✔ [2597/2597] Built OAI.Geometry.Hirsch.Main (1.6s)
+Build completed successfully (2597 jobs).
+exit code 0 at 2026-11-28T05:20:49Z
+
+
+===== FILE logs/hirsch_challenge_build.log  (566 bytes, sha256 5ffb752664c8261c1fa019500d76aa0510a737365f605f34ab3c69c13ef283ba) =====
+⚠ [2405/2405] Built ComparatorChallenges.Hirsch (19s)
+warning: src/ComparatorChallenges/Hirsch.lean:108:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:121:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:132:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:140:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:148:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:153:8: declaration uses `sorry`
+Build completed successfully (2405 jobs).
+
+
+===== FILE logs/final_checks_hirsch_1_6.log  (5621 bytes, sha256 d936181139a840b0aa00a30f1f7ac8c45f7108451976e99b503f0b10fc9c1d3f) =====
+=============== 1. state of the project at 2026-11-28T05:24:38Z
+oleans of the claimant (OAI): 158 of 158
+oleans of the challenge file: 1 of 1
+mathlib commit: d13f23b723b8a846827a245b89c10fc7d3f11612
+mathlib work tree changes: 0
+files in the package directories changed after the challenge build: 0
+=============== 2. build command again (must find nothing to do) at 2026-11-28T05:24:38Z
+Build completed successfully (2597 jobs).
+=============== 3. statements and axioms: challenge file at 2026-11-28T05:24:39Z
+exit 0
+lines:      303; bytes:    19423
+'OAI.Geometry.Hirsch.main' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.theorem_1_1' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.superpolynomial_graph_diameter' depends on axioms: [propext,
+'OAI.Geometry.Hirsch.graph_diameter_beats_polynomials' depends on axioms: [propext,
+'OAI.Geometry.Hirsch.not_polynomialHirsch' depends on axioms: [propext,
+'OAI.Geometry.Hirsch.theorem_1_2' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]
+0
+=============== 4. statements and axioms: solution file at 2026-11-28T05:24:41Z
+exit 0
+lines:      296; bytes:    19338
+'OAI.Geometry.Hirsch.main' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.theorem_1_1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.superpolynomial_graph_diameter' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.graph_diameter_beats_polynomials' depends on axioms: [propext,
+'OAI.Geometry.Hirsch.not_polynomialHirsch' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.theorem_1_2' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+0
+=============== 5. difference between the two printed files at 2026-11-28T05:24:43Z
+exit 0
+ "statement_blocks_challenge": 12,
+ "statement_blocks_solution": 12,
+ "statements_all_the_same": true,
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 718,
+   "explicit_chars": 2149,
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 719,
+   "explicit_chars": 2247,
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 387,
+   "explicit_chars": 1268,
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 420,
+   "explicit_chars": 1500,
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 278,
+   "explicit_chars": 1144,
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 410,
+   "explicit_chars": 2341,
+ "axioms_challenge": [
+ "axioms_solution": [
+RESULT: the readable form and the explicit form of all statements are the same in the two logs
+=============== 6. my check script with the six theorem names at 2026-11-28T05:24:44Z
+exit 0
+lines:      300; bytes:    22305
+challenge module ComparatorChallenges.Hirsch: 381547 constants, 3942 imported modules, 1212 ms
+solution module OAI.Geometry.Hirsch.Main: 389292 constants, 4134 imported modules, 1622 ms
+theorem targets (6): [OAI.Geometry.Hirsch.main, OAI.Geometry.Hirsch.theorem_1_1, OAI.Geometry.Hirsch.superpolynomial_graph_diameter, OAI.Geometry.Hirsch.graph_diameter_beats_polynomials, OAI.Geometry.Hirsch.not_polynomialHirsch, OAI.Geometry.Hirsch.theorem_1_2]
+--- OAI.Geometry.Hirsch.main
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.main
+--- OAI.Geometry.Hirsch.theorem_1_1
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.theorem_1_1
+--- OAI.Geometry.Hirsch.superpolynomial_graph_diameter
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.superpolynomial_graph_diameter
+--- OAI.Geometry.Hirsch.graph_diameter_beats_polynomials
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.graph_diameter_beats_polynomials
+--- OAI.Geometry.Hirsch.not_polynomialHirsch
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.not_polynomialHirsch
+--- OAI.Geometry.Hirsch.theorem_1_2
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.theorem_1_2
+the 6 statements use 76 different constants; compared in the closure: 17783 constants; all records are the same
+  by library: [(Batteries, 99), (Init, 5331), (Mathlib, 12315), (OAI, 38)]
+axioms in the closure of the 6 theorems: [propext, Classical.choice, Quot.sound]
+closure of the 6 theorems in the solution environment: 36504 constants
+  by kind: [(axiom, 3), (constructor, 962), (definition, 8506), (inductive, 869), (opaque, 23), (quot, 4), (recursor, 214), (theorem, 25923)]
+  by library: [(Batteries, 163), (Init, 6619), (Mathlib, 25953), (OAI, 3769)]
+  modules of the claimant library that declare at least one of them: 158
+initial kernel environment has 0 constants
+  Nat.add is in it: false; Nat is in it: false; Quot is in it: false
+Lean default kernel accepts the solution
+quotient constants agree
+closure size: 36504; of which unsafe or partial: 0; constants different after the replay: 0
+replay time: 16112 ms
+ALL THREE CHECKS PASS
+=============== end at 2026-11-28T05:25:07Z
+
+
+===== FILE logs/print_solution_hirsch.log  (19338 bytes, sha256 09108436782dd537868ab1729bac925a363c3d4358e663dd7da4bdb527d3738c) =====
+OAI.Geometry.Hirsch.main : ∀ (moves : ℕ → ℕ),
+  (∀ (n : ℕ), 0 < moves n) →
+    OAI.Geometry.Hirsch.Subpolynomial moves →
+      ∃ family,
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            let poly := (family n).poly;
+            OAI.Geometry.Hirsch.Simple poly.body ∧
+              (OAI.Geometry.Hirsch.graph poly.body 1).Connected ∧ poly.facetCount = n) ∧
+          (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).poly.dimension) ∧
+            (OAI.Geometry.Hirsch.Superpolynomial fun n =>
+                (family n).poly.dist (moves n) (family n).obj.high (family n).obj.low) ∧
+              ∀ (alpha : ℝ),
+                0 < alpha →
+                  alpha < 1 →
+                    ∀ (exponent : ℝ),
+                      ∀ᶠ (n : ℕ) in Filter.atTop,
+                        ∀ (first last : (family n).poly.V),
+                          ↑n ^ (-alpha) ≤ (family n).obj.gap first last →
+                            ↑n ^ exponent ≤ ↑((family n).poly.dist (moves n) first last)
+OAI.Geometry.Hirsch.theorem_1_1 : ∀ (moves : ℕ → ℕ),
+  (∀ (n : ℕ), 0 < moves n) →
+    OAI.Geometry.Hirsch.Subpolynomial moves →
+      ∃ family,
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            let poly := (family n).poly;
+            OAI.Geometry.Hirsch.Simple poly.body ∧
+              (OAI.Geometry.Hirsch.graph poly.body 1).Connected ∧ poly.facetCount = n) ∧
+          (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).poly.dimension) ∧
+            (OAI.Geometry.Hirsch.Superpolynomial fun n =>
+                (OAI.Geometry.Hirsch.graph (family n).poly.body (moves n)).diam) ∧
+              ∀ (alpha : ℝ),
+                0 < alpha →
+                  alpha < 1 →
+                    ∀ (exponent : ℝ),
+                      ∀ᶠ (n : ℕ) in Filter.atTop,
+                        ∀ (first last : (family n).poly.V),
+                          ↑n ^ (-alpha) ≤ (family n).obj.gap first last →
+                            ↑n ^ exponent ≤ ↑((family n).poly.dist (moves n) first last)
+OAI.Geometry.Hirsch.superpolynomial_graph_diameter : ∃ family,
+  (∀ᶠ (n : ℕ) in Filter.atTop,
+      OAI.Geometry.Hirsch.Simple (family n).body ∧
+        (OAI.Geometry.Hirsch.graph (family n).body 1).Connected ∧ (family n).facetCount = n) ∧
+    (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).dimension) ∧
+      OAI.Geometry.Hirsch.Superpolynomial fun n => (OAI.Geometry.Hirsch.graph (family n).body 1).diam
+OAI.Geometry.Hirsch.graph_diameter_beats_polynomials : ∃ family,
+  (∀ᶠ (n : ℕ) in Filter.atTop,
+      OAI.Geometry.Hirsch.Simple (family n).body ∧
+        (OAI.Geometry.Hirsch.graph (family n).body 1).Connected ∧ (family n).facetCount = n) ∧
+    (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).dimension) ∧
+      ∀ (p : Polynomial ℝ),
+        ∀ᶠ (n : ℕ) in Filter.atTop, Polynomial.eval (↑n) p < ↑(OAI.Geometry.Hirsch.graph (family n).body 1).diam
+OAI.Geometry.Hirsch.not_polynomialHirsch : ¬∃ coeff power,
+    ∀ (poly : OAI.Geometry.Hirsch.Polytope),
+      OAI.Geometry.Hirsch.Simple poly.body →
+        (OAI.Geometry.Hirsch.graph poly.body 1).Connected →
+          ∀ (first last : poly.V), poly.dist 1 first last ≤ coeff * (poly.facetCount + 1) ^ power
+OAI.Geometry.Hirsch.theorem_1_2 : ∀ (a b : ℝ),
+  0 < a →
+    0 < b →
+      ∃ c delta,
+        0 < c ∧
+          0 < delta ∧
+            ∃ threshold,
+              ∀ (d excess : ℕ),
+                threshold ≤ min d excess →
+                  ∃ poly,
+                    OAI.Geometry.Hirsch.Simple poly.body ∧
+                      (OAI.Geometry.Hirsch.graph poly.body 1).Connected ∧
+                        poly.dimension = d ∧
+                          poly.facetCount = d + excess ∧
+                            ∃ first last,
+                              c * ↑excess * min (↑excess ^ a) (↑d ^ b) ≤
+                                ↑(poly.dist ⌊↑(min d excess) ^ delta⌋₊ first last)
+OAI.Geometry.Hirsch.main : ∀ (moves : Nat → Nat),
+  (∀ (n : Nat), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (moves n)) →
+    OAI.Geometry.Hirsch.Subpolynomial moves →
+      @Exists.{2} (Nat → OAI.Geometry.Hirsch.Example) fun family =>
+        And
+          (@Filter.Eventually.{0} Nat
+            (fun n =>
+              let poly := (family n).poly;
+              And
+                (@OAI.Geometry.Hirsch.Simple poly.Space (@NormedAddCommGroup.toAddCommGroup.{0} poly.Space poly.group)
+                  (@NormedSpace.toModule.{0, 0} Real poly.Space Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} poly.Space poly.group) poly.moduleSpace)
+                  poly.body)
+                (And
+                  (@SimpleGraph.Connected.{0}
+                    (@OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body)
+                    (@OAI.Geometry.Hirsch.graph poly.Space poly.group poly.moduleSpace poly.body
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (@Eq.{1} Nat poly.facetCount n)))
+            (@Filter.atTop.{0} Nat Nat.instPreorder))
+          (And (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).poly.dimension)
+            (And
+              (OAI.Geometry.Hirsch.Superpolynomial fun n =>
+                (family n).poly.dist (moves n)
+                  (@OAI.Geometry.Hirsch.Polytope.Objective.high (family n).poly (family n).obj)
+                  (@OAI.Geometry.Hirsch.Polytope.Objective.low (family n).poly (family n).obj))
+              (∀ (alpha : Real),
+                @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    alpha →
+                  @LT.lt.{0} Real Real.instLT alpha
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                    ∀ (exponent : Real),
+                      @Filter.Eventually.{0} Nat
+                        (fun n =>
+                          ∀ (first last : (family n).poly.V),
+                            @LE.le.{0} Real Real.instLE
+                                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                  (@Nat.cast.{0} Real Real.instNatCast n) (@Neg.neg.{0} Real Real.instNeg alpha))
+                                (@OAI.Geometry.Hirsch.Polytope.Objective.gap (family n).poly (family n).obj first
+                                  last) →
+                              @LE.le.{0} Real Real.instLE
+                                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                  (@Nat.cast.{0} Real Real.instNatCast n) exponent)
+                                (@Nat.cast.{0} Real Real.instNatCast ((family n).poly.dist (moves n) first last)))
+                        (@Filter.atTop.{0} Nat Nat.instPreorder))))
+OAI.Geometry.Hirsch.theorem_1_1 : ∀ (moves : Nat → Nat),
+  (∀ (n : Nat), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (moves n)) →
+    OAI.Geometry.Hirsch.Subpolynomial moves →
+      @Exists.{2} (Nat → OAI.Geometry.Hirsch.Example) fun family =>
+        And
+          (@Filter.Eventually.{0} Nat
+            (fun n =>
+              let poly := (family n).poly;
+              And
+                (@OAI.Geometry.Hirsch.Simple poly.Space (@NormedAddCommGroup.toAddCommGroup.{0} poly.Space poly.group)
+                  (@NormedSpace.toModule.{0, 0} Real poly.Space Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} poly.Space poly.group) poly.moduleSpace)
+                  poly.body)
+                (And
+                  (@SimpleGraph.Connected.{0}
+                    (@OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body)
+                    (@OAI.Geometry.Hirsch.graph poly.Space poly.group poly.moduleSpace poly.body
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (@Eq.{1} Nat poly.facetCount n)))
+            (@Filter.atTop.{0} Nat Nat.instPreorder))
+          (And (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).poly.dimension)
+            (And
+              (OAI.Geometry.Hirsch.Superpolynomial fun n =>
+                @SimpleGraph.diam.{0}
+                  (@OAI.Geometry.Hirsch.Vertex (family n).poly.Space (family n).poly.group (family n).poly.moduleSpace
+                    (family n).poly.body)
+                  (@OAI.Geometry.Hirsch.graph (family n).poly.Space (family n).poly.group (family n).poly.moduleSpace
+                    (family n).poly.body (moves n)))
+              (∀ (alpha : Real),
+                @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    alpha →
+                  @LT.lt.{0} Real Real.instLT alpha
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                    ∀ (exponent : Real),
+                      @Filter.Eventually.{0} Nat
+                        (fun n =>
+                          ∀ (first last : (family n).poly.V),
+                            @LE.le.{0} Real Real.instLE
+                                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                  (@Nat.cast.{0} Real Real.instNatCast n) (@Neg.neg.{0} Real Real.instNeg alpha))
+                                (@OAI.Geometry.Hirsch.Polytope.Objective.gap (family n).poly (family n).obj first
+                                  last) →
+                              @LE.le.{0} Real Real.instLE
+                                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                  (@Nat.cast.{0} Real Real.instNatCast n) exponent)
+                                (@Nat.cast.{0} Real Real.instNatCast ((family n).poly.dist (moves n) first last)))
+                        (@Filter.atTop.{0} Nat Nat.instPreorder))))
+OAI.Geometry.Hirsch.superpolynomial_graph_diameter : @Exists.{2} (Nat → OAI.Geometry.Hirsch.Polytope) fun family =>
+  And
+    (@Filter.Eventually.{0} Nat
+      (fun n =>
+        And
+          (@OAI.Geometry.Hirsch.Simple (family n).Space
+            (@NormedAddCommGroup.toAddCommGroup.{0} (family n).Space (family n).group)
+            (@NormedSpace.toModule.{0, 0} Real (family n).Space Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (family n).Space (family n).group)
+              (family n).moduleSpace)
+            (family n).body)
+          (And
+            (@SimpleGraph.Connected.{0}
+              (@OAI.Geometry.Hirsch.Vertex (family n).Space (family n).group (family n).moduleSpace (family n).body)
+              (@OAI.Geometry.Hirsch.graph (family n).Space (family n).group (family n).moduleSpace (family n).body
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@Eq.{1} Nat (family n).facetCount n)))
+      (@Filter.atTop.{0} Nat Nat.instPreorder))
+    (And (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).dimension)
+      (OAI.Geometry.Hirsch.Superpolynomial fun n =>
+        @SimpleGraph.diam.{0}
+          (@OAI.Geometry.Hirsch.Vertex (family n).Space (family n).group (family n).moduleSpace (family n).body)
+          (@OAI.Geometry.Hirsch.graph (family n).Space (family n).group (family n).moduleSpace (family n).body
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+OAI.Geometry.Hirsch.graph_diameter_beats_polynomials : @Exists.{2} (Nat → OAI.Geometry.Hirsch.Polytope) fun family =>
+  And
+    (@Filter.Eventually.{0} Nat
+      (fun n =>
+        And
+          (@OAI.Geometry.Hirsch.Simple (family n).Space
+            (@NormedAddCommGroup.toAddCommGroup.{0} (family n).Space (family n).group)
+            (@NormedSpace.toModule.{0, 0} Real (family n).Space Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (family n).Space (family n).group)
+              (family n).moduleSpace)
+            (family n).body)
+          (And
+            (@SimpleGraph.Connected.{0}
+              (@OAI.Geometry.Hirsch.Vertex (family n).Space (family n).group (family n).moduleSpace (family n).body)
+              (@OAI.Geometry.Hirsch.graph (family n).Space (family n).group (family n).moduleSpace (family n).body
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@Eq.{1} Nat (family n).facetCount n)))
+      (@Filter.atTop.{0} Nat Nat.instPreorder))
+    (And (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).dimension)
+      (∀ (p : @Polynomial.{0} Real Real.semiring),
+        @Filter.Eventually.{0} Nat
+          (fun n =>
+            @LT.lt.{0} Real Real.instLT
+              (@Polynomial.eval.{0} Real Real.semiring (@Nat.cast.{0} Real Real.instNatCast n) p)
+              (@Nat.cast.{0} Real Real.instNatCast
+                (@SimpleGraph.diam.{0}
+                  (@OAI.Geometry.Hirsch.Vertex (family n).Space (family n).group (family n).moduleSpace (family n).body)
+                  (@OAI.Geometry.Hirsch.graph (family n).Space (family n).group (family n).moduleSpace (family n).body
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)))
+OAI.Geometry.Hirsch.not_polynomialHirsch : Not
+  (@Exists.{1} Nat fun coeff =>
+    @Exists.{1} Nat fun power =>
+      ∀ (poly : OAI.Geometry.Hirsch.Polytope),
+        @OAI.Geometry.Hirsch.Simple poly.Space (@NormedAddCommGroup.toAddCommGroup.{0} poly.Space poly.group)
+            (@NormedSpace.toModule.{0, 0} Real poly.Space Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} poly.Space poly.group) poly.moduleSpace)
+            poly.body →
+          @SimpleGraph.Connected.{0} (@OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body)
+              (@OAI.Geometry.Hirsch.graph poly.Space poly.group poly.moduleSpace poly.body
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+            ∀ (first last : poly.V),
+              @LE.le.{0} Nat instLENat
+                (poly.dist (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) first last)
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) coeff
+                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                    (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) poly.facetCount
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    power)))
+OAI.Geometry.Hirsch.theorem_1_2 : ∀ (a b : Real),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a →
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b →
+      @Exists.{1} Real fun c =>
+        @Exists.{1} Real fun delta =>
+          And
+            (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+            (And
+              (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                delta)
+              (@Exists.{1} Nat fun threshold =>
+                ∀ (d excess : Nat),
+                  @LE.le.{0} Nat instLENat threshold (@Min.min.{0} Nat instMinNat d excess) →
+                    @Exists.{2} OAI.Geometry.Hirsch.Polytope fun poly =>
+                      And
+                        (@OAI.Geometry.Hirsch.Simple poly.Space
+                          (@NormedAddCommGroup.toAddCommGroup.{0} poly.Space poly.group)
+                          (@NormedSpace.toModule.{0, 0} Real poly.Space Real.normedField
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} poly.Space poly.group) poly.moduleSpace)
+                          poly.body)
+                        (And
+                          (@SimpleGraph.Connected.{0}
+                            (@OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body)
+                            (@OAI.Geometry.Hirsch.graph poly.Space poly.group poly.moduleSpace poly.body
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                          (And (@Eq.{1} Nat poly.dimension d)
+                            (And
+                              (@Eq.{1} Nat poly.facetCount
+                                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) d excess))
+                              (@Exists.{1} poly.V fun first =>
+                                @Exists.{1} poly.V fun last =>
+                                  @LE.le.{0} Real Real.instLE
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c
+                                        (@Nat.cast.{0} Real Real.instNatCast excess))
+                                      (@Min.min.{0} Real Real.instMin
+                                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                          (@Nat.cast.{0} Real Real.instNatCast excess) a)
+                                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                          (@Nat.cast.{0} Real Real.instNatCast d) b)))
+                                    (@Nat.cast.{0} Real Real.instNatCast
+                                      (poly.dist
+                                        (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                          (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                            Real.instFloorRing)
+                                          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                            (@Nat.cast.{0} Real Real.instNatCast (@Min.min.{0} Nat instMinNat d excess))
+                                            delta))
+                                        first last))))))))
+'OAI.Geometry.Hirsch.main' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.theorem_1_1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.superpolynomial_graph_diameter' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.graph_diameter_beats_polynomials' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'OAI.Geometry.Hirsch.not_polynomialHirsch' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.theorem_1_2' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+
+
+===== FILE logs/print_challenge_hirsch.log  (19423 bytes, sha256 6d9f30e4102388c5393c81b85528920d9fb29a3befebf6a3eed4d7669c6aaa4b) =====
+OAI.Geometry.Hirsch.main : ∀ (moves : ℕ → ℕ),
+  (∀ (n : ℕ), 0 < moves n) →
+    OAI.Geometry.Hirsch.Subpolynomial moves →
+      ∃ family,
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            let poly := (family n).poly;
+            OAI.Geometry.Hirsch.Simple poly.body ∧
+              (OAI.Geometry.Hirsch.graph poly.body 1).Connected ∧ poly.facetCount = n) ∧
+          (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).poly.dimension) ∧
+            (OAI.Geometry.Hirsch.Superpolynomial fun n =>
+                (family n).poly.dist (moves n) (family n).obj.high (family n).obj.low) ∧
+              ∀ (alpha : ℝ),
+                0 < alpha →
+                  alpha < 1 →
+                    ∀ (exponent : ℝ),
+                      ∀ᶠ (n : ℕ) in Filter.atTop,
+                        ∀ (first last : (family n).poly.V),
+                          ↑n ^ (-alpha) ≤ (family n).obj.gap first last →
+                            ↑n ^ exponent ≤ ↑((family n).poly.dist (moves n) first last)
+OAI.Geometry.Hirsch.theorem_1_1 : ∀ (moves : ℕ → ℕ),
+  (∀ (n : ℕ), 0 < moves n) →
+    OAI.Geometry.Hirsch.Subpolynomial moves →
+      ∃ family,
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            let poly := (family n).poly;
+            OAI.Geometry.Hirsch.Simple poly.body ∧
+              (OAI.Geometry.Hirsch.graph poly.body 1).Connected ∧ poly.facetCount = n) ∧
+          (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).poly.dimension) ∧
+            (OAI.Geometry.Hirsch.Superpolynomial fun n =>
+                (OAI.Geometry.Hirsch.graph (family n).poly.body (moves n)).diam) ∧
+              ∀ (alpha : ℝ),
+                0 < alpha →
+                  alpha < 1 →
+                    ∀ (exponent : ℝ),
+                      ∀ᶠ (n : ℕ) in Filter.atTop,
+                        ∀ (first last : (family n).poly.V),
+                          ↑n ^ (-alpha) ≤ (family n).obj.gap first last →
+                            ↑n ^ exponent ≤ ↑((family n).poly.dist (moves n) first last)
+OAI.Geometry.Hirsch.superpolynomial_graph_diameter : ∃ family,
+  (∀ᶠ (n : ℕ) in Filter.atTop,
+      OAI.Geometry.Hirsch.Simple (family n).body ∧
+        (OAI.Geometry.Hirsch.graph (family n).body 1).Connected ∧ (family n).facetCount = n) ∧
+    (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).dimension) ∧
+      OAI.Geometry.Hirsch.Superpolynomial fun n => (OAI.Geometry.Hirsch.graph (family n).body 1).diam
+OAI.Geometry.Hirsch.graph_diameter_beats_polynomials : ∃ family,
+  (∀ᶠ (n : ℕ) in Filter.atTop,
+      OAI.Geometry.Hirsch.Simple (family n).body ∧
+        (OAI.Geometry.Hirsch.graph (family n).body 1).Connected ∧ (family n).facetCount = n) ∧
+    (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).dimension) ∧
+      ∀ (p : Polynomial ℝ),
+        ∀ᶠ (n : ℕ) in Filter.atTop, Polynomial.eval (↑n) p < ↑(OAI.Geometry.Hirsch.graph (family n).body 1).diam
+OAI.Geometry.Hirsch.not_polynomialHirsch : ¬∃ coeff power,
+    ∀ (poly : OAI.Geometry.Hirsch.Polytope),
+      OAI.Geometry.Hirsch.Simple poly.body →
+        (OAI.Geometry.Hirsch.graph poly.body 1).Connected →
+          ∀ (first last : poly.V), poly.dist 1 first last ≤ coeff * (poly.facetCount + 1) ^ power
+OAI.Geometry.Hirsch.theorem_1_2 : ∀ (a b : ℝ),
+  0 < a →
+    0 < b →
+      ∃ c delta,
+        0 < c ∧
+          0 < delta ∧
+            ∃ threshold,
+              ∀ (d excess : ℕ),
+                threshold ≤ min d excess →
+                  ∃ poly,
+                    OAI.Geometry.Hirsch.Simple poly.body ∧
+                      (OAI.Geometry.Hirsch.graph poly.body 1).Connected ∧
+                        poly.dimension = d ∧
+                          poly.facetCount = d + excess ∧
+                            ∃ first last,
+                              c * ↑excess * min (↑excess ^ a) (↑d ^ b) ≤
+                                ↑(poly.dist ⌊↑(min d excess) ^ delta⌋₊ first last)
+OAI.Geometry.Hirsch.main : ∀ (moves : Nat → Nat),
+  (∀ (n : Nat), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (moves n)) →
+    OAI.Geometry.Hirsch.Subpolynomial moves →
+      @Exists.{2} (Nat → OAI.Geometry.Hirsch.Example) fun family =>
+        And
+          (@Filter.Eventually.{0} Nat
+            (fun n =>
+              let poly := (family n).poly;
+              And
+                (@OAI.Geometry.Hirsch.Simple poly.Space (@NormedAddCommGroup.toAddCommGroup.{0} poly.Space poly.group)
+                  (@NormedSpace.toModule.{0, 0} Real poly.Space Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} poly.Space poly.group) poly.moduleSpace)
+                  poly.body)
+                (And
+                  (@SimpleGraph.Connected.{0}
+                    (@OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body)
+                    (@OAI.Geometry.Hirsch.graph poly.Space poly.group poly.moduleSpace poly.body
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (@Eq.{1} Nat poly.facetCount n)))
+            (@Filter.atTop.{0} Nat Nat.instPreorder))
+          (And (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).poly.dimension)
+            (And
+              (OAI.Geometry.Hirsch.Superpolynomial fun n =>
+                (family n).poly.dist (moves n)
+                  (@OAI.Geometry.Hirsch.Polytope.Objective.high (family n).poly (family n).obj)
+                  (@OAI.Geometry.Hirsch.Polytope.Objective.low (family n).poly (family n).obj))
+              (∀ (alpha : Real),
+                @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    alpha →
+                  @LT.lt.{0} Real Real.instLT alpha
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                    ∀ (exponent : Real),
+                      @Filter.Eventually.{0} Nat
+                        (fun n =>
+                          ∀ (first last : (family n).poly.V),
+                            @LE.le.{0} Real Real.instLE
+                                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                  (@Nat.cast.{0} Real Real.instNatCast n) (@Neg.neg.{0} Real Real.instNeg alpha))
+                                (@OAI.Geometry.Hirsch.Polytope.Objective.gap (family n).poly (family n).obj first
+                                  last) →
+                              @LE.le.{0} Real Real.instLE
+                                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                  (@Nat.cast.{0} Real Real.instNatCast n) exponent)
+                                (@Nat.cast.{0} Real Real.instNatCast ((family n).poly.dist (moves n) first last)))
+                        (@Filter.atTop.{0} Nat Nat.instPreorder))))
+OAI.Geometry.Hirsch.theorem_1_1 : ∀ (moves : Nat → Nat),
+  (∀ (n : Nat), @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) (moves n)) →
+    OAI.Geometry.Hirsch.Subpolynomial moves →
+      @Exists.{2} (Nat → OAI.Geometry.Hirsch.Example) fun family =>
+        And
+          (@Filter.Eventually.{0} Nat
+            (fun n =>
+              let poly := (family n).poly;
+              And
+                (@OAI.Geometry.Hirsch.Simple poly.Space (@NormedAddCommGroup.toAddCommGroup.{0} poly.Space poly.group)
+                  (@NormedSpace.toModule.{0, 0} Real poly.Space Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} poly.Space poly.group) poly.moduleSpace)
+                  poly.body)
+                (And
+                  (@SimpleGraph.Connected.{0}
+                    (@OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body)
+                    (@OAI.Geometry.Hirsch.graph poly.Space poly.group poly.moduleSpace poly.body
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (@Eq.{1} Nat poly.facetCount n)))
+            (@Filter.atTop.{0} Nat Nat.instPreorder))
+          (And (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).poly.dimension)
+            (And
+              (OAI.Geometry.Hirsch.Superpolynomial fun n =>
+                @SimpleGraph.diam.{0}
+                  (@OAI.Geometry.Hirsch.Vertex (family n).poly.Space (family n).poly.group (family n).poly.moduleSpace
+                    (family n).poly.body)
+                  (@OAI.Geometry.Hirsch.graph (family n).poly.Space (family n).poly.group (family n).poly.moduleSpace
+                    (family n).poly.body (moves n)))
+              (∀ (alpha : Real),
+                @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                    alpha →
+                  @LT.lt.{0} Real Real.instLT alpha
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+                    ∀ (exponent : Real),
+                      @Filter.Eventually.{0} Nat
+                        (fun n =>
+                          ∀ (first last : (family n).poly.V),
+                            @LE.le.{0} Real Real.instLE
+                                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                  (@Nat.cast.{0} Real Real.instNatCast n) (@Neg.neg.{0} Real Real.instNeg alpha))
+                                (@OAI.Geometry.Hirsch.Polytope.Objective.gap (family n).poly (family n).obj first
+                                  last) →
+                              @LE.le.{0} Real Real.instLE
+                                (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                  (@Nat.cast.{0} Real Real.instNatCast n) exponent)
+                                (@Nat.cast.{0} Real Real.instNatCast ((family n).poly.dist (moves n) first last)))
+                        (@Filter.atTop.{0} Nat Nat.instPreorder))))
+OAI.Geometry.Hirsch.superpolynomial_graph_diameter : @Exists.{2} (Nat → OAI.Geometry.Hirsch.Polytope) fun family =>
+  And
+    (@Filter.Eventually.{0} Nat
+      (fun n =>
+        And
+          (@OAI.Geometry.Hirsch.Simple (family n).Space
+            (@NormedAddCommGroup.toAddCommGroup.{0} (family n).Space (family n).group)
+            (@NormedSpace.toModule.{0, 0} Real (family n).Space Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (family n).Space (family n).group)
+              (family n).moduleSpace)
+            (family n).body)
+          (And
+            (@SimpleGraph.Connected.{0}
+              (@OAI.Geometry.Hirsch.Vertex (family n).Space (family n).group (family n).moduleSpace (family n).body)
+              (@OAI.Geometry.Hirsch.graph (family n).Space (family n).group (family n).moduleSpace (family n).body
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@Eq.{1} Nat (family n).facetCount n)))
+      (@Filter.atTop.{0} Nat Nat.instPreorder))
+    (And (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).dimension)
+      (OAI.Geometry.Hirsch.Superpolynomial fun n =>
+        @SimpleGraph.diam.{0}
+          (@OAI.Geometry.Hirsch.Vertex (family n).Space (family n).group (family n).moduleSpace (family n).body)
+          (@OAI.Geometry.Hirsch.graph (family n).Space (family n).group (family n).moduleSpace (family n).body
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+OAI.Geometry.Hirsch.graph_diameter_beats_polynomials : @Exists.{2} (Nat → OAI.Geometry.Hirsch.Polytope) fun family =>
+  And
+    (@Filter.Eventually.{0} Nat
+      (fun n =>
+        And
+          (@OAI.Geometry.Hirsch.Simple (family n).Space
+            (@NormedAddCommGroup.toAddCommGroup.{0} (family n).Space (family n).group)
+            (@NormedSpace.toModule.{0, 0} Real (family n).Space Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} (family n).Space (family n).group)
+              (family n).moduleSpace)
+            (family n).body)
+          (And
+            (@SimpleGraph.Connected.{0}
+              (@OAI.Geometry.Hirsch.Vertex (family n).Space (family n).group (family n).moduleSpace (family n).body)
+              (@OAI.Geometry.Hirsch.graph (family n).Space (family n).group (family n).moduleSpace (family n).body
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (@Eq.{1} Nat (family n).facetCount n)))
+      (@Filter.atTop.{0} Nat Nat.instPreorder))
+    (And (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).dimension)
+      (∀ (p : @Polynomial.{0} Real Real.semiring),
+        @Filter.Eventually.{0} Nat
+          (fun n =>
+            @LT.lt.{0} Real Real.instLT
+              (@Polynomial.eval.{0} Real Real.semiring (@Nat.cast.{0} Real Real.instNatCast n) p)
+              (@Nat.cast.{0} Real Real.instNatCast
+                (@SimpleGraph.diam.{0}
+                  (@OAI.Geometry.Hirsch.Vertex (family n).Space (family n).group (family n).moduleSpace (family n).body)
+                  (@OAI.Geometry.Hirsch.graph (family n).Space (family n).group (family n).moduleSpace (family n).body
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)))
+OAI.Geometry.Hirsch.not_polynomialHirsch : Not
+  (@Exists.{1} Nat fun coeff =>
+    @Exists.{1} Nat fun power =>
+      ∀ (poly : OAI.Geometry.Hirsch.Polytope),
+        @OAI.Geometry.Hirsch.Simple poly.Space (@NormedAddCommGroup.toAddCommGroup.{0} poly.Space poly.group)
+            (@NormedSpace.toModule.{0, 0} Real poly.Space Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} poly.Space poly.group) poly.moduleSpace)
+            poly.body →
+          @SimpleGraph.Connected.{0} (@OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body)
+              (@OAI.Geometry.Hirsch.graph poly.Space poly.group poly.moduleSpace poly.body
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+            ∀ (first last : poly.V),
+              @LE.le.{0} Nat instLENat
+                (poly.dist (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) first last)
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat) coeff
+                  (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                    (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) poly.facetCount
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    power)))
+OAI.Geometry.Hirsch.theorem_1_2 : ∀ (a b : Real),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a →
+    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b →
+      @Exists.{1} Real fun c =>
+        @Exists.{1} Real fun delta =>
+          And
+            (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)
+            (And
+              (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                delta)
+              (@Exists.{1} Nat fun threshold =>
+                ∀ (d excess : Nat),
+                  @LE.le.{0} Nat instLENat threshold (@Min.min.{0} Nat instMinNat d excess) →
+                    @Exists.{2} OAI.Geometry.Hirsch.Polytope fun poly =>
+                      And
+                        (@OAI.Geometry.Hirsch.Simple poly.Space
+                          (@NormedAddCommGroup.toAddCommGroup.{0} poly.Space poly.group)
+                          (@NormedSpace.toModule.{0, 0} Real poly.Space Real.normedField
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} poly.Space poly.group) poly.moduleSpace)
+                          poly.body)
+                        (And
+                          (@SimpleGraph.Connected.{0}
+                            (@OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body)
+                            (@OAI.Geometry.Hirsch.graph poly.Space poly.group poly.moduleSpace poly.body
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                          (And (@Eq.{1} Nat poly.dimension d)
+                            (And
+                              (@Eq.{1} Nat poly.facetCount
+                                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) d excess))
+                              (@Exists.{1} poly.V fun first =>
+                                @Exists.{1} poly.V fun last =>
+                                  @LE.le.{0} Real Real.instLE
+                                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) c
+                                        (@Nat.cast.{0} Real Real.instNatCast excess))
+                                      (@Min.min.{0} Real Real.instMin
+                                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                          (@Nat.cast.{0} Real Real.instNatCast excess) a)
+                                        (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                          (@Nat.cast.{0} Real Real.instNatCast d) b)))
+                                    (@Nat.cast.{0} Real Real.instNatCast
+                                      (poly.dist
+                                        (@Nat.floor.{0} Real Real.semiring Real.partialOrder
+                                          (@FloorRing.toFloorSemiring.{0} Real Real.instRing Real.linearOrder
+                                            Real.instFloorRing)
+                                          (@HPow.hPow.{0, 0, 0} Real Real Real (@instHPow.{0, 0} Real Real Real.instPow)
+                                            (@Nat.cast.{0} Real Real.instNatCast (@Min.min.{0} Nat instMinNat d excess))
+                                            delta))
+                                        first last))))))))
+'OAI.Geometry.Hirsch.main' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.theorem_1_1' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.superpolynomial_graph_diameter' depends on axioms: [propext,
+ sorryAx.{u},
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'OAI.Geometry.Hirsch.graph_diameter_beats_polynomials' depends on axioms: [propext,
+ sorryAx.{u},
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'OAI.Geometry.Hirsch.not_polynomialHirsch' depends on axioms: [propext,
+ sorryAx.{u},
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'OAI.Geometry.Hirsch.theorem_1_2' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]
+
+
+===== FILE logs/print_compare_hirsch.log  (7678 bytes, sha256 8a4e863937dbd70563e7543031252d343a5a8fc9be7a78c049a981d071c31f7c) =====
+{
+ "challenge_log": "/Volumes/EnduranceDev/isitsolved-glm/lean/logs/print_challenge_hirsch.log",
+ "solution_log": "/Volumes/EnduranceDev/isitsolved-glm/lean/logs/print_solution_hirsch.log",
+ "blocks_challenge": 18,
+ "blocks_solution": 18,
+ "statement_blocks_challenge": 12,
+ "statement_blocks_solution": 12,
+ "statements_all_the_same": true,
+ "theorems": [
+  {
+   "name": "OAI.Geometry.Hirsch.main",
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 718,
+   "explicit_chars": 2149,
+   "readable_sha256": "505dc861851486323c7c1ebca672a43049ddef7d96a9b8f52523eb881d7fd0c4",
+   "explicit_sha256": "0bedfb6656c2f6998012fc5da72d9e133db4c361c5846ea033cb394a0baa11a1",
+   "readable": "OAI.Geometry.Hirsch.main : \u2200 (moves : \u2115 \u2192 \u2115), (\u2200 (n : \u2115), 0 < moves n) \u2192 OAI.Geometry.Hirsch.Subpolynomial moves \u2192 \u2203 family, (\u2200\u1da0 (n : \u2115) in Filter.atTop, let poly := (family n).poly; OAI.Geometry.Hirsch.Simple poly.body \u2227 (OAI.Geometry.Hirsch.graph poly.body 1).Connected \u2227 poly.facetCount = n) \u2227 (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).poly.dimension) \u2227 (OAI.Geometry.Hirsch.Superpolynomial fun n => (family n).poly.dist (moves n) (family n).obj.high (family n).obj.low) \u2227 \u2200 (alpha : \u211d), 0 < alpha \u2192 alpha < 1 \u2192 \u2200 (exponent : \u211d), \u2200\u1da0 (n : \u2115) in Filter.atTop, \u2200 (first last : (family n).poly.V), \u2191n ^ (-alpha) \u2264 (family n).obj.gap first last \u2192 \u2191n ^ exponent \u2264 \u2191((family n).poly.dist (moves n) first last)"
+  },
+  {
+   "name": "OAI.Geometry.Hirsch.theorem_1_1",
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 719,
+   "explicit_chars": 2247,
+   "readable_sha256": "b1ebf4df865e0791d425cd114e38ab55c2680bf9a80ced00d84b0956e5ec3cc9",
+   "explicit_sha256": "8f7bb551376bbd1c8dcdb3d0978d348558d728efea80622163a1705d1888b273",
+   "readable": "OAI.Geometry.Hirsch.theorem_1_1 : \u2200 (moves : \u2115 \u2192 \u2115), (\u2200 (n : \u2115), 0 < moves n) \u2192 OAI.Geometry.Hirsch.Subpolynomial moves \u2192 \u2203 family, (\u2200\u1da0 (n : \u2115) in Filter.atTop, let poly := (family n).poly; OAI.Geometry.Hirsch.Simple poly.body \u2227 (OAI.Geometry.Hirsch.graph poly.body 1).Connected \u2227 poly.facetCount = n) \u2227 (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).poly.dimension) \u2227 (OAI.Geometry.Hirsch.Superpolynomial fun n => (OAI.Geometry.Hirsch.graph (family n).poly.body (moves n)).diam) \u2227 \u2200 (alpha : \u211d), 0 < alpha \u2192 alpha < 1 \u2192 \u2200 (exponent : \u211d), \u2200\u1da0 (n : \u2115) in Filter.atTop, \u2200 (first last : (family n).poly.V), \u2191n ^ (-alpha) \u2264 (family n).obj.gap first last \u2192 \u2191n ^ exponent \u2264 \u2191((family n).poly.dist (moves n) first last)"
+  },
+  {
+   "name": "OAI.Geometry.Hirsch.superpolynomial_graph_diameter",
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 387,
+   "explicit_chars": 1268,
+   "readable_sha256": "7cf6bedf44d9d37c62326327a4f47ca3df11cd4defd4323036f2d03ac08a3875",
+   "explicit_sha256": "bd8dd29f8665b21658968896b744b6ee2cee7a1402b1f55979bdb1e4c583770c",
+   "readable": "OAI.Geometry.Hirsch.superpolynomial_graph_diameter : \u2203 family, (\u2200\u1da0 (n : \u2115) in Filter.atTop, OAI.Geometry.Hirsch.Simple (family n).body \u2227 (OAI.Geometry.Hirsch.graph (family n).body 1).Connected \u2227 (family n).facetCount = n) \u2227 (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).dimension) \u2227 OAI.Geometry.Hirsch.Superpolynomial fun n => (OAI.Geometry.Hirsch.graph (family n).body 1).diam"
+  },
+  {
+   "name": "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials",
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 420,
+   "explicit_chars": 1500,
+   "readable_sha256": "765a2eef99bdd82757bdf1aaaa914cb8bb5bf2bf4f74b31c992d8a95b75221ad",
+   "explicit_sha256": "fcdcef5020b27544a49796380b167cb466f67b25021a8291ed8fa5b1eebba13e",
+   "readable": "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials : \u2203 family, (\u2200\u1da0 (n : \u2115) in Filter.atTop, OAI.Geometry.Hirsch.Simple (family n).body \u2227 (OAI.Geometry.Hirsch.graph (family n).body 1).Connected \u2227 (family n).facetCount = n) \u2227 (OAI.Geometry.Hirsch.Subpolynomial fun n => (family n).dimension) \u2227 \u2200 (p : Polynomial \u211d), \u2200\u1da0 (n : \u2115) in Filter.atTop, Polynomial.eval (\u2191n) p < \u2191(OAI.Geometry.Hirsch.graph (family n).body 1).diam"
+  },
+  {
+   "name": "OAI.Geometry.Hirsch.not_polynomialHirsch",
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 278,
+   "explicit_chars": 1144,
+   "readable_sha256": "d20e90ac6054b9918137525132ca6b40bcda409a6892811e8f47ada8bb0fd008",
+   "explicit_sha256": "9b8a2ce29414abc43621ba42610f5d34532030ab5932e1947691be8cb200c2c3",
+   "readable": "OAI.Geometry.Hirsch.not_polynomialHirsch : \u00ac\u2203 coeff power, \u2200 (poly : OAI.Geometry.Hirsch.Polytope), OAI.Geometry.Hirsch.Simple poly.body \u2192 (OAI.Geometry.Hirsch.graph poly.body 1).Connected \u2192 \u2200 (first last : poly.V), poly.dist 1 first last \u2264 coeff * (poly.facetCount + 1) ^ power"
+  },
+  {
+   "name": "OAI.Geometry.Hirsch.theorem_1_2",
+   "readable_same": true,
+   "explicit_same": true,
+   "readable_chars": 410,
+   "explicit_chars": 2341,
+   "readable_sha256": "3a9aa8387963cf821259c45ca6da13da6cea1e5adb24c2cd0eb56ba2f86b943b",
+   "explicit_sha256": "4f1240abad80547827b0c05029fde625aa06d11a71d501deac7b8f45abd1d1a1",
+   "readable": "OAI.Geometry.Hirsch.theorem_1_2 : \u2200 (a b : \u211d), 0 < a \u2192 0 < b \u2192 \u2203 c delta, 0 < c \u2227 0 < delta \u2227 \u2203 threshold, \u2200 (d excess : \u2115), threshold \u2264 min d excess \u2192 \u2203 poly, OAI.Geometry.Hirsch.Simple poly.body \u2227 (OAI.Geometry.Hirsch.graph poly.body 1).Connected \u2227 poly.dimension = d \u2227 poly.facetCount = d + excess \u2227 \u2203 first last, c * \u2191excess * min (\u2191excess ^ a) (\u2191d ^ b) \u2264 \u2191(poly.dist \u230a\u2191(min d excess) ^ delta\u230b\u208a first last)"
+  }
+ ],
+ "axioms_challenge": [
+  "'OAI.Geometry.Hirsch.main' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]",
+  "'OAI.Geometry.Hirsch.theorem_1_1' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]",
+  "'OAI.Geometry.Hirsch.superpolynomial_graph_diameter' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]",
+  "'OAI.Geometry.Hirsch.graph_diameter_beats_polynomials' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]",
+  "'OAI.Geometry.Hirsch.not_polynomialHirsch' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]",
+  "'OAI.Geometry.Hirsch.theorem_1_2' depends on axioms: [propext, sorryAx.{u}, Classical.choice.{u}, Quot.sound.{u}]"
+ ],
+ "axioms_solution": [
+  "'OAI.Geometry.Hirsch.main' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]",
+  "'OAI.Geometry.Hirsch.theorem_1_1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]",
+  "'OAI.Geometry.Hirsch.superpolynomial_graph_diameter' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]",
+  "'OAI.Geometry.Hirsch.graph_diameter_beats_polynomials' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]",
+  "'OAI.Geometry.Hirsch.not_polynomialHirsch' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]",
+  "'OAI.Geometry.Hirsch.theorem_1_2' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]"
+ ]
+}
+RESULT: the readable form and the explicit form of all statements are the same in the two logs
+
+
+===== FILE logs/check_hirsch_real.log  (22305 bytes, sha256 ef37ca2204c41a507fc2e8cf74f8d0e051cdf7ac2cf0631dd2da67d9499de19f) =====
+challenge module ComparatorChallenges.Hirsch: 381547 constants, 3942 imported modules, 1212 ms
+solution module OAI.Geometry.Hirsch.Main: 389292 constants, 4134 imported modules, 1622 ms
+theorem targets (6): [OAI.Geometry.Hirsch.main, OAI.Geometry.Hirsch.theorem_1_1, OAI.Geometry.Hirsch.superpolynomial_graph_diameter, OAI.Geometry.Hirsch.graph_diameter_beats_polynomials, OAI.Geometry.Hirsch.not_polynomialHirsch, OAI.Geometry.Hirsch.theorem_1_2]
+===== part 1: statement match =====
+--- OAI.Geometry.Hirsch.main
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.main
+  constants that the statement uses (name; module in challenge; module in solution):
+    Nat; Init.Prelude; Init.Prelude
+    LT.lt; Init.Prelude; Init.Prelude
+    instLTNat; Init.Prelude; Init.Prelude
+    OfNat.ofNat; Init.Prelude; Init.Prelude
+    instOfNatNat; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Subpolynomial; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    Exists; Init.Core; Init.Core
+    OAI.Geometry.Hirsch.Example; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    And; Init.Prelude; Init.Prelude
+    Filter.Eventually; Mathlib.Order.Filter.Defs; Mathlib.Order.Filter.Defs
+    OAI.Geometry.Hirsch.Polytope; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Example.poly; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    OAI.Geometry.Hirsch.Simple; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Faces
+    OAI.Geometry.Hirsch.Polytope.Space; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedAddCommGroup.toAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.group; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedSpace.toModule; Mathlib.Analysis.Normed.Module.Basic; Mathlib.Analysis.Normed.Module.Basic
+    Real; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Real.normedField; Mathlib.Analysis.Normed.Field.Basic; Mathlib.Analysis.Normed.Field.Basic
+    NormedAddCommGroup.toSeminormedAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.moduleSpace; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Polytope.body; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    SimpleGraph.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+    OAI.Geometry.Hirsch.Vertex; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    OAI.Geometry.Hirsch.graph; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    Eq; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope.facetCount; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    Filter.atTop; Mathlib.Order.Filter.AtTopBot.Defs; Mathlib.Order.Filter.AtTopBot.Defs
+    Nat.instPreorder; Mathlib.Data.Nat.Basic; Mathlib.Data.Nat.Basic
+    OAI.Geometry.Hirsch.Polytope.dimension; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Superpolynomial; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    OAI.Geometry.Hirsch.Polytope.dist; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Polytope.Objective.high; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Example.obj; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    OAI.Geometry.Hirsch.Polytope.Objective.low; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    Real.instLT; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Zero.toOfNat0; Init.Data.Zero; Init.Data.Zero
+    Real.instZero; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    One.toOfNat1; Init.Data.Zero; Init.Data.Zero
+    Real.instOne; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    OAI.Geometry.Hirsch.Polytope.V; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    LE.le; Init.Prelude; Init.Prelude
+    Real.instLE; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    HPow.hPow; Init.Prelude; Init.Prelude
+    instHPow; Init.Prelude; Init.Prelude
+    Real.instPow; Mathlib.Analysis.SpecialFunctions.Pow.Real; Mathlib.Analysis.SpecialFunctions.Pow.Real
+    Nat.cast; Init.Data.Cast; Init.Data.Cast
+    Real.instNatCast; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Neg.neg; Init.Prelude; Init.Prelude
+    Real.instNeg; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    OAI.Geometry.Hirsch.Polytope.Objective.gap; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+--- OAI.Geometry.Hirsch.theorem_1_1
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.theorem_1_1
+  constants that the statement uses (name; module in challenge; module in solution):
+    Nat; Init.Prelude; Init.Prelude
+    LT.lt; Init.Prelude; Init.Prelude
+    instLTNat; Init.Prelude; Init.Prelude
+    OfNat.ofNat; Init.Prelude; Init.Prelude
+    instOfNatNat; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Subpolynomial; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    Exists; Init.Core; Init.Core
+    OAI.Geometry.Hirsch.Example; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    And; Init.Prelude; Init.Prelude
+    Filter.Eventually; Mathlib.Order.Filter.Defs; Mathlib.Order.Filter.Defs
+    OAI.Geometry.Hirsch.Polytope; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Example.poly; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    OAI.Geometry.Hirsch.Simple; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Faces
+    OAI.Geometry.Hirsch.Polytope.Space; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedAddCommGroup.toAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.group; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedSpace.toModule; Mathlib.Analysis.Normed.Module.Basic; Mathlib.Analysis.Normed.Module.Basic
+    Real; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Real.normedField; Mathlib.Analysis.Normed.Field.Basic; Mathlib.Analysis.Normed.Field.Basic
+    NormedAddCommGroup.toSeminormedAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.moduleSpace; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Polytope.body; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    SimpleGraph.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+    OAI.Geometry.Hirsch.Vertex; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    OAI.Geometry.Hirsch.graph; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    Eq; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope.facetCount; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    Filter.atTop; Mathlib.Order.Filter.AtTopBot.Defs; Mathlib.Order.Filter.AtTopBot.Defs
+    Nat.instPreorder; Mathlib.Data.Nat.Basic; Mathlib.Data.Nat.Basic
+    OAI.Geometry.Hirsch.Polytope.dimension; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Superpolynomial; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    SimpleGraph.diam; Mathlib.Combinatorics.SimpleGraph.Diam; Mathlib.Combinatorics.SimpleGraph.Diam
+    Real.instLT; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Zero.toOfNat0; Init.Data.Zero; Init.Data.Zero
+    Real.instZero; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    One.toOfNat1; Init.Data.Zero; Init.Data.Zero
+    Real.instOne; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    OAI.Geometry.Hirsch.Polytope.V; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    LE.le; Init.Prelude; Init.Prelude
+    Real.instLE; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    HPow.hPow; Init.Prelude; Init.Prelude
+    instHPow; Init.Prelude; Init.Prelude
+    Real.instPow; Mathlib.Analysis.SpecialFunctions.Pow.Real; Mathlib.Analysis.SpecialFunctions.Pow.Real
+    Nat.cast; Init.Data.Cast; Init.Data.Cast
+    Real.instNatCast; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Neg.neg; Init.Prelude; Init.Prelude
+    Real.instNeg; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    OAI.Geometry.Hirsch.Polytope.Objective.gap; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Example.obj; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    OAI.Geometry.Hirsch.Polytope.dist; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+--- OAI.Geometry.Hirsch.superpolynomial_graph_diameter
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.superpolynomial_graph_diameter
+  constants that the statement uses (name; module in challenge; module in solution):
+    Exists; Init.Core; Init.Core
+    Nat; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    And; Init.Prelude; Init.Prelude
+    Filter.Eventually; Mathlib.Order.Filter.Defs; Mathlib.Order.Filter.Defs
+    OAI.Geometry.Hirsch.Simple; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Faces
+    OAI.Geometry.Hirsch.Polytope.Space; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedAddCommGroup.toAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.group; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedSpace.toModule; Mathlib.Analysis.Normed.Module.Basic; Mathlib.Analysis.Normed.Module.Basic
+    Real; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Real.normedField; Mathlib.Analysis.Normed.Field.Basic; Mathlib.Analysis.Normed.Field.Basic
+    NormedAddCommGroup.toSeminormedAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.moduleSpace; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Polytope.body; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    SimpleGraph.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+    OAI.Geometry.Hirsch.Vertex; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    OAI.Geometry.Hirsch.graph; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    OfNat.ofNat; Init.Prelude; Init.Prelude
+    instOfNatNat; Init.Prelude; Init.Prelude
+    Eq; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope.facetCount; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    Filter.atTop; Mathlib.Order.Filter.AtTopBot.Defs; Mathlib.Order.Filter.AtTopBot.Defs
+    Nat.instPreorder; Mathlib.Data.Nat.Basic; Mathlib.Data.Nat.Basic
+    OAI.Geometry.Hirsch.Subpolynomial; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    OAI.Geometry.Hirsch.Polytope.dimension; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Superpolynomial; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    SimpleGraph.diam; Mathlib.Combinatorics.SimpleGraph.Diam; Mathlib.Combinatorics.SimpleGraph.Diam
+--- OAI.Geometry.Hirsch.graph_diameter_beats_polynomials
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.graph_diameter_beats_polynomials
+  constants that the statement uses (name; module in challenge; module in solution):
+    Exists; Init.Core; Init.Core
+    Nat; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    And; Init.Prelude; Init.Prelude
+    Filter.Eventually; Mathlib.Order.Filter.Defs; Mathlib.Order.Filter.Defs
+    OAI.Geometry.Hirsch.Simple; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Faces
+    OAI.Geometry.Hirsch.Polytope.Space; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedAddCommGroup.toAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.group; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedSpace.toModule; Mathlib.Analysis.Normed.Module.Basic; Mathlib.Analysis.Normed.Module.Basic
+    Real; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Real.normedField; Mathlib.Analysis.Normed.Field.Basic; Mathlib.Analysis.Normed.Field.Basic
+    NormedAddCommGroup.toSeminormedAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.moduleSpace; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Polytope.body; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    SimpleGraph.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+    OAI.Geometry.Hirsch.Vertex; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    OAI.Geometry.Hirsch.graph; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    OfNat.ofNat; Init.Prelude; Init.Prelude
+    instOfNatNat; Init.Prelude; Init.Prelude
+    Eq; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope.facetCount; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    Filter.atTop; Mathlib.Order.Filter.AtTopBot.Defs; Mathlib.Order.Filter.AtTopBot.Defs
+    Nat.instPreorder; Mathlib.Data.Nat.Basic; Mathlib.Data.Nat.Basic
+    OAI.Geometry.Hirsch.Subpolynomial; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Statements
+    OAI.Geometry.Hirsch.Polytope.dimension; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    Polynomial; Mathlib.Algebra.Polynomial.Basic; Mathlib.Algebra.Polynomial.Basic
+    Real.semiring; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    LT.lt; Init.Prelude; Init.Prelude
+    Real.instLT; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Polynomial.eval; Mathlib.Algebra.Polynomial.Eval.Defs; Mathlib.Algebra.Polynomial.Eval.Defs
+    Nat.cast; Init.Data.Cast; Init.Data.Cast
+    Real.instNatCast; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    SimpleGraph.diam; Mathlib.Combinatorics.SimpleGraph.Diam; Mathlib.Combinatorics.SimpleGraph.Diam
+--- OAI.Geometry.Hirsch.not_polynomialHirsch
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.not_polynomialHirsch
+  constants that the statement uses (name; module in challenge; module in solution):
+    Not; Init.Prelude; Init.Prelude
+    Exists; Init.Core; Init.Core
+    Nat; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Simple; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Faces
+    OAI.Geometry.Hirsch.Polytope.Space; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedAddCommGroup.toAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.group; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedSpace.toModule; Mathlib.Analysis.Normed.Module.Basic; Mathlib.Analysis.Normed.Module.Basic
+    Real; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Real.normedField; Mathlib.Analysis.Normed.Field.Basic; Mathlib.Analysis.Normed.Field.Basic
+    NormedAddCommGroup.toSeminormedAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.moduleSpace; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Polytope.body; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    SimpleGraph.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+    OAI.Geometry.Hirsch.Vertex; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    OAI.Geometry.Hirsch.graph; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    OfNat.ofNat; Init.Prelude; Init.Prelude
+    instOfNatNat; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope.V; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    LE.le; Init.Prelude; Init.Prelude
+    instLENat; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope.dist; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    HMul.hMul; Init.Prelude; Init.Prelude
+    instHMul; Init.Prelude; Init.Prelude
+    instMulNat; Init.Prelude; Init.Prelude
+    HPow.hPow; Init.Prelude; Init.Prelude
+    instHPow; Init.Prelude; Init.Prelude
+    NPow.toPow; Mathlib.Algebra.Group.Monoid; Mathlib.Algebra.Group.Monoid
+    Monoid.toNPow; Mathlib.Algebra.Group.Monoid; Mathlib.Algebra.Group.Monoid
+    Nat.instMonoid; Mathlib.Algebra.Group.Nat.Defs; Mathlib.Algebra.Group.Nat.Defs
+    HAdd.hAdd; Init.Prelude; Init.Prelude
+    instHAdd; Init.Prelude; Init.Prelude
+    instAddNat; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope.facetCount; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+--- OAI.Geometry.Hirsch.theorem_1_2
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Geometry.Hirsch.theorem_1_2
+  constants that the statement uses (name; module in challenge; module in solution):
+    Real; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    LT.lt; Init.Prelude; Init.Prelude
+    Real.instLT; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    OfNat.ofNat; Init.Prelude; Init.Prelude
+    Zero.toOfNat0; Init.Data.Zero; Init.Data.Zero
+    Real.instZero; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Exists; Init.Core; Init.Core
+    And; Init.Prelude; Init.Prelude
+    Nat; Init.Prelude; Init.Prelude
+    LE.le; Init.Prelude; Init.Prelude
+    instLENat; Init.Prelude; Init.Prelude
+    Min.min; Init.Prelude; Init.Prelude
+    instMinNat; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Simple; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Faces
+    OAI.Geometry.Hirsch.Polytope.Space; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedAddCommGroup.toAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.group; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    NormedSpace.toModule; Mathlib.Analysis.Normed.Module.Basic; Mathlib.Analysis.Normed.Module.Basic
+    Real.normedField; Mathlib.Analysis.Normed.Field.Basic; Mathlib.Analysis.Normed.Field.Basic
+    NormedAddCommGroup.toSeminormedAddCommGroup; Mathlib.Analysis.Normed.Group.Defs; Mathlib.Analysis.Normed.Group.Defs
+    OAI.Geometry.Hirsch.Polytope.moduleSpace; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Polytope.body; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    SimpleGraph.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected; Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+    OAI.Geometry.Hirsch.Vertex; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    OAI.Geometry.Hirsch.graph; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Graph
+    instOfNatNat; Init.Prelude; Init.Prelude
+    Eq; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope.dimension; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    OAI.Geometry.Hirsch.Polytope.facetCount; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    HAdd.hAdd; Init.Prelude; Init.Prelude
+    instHAdd; Init.Prelude; Init.Prelude
+    instAddNat; Init.Prelude; Init.Prelude
+    OAI.Geometry.Hirsch.Polytope.V; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    Real.instLE; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    HMul.hMul; Init.Prelude; Init.Prelude
+    instHMul; Init.Prelude; Init.Prelude
+    Real.instMul; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Nat.cast; Init.Data.Cast; Init.Data.Cast
+    Real.instNatCast; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Real.instMin; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    HPow.hPow; Init.Prelude; Init.Prelude
+    instHPow; Init.Prelude; Init.Prelude
+    Real.instPow; Mathlib.Analysis.SpecialFunctions.Pow.Real; Mathlib.Analysis.SpecialFunctions.Pow.Real
+    OAI.Geometry.Hirsch.Polytope.dist; ComparatorChallenges.Hirsch; OAI.Geometry.Hirsch.Polytope
+    Nat.floor; Mathlib.Algebra.Order.Floor.Defs; Mathlib.Algebra.Order.Floor.Defs
+    Real.semiring; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Real.partialOrder; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    FloorRing.toFloorSemiring; Mathlib.Algebra.Order.Floor.Defs; Mathlib.Algebra.Order.Floor.Defs
+    Real.instRing; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Real.linearOrder; Mathlib.Basic.Real.Basic; Mathlib.Basic.Real.Basic
+    Real.instFloorRing; Mathlib.Algebra.Order.Archimedean.Real.Basic; Mathlib.Algebra.Order.Archimedean.Real.Basic
+the 6 statements use 76 different constants; compared in the closure: 17783 constants; all records are the same
+  by library: [(Batteries, 99), (Init, 5331), (Mathlib, 12315), (OAI, 38)]
+===== part 2: axioms =====
+axioms in the closure of the 6 theorems: [propext, Classical.choice, Quot.sound]
+closure of the 6 theorems in the solution environment: 36504 constants
+  by kind: [(axiom, 3), (constructor, 962), (definition, 8506), (inductive, 869), (opaque, 23), (quot, 4), (recursor, 214), (theorem, 25923)]
+  by library: [(Batteries, 163), (Init, 6619), (Mathlib, 25953), (OAI, 3769)]
+  modules of the claimant library that declare at least one of them: 158
+===== part 3: kernel replay =====
+initial kernel environment has 0 constants
+  Nat.add is in it: false; Nat is in it: false; Quot is in it: false
+Lean default kernel accepts the solution
+quotient constants agree
+closure size: 36504; of which unsafe or partial: 0; constants different after the replay: 0
+replay time: 16112 ms
+ALL THREE CHECKS PASS
+
+
+===== FILE logs/comparator_hirsch_launcher.log  (1976 bytes, sha256 c4494382ce4a9148fb5167b9af1329c06321f514faea1e0f91e6f50ec4a9e841) =====
+
+===== start 2026-11-28T05:25:29Z =====
+start 2026-11-28T05:25:29Z
+the configuration file is the file of the claimant, byte for byte
+comparator binary: bb9b17f6bfc9823db039f526d4689bc20359051a2aac1acb86d78e7b4912cd99
+lean4export binary: 17da1e168bf5d41484c940e41c1f68230798ebb38d09174b564e955895279d0f
+cpu cores: 12
+exit code 0 at 2026-11-28T05:26:05Z
+log lines:       20; log bytes:     3630
+Building ComparatorChallenges.Hirsch
+⚠ [2405/2405] Replayed ComparatorChallenges.Hirsch
+warning: src/ComparatorChallenges/Hirsch.lean:108:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:121:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:132:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:140:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:148:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:153:8: declaration uses `sorry`
+Build completed successfully (2405 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.Geometry.Hirsch.main, OAI.Geometry.Hirsch.theorem_1_1, OAI.Geometry.Hirsch.superpolynomial_graph_diameter, OAI.Geometry.Hirsch.graph_diameter_beats_polynomials, OAI.Geometry.Hirsch.not_polynomialHirsch, OAI.Geometry.Hirsch.theorem_1_2, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, N
+Building OAI.Geometry.Hirsch.Main
+Build completed successfully (2597 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.Geometry.Hirsch.main, OAI.Geometry.Hirsch.theorem_1_1, OAI.Geometry.Hirsch.superpolynomial_graph_diameter, OAI.Geometry.Hirsch.graph_diameter_beats_polynomials, OAI.Geometry.Hirsch.not_polynomialHirsch, OAI.Geometry.Hirsch.theorem_1_2, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, N
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+
+===== FILE logs/comparator_hirsch_real.log  (3630 bytes, sha256 899b4e11bb229430dae9c554db9bcaf997ef942bce6b53225524c74b1c7004c2) =====
+Building ComparatorChallenges.Hirsch
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build ComparatorChallenges.Hirsch
+⚠ [2405/2405] Replayed ComparatorChallenges.Hirsch
+warning: src/ComparatorChallenges/Hirsch.lean:108:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:121:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:132:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:140:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:148:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/Hirsch.lean:153:8: declaration uses `sorry`
+Build completed successfully (2405 jobs).
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Volumes/EnduranceDev/isitsolved-glm/lean/lean4export-4341/.lake/build/bin/lean4export ComparatorChallenges.Hirsch -- Quot Quot.mk Quot.lift Quot.ind OAI.Geometry.Hirsch.main OAI.Geometry.Hirsch.theorem_1_1 OAI.Geometry.Hirsch.superpolynomial_graph_diameter OAI.Geometry.Hirsch.graph_diameter_beats_polynomials OAI.Geometry.Hirsch.not_polynomialHirsch OAI.Geometry.Hirsch.theorem_1_2 propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.Geometry.Hirsch.main, OAI.Geometry.Hirsch.theorem_1_1, OAI.Geometry.Hirsch.superpolynomial_graph_diameter, OAI.Geometry.Hirsch.graph_diameter_beats_polynomials, OAI.Geometry.Hirsch.not_polynomialHirsch, OAI.Geometry.Hirsch.theorem_1_2, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Hirsch
+Building OAI.Geometry.Hirsch.Main
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec lake build OAI.Geometry.Hirsch.Main
+Build completed successfully (2597 jobs).
+WARNING: THIS IS NOT REAL LANDRUN! UNSAFELY RUNNING exec /Volumes/EnduranceDev/isitsolved-glm/lean/lean4export-4341/.lake/build/bin/lean4export OAI.Geometry.Hirsch.Main -- Quot Quot.mk Quot.lift Quot.ind OAI.Geometry.Hirsch.main OAI.Geometry.Hirsch.theorem_1_1 OAI.Geometry.Hirsch.superpolynomial_graph_diameter OAI.Geometry.Hirsch.graph_diameter_beats_polynomials OAI.Geometry.Hirsch.not_polynomialHirsch OAI.Geometry.Hirsch.theorem_1_2 propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OAI.Geometry.Hirsch.main, OAI.Geometry.Hirsch.theorem_1_1, OAI.Geometry.Hirsch.superpolynomial_graph_diameter, OAI.Geometry.Hirsch.graph_diameter_beats_polynomials, OAI.Geometry.Hirsch.not_polynomialHirsch, OAI.Geometry.Hirsch.theorem_1_2, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OAI.Geometry.Hirsch.Main
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+
+===== FILE logs/bridge_hirsch_final.log  (1030 bytes, sha256 bd601e6b01730159ac2d16b25fd04d6611829ded033ccdd6850f1bf835dcb85a) =====
+start 2026-11-28T05:46:17Z file Bridge.lean
+'CheckHirsch.face_subset_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckHirsch.adj_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckHirsch.dist_one_is_graph_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckHirsch.diam_le_of_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckHirsch.le_diam_of_dist_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckHirsch.tendsto_atTop_of_superpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckHirsch.tendsto_zero_of_subpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckHirsch.one_subpolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckHirsch.claim_of_theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckHirsch.not_polynomialHirsch_of_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 at 2026-11-28T05:46:20Z
+
+
+===== FILE logs/selftest_hirsch_all.log  (2071 bytes, sha256 20354e927fc52473a4d5244cd73c7bacc3bb67b8e76ed36898a4c489b60f5423) =====
+lean: Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+A.lean B.lean C.lean D.lean E.lean SelftestA.olean SelftestB.olean SelftestC.olean SelftestD.olean SelftestE.olean 
+--------------- challenge SelftestA, solution SelftestA
+exit code 0
+--- Test.t1
+theorem record is the same in both environments: Test.t1
+--- Test.t2
+theorem record is the same in both environments: Test.t2
+the 2 statements use 7 different constants; compared in the closure: 537 constants; all records are the same
+axioms in the closure of the 2 theorems: [Quot.sound, Classical.choice, propext]
+Lean default kernel accepts the solution
+replay time: 26 ms
+ALL THREE CHECKS PASS
+--------------- challenge SelftestA, solution SelftestE
+exit code 0
+--- Test.t1
+theorem record is the same in both environments: Test.t1
+--- Test.t2
+theorem record is the same in both environments: Test.t2
+the 2 statements use 7 different constants; compared in the closure: 537 constants; all records are the same
+axioms in the closure of the 2 theorems: [Quot.sound, Classical.choice, propext]
+Lean default kernel accepts the solution
+replay time: 26 ms
+ALL THREE CHECKS PASS
+--------------- challenge SelftestA, solution SelftestB
+exit code 1
+--- Test.t1
+theorem record is the same in both environments: Test.t1
+--- Test.t2
+theorem record is the same in both environments: Test.t2
+uncaught exception: Const does not match between challenge and target 'Test.f'
+--------------- challenge SelftestA, solution SelftestC
+exit code 1
+--- Test.t1
+theorem record is the same in both environments: Test.t1
+--- Test.t2
+uncaught exception: Challenge and solution theorem statement do not match: 'Test.t2'
+--------------- challenge SelftestA, solution SelftestD
+exit code 1
+--- Test.t1
+theorem record is the same in both environments: Test.t1
+--- Test.t2
+theorem record is the same in both environments: Test.t2
+the 2 statements use 7 different constants; compared in the closure: 537 constants; all records are the same
+uncaught exception: Illegal axiom detected: 'Test.a'
+
+
+===== FILE logs/probe2_hirsch.log  (7649 bytes, sha256 bcfc20e7e476908836b54b8f6d2df7c56a676588c19bec23fc0ae6940c84a506) =====
+start 2026-11-28T05:54:56Z file Probe2.lean
+constructor OAI.Geometry.Hirsch.Polytope.mk : (Space : Type) →
+  [group : NormedAddCommGroup Space] →
+    [moduleSpace :
+        @NormedSpace Real Space Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup Space group)] →
+      [finiteDim :
+          @FiniteDimensional Real Space Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup Space group)
+            (@NormedSpace.toModule Real Space Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace)] →
+        (Coord : Type) →
+          (basis :
+              @Module.Basis Coord Real Space Real.semiring
+                (@AddCommGroup.toAddCommMonoid Space (@NormedAddCommGroup.toAddCommGroup Space group))
+                (@NormedSpace.toModule Real Space Real.normedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace)) →
+            (Row : Type) →
+              [finiteRow : Finite Row] →
+                (sys :
+                    @OAI.Geometry.Hirsch.System Space (@NormedAddCommGroup.toAddCommGroup Space group)
+                      (@NormedSpace.toModule Real Space Real.normedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace)
+                      Row) →
+                  (∀ (row : Row) (coord : Coord),
+                      ∃ value,
+                        @Eq Real
+                          (@DFunLike.coe
+                            (@LinearMap Real Real Real.semiring Real.semiring
+                              (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) Space Real
+                              (@AddCommGroup.toAddCommMonoid Space (@NormedAddCommGroup.toAddCommGroup Space group))
+                              Real.instAddCommMonoid
+                              (@NormedSpace.toModule Real Space Real.normedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace)
+                              (@Semiring.toModule Real Real.semiring))
+                            Space (fun x => Real)
+                            (@LinearMap.instFunLike Real Real Space Real Real.semiring Real.semiring
+                              (@AddCommGroup.toAddCommMonoid Space (@NormedAddCommGroup.toAddCommGroup Space group))
+                              Real.instAddCommMonoid
+                              (@NormedSpace.toModule Real Space Real.normedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace)
+                              (@Semiring.toModule Real Real.semiring)
+                              (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)))
+                            (@OAI.Geometry.Hirsch.System.normal Space (@NormedAddCommGroup.toAddCommGroup Space group)
+                              (@NormedSpace.toModule Real Space Real.normedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace)
+                              Row sys row)
+                            (@DFunLike.coe
+                              (@Module.Basis Coord Real Space Real.semiring
+                                (@AddCommGroup.toAddCommMonoid Space (@NormedAddCommGroup.toAddCommGroup Space group))
+                                (@NormedSpace.toModule Real Space Real.normedField
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace))
+                              Coord (fun x => Space)
+                              (@Module.Basis.instFunLike Coord Real Space Real.semiring
+                                (@AddCommGroup.toAddCommMonoid Space (@NormedAddCommGroup.toAddCommGroup Space group))
+                                (@NormedSpace.toModule Real Space Real.normedField
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace))
+                              basis coord))
+                          (@Rat.cast Real Real.instRatCast value)) →
+                    (∀ (row : Row),
+                        ∃ value,
+                          @Eq Real
+                            (@OAI.Geometry.Hirsch.System.rhs Space (@NormedAddCommGroup.toAddCommGroup Space group)
+                              (@NormedSpace.toModule Real Space Real.normedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace)
+                              Row sys row)
+                            (@Rat.cast Real Real.instRatCast value)) →
+                      @IsCompact Space
+                          (@UniformSpace.toTopologicalSpace Space
+                            (@PseudoMetricSpace.toUniformSpace Space
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace Space
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup Space group))))
+                          (@OAI.Geometry.Hirsch.System.body Space (@NormedAddCommGroup.toAddCommGroup Space group)
+                            (@NormedSpace.toModule Real Space Real.normedField
+                              (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace)
+                            Row sys) →
+                        @Set.Nonempty Space
+                            (@OAI.Geometry.Hirsch.System.body Space (@NormedAddCommGroup.toAddCommGroup Space group)
+                              (@NormedSpace.toModule Real Space Real.normedField
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup Space group) moduleSpace)
+                              Row sys) →
+                          OAI.Geometry.Hirsch.Polytope
+@[reducible] def OAI.Geometry.Hirsch.Polytope.body : (poly : OAI.Geometry.Hirsch.Polytope) → Set poly.Space :=
+fun poly =>
+  @OAI.Geometry.Hirsch.System.body poly.Space (@NormedAddCommGroup.toAddCommGroup poly.Space poly.group)
+    (@NormedSpace.toModule Real poly.Space Real.normedField
+      (@NormedAddCommGroup.toSeminormedAddCommGroup poly.Space poly.group) poly.moduleSpace)
+    poly.Row poly.sys
+def OAI.Geometry.Hirsch.Polytope.dimension : OAI.Geometry.Hirsch.Polytope → Nat :=
+fun poly =>
+  @OAI.Geometry.Hirsch.dim poly.Space (@NormedAddCommGroup.toAddCommGroup poly.Space poly.group)
+    (@NormedSpace.toModule Real poly.Space Real.normedField
+      (@NormedAddCommGroup.toSeminormedAddCommGroup poly.Space poly.group) poly.moduleSpace)
+    poly.body
+def OAI.Geometry.Hirsch.Polytope.facetCount : OAI.Geometry.Hirsch.Polytope → Nat :=
+fun poly =>
+  @Set.ncard (Set poly.Space)
+    (@OAI.Geometry.Hirsch.facets poly.Space (@NormedAddCommGroup.toAddCommGroup poly.Space poly.group)
+      (@NormedSpace.toModule Real poly.Space Real.normedField
+        (@NormedAddCommGroup.toSeminormedAddCommGroup poly.Space poly.group) poly.moduleSpace)
+      poly.body)
+@[reducible] def OAI.Geometry.Hirsch.Polytope.dist : (poly : OAI.Geometry.Hirsch.Polytope) →
+  Nat →
+    @OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body →
+      @OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body → Nat :=
+fun poly moves =>
+  @SimpleGraph.dist (@OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body)
+    (@OAI.Geometry.Hirsch.graph poly.Space poly.group poly.moduleSpace poly.body moves)
+@[reducible] def OAI.Geometry.Hirsch.Polytope.V : OAI.Geometry.Hirsch.Polytope → Type :=
+fun poly => @OAI.Geometry.Hirsch.Vertex poly.Space poly.group poly.moduleSpace poly.body
+exit 0 at 2026-11-28T05:54:58Z
+
+
+===== FILE logs/probe3_hirsch.log  (2578 bytes, sha256 df0200d669845c7fe6cd7d2f0fdf7b0e3ec7950dcfa06cec50b931383234e37d) =====
+closure size: 36500
+constants of the modules of the claimant in the environment (without internal names): 4008
+constants of the claimant modules in the closure: 3769
+opaque constants in the closure: 23
+  by library: [(Init, 2), (Mathlib, 21)]
+  Mathlib.Analysis.Asymptotics.Defs; Asymptotics.wrapped._@.Mathlib.Analysis.Asymptotics.Defs.126441222._hygCtx._hyg.2
+  Mathlib.Analysis.Asymptotics.Defs; Asymptotics.wrapped._@.Mathlib.Analysis.Asymptotics.Defs.1401907169._hygCtx._hyg.2
+  Mathlib.Analysis.Asymptotics.Defs; Asymptotics.wrapped._@.Mathlib.Analysis.Asymptotics.Defs.2970832229._hygCtx._hyg.2
+  Mathlib.Analysis.Complex.Exponential; Complex.wrapped._@.Mathlib.Analysis.Complex.Exponential.867311647._hygCtx._hyg.2
+  Init.Core; Lean.opaqueId
+  Mathlib.Algebra.Polynomial.Basic; Polynomial.wrapped._@.Mathlib.Algebra.Polynomial.Basic.2141038364._hygCtx._hyg.2
+  Mathlib.Algebra.Polynomial.Eval.Defs; Polynomial.wrapped._@.Mathlib.Algebra.Polynomial.Eval.Defs.2849575019._hygCtx._hyg.2
+  Mathlib.Basic.Real.Basic; Real.wrapped._@.Mathlib.Basic.Real.Basic.1259013419._hygCtx._hyg.2
+  Mathlib.Basic.Real.Basic; Real.wrapped._@.Mathlib.Basic.Real.Basic.1745762101._hygCtx._hyg.2
+  Mathlib.Basic.Real.Basic; Real.wrapped._@.Mathlib.Basic.Real.Basic.2153608522._hygCtx._hyg.2
+  Mathlib.Basic.Real.Basic; Real.wrapped._@.Mathlib.Basic.Real.Basic.2348678026._hygCtx._hyg.2
+  Mathlib.Basic.Real.Basic; Real.wrapped._@.Mathlib.Basic.Real.Basic.3158186288._hygCtx._hyg.2
+  Mathlib.Basic.Real.Basic; Real.wrapped._@.Mathlib.Basic.Real.Basic.326038627._hygCtx._hyg.2
+  Mathlib.Basic.Real.Basic; Real.wrapped._@.Mathlib.Basic.Real.Basic.3335671075._hygCtx._hyg.2
+  Mathlib.Basic.Real.Basic; Real.wrapped._@.Mathlib.Basic.Real.Basic.339334276._hygCtx._hyg.2
+  Mathlib.Basic.Real.Basic; Real.wrapped._@.Mathlib.Basic.Real.Basic.4282658333._hygCtx._hyg.2
+  Mathlib.Basic.Real.Basic; Real.wrapped._@.Mathlib.Basic.Real.Basic.6358291._hygCtx._hyg.2
+  Init.Data.String.Bootstrap; String.Internal.append
+  Mathlib.Algebra.BigOperators.Finprod; wrapped._@.Mathlib.Algebra.BigOperators.Finprod.2417567597._hygCtx._hyg.8
+  Mathlib.LinearAlgebra.Dimension.Basic; wrapped._@.Mathlib.LinearAlgebra.Dimension.Basic.3070247278._hygCtx._hyg.2
+  Mathlib.LinearAlgebra.Finsupp.LinearCombination; wrapped._@.Mathlib.LinearAlgebra.Finsupp.LinearCombination.859253174._hygCtx._hyg.2
+  Mathlib.Topology.Algebra.InfiniteSum.Defs; wrapped._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.25
+  Mathlib.Topology.Defs.Filter; wrapped._@.Mathlib.Topology.Defs.Filter.2998874748._hygCtx._hyg.2
+
+
+===== FILE logs/probe4_hirsch.log  (1128 bytes, sha256 d940d1fe2eba317653a572c1756bf64f2e2c889ef00b540d50d84702075442bf) =====
+start 2026-11-28T06:02:03Z file Probe4.lean
+closure size: 36500
+opaque constant of another library: Lean.opaqueId; module Init.Core; unsafe false
+  type: forall {α : Sort.{u}}, α -> α
+  value: fun {α : Sort.{u}} (x : α) => x
+opaque constant of another library: String.Internal.append; module Init.Data.String.Bootstrap; unsafe false
+  type: String -> ([mdata borrowed:1 String]) -> String
+  value: Inhabited.default.{1} (String -> ([mdata borrowed:1 String]) -> String) (Pi.instInhabited.{1, 1} String (fun (a._@._internal._hyg.0 : String) => ([mdata borrowed:1 String]) -> String) (fun (a : String) => Pi.instInhabited.{1, 1} ([mdata borrowed:1 String]) (fun (a._@._internal._hyg.0 : [mdata borrowed:1 String]) => String) (fun (a : [mdata borrowed:1 String]) => String.instInhabited)))
+opaque constants: 23; unsafe: 0
+opaque constants with name *wrapped._@.Mathlib.*: 21
+of them with type (Subtype (Eq d)): 21
+  with value (Subtype.mk _ _ d h): 21
+  with d a definition in the same module as the opaque constant: 21
+kinds of d: #[definition]
+number of Mathlib modules of these constants: 10
+exit 0 at 2026-11-28T06:02:08Z
+
+
+===== FILE logs/verify_hirsch_tree.log  (1037 bytes, sha256 5d2c161ddf7315ca2b7fa87c1e7c72574616e30caf7fab61529cd91a4a7fd402) =====
+GitHub contents API, repository openai/math, commit 3344da59991ed94f9ba711217b29c1d760badfa6, fetched 2026-11-28T06:05:10Z
+GitHub listing of lean/OAI/Geometry/Hirsch at the commit: 158 files
+files in my project: 158; files in the snapshot of the commit: 158
+names only in the listing: 0; names only in my project: 0
+files with a different blob hash or size: 0
+bytes: 866992; lines: 19754
+lean/ComparatorChallenges/Hirsch.lean in the repository at the commit: blob 9da83b6af2c9b3b14d4465d51cd26485827be023; 6364 bytes; my project, my snapshot and the content of the listing have this blob: True
+lean/ComparatorChallenges/Hirsch.json in the repository at the commit: blob fe688f7de9b278c9a088ed1857aa1450f8f50dd6; 543 bytes; my project, my snapshot and the content of the listing have this blob: True
+lean/lean-toolchain in the repository at the commit: blob ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5; 25 bytes; my project, my snapshot and the content of the listing have this blob: True
+RESULT: all files agree with the commit
+exit code 0
+
+
+===== FILE logs/scan_hirsch_counts.log  (6289 bytes, sha256 45fa23597bfe04ab2d2f4ea59e664fd0c480644dc16bed75a74c408b3c1301a8) =====
+scan at 2026-11-28T06:06:58Z; patterns are regular expressions; a count is the number of matches
+files in the library of the claimant: 158; challenge file: 1
+lines in the library: 19754
+word                library challenge file
+sorry                     0              6
+admit                     0              0
+axiom                     0              0
+irreducible_def           0              0
+opaque                    0              0
+native_decide             0              0
+ofReduceBool              0              0
+trustCompiler             0              0
+unsafe                    0              0
+partial                   0              0
+unsafeCast                0              0
+castDef                   0              0
+implemented_by            0              0
+extern                    0              0
+link_attr                 0              0
+csimp                     0              0
+inline                    0              0
+run_cmd                   0              0
+run_meta                  0              0
+elab                      0              0
+initialize                0              0
+register_option           0              0
+import Lean               0              0
+Lean.                     0              0
+macro                     0              0
+notation                  0              0
+infix                     0              0
+set_option                1              0
+attribute                 9              1
+decide                   24              0
+termination_by            1              0
+decreasing_by             1              0
+IO                        0              0
+do                        0              0
+Classical.choice          8              0
+the lines with set_option, attribute, termination_by, decreasing_by, Lean., IO, do, decide:
+  set_option     Switch.lean:65: set_option maxHeartbeats 600000 in
+  attribute      Contest.lean:57: attribute [instance] Bundles.finite Bundles.indices
+  attribute      CutLinks.lean:28: attribute [instance] Resample.finite
+  attribute      Machine.lean:28: attribute [instance] Machine.clockFinite Machine.resFinite Machine.pieceFinite Machine.pieceNonempty
+  attribute      Modules.lean:38: attribute [instance] Modules.finiteRow
+  attribute      Panels.lean:48: attribute [instance] Panel.finite
+  attribute      Polytope.lean:24: attribute [instance] Polytope.group Polytope.moduleSpace Polytope.finiteDim Polytope.finiteRow
+  attribute      Programs.lean:18: attribute [instance] Program.finite
+  attribute      Programs.lean:66: attribute [instance] Package.finiteRow
+  attribute      Signatures.lean:13: attribute [instance] Signature.finite Signature.inhabited
+  attribute      Hirsch.lean:74: attribute [instance] Polytope.group Polytope.moduleSpace Polytope.finiteDim Polytope.finiteRow
+  termination_by Compressed.lean:62: termination_by w.rank x
+  decreasing_by  Compressed.lean:63: decreasing_by exact w.decrease _ _h _
+  decide         Budgets.lean:66: _ ≤ _ := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by omega) (by decide : 2 ≤ 33))
+  decide         Budgets.lean:91: have hp : 4 ≤ vol ^ 2 := hv.trans (Nat.le_self_pow (by decide) _)
+  decide         Budgets.lean:104: ((mono (Nat.zero_le stage)).trans (Nat.le_self_pow (by decide : 4 ≠ 0) vol))
+  decide         Counting.lean:45: · exact Or.inl (Or.inl ⟨mem_univ _, (asm.smallUpper_iff tr true).mpr (hh _ _ ha (by decide)),
+  decide         Counting.lean:46: (asm.smallLower_iff tr).mpr (hh _ _ ha (by decide))⟩)
+  decide         Counting.lean:49: · exact Or.inl (Or.inr ⟨hl, mem_univ _, (asm.smallLower_iff tr).mpr (hh _ _ hb (by decide))⟩)
+  decide         Dilation.lean:78: refine ⟨fun l => decide (z l < 0),?_⟩
+  decide         DriverBudget.lean:29: exact Nat.add_le_add (Nat.mul_le_mul (Nat.le_self_pow (by decide) _) hf)
+  decide         DriverBudget.lean:49: _ ≤ _ := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hpos (by decide))
+  decide         DriverBudget.lean:54: _ ≤ _ := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hpos (by decide))
+  decide         DriverBudget.lean:60: _ ≤ _ := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hpos (by decide))
+  decide         DriverBudget.lean:109: _ ≤ _ := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hwin (by decide))
+  decide         Legs.lean:53: w := w.board width (u.a^u.h) hw (pow_pos (lt_of_lt_of_le (by decide : 0 < 2) v.base) _)
+  decide         ModuleBudget.lean:33: have h₂ : B^2 ≤ B^3 := Nat.pow_le_pow_right hb (by decide)
+  decide         ModuleBudget.lean:34: have h₃ : m^2 ≤ m^3 := Nat.pow_le_pow_right bm (by decide)
+  decide         ModuleBudget.lean:35: have h₁ : m ≤ m^3 := Nat.le_self_pow (by decide) _
+  decide         ModuleBudget.lean:36: have h₀ : B ≤ B^3 := Nat.le_self_pow (by decide) _
+  decide         Names.lean:95: def data (i : X) : NodeData u := (⟨L.w.layer i,L.w.bound i⟩,decide (L.w.live i),
+  decide         Reduction.lean:32: Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) hh)
+  decide         Reduction.lean:45: _ ≤ root ^ 2 * root ^ 2 := Nat.mul_le_mul (by nlinarith) (he.trans (Nat.le_self_pow (by decide) _))
+  decide         Signatures.lean:44: _ ≤ _ := Nat.pow_le_pow_right (by omega) (by decide)
+  decide         Signatures.lean:57: _ ≤ _ := Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) hk)
+  decide         Straddlers.lean:52: decide (theta ≤ pins.mass (L.close i (a^j.val)))
+  decide         Tuning.lean:77: theorem crude_pos : 0 < u.U := mul_pos (by exact_mod_cast lt_of_lt_of_le (by decide : 0 < 2) v.base) v.tpos
+imports outside OAI.Geometry.Hirsch: 16
+  of them not from Mathlib: 0
+  Mathlib.Analysis.Convex.Extreme, Mathlib.Analysis.Convex.KreinMilman, Mathlib.Analysis.Normed.Module.FiniteDimension, Mathlib.Analysis.Normed.Operator.BoundedLinearMaps, Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics, Mathlib.Combinatorics.SimpleGraph.Diam, Mathlib.Combinatorics.SimpleGraph.Metric, Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional, Mathlib.LinearAlgebra.Basis.Prod, Mathlib.LinearAlgebra.Vandermonde, Mathlib.Tactic.FieldSimp, Mathlib.Tactic.Linarith, Mathlib.Tactic.Module, Mathlib.Topology.Baire.CompleteMetrizable, Mathlib.Topology.Instances.Real.Lemmas, Mathlib.Topology.Order.Basic
+exit code 0

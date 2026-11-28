@@ -1,0 +1,34 @@
+m=4: p=1243 q=1234, |F_A|=21
+  n= 4 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=1 occ_B(q)=1  pA=1/12 qA=1/12 qB=1/8 ok
+     A = ['1234', '1243', '4321']
+     B = ['1234', '4321']
+  n= 5 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=3 occ_B(q)=2  pA=1/15 qA=1/5 qB=1/5 ok
+     A = ['12345', '12354', '54321']
+     B = ['12345', '54321']
+  n= 6 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=5 occ_B(q)=3  pA=1/18 qA=5/18 qB=1/4 ok
+     A = ['123456', '123465', '654321']
+     B = ['123456', '654321']
+  n= 7 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=7 occ_B(q)=4  pA=1/21 qA=1/3 qB=2/7 ok
+  n= 8 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=9 occ_B(q)=5  pA=1/24 qA=3/8 qB=5/16 ok
+  n= 9 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=11 occ_B(q)=6  pA=1/27 qA=11/27 qB=1/3 ok
+  n=10 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=13 occ_B(q)=7  pA=1/30 qA=13/30 qB=7/20 ok
+  n=11 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=15 occ_B(q)=8  pA=1/33 qA=5/11 qB=4/11 ok
+  n=12 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=17 occ_B(q)=9  pA=1/36 qA=17/36 qB=3/8 ok
+  n=13 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=19 occ_B(q)=10  pA=1/39 qA=19/39 qB=5/13 ok
+  n=14 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=21 occ_B(q)=11  pA=1/42 qA=1/2 qB=11/28 ok
+m=5: p=12354 q=12345, |F_A|=117
+  n= 5 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=1 occ_B(q)=1  pA=1/15 qA=1/15 qB=1/10 ok
+  n= 6 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=3 occ_B(q)=2  pA=1/18 qA=1/6 qB=1/6 ok
+  n= 7 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=5 occ_B(q)=3  pA=1/21 qA=5/21 qB=3/14 ok
+  n= 8 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=7 occ_B(q)=4  pA=1/24 qA=7/24 qB=1/4 ok
+  n= 9 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=9 occ_B(q)=5  pA=1/27 qA=1/3 qB=5/18 ok
+  n=10 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=11 occ_B(q)=6  pA=1/30 qA=11/30 qB=3/10 ok
+  n=11 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=13 occ_B(q)=7  pA=1/33 qA=13/33 qB=7/22 ok
+  n=12 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=15 occ_B(q)=8  pA=1/36 qA=5/12 qB=1/3 ok
+m=6: p=123465 q=123456, |F_A|=717
+  n= 6 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=1 occ_B(q)=1  pA=1/18 qA=1/18 qB=1/12 ok
+  n= 7 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=3 occ_B(q)=2  pA=1/21 qA=1/7 qB=1/7 ok
+  n= 8 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=5 occ_B(q)=3  pA=1/24 qA=5/24 qB=3/16 ok
+  n= 9 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=7 occ_B(q)=4  pA=1/27 qA=7/27 qB=2/9 ok
+  n=10 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=9 occ_B(q)=5  pA=1/30 qA=3/10 qB=1/4 ok
+  n=11 |A|=3 |B|=2 occ_A(p)=1 occ_A(q)=11 occ_B(q)=6  pA=1/33 qA=1/3 qB=3/11 ok

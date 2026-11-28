@@ -1,0 +1,3 @@
+python pythagorean-search/search.py --max-c 100 --min-h 4 --max-h 10 --max-m 500 --output run-a.json
+python pythagorean-search/search.py --max-c 25 --min-h 4 --max-h 8 --max-m 2000 --output run-b.json
+python verify-pythagorean-search.py

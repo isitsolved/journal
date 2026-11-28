@@ -1,0 +1,4 @@
+forms 28
+case A configurations 846720 valid 0
+case B triples 725760 max candidates 2 candidate triples 0 bad 0
+t=9 excluded for all 28 symplectic forms

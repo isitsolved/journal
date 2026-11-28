@@ -1,0 +1,7 @@
+GitHub listing of lean/OAI/Geometry/Hirsch at the commit: 158 files
+files in my project: 158; files in the snapshot of the commit: 158
+names only in the listing: 0; names only in my project: 0
+files with a different blob hash or size: 0
+bytes: 866992; lines: 19754
+...
+RESULT: all files agree with the commit

@@ -1,0 +1,3 @@
+✔ [16238/16239] Built OAI.Combinatorics.Sunflower.RuleDevices (4.8s)
+✔ [16239/16239] Built OAI.Combinatorics.Sunflower.FixedBase (4.6s)
+Build completed successfully (16239 jobs).

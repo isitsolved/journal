@@ -1,0 +1,24 @@
+challenge module ComparatorChallenges.Sunflower: 783116 constants, 4072 ms
+solution module OAI.Combinatorics.Sunflower.FixedBase: 1027741 constants, 11580 ms
+===== part 1: statement match =====
+kind in challenge: theorem; kind in solution: theorem
+level parameters: [u]
+theorem record is the same in both environments: OAI.Combinatorics.Sunflower.erdosRadoSunflower
+  constants that the statement uses (name; module in challenge; module in solution):
+statement uses 27 constants
+closure of the statement compared: 2025 constants; all records are the same
+  by library: [(Init, 1849), (Mathlib, 176)]
+===== part 2: axioms =====
+axioms in the closure of the theorem: #[Classical.choice, Quot.sound, propext]
+closure of the theorem in the solution environment: 176622 constants
+  by kind: [(inductive, 2717), (opaque, 56), (axiom, 3), (definition, 38319), (theorem, 130689), (constructor, 3970), (quot, 4), (recursor, 864)]
+  by library: [(Std, 1587), (Lean, 1), (Lemmata, 793), (Init, 9467), (Batteries, 235), (Mathlib, 87231), (Aesop, 3), (FixedPointTheorems, 309), (OAI, 76996)]
+  modules of the claimant library that declare at least one of them: 5971
+===== part 3: kernel replay =====
+initial kernel environment has 0 constants
+  Nat.add is in it: false; Nat is in it: false; Quot is in it: false
+Lean default kernel accepts the solution
+quotient constants agree
+closure size: 176622; of which unsafe or partial: 0; constants different after the replay: 0
+replay time: 9981664 ms
+ALL THREE CHECKS PASS

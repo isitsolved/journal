@@ -1,0 +1,49 @@
+Lindelof.LindelofHypothesis : Prop
+Lindelof.DirichletLindelofHypothesis : Prop
+Erdos985.DirichletLNonvanishingRightOfHalf : Prop
+Lindelof.lindelof_of_RH (hRH : RiemannHypothesis) : Lindelof.LindelofHypothesis
+Lindelof.dirichletLindelof_of_GRH (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) :
+  Lindelof.DirichletLindelofHypothesis
+Lindelof.lindelof_LFunction_of_primitive {N : ℕ} [NeZero N] (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf)
+  {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) {ε : ℝ} (hε : 0 < ε) :
+  (fun t => ‖DirichletCharacter.LFunction χ (1 / 2 + ↑t * Complex.I)‖) =O[Filter.atTop] fun t => t ^ ε
+Lindelof.riemannHypothesis_of_GRH (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) : RiemannHypothesis
+Lindelof.norm_Gamma_le_rpow_mul :
+  ∃ C,
+    ∀ (a b y : ℝ),
+      0 ≤ a →
+        a ≤ b →
+          b ≤ 1 →
+            1 ≤ |y| → ‖Complex.Gamma (↑b + ↑y * Complex.I)‖ ≤ C * |y| ^ (b - a) * ‖Complex.Gamma (↑a + ↑y * Complex.I)‖
+Lindelof.norm_xiZeta_le_of_half_le (hRH : RiemannHypothesis) (t : ℝ) {σ σ' : ℝ} (hσ : 1 / 2 ≤ σ) (hσσ' : σ ≤ σ') :
+  ‖Erdos985.Analytic.xiZeta (↑σ + ↑t * Complex.I)‖ ≤ ‖Erdos985.Analytic.xiZeta (↑σ' + ↑t * Complex.I)‖
+Lindelof.norm_completedLFunction_le {N : ℕ} [NeZero N] (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf)
+  {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) (t : ℝ) {σ σ' : ℝ} (hσ : 1 / 2 ≤ σ)
+  (hσσ' : σ ≤ σ') :
+  ‖DirichletCharacter.completedLFunction χ (↑σ + ↑t * Complex.I)‖ ≤
+    Real.exp (Real.log ↑N * (σ' - σ) / 2) * ‖DirichletCharacter.completedLFunction χ (↑σ' + ↑t * Complex.I)‖
+Lindelof.norm_zeta_half_le (hRH : RiemannHypothesis) :
+  ∃ C,
+    ∀ (δ : ℝ),
+      0 < δ →
+        δ ≤ 1 / 2 →
+          ∀ (t : ℝ),
+            1 ≤ t →
+              ‖riemannZeta (1 / 2 + ↑t * Complex.I)‖ ≤ C * t ^ (δ / 2) * ‖riemannZeta (↑(1 / 2 + δ) + ↑t * Complex.I)‖
+Lindelof.norm_zeta_le_poly (hRH : RiemannHypothesis) :
+  ∃ C, ∀ (s : ℂ), 1 / 2 ≤ s.re → 1 ≤ |s.im| → ‖riemannZeta s‖ ≤ C * |s.im|
+Lindelof.norm_le_log_rpow_of_strip {F : ℂ → ℂ} {a b A B : ℝ} (hab : a < b)
+  (hF : DifferentiableOn ℂ F {s | a ≤ s.re ∧ s.re ≤ b})
+  (hA : ∀ (s : ℂ), a ≤ s.re → s.re ≤ b → ‖F s‖ ≤ A * Real.log (|s.im| + 2)) (hB : ∀ (s : ℂ), s.re = b → ‖F s‖ ≤ B) :
+  ∃ C, ∀ (σ t : ℝ), a ≤ σ → σ ≤ b → ‖F (↑σ + ↑t * Complex.I)‖ ≤ C * Real.log (|t| + 2) ^ ((b - σ) / (b - a))
+
+'Lindelof.lindelof_of_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindelof.dirichletLindelof_of_GRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindelof.lindelof_LFunction_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindelof.riemannHypothesis_of_GRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindelof.norm_Gamma_le_rpow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindelof.norm_xiZeta_le_of_half_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindelof.norm_completedLFunction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindelof.norm_zeta_half_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindelof.norm_zeta_le_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lindelof.norm_le_log_rpow_of_strip' depends on axioms: [propext, Classical.choice, Quot.sound]

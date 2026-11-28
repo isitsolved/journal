@@ -1,0 +1,14 @@
+challenge module ComparatorChallenges.Hirsch: 381547 constants, 3942 imported modules, 1212 ms
+...
+theorem record is the same in both environments: OAI.Geometry.Hirsch.main
+...
+theorem record is the same in both environments: OAI.Geometry.Hirsch.theorem_1_2
+the 6 statements use 76 different constants; compared in the closure: 17783 constants; all records are the same
+...
+axioms in the closure of the 6 theorems: [propext, Classical.choice, Quot.sound]
+...
+Lean default kernel accepts the solution
+quotient constants agree
+closure size: 36504; of which unsafe or partial: 0; constants different after the replay: 0
+replay time: 16112 ms
+ALL THREE CHECKS PASS

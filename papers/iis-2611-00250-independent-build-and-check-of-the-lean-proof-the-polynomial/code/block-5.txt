@@ -1,0 +1,8 @@
+'OAI.Geometry.Hirsch.main' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.theorem_1_1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.superpolynomial_graph_diameter' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.graph_diameter_beats_polynomials' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'OAI.Geometry.Hirsch.not_polynomialHirsch' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'OAI.Geometry.Hirsch.theorem_1_2' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

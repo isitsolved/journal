@@ -1,0 +1,2 @@
+A006877 first 40 == record n: True next: 410011
+A006878 first 40 == record steps: True next: 448

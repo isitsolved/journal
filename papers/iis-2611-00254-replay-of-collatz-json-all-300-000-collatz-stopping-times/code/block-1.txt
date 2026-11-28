@@ -1,0 +1,6 @@
+sha256 of file: 1922a0bf61160dcedddb6a7b6d4d5ad71d9276d9cda4c673fbb7ceb2f7fd458b
+N = 300000  len(steps) = 300000
+mismatching n: 0 []
+sum T(n): mine 35669725  theirs 35669725   max: 442 at n = 230631
+records: mine 40  theirs 40  identical: True
+last records: [{'n': 142587, 'steps': 374}, {'n': 156159, 'steps': 382}, {'n': 216367, 'steps': 385}, {'n': 230631, 'steps': 442}]

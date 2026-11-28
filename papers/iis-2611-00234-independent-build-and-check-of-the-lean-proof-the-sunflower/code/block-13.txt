@@ -1,0 +1,4 @@
+error: build failed
+lake build reported errors; extracting anyway if the root modules were built
+uncaught exception: object file '/work/src/06c1289c06c9/lean/.lake/build/lib/lean/OAI/Combinatorics/Sunflower/FixedBase.olean' of module OAI.Combinatorics.Sunflower.FixedBase does not exist
+phase B failed, see /home/novalis78/proofmap/logs/06c1289c06c9.log
