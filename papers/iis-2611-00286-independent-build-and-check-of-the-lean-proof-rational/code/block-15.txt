@@ -1,0 +1,3 @@
+⚠ [10573/10782] Built ComparatorChallenges.LinearProgramming (5.1s)
+warning: src/ComparatorChallenges/LinearProgramming.lean:167:8: declaration uses `sorry`
+warning: src/ComparatorChallenges/LinearProgramming.lean:170:8: declaration uses `sorry`

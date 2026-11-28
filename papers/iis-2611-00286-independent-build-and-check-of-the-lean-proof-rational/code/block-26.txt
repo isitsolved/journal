@@ -1,0 +1,1 @@
+opaque constants: 45; kernel rejections or type differences: 0

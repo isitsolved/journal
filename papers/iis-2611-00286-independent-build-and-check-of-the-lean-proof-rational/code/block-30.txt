@@ -1,0 +1,2 @@
+  Hex.Internal.ExternalReducer.externalReduce; module HexLLL.ExternalReducer; extern: true; implemented_by: false; unsafe or partial: false; in the closure of the two theorems: false
+  Hex.Internal.ExternalReducer.externalReducerAvailable; module HexLLL.ExternalReducer; extern: true; implemented_by: false; unsafe or partial: false; in the closure of the two theorems: false

@@ -1,0 +1,1 @@
+Theorem 1.1. Over every field F , the exponent of square matrix multiplication is ωF = 9/4.

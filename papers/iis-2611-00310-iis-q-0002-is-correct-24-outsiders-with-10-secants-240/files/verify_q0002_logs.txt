@@ -1,0 +1,1003 @@
+===== 1. Console output of run_q0002.sh (Python 3.15.2, Apple clang 21.0.0)
+== versions
+Python 3.15.2
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+== 1. Python verifier
+exit code 0
+== 2. C verifier
+exit code 0
+== 3. SHA-256 of the 236 rows written by the C verifier
+1d6a5c73bd44d4cd99e40cf97644dd4a0c37f1bd39e3f6edfc47fd9756240efe
+expected: 1d6a5c73bd44d4cd99e40cf97644dd4a0c37f1bd39e3f6edfc47fd9756240efe
+== 4. comparison of the two logs
+PASS: table TAU of the Python log = table TAU of the C log (25 entries)
+PASS: table DIST of the Python log = table DIST of the C log (297 entries)
+PASS: table JMIN of the Python log = table JMIN of the C log (24 entries)
+PASS: table UNLOCK of the Python log = table UNLOCK of the C log (22 entries)
+PASS: table JOINT of the Python log = table JOINT of the C log (22 entries)
+PASS: table JOINTALL of the Python log = table JOINTALL of the C log (409 entries)
+PASS: both logs contain the line ALL CHECKS PASSED
+
+THE TWO VERIFIERS AGREE
+exit code 0
+===== 2. Log of the Python verifier verify_q0002.py
+== A. construction from the tables of the paper
+PASS: the design has 10 different blocks, its complement has 10 blocks
+PASS: each pair of coordinates 1..6 is in exactly two blocks (2-(6,3,2) design)
+PASS: types D and Dbar give 80 suffixes each, R gives 32, U gives 12
+PASS: the five layer types give 236 different points
+PASS: the layers have 112, 112 and 12 points
+PASS: SHA-256 of the sorted 7-digit rows (one final LF each) is 1d6a5c73bd44d4cd99e40cf97644dd4a0c37f1bd39e3f6edfc47fd9756240efe
+== B. the cap property, two methods
+PASS: there are 27730 pairs of cap points
+PASS: method 1 (pair sums): no third point of a pair is in the cap
+PASS: method 2 visits each of the 796797 lines of AG(7,3) once
+PASS: method 2 (all lines): no line has three cap points
+== C. secant counts, two methods
+PASS: the two methods give the same secant count for each of the 1951 outside points
+PASS: secant histogram 10:24, 11:416, 12:480, 13:160, 14:120, 15:192, 16:224, 18:240, 25:60, 30:32, 38:1, 56:2
+PASS: 1951 outside points and 27730 secants in total
+PASS: by (prefix, suffix weight): the count 10 occurs only for suffix weight 1 in layers 0 and 1
+== C2. symmetries: each class of the table is one orbit
+PASS: 60 suffix permutations map the design to itself and 60 map it to its complement; the 120 form a group
+PASS: each of the 32 x 120 = 3840 maps (an even number of suffix sign changes, such a permutation) maps the cap to itself
+PASS: the orbit of one point with 10 secants is the set of the 24 points with 10 secants: they are one orbit
+PASS: the 1951 outside points form 14 orbits; each is one class (prefix set {0,1} or {2}, suffix weight, secant count); the 236 cap points form 3 orbits with 12, 64 and 160 points, each of one layer type U, R, D
+ORBIT size=2 cap_points=0 prefix_set=01 suffix_weight=0 secants=56
+ORBIT size=24 cap_points=0 prefix_set=01 suffix_weight=1 secants=10
+ORBIT size=120 cap_points=0 prefix_set=01 suffix_weight=2 secants=14
+ORBIT size=160 cap_points=0 prefix_set=01 suffix_weight=3 secants=13
+ORBIT size=160 cap_points=160 prefix_set=01 suffix_weight=3 secants=none
+ORBIT size=480 cap_points=0 prefix_set=01 suffix_weight=4 secants=12
+ORBIT size=384 cap_points=0 prefix_set=01 suffix_weight=5 secants=11
+ORBIT size=64 cap_points=64 prefix_set=01 suffix_weight=6 secants=none
+ORBIT size=64 cap_points=0 prefix_set=01 suffix_weight=6 secants=16
+ORBIT size=1 cap_points=0 prefix_set=2 suffix_weight=0 secants=38
+ORBIT size=12 cap_points=12 prefix_set=2 suffix_weight=1 secants=none
+ORBIT size=60 cap_points=0 prefix_set=2 suffix_weight=2 secants=25
+ORBIT size=160 cap_points=0 prefix_set=2 suffix_weight=3 secants=16
+ORBIT size=240 cap_points=0 prefix_set=2 suffix_weight=4 secants=18
+ORBIT size=192 cap_points=0 prefix_set=2 suffix_weight=5 secants=15
+ORBIT size=32 cap_points=0 prefix_set=2 suffix_weight=6 secants=11
+ORBIT size=32 cap_points=0 prefix_set=2 suffix_weight=6 secants=30
+PASS: the outside points with at most 21 secants (1856 points) form 10 orbits with 24, 384, 32, 480, 160, 120, 192, 64, 160, 240 points (the numbers of iis:2611.00008 and iis:2611.00029)
+== D. the claim of IIS-Q-0002
+PASS: O has 24 points: O = {(t, a e_i) : t in {0,1}, a in {1,2}, i in 1..6}
+PASS: each z in O has exactly 10 blocking pairs
+PASS: the 10 blocking pairs of one outsider have 20 different endpoints (a matching)
+PASS: the 240 blocking pairs are 240 different pairs
+PASS: each blocking pair has one outsider: its sum -a-b determines it
+PASS: incidence histogram of the 240 pairs on the 236 cap points: 0 for 76 points, 3 for 160 points
+PASS: 480 endpoints in total, that is 2 times 240
+== E. structure (the facts of the proof in the report)
+PASS: a point of suffix weight 3 (types D, Dbar) is in 3 pairs; a point of type R or U is in none
+PASS: each blocking pair joins two points of one layer with the same support
+PASS: the 240 pairs form 40 connected parts with 4 points each
+PASS: each part is a complete graph K4: its 6 pairs have 6 different outsiders
+PASS: 20 parts in layer 0 and 20 parts in layer 1
+PASS: each outsider labels exactly one pair in each of 10 parts
+PASS: form of each blocking pair {x,y} of z = (t, a e_i): x_0 = y_0 = t; x and y have one support, a block with i; x_i = y_i = a; x_j = -y_j on the other two coordinates of the block
+PASS: the 40 parts are the sets (layer t, block B, parity p): t = 0 with B in the design, t = 1 with B in the complement design; the part has the 4 suffixes on B with parity p of the number of entries 2
+PASS: in each part: two pairs with labels of one coordinate have no common point; two pairs with labels of two coordinates have one common point
+PASS: cover size in each of the 40 parts for each of its 64 edge sets = the K4 rule (0 for no edge; 1 if all edges share a point; 2 for 2 to 5 edges without a common point; 3 for 6 edges)
+== F. the bound of the question, and the exact numbers
+PASS: all 2324 subsets of O with at most 3 points are examined
+PASS: for each of them: the cover size by connected parts = the cover size by the 40 K4 parts
+PASS: for each of them: tau >= max(10, ceil(10k/3))
+PASS: the two layers give the same table for their 4096 subsets
+PASS: the table counts all 2^24 = 16777216 subsets of O, C(24,k) for each k
+PASS: for each k the least tau is at least max(10, ceil(10k/3))
+PASS: tau of one outsider is 10; tau(O) = 120
+PASS: for k = 2..24 the least tau is larger than max(10, ceil(10k/3)): the bound of the question is not sharp
+PASS: for k = 1 the least tau is 10
+
+TAU k least number_of_subsets largest number_of_subsets ceil(10k/3)
+TAU  0   0        1   0        1   0
+TAU  1  10       24  10       24   4
+TAU  2  16      120  20      156   7
+TAU  3  18      160  30      144  10
+TAU  4  22      480  40       36  14
+TAU  5  25      384  46      720  17
+TAU  6  30      128  52     3780  20
+TAU  7  35      384  58     1800  24
+TAU  8  38      720  64      225  27
+TAU  9  39      160  68     3000  30
+TAU 10  44      120  74      300  34
+TAU 11  50       24  78     1200  37
+TAU 12  57    12800  84      100  40
+TAU 13  61    38400  84     1200  44
+TAU 14  64    30720  86      300  47
+TAU 15  69    33280  86     3840  50
+TAU 16  74    38400  92      150  54
+TAU 17  77    57600  96      120  57
+TAU 18  78     6400 102       20  60
+TAU 19  83     9600 102      120  64
+TAU 20  88     3600 104       30  67
+TAU 21  94     1440 104      120  70
+TAU 22 100      144 110       12  74
+TAU 23 110       24 110       24  77
+TAU 24 120        1 120        1  80
+
+DIST k tau number_of_subsets
+DIST  0   0        1
+DIST  1  10       24
+DIST  2  16      120
+DIST  2  20      156
+DIST  3  18      160
+DIST  3  21      160
+DIST  3  26     1560
+DIST  3  30      144
+DIST  4  22      480
+DIST  4  28     2160
+DIST  4  30      240
+DIST  4  31     1920
+DIST  4  32     3630
+DIST  4  36     2160
+DIST  4  40       36
+DIST  5  25      384
+DIST  5  30      480
+DIST  5  31      480
+DIST  5  32     5760
+DIST  5  34     9720
+DIST  5  36      120
+DIST  5  37     9600
+DIST  5  38     3840
+DIST  5  40     2880
+DIST  5  41      960
+DIST  5  42     7560
+DIST  5  46      720
+DIST  6  30      128
+DIST  6  32      960
+DIST  6  35     4608
+DIST  6  36     7140
+DIST  6  38    28800
+DIST  6  39    12800
+DIST  6  40     5760
+DIST  6  41     5760
+DIST  6  42     9300
+DIST  6  44    25440
+DIST  6  46    15840
+DIST  6  47     9600
+DIST  6  48     3240
+DIST  6  50     1440
+DIST  6  52     3780
+DIST  7  35      384
+DIST  7  36      480
+DIST  7  37      480
+DIST  7  38      120
+DIST  7  40    39936
+DIST  7  41    23040
+DIST  7  42    11640
+DIST  7  43    38400
+DIST  7  45     2304
+DIST  7  46    56880
+DIST  7  47    28800
+DIST  7  48    48000
+DIST  7  49    19200
+DIST  7  50    12480
+DIST  7  51    22080
+DIST  7  52     7440
+DIST  7  53     2400
+DIST  7  54    15120
+DIST  7  56    15120
+DIST  7  58     1800
+DIST  8  38      720
+DIST  8  42      240
+DIST  8  43    30720
+DIST  8  44    57630
+DIST  8  45     4608
+DIST  8  46    44160
+DIST  8  47     5760
+DIST  8  48    97440
+DIST  8  49    38400
+DIST  8  50    58368
+DIST  8  51    61440
+DIST  8  52   157200
+DIST  8  54    16800
+DIST  8  55     9600
+DIST  8  56    47640
+DIST  8  57    38400
+DIST  8  58    30000
+DIST  8  60    25200
+DIST  8  62    10920
+DIST  8  64      225
+DIST  9  39      160
+DIST  9  42      160
+DIST  9  44      120
+DIST  9  47    92160
+DIST  9  48    18880
+DIST  9  50    76800
+DIST  9  51    33280
+DIST  9  52   146880
+DIST  9  53   266880
+DIST  9  54    66760
+DIST  9  55    48384
+DIST  9  56    39360
+DIST  9  57    67840
+DIST  9  58   151920
+DIST  9  59    57600
+DIST  9  60    59200
+DIST  9  61    57600
+DIST  9  62    66720
+DIST  9  63     8800
+DIST  9  64    28800
+DIST  9  66    16200
+DIST  9  68     3000
+DIST 10  44      120
+DIST 10  49     1920
+DIST 10  50    36876
+DIST 10  52    32640
+DIST 10  53    30720
+DIST 10  54   313440
+DIST 10  55   130560
+DIST 10  56   132480
+DIST 10  57    38400
+DIST 10  58   250080
+DIST 10  59    32640
+DIST 10  60   199560
+DIST 10  61   161280
+DIST 10  62   204960
+DIST 10  63    38400
+DIST 10  64   144180
+DIST 10  65    28800
+DIST 10  66   117600
+DIST 10  67    28800
+DIST 10  68    21900
+DIST 10  70     9600
+DIST 10  72     6000
+DIST 10  74      300
+DIST 11  50       24
+DIST 11  54     1440
+DIST 11  55    34176
+DIST 11  56    57600
+DIST 11  57   276480
+DIST 11  58   124800
+DIST 11  59   173760
+DIST 11  60    86064
+DIST 11  61   172800
+DIST 11  62   233760
+DIST 11  63   295680
+DIST 11  64   138000
+DIST 11  65   106080
+DIST 11  66   314880
+DIST 11  67   244800
+DIST 11  68    93600
+DIST 11  69     7200
+DIST 11  70    62400
+DIST 11  72    63600
+DIST 11  73     4800
+DIST 11  74     1800
+DIST 11  76     1200
+DIST 11  78     1200
+DIST 12  57    12800
+DIST 12  60   283714
+DIST 12  61    92160
+DIST 12  62   163200
+DIST 12  63    35840
+DIST 12  64   288720
+DIST 12  65   111360
+DIST 12  66   349040
+DIST 12  67   253440
+DIST 12  68   595200
+DIST 12  69    51840
+DIST 12  70    75672
+DIST 12  71    51840
+DIST 12  72   235380
+DIST 12  73    57600
+DIST 12  74    24000
+DIST 12  76     7650
+DIST 12  78    14600
+DIST 12  84      100
+DIST 13  61    38400
+DIST 13  62     9600
+DIST 13  63   138240
+DIST 13  64    38400
+DIST 13  65    34176
+DIST 13  66    60960
+DIST 13  67   280320
+DIST 13  68   411840
+DIST 13  69   428160
+DIST 13  70    84168
+DIST 13  71   145440
+DIST 13  72   319680
+DIST 13  73   235200
+DIST 13  74   169200
+DIST 13  75     7200
+DIST 13  76    16920
+DIST 13  77     3840
+DIST 13  78    65400
+DIST 13  79     4800
+DIST 13  80     3000
+DIST 13  84     1200
+DIST 14  64    30720
+DIST 14  66    28800
+DIST 14  67    30720
+DIST 14  68    48000
+DIST 14  69    61440
+DIST 14  70   420864
+DIST 14  71    94080
+DIST 14  72   220800
+DIST 14  73   186240
+DIST 14  74   513120
+DIST 14  75    67200
+DIST 14  76    30960
+DIST 14  77    23040
+DIST 14  78   135840
+DIST 14  79    28800
+DIST 14  80    34152
+DIST 14  82      180
+DIST 14  84     6000
+DIST 14  86      300
+DIST 15  69    33280
+DIST 15  71    76800
+DIST 15  72    16000
+DIST 15  73   138240
+DIST 15  74   286080
+DIST 15  75   263104
+DIST 15  76   100800
+DIST 15  77    46080
+DIST 15  78   127040
+DIST 15  79    63360
+DIST 15  80   122160
+DIST 15  81    11840
+DIST 15  82     2160
+DIST 15  84    16720
+DIST 15  86     3840
+DIST 16  74    38400
+DIST 16  75    43008
+DIST 16  76   225600
+DIST 16  77    40320
+DIST 16  78    38400
+DIST 16  79    61440
+DIST 16  80   175728
+DIST 16  81    44160
+DIST 16  82    24240
+DIST 16  84    25440
+DIST 16  86    17880
+DIST 16  88      465
+DIST 16  90      240
+DIST 16  92      150
+DIST 17  77    57600
+DIST 17  79    23040
+DIST 17  80    87936
+DIST 17  81    48000
+DIST 17  82    61920
+DIST 17  83     2400
+DIST 17  84    19200
+DIST 17  85     2688
+DIST 17  86    35760
+DIST 17  87     2880
+DIST 17  88     2520
+DIST 17  90      480
+DIST 17  91      480
+DIST 17  92      960
+DIST 17  94      120
+DIST 17  96      120
+DIST 18  78     6400
+DIST 18  81    12800
+DIST 18  82    43200
+DIST 18  83     9600
+DIST 18  84     6400
+DIST 18  85     4608
+DIST 18  86    29760
+DIST 18  87     5760
+DIST 18  88    11160
+DIST 18  90      128
+DIST 18  92     3840
+DIST 18  94      180
+DIST 18  96      740
+DIST 18 102       20
+DIST 19  83     9600
+DIST 19  86     9600
+DIST 19  88    15840
+DIST 19  89      960
+DIST 19  92     3840
+DIST 19  94     1080
+DIST 19  95      384
+DIST 19  96      480
+DIST 19  97      480
+DIST 19  98      120
+DIST 19 102      120
+DIST 20  88     3600
+DIST 20  89     1920
+DIST 20  92     1920
+DIST 20  94     2160
+DIST 20  98      720
+DIST 20 100       36
+DIST 20 102      240
+DIST 20 104       30
+DIST 21  94     1440
+DIST 21  99      160
+DIST 21 100      144
+DIST 21 102      160
+DIST 21 104      120
+DIST 22 100      144
+DIST 22 104      120
+DIST 22 110       12
+DIST 23 110       24
+DIST 24 120        1
+== G. joint insertion: least deletions D for a cap (C - D) union T
+JOINT k=1 10:24
+PASS: k=1: exact joint insertion costs for all 24 subsets
+PASS: k=1: for each cost value, one witness set (C - D) union T has no line
+PASS: k=1: for each subset T: T is a cap; the third point of each pair of T that is in C is a point (2, a e_i) with (0, a e_i) and (1, a e_i) in T; cost = tau(T) + the number of these points
+WITNESS k=1 cost=10 T=0000001
+WITNESS k=1 D=0001101 0001201 0010011 0010021 0011001 0012001 0100011 0100021 0100101 0100201
+JOINT k=2 16:120 20:144 21:12
+PASS: k=2: exact joint insertion costs for all 276 subsets
+PASS: k=2: for each cost value, one witness set (C - D) union T has no line
+PASS: k=2: for each subset T: T is a cap; the third point of each pair of T that is in C is a point (2, a e_i) with (0, a e_i) and (1, a e_i) in T; cost = tau(T) + the number of these points
+WITNESS k=2 cost=16 T=0000001 0000010
+WITNESS k=2 D=0001101 0001110 0001201 0001210 0010011 0010110 0010210 0011001 0012001 0020011 0100011 0100101 0100201 0101010 0102010 0200011
+JOINT k=3 18:160 21:160 26:1320 27:240 30:120 31:24
+PASS: k=3: exact joint insertion costs for all 2024 subsets
+PASS: k=3: for each cost value, one witness set (C - D) union T has no line
+PASS: k=3: for each subset T: T is a cap; the third point of each pair of T that is in C is a point (2, a e_i) with (0, a e_i) and (1, a e_i) in T; cost = tau(T) + the number of these points
+WITNESS k=3 cost=18 T=0000001 0000010 0000100
+WITNESS k=3 D=0001101 0001110 0002101 0002110 0010011 0010110 0011001 0012001 0020011 0020110 0100011 0100101 0101010 0102010 0110100 0120100 0200011 0200101
+JOINT k=4 22:480 28:1680 29:480 30:240 31:1440 32:2970 33:1080 34:60 36:1560 37:600 40:30 42:6
+PASS: k=4: exact joint insertion costs for all 10626 subsets
+PASS: k=4: for each cost value, one witness set (C - D) union T has no line
+PASS: k=4: for each subset T: T is a cap; the third point of each pair of T that is in C is a point (2, a e_i) with (0, a e_i) and (1, a e_i) in T; cost = tau(T) + the number of these points
+WITNESS k=4 cost=22 T=0000001 0000010 0000100 0001000
+WITNESS k=4 D=0001101 0001102 0001110 0001120 0001201 0001210 0010011 0010110 0011001 0020011 0020110 0021001 0100011 0100101 0101010 0110100 0111000 0120100 0121000 0200011 0200101 0201010
+PASS: least joint costs for k=2,3,4 are 16, 18, 22
+PASS: k=3: connected parts of all blocking graphs after the forced deletions: one edge 41040, path on 3 points 8640, path on 4 points 480, star of 3 edges 160, triangle 160 (the five counts of iis:2611.00005)
+PASS: k=1..3: each connected part has one of these five types
+PARTS k=1 one edge:240
+PARTS k=2 one edge:4560 path on 3 points:480
+PARTS k=3 one edge:41040 path on 3 points:8640 path on 4 points:480 star of 3 edges:160 triangle:160
+PARTS k=4 one edge:232560 other:600 path on 3 points:73440 path on 4 points:8640 star of 3 edges:2880 triangle:2880
+PASS: the witness of iis:2611.00005: its triple T and its 18 deletions D give a cap (C - D) union T with 221 points; my verifier finds the same T and the same D
+PASS: the joint cost table counts all 2^24 subsets of O, C(24,k) for each k
+PASS: for k = 1..4 the table cost = tau + f agrees with the direct costs of all 12950 subsets
+
+JOINTALL k cost:number_of_subsets (all 2^24 subsets, by the formula cost = tau + f)
+JOINTALL k=1 10:24
+JOINTALL k=2 16:120 20:144 21:12
+JOINTALL k=3 18:160 21:160 26:1320 27:240 30:120 31:24
+JOINTALL k=4 22:480 28:1680 29:480 30:240 31:1440 32:2970 33:1080 34:60 36:1560 37:600 40:30 42:6
+JOINTALL k=5 25:384 30:480 31:480 32:3840 33:1920 34:5400 35:3840 36:600 37:5280 38:6240 39:1920 40:1920 41:1440 42:4560 43:3240 44:240 46:480 47:120 48:120
+JOINTALL k=6 30:128 32:960 35:2688 36:5220 37:2880 38:13440 39:18400 40:12480 41:7200 42:6100 43:4800 44:11160 45:13080 46:9000 47:11160 48:7920 49:2400 50:1080 51:480 52:2040 53:1200 54:720 55:60
+JOINTALL k=7 35:384 36:480 37:480 38:120 40:11328 41:26688 42:26040 43:21120 44:18240 45:9024 46:21240 47:38520 48:34560 49:36960 50:23760 51:16560 52:15720 53:9960 54:7080 55:6840 56:8280 57:6840 58:4320 59:960 60:480 61:120
+JOINTALL k=8 38:720 42:240 43:5760 44:23310 45:35520 46:33408 47:27840 48:34920 49:58920 50:49440 51:51648 52:77880 53:104760 54:48960 55:15360 56:19980 57:29280 58:38700 59:30000 60:15000 61:11640 62:11460 63:6120 64:3270 65:1200 66:120 68:15
+JOINTALL k=9 39:160 42:160 44:120 47:9600 48:34880 49:44160 50:26880 51:39040 52:59040 53:99360 54:169560 55:157440 56:78960 57:47424 58:63600 59:98280 60:93880 61:63360 62:64800 63:56480 64:38160 65:27120 66:12360 67:9000 68:8040 69:3840 70:1200 71:480 72:120
+JOINTALL k=10 44:120 49:480 50:3564 51:8640 52:15840 53:20640 54:39000 55:115512 56:181680 57:156000 58:118560 59:119520 60:146520 61:118560 62:149280 63:173760 64:159900 65:106800 66:84720 67:76680 68:71520 69:50220 70:19260 71:10920 72:5040 73:2700 74:3060 75:2280 76:420 78:60
+JOINTALL k=11 50:24 54:240 55:2448 56:9120 57:28800 58:78720 59:140640 60:181512 61:167880 62:122880 63:133920 64:201720 65:244920 66:217920 67:161760 68:196320 69:233280 70:164760 71:72600 72:35280 73:30360 74:29760 75:26640 76:9720 77:2400 78:960 79:360 80:360 81:600 82:240
+JOINTALL k=12 57:160 58:1440 59:6240 60:6034 61:24888 62:98040 63:148000 64:132480 65:117168 66:140624 67:185040 68:216480 69:286880 70:343572 71:351240 72:182710 73:87720 74:102630 75:122960 76:87570 77:32400 78:9960 79:4800 80:4020 81:6360 82:3660 83:960 84:30 86:30 88:60
+JOINTALL k=13 62:960 63:9120 64:24000 65:37920 66:65568 67:74160 68:48240 69:77760 70:183840 71:324096 72:371400 73:249600 74:170400 75:227400 76:245160 77:180480 78:93240 79:28200 80:17520 81:27240 82:23640 83:12480 84:1920 85:600 86:240 87:240 88:480 89:240
+JOINTALL k=14 66:1920 67:9600 68:16320 69:21120 70:24480 71:27840 72:61152 73:149760 74:225840 75:202080 76:200640 77:267072 78:313020 79:163860 80:48960 81:57600 82:72912 83:52200 84:28200 85:8280 86:2640 87:1140 88:1980 89:2160 90:420 92:60
+JOINTALL k=15 72:5120 73:15360 74:19200 75:35200 76:49920 77:84000 78:187200 79:250560 80:183264 81:102400 82:90000 83:89280 84:92120 85:59640 86:20040 87:5600 88:4680 89:8160 90:3720 91:1440 92:480 93:120
+JOINTALL k=16 78:7680 79:25440 80:70368 81:129120 82:94320 83:51360 84:73440 85:121008 86:77880 87:30360 88:13800 89:11640 90:14220 91:7920 92:5190 93:1200 94:360 96:105 98:60
+JOINTALL k=17 82:15360 83:27840 84:21120 85:37248 86:62688 87:60720 88:42960 89:16800 90:11328 91:19080 92:18600 93:7800 94:1560 95:1200 96:600 97:480 98:240 99:360 101:120
+JOINTALL k=18 84:2560 85:2880 86:960 87:4960 88:24720 89:25440 90:12080 91:6528 92:15600 93:18240 94:9480 95:5160 96:1148 97:60 98:2520 99:1080 100:360 102:800 108:20
+JOINTALL k=19 90:5280 91:3840 92:480 93:5280 94:3840 95:10080 96:6480 97:720 99:2400 100:1440 101:720 102:624 103:600 104:480 105:120 109:120
+JOINTALL k=20 96:2460 97:2520 98:540 100:1440 101:480 102:1560 103:600 106:720 108:30 110:246 112:30
+JOINTALL k=21 103:1200 104:240 108:160 109:120 110:24 111:160 113:120
+JOINTALL k=22 110:132 111:12 114:120 120:12
+JOINTALL k=23 121:24
+JOINTALL k=24 132:1
+
+JMIN k least_cost largest_cost size_of_largest_cap_(C-D)_union_T
+JMIN k=1 10 10 227
+JMIN k=2 16 21 222
+JMIN k=3 18 31 221
+JMIN k=4 22 42 218
+JMIN k=5 25 48 216
+JMIN k=6 30 55 212
+JMIN k=7 35 61 208
+JMIN k=8 38 68 206
+JMIN k=9 39 72 206
+JMIN k=10 44 78 202
+JMIN k=11 50 82 197
+JMIN k=12 57 88 191
+JMIN k=13 62 89 187
+JMIN k=14 66 92 184
+JMIN k=15 72 93 179
+JMIN k=16 78 98 174
+JMIN k=17 82 101 171
+JMIN k=18 84 108 170
+JMIN k=19 90 109 165
+JMIN k=20 96 112 160
+JMIN k=21 103 113 154
+JMIN k=22 110 120 148
+JMIN k=23 121 121 138
+JMIN k=24 132 132 128
+PASS: the largest cap of the form (C - D) union T with T a nonempty subset of O has 227 points
+
+UNLOCK budget largest_k_with_tau_at_most_budget largest_k_with_cost_at_most_budget
+UNLOCK  0  0  0
+UNLOCK  1  0  0
+UNLOCK  2  0  0
+UNLOCK  3  0  0
+UNLOCK  4  0  0
+UNLOCK  5  0  0
+UNLOCK  6  0  0
+UNLOCK  7  0  0
+UNLOCK  8  0  0
+UNLOCK  9  0  0
+UNLOCK 10  1  1
+UNLOCK 11  1  1
+UNLOCK 12  1  1
+UNLOCK 13  1  1
+UNLOCK 14  1  1
+UNLOCK 15  1  1
+UNLOCK 16  2  2
+UNLOCK 17  2  2
+UNLOCK 18  3  3
+UNLOCK 19  3  3
+UNLOCK 20  3  3
+UNLOCK 21  3  3
+== H. controls: the tests detect lines and wrong covers
+PASS: control: cap plus 0000001 has exactly 10 lines
+PASS: control: cap plus 0000002 has exactly 10 lines
+PASS: control: cap plus 0000010 has exactly 10 lines
+PASS: control: cap plus 0000020 has exactly 10 lines
+PASS: control: the line scan finds a line with 3 points in cap plus one outsider
+PASS: control: each endpoint of a pair of E(z) is in exactly one pair of E(z), and in 3 pairs in total
+PASS: control: one deletion of an endpoint leaves 9 lines through the outsider
+PASS: control: one deletion of a point in 3 pairs of other outsiders, in no pair of E(z), leaves 10 lines
+PASS: control: one deletion of a point in 0 pairs leaves 10 lines
+PASS: control: cover sizes: K4 3, one edge 1, two edges at a point 1, two separate edges 2, four edges of K4 2, five edges of K4 2, triangle 2, star of three edges 1
+
+ALL CHECKS PASSED
+===== 3. Log of the C verifier verify_q0002.c
+== A. construction by the rule of Table 2
+PASS: the rule of Table 2 gives 236 points
+PASS: the layers have 112, 112 and 12 points
+the 236 sorted rows are in the rows file
+== B. the cap property, two methods
+PASS: method 1 (third points of all 27730 pairs of cap points): none is in the cap
+PASS: method 2: 1093 directions and 3 x 796797 = 2390391 pairs (point, direction)
+PASS: method 2 (all lines): no line has three cap points
+PASS: method 2: 3 x 27730 = 83190 pairs (point, direction) have two cap points
+== C. secant counts
+PASS: the two methods agree: method 2 finds each secant three times
+PASS: 1951 outside points have a secant
+PASS: secant histogram 10:24, 11:416, 12:480, 13:160, 14:120, 15:192, 16:224, 18:240, 25:60, 30:32, 38:1, 56:2
+HISTOGRAM 10:24 11:416 12:480 13:160 14:120 15:192 16:224 18:240 25:60 30:32 38:1 56:2
+PASS: by (prefix, suffix weight, secant count): 21 classes of outside points; the number of points of each class agrees with the table of the report
+CLASS 0 0 56 1
+CLASS 0 1 10 12
+CLASS 0 2 14 60
+CLASS 0 3 13 80
+CLASS 0 4 12 240
+CLASS 0 5 11 192
+CLASS 0 6 16 32
+CLASS 1 0 56 1
+CLASS 1 1 10 12
+CLASS 1 2 14 60
+CLASS 1 3 13 80
+CLASS 1 4 12 240
+CLASS 1 5 11 192
+CLASS 1 6 16 32
+CLASS 2 0 38 1
+CLASS 2 2 25 60
+CLASS 2 3 16 160
+CLASS 2 4 18 240
+CLASS 2 5 15 192
+CLASS 2 6 11 32
+CLASS 2 6 30 32
+== D. the claim of IIS-Q-0002
+PASS: O has 24 points; each has the form (t, a e_i) with t in {0,1}, a in {1,2}, i in 1..6
+O: 0000001 0000002 0000010 0000020 0000100 0000200 0001000 0002000 0010000 0020000 0100000 0200000 1000001 1000002 1000010 1000020 1000100 1000200 1001000 1002000 1010000 1020000 1100000 1200000
+PASS: each point of O has 10 pairs with 20 different endpoints, and the 240 pairs are 240 different pairs
+PASS: incidence histogram of the 240 pairs on the 236 cap points: 0 for 76 points, 3 for 160 points
+== E. all 2^24 subsets of O: cover size and insertion cost
+time of the enumeration: 80.3 s; calls of the branch search: 440401920
+PASS: the cover table has C(24,k) subsets for each k, and no subset of O has a line
+PASS: for each of the 12951 subsets with at most 4 points, the branch search and the complete enumeration give the same cover size
+PASS: in each graph of this run, the largest connected part has 4 points
+
+TAU k least number_of_subsets largest number_of_subsets ceil(10k/3)
+TAU  0   0        1   0        1   0
+TAU  1  10       24  10       24   4
+TAU  2  16      120  20      156   7
+TAU  3  18      160  30      144  10
+TAU  4  22      480  40       36  14
+TAU  5  25      384  46      720  17
+TAU  6  30      128  52     3780  20
+TAU  7  35      384  58     1800  24
+TAU  8  38      720  64      225  27
+TAU  9  39      160  68     3000  30
+TAU 10  44      120  74      300  34
+TAU 11  50       24  78     1200  37
+TAU 12  57    12800  84      100  40
+TAU 13  61    38400  84     1200  44
+TAU 14  64    30720  86      300  47
+TAU 15  69    33280  86     3840  50
+TAU 16  74    38400  92      150  54
+TAU 17  77    57600  96      120  57
+TAU 18  78     6400 102       20  60
+TAU 19  83     9600 102      120  64
+TAU 20  88     3600 104       30  67
+TAU 21  94     1440 104      120  70
+TAU 22 100      144 110       12  74
+TAU 23 110       24 110       24  77
+TAU 24 120        1 120        1  80
+PASS: for each k the least cover size is at least max(10, ceil(10k/3))
+PASS: the least cover size for k = 1..24 is 10, 16, 18, 22, 25, 30, 35, 38, 39, 44, 50, 57, 61, 64, 69, 74, 77, 78, 83, 88, 94, 100, 110, 120
+
+DIST k tau number_of_subsets
+DIST  0   0        1
+DIST  1  10       24
+DIST  2  16      120
+DIST  2  20      156
+DIST  3  18      160
+DIST  3  21      160
+DIST  3  26     1560
+DIST  3  30      144
+DIST  4  22      480
+DIST  4  28     2160
+DIST  4  30      240
+DIST  4  31     1920
+DIST  4  32     3630
+DIST  4  36     2160
+DIST  4  40       36
+DIST  5  25      384
+DIST  5  30      480
+DIST  5  31      480
+DIST  5  32     5760
+DIST  5  34     9720
+DIST  5  36      120
+DIST  5  37     9600
+DIST  5  38     3840
+DIST  5  40     2880
+DIST  5  41      960
+DIST  5  42     7560
+DIST  5  46      720
+DIST  6  30      128
+DIST  6  32      960
+DIST  6  35     4608
+DIST  6  36     7140
+DIST  6  38    28800
+DIST  6  39    12800
+DIST  6  40     5760
+DIST  6  41     5760
+DIST  6  42     9300
+DIST  6  44    25440
+DIST  6  46    15840
+DIST  6  47     9600
+DIST  6  48     3240
+DIST  6  50     1440
+DIST  6  52     3780
+DIST  7  35      384
+DIST  7  36      480
+DIST  7  37      480
+DIST  7  38      120
+DIST  7  40    39936
+DIST  7  41    23040
+DIST  7  42    11640
+DIST  7  43    38400
+DIST  7  45     2304
+DIST  7  46    56880
+DIST  7  47    28800
+DIST  7  48    48000
+DIST  7  49    19200
+DIST  7  50    12480
+DIST  7  51    22080
+DIST  7  52     7440
+DIST  7  53     2400
+DIST  7  54    15120
+DIST  7  56    15120
+DIST  7  58     1800
+DIST  8  38      720
+DIST  8  42      240
+DIST  8  43    30720
+DIST  8  44    57630
+DIST  8  45     4608
+DIST  8  46    44160
+DIST  8  47     5760
+DIST  8  48    97440
+DIST  8  49    38400
+DIST  8  50    58368
+DIST  8  51    61440
+DIST  8  52   157200
+DIST  8  54    16800
+DIST  8  55     9600
+DIST  8  56    47640
+DIST  8  57    38400
+DIST  8  58    30000
+DIST  8  60    25200
+DIST  8  62    10920
+DIST  8  64      225
+DIST  9  39      160
+DIST  9  42      160
+DIST  9  44      120
+DIST  9  47    92160
+DIST  9  48    18880
+DIST  9  50    76800
+DIST  9  51    33280
+DIST  9  52   146880
+DIST  9  53   266880
+DIST  9  54    66760
+DIST  9  55    48384
+DIST  9  56    39360
+DIST  9  57    67840
+DIST  9  58   151920
+DIST  9  59    57600
+DIST  9  60    59200
+DIST  9  61    57600
+DIST  9  62    66720
+DIST  9  63     8800
+DIST  9  64    28800
+DIST  9  66    16200
+DIST  9  68     3000
+DIST 10  44      120
+DIST 10  49     1920
+DIST 10  50    36876
+DIST 10  52    32640
+DIST 10  53    30720
+DIST 10  54   313440
+DIST 10  55   130560
+DIST 10  56   132480
+DIST 10  57    38400
+DIST 10  58   250080
+DIST 10  59    32640
+DIST 10  60   199560
+DIST 10  61   161280
+DIST 10  62   204960
+DIST 10  63    38400
+DIST 10  64   144180
+DIST 10  65    28800
+DIST 10  66   117600
+DIST 10  67    28800
+DIST 10  68    21900
+DIST 10  70     9600
+DIST 10  72     6000
+DIST 10  74      300
+DIST 11  50       24
+DIST 11  54     1440
+DIST 11  55    34176
+DIST 11  56    57600
+DIST 11  57   276480
+DIST 11  58   124800
+DIST 11  59   173760
+DIST 11  60    86064
+DIST 11  61   172800
+DIST 11  62   233760
+DIST 11  63   295680
+DIST 11  64   138000
+DIST 11  65   106080
+DIST 11  66   314880
+DIST 11  67   244800
+DIST 11  68    93600
+DIST 11  69     7200
+DIST 11  70    62400
+DIST 11  72    63600
+DIST 11  73     4800
+DIST 11  74     1800
+DIST 11  76     1200
+DIST 11  78     1200
+DIST 12  57    12800
+DIST 12  60   283714
+DIST 12  61    92160
+DIST 12  62   163200
+DIST 12  63    35840
+DIST 12  64   288720
+DIST 12  65   111360
+DIST 12  66   349040
+DIST 12  67   253440
+DIST 12  68   595200
+DIST 12  69    51840
+DIST 12  70    75672
+DIST 12  71    51840
+DIST 12  72   235380
+DIST 12  73    57600
+DIST 12  74    24000
+DIST 12  76     7650
+DIST 12  78    14600
+DIST 12  84      100
+DIST 13  61    38400
+DIST 13  62     9600
+DIST 13  63   138240
+DIST 13  64    38400
+DIST 13  65    34176
+DIST 13  66    60960
+DIST 13  67   280320
+DIST 13  68   411840
+DIST 13  69   428160
+DIST 13  70    84168
+DIST 13  71   145440
+DIST 13  72   319680
+DIST 13  73   235200
+DIST 13  74   169200
+DIST 13  75     7200
+DIST 13  76    16920
+DIST 13  77     3840
+DIST 13  78    65400
+DIST 13  79     4800
+DIST 13  80     3000
+DIST 13  84     1200
+DIST 14  64    30720
+DIST 14  66    28800
+DIST 14  67    30720
+DIST 14  68    48000
+DIST 14  69    61440
+DIST 14  70   420864
+DIST 14  71    94080
+DIST 14  72   220800
+DIST 14  73   186240
+DIST 14  74   513120
+DIST 14  75    67200
+DIST 14  76    30960
+DIST 14  77    23040
+DIST 14  78   135840
+DIST 14  79    28800
+DIST 14  80    34152
+DIST 14  82      180
+DIST 14  84     6000
+DIST 14  86      300
+DIST 15  69    33280
+DIST 15  71    76800
+DIST 15  72    16000
+DIST 15  73   138240
+DIST 15  74   286080
+DIST 15  75   263104
+DIST 15  76   100800
+DIST 15  77    46080
+DIST 15  78   127040
+DIST 15  79    63360
+DIST 15  80   122160
+DIST 15  81    11840
+DIST 15  82     2160
+DIST 15  84    16720
+DIST 15  86     3840
+DIST 16  74    38400
+DIST 16  75    43008
+DIST 16  76   225600
+DIST 16  77    40320
+DIST 16  78    38400
+DIST 16  79    61440
+DIST 16  80   175728
+DIST 16  81    44160
+DIST 16  82    24240
+DIST 16  84    25440
+DIST 16  86    17880
+DIST 16  88      465
+DIST 16  90      240
+DIST 16  92      150
+DIST 17  77    57600
+DIST 17  79    23040
+DIST 17  80    87936
+DIST 17  81    48000
+DIST 17  82    61920
+DIST 17  83     2400
+DIST 17  84    19200
+DIST 17  85     2688
+DIST 17  86    35760
+DIST 17  87     2880
+DIST 17  88     2520
+DIST 17  90      480
+DIST 17  91      480
+DIST 17  92      960
+DIST 17  94      120
+DIST 17  96      120
+DIST 18  78     6400
+DIST 18  81    12800
+DIST 18  82    43200
+DIST 18  83     9600
+DIST 18  84     6400
+DIST 18  85     4608
+DIST 18  86    29760
+DIST 18  87     5760
+DIST 18  88    11160
+DIST 18  90      128
+DIST 18  92     3840
+DIST 18  94      180
+DIST 18  96      740
+DIST 18 102       20
+DIST 19  83     9600
+DIST 19  86     9600
+DIST 19  88    15840
+DIST 19  89      960
+DIST 19  92     3840
+DIST 19  94     1080
+DIST 19  95      384
+DIST 19  96      480
+DIST 19  97      480
+DIST 19  98      120
+DIST 19 102      120
+DIST 20  88     3600
+DIST 20  89     1920
+DIST 20  92     1920
+DIST 20  94     2160
+DIST 20  98      720
+DIST 20 100       36
+DIST 20 102      240
+DIST 20 104       30
+DIST 21  94     1440
+DIST 21  99      160
+DIST 21 100      144
+DIST 21 102      160
+DIST 21 104      120
+DIST 22 100      144
+DIST 22 104      120
+DIST 22 110       12
+DIST 23 110       24
+DIST 24 120        1
+
+JOINTALL k cost:number_of_subsets (all 2^24 subsets, direct computation)
+JOINTALL k=1 10:24
+JOINTALL k=2 16:120 20:144 21:12
+JOINTALL k=3 18:160 21:160 26:1320 27:240 30:120 31:24
+JOINTALL k=4 22:480 28:1680 29:480 30:240 31:1440 32:2970 33:1080 34:60 36:1560 37:600 40:30 42:6
+JOINTALL k=5 25:384 30:480 31:480 32:3840 33:1920 34:5400 35:3840 36:600 37:5280 38:6240 39:1920 40:1920 41:1440 42:4560 43:3240 44:240 46:480 47:120 48:120
+JOINTALL k=6 30:128 32:960 35:2688 36:5220 37:2880 38:13440 39:18400 40:12480 41:7200 42:6100 43:4800 44:11160 45:13080 46:9000 47:11160 48:7920 49:2400 50:1080 51:480 52:2040 53:1200 54:720 55:60
+JOINTALL k=7 35:384 36:480 37:480 38:120 40:11328 41:26688 42:26040 43:21120 44:18240 45:9024 46:21240 47:38520 48:34560 49:36960 50:23760 51:16560 52:15720 53:9960 54:7080 55:6840 56:8280 57:6840 58:4320 59:960 60:480 61:120
+JOINTALL k=8 38:720 42:240 43:5760 44:23310 45:35520 46:33408 47:27840 48:34920 49:58920 50:49440 51:51648 52:77880 53:104760 54:48960 55:15360 56:19980 57:29280 58:38700 59:30000 60:15000 61:11640 62:11460 63:6120 64:3270 65:1200 66:120 68:15
+JOINTALL k=9 39:160 42:160 44:120 47:9600 48:34880 49:44160 50:26880 51:39040 52:59040 53:99360 54:169560 55:157440 56:78960 57:47424 58:63600 59:98280 60:93880 61:63360 62:64800 63:56480 64:38160 65:27120 66:12360 67:9000 68:8040 69:3840 70:1200 71:480 72:120
+JOINTALL k=10 44:120 49:480 50:3564 51:8640 52:15840 53:20640 54:39000 55:115512 56:181680 57:156000 58:118560 59:119520 60:146520 61:118560 62:149280 63:173760 64:159900 65:106800 66:84720 67:76680 68:71520 69:50220 70:19260 71:10920 72:5040 73:2700 74:3060 75:2280 76:420 78:60
+JOINTALL k=11 50:24 54:240 55:2448 56:9120 57:28800 58:78720 59:140640 60:181512 61:167880 62:122880 63:133920 64:201720 65:244920 66:217920 67:161760 68:196320 69:233280 70:164760 71:72600 72:35280 73:30360 74:29760 75:26640 76:9720 77:2400 78:960 79:360 80:360 81:600 82:240
+JOINTALL k=12 57:160 58:1440 59:6240 60:6034 61:24888 62:98040 63:148000 64:132480 65:117168 66:140624 67:185040 68:216480 69:286880 70:343572 71:351240 72:182710 73:87720 74:102630 75:122960 76:87570 77:32400 78:9960 79:4800 80:4020 81:6360 82:3660 83:960 84:30 86:30 88:60
+JOINTALL k=13 62:960 63:9120 64:24000 65:37920 66:65568 67:74160 68:48240 69:77760 70:183840 71:324096 72:371400 73:249600 74:170400 75:227400 76:245160 77:180480 78:93240 79:28200 80:17520 81:27240 82:23640 83:12480 84:1920 85:600 86:240 87:240 88:480 89:240
+JOINTALL k=14 66:1920 67:9600 68:16320 69:21120 70:24480 71:27840 72:61152 73:149760 74:225840 75:202080 76:200640 77:267072 78:313020 79:163860 80:48960 81:57600 82:72912 83:52200 84:28200 85:8280 86:2640 87:1140 88:1980 89:2160 90:420 92:60
+JOINTALL k=15 72:5120 73:15360 74:19200 75:35200 76:49920 77:84000 78:187200 79:250560 80:183264 81:102400 82:90000 83:89280 84:92120 85:59640 86:20040 87:5600 88:4680 89:8160 90:3720 91:1440 92:480 93:120
+JOINTALL k=16 78:7680 79:25440 80:70368 81:129120 82:94320 83:51360 84:73440 85:121008 86:77880 87:30360 88:13800 89:11640 90:14220 91:7920 92:5190 93:1200 94:360 96:105 98:60
+JOINTALL k=17 82:15360 83:27840 84:21120 85:37248 86:62688 87:60720 88:42960 89:16800 90:11328 91:19080 92:18600 93:7800 94:1560 95:1200 96:600 97:480 98:240 99:360 101:120
+JOINTALL k=18 84:2560 85:2880 86:960 87:4960 88:24720 89:25440 90:12080 91:6528 92:15600 93:18240 94:9480 95:5160 96:1148 97:60 98:2520 99:1080 100:360 102:800 108:20
+JOINTALL k=19 90:5280 91:3840 92:480 93:5280 94:3840 95:10080 96:6480 97:720 99:2400 100:1440 101:720 102:624 103:600 104:480 105:120 109:120
+JOINTALL k=20 96:2460 97:2520 98:540 100:1440 101:480 102:1560 103:600 106:720 108:30 110:246 112:30
+JOINTALL k=21 103:1200 104:240 108:160 109:120 110:24 111:160 113:120
+JOINTALL k=22 110:132 111:12 114:120 120:12
+JOINTALL k=23 121:24
+JOINTALL k=24 132:1
+
+JOINT k cost:number_of_subsets (k = 1..4)
+JOINT k=1 10:24
+JOINT k=2 16:120 20:144 21:12
+JOINT k=3 18:160 21:160 26:1320 27:240 30:120 31:24
+JOINT k=4 22:480 28:1680 29:480 30:240 31:1440 32:2970 33:1080 34:60 36:1560 37:600 40:30 42:6
+
+JMIN k least_cost largest_cost size_of_largest_cap_(C-D)_union_T
+JMIN k=1 10 10 227
+JMIN k=2 16 21 222
+JMIN k=3 18 31 221
+JMIN k=4 22 42 218
+JMIN k=5 25 48 216
+JMIN k=6 30 55 212
+JMIN k=7 35 61 208
+JMIN k=8 38 68 206
+JMIN k=9 39 72 206
+JMIN k=10 44 78 202
+JMIN k=11 50 82 197
+JMIN k=12 57 88 191
+JMIN k=13 62 89 187
+JMIN k=14 66 92 184
+JMIN k=15 72 93 179
+JMIN k=16 78 98 174
+JMIN k=17 82 101 171
+JMIN k=18 84 108 170
+JMIN k=19 90 109 165
+JMIN k=20 96 112 160
+JMIN k=21 103 113 154
+JMIN k=22 110 120 148
+JMIN k=23 121 121 138
+JMIN k=24 132 132 128
+PASS: the least insertion cost for k = 1..24 is 10, 16, 18, 22, 25, 30, 35, 38, 39, 44, 50, 57, 62, 66, 72, 78, 82, 84, 90, 96, 103, 110, 121, 132
+
+UNLOCK budget largest_k_with_tau_at_most_budget largest_k_with_cost_at_most_budget
+UNLOCK  0  0  0
+UNLOCK  1  0  0
+UNLOCK  2  0  0
+UNLOCK  3  0  0
+UNLOCK  4  0  0
+UNLOCK  5  0  0
+UNLOCK  6  0  0
+UNLOCK  7  0  0
+UNLOCK  8  0  0
+UNLOCK  9  0  0
+UNLOCK 10  1  1
+UNLOCK 11  1  1
+UNLOCK 12  1  1
+UNLOCK 13  1  1
+UNLOCK 14  1  1
+UNLOCK 15  1  1
+UNLOCK 16  2  2
+UNLOCK 17  2  2
+UNLOCK 18  3  3
+UNLOCK 19  3  3
+UNLOCK 20  3  3
+UNLOCK 21  3  3
+
+ALL CHECKS PASSED

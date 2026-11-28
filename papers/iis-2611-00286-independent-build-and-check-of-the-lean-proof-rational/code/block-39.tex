@@ -1,0 +1,15 @@
+\begin{theorem}[Strongly polynomial linear programming]\label{thm:lp}
+For arbitrary real \(A,b,c\), a deterministic strongly polynomial algorithm
+returns one of the following certificates for \(\max\{c^\top x:Ax\le b\}\).
+\begin{enumerate}
+ \item \emph{Finite optimum.} A strictly complementary primal--dual pair \(x,y\) with
+ \[
+    s=b-Ax\ge0,\qquad y\ge0,\qquad A^\top y=c,\qquad
+    s^\top y=0,\qquad s+y>0 .
+ \]
+ \item \emph{Unbounded objective.} A feasible point \(x\) and an improving ray
+ \(r\) with \(Ar\le0\) and \(c^\top r>0\).
+ \item \emph{Infeasibility.} A vector \(y\ge0\) with \(A^\top y=0\),
+ \(b^\top y<0\), and \(\lvert\supp y\rvert\le 1+\rank A\).
+\end{enumerate}
+\end{theorem}

@@ -1,0 +1,13 @@
+challenge module ComparatorChallenges.MatrixFields: 783220 constants, 10745 imported modules, 2726 ms
+solution module OAI.LinearAlgebra.MatrixFields.Main: 860118 constants, 11098 imported modules, 5576 ms
+...
+the 1 statements use 22 different constants; compared in the closure: 16401 constants; all records are the same
+...
+axioms in the closure of the 1 theorems: [Classical.choice, Quot.sound, propext]
+closure of the 1 theorems in the solution environment: 118809 constants
+...
+Lean default kernel accepts the solution
+quotient constants agree
+closure size: 118809; of which unsafe or partial: 0; constants different after the replay: 0
+replay time: 731358 ms
+ALL THREE CHECKS PASS

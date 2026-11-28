@@ -1,0 +1,3 @@
+Fixed rational RAM programs solve feasibility and optimization for $Ax\le b$ with $m\ge1$ constraints and $d\ge1$ variables. Instruction counts are polynomial in $m+d$, and stored rationals have bit length polynomial in the input bit length.
+
+Feasibility returns a feasible point or a Farkas certificate with at most $r+1$ nonzero entries, where $r$ is the rank of $A$. Optimization returns an infeasibility certificate, primal and dual optima of equal value, or a feasible point and a ray with unit objective gain per step.

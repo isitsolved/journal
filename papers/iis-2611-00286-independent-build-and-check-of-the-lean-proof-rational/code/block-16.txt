@@ -1,0 +1,11 @@
+warning: HexBareiss: repository '/Volumes/EnduranceDev/isitsolved-glm/lean/oai-lp/.lake/packages/HexBareiss' has local changes
+OAI.Optimization.LinearProgramming.strongly_polynomial_feasibility : OAI.Optimization.LinearProgramming.StronglyPolynomialFeasibility
+OAI.Optimization.LinearProgramming.strongly_polynomial_optimization : OAI.Optimization.LinearProgramming.StronglyPolynomialOptimization
+OAI.Optimization.LinearProgramming.strongly_polynomial_feasibility : OAI.Optimization.LinearProgramming.StronglyPolynomialFeasibility
+OAI.Optimization.LinearProgramming.strongly_polynomial_optimization : OAI.Optimization.LinearProgramming.StronglyPolynomialOptimization
+'OAI.Optimization.LinearProgramming.strongly_polynomial_feasibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.Optimization.LinearProgramming.strongly_polynomial_optimization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

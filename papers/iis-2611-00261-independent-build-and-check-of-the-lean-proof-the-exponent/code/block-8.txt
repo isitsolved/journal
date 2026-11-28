@@ -1,0 +1,13 @@
+challenge module ComparatorChallenges.MatrixExponent: 783223 constants, 10745 imported modules, 4121 ms
+solution module OAI.LinearAlgebra.SpectralBooks.ExactExponent: 837402 constants, 11336 imported modules, 12881 ms
+...
+the 3 statements use 38 different constants; compared in the closure: 16821 constants; all records are the same
+...
+axioms in the closure of the 3 theorems: [Classical.choice, propext, Quot.sound]
+closure of the 3 theorems in the solution environment: 94741 constants
+...
+Lean default kernel accepts the solution
+quotient constants agree
+closure size: 94741; of which unsafe or partial: 0; constants different after the replay: 0
+replay time: 102513 ms
+ALL THREE CHECKS PASS

@@ -1,0 +1,1 @@
+Corollary 1.2. For every n ≥ 2 and every field F , the geometric border rank of Tn is at least n9/4 , and the asymptotic rank of Tn over F equals n9/4 . Every formal arithmetic circuit over F for this product has at least ⌈n9/4 /2⌉ nonscalar multiplication or division gates.

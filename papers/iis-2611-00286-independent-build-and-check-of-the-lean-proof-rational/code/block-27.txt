@@ -1,0 +1,2 @@
+closure of the two main theorems: 82492 constants
+constants with the attribute `extern` (65):

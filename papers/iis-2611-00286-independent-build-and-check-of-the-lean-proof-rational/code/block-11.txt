@@ -1,0 +1,5 @@
+toolchain file: leanprover/lean4:v4.34.1
+lake file sha256: 090affff051474b5392fba9c5741c833fd933e1df3efeec395411fb2b149f395
+mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+mathlib work tree changes: 0
+HexBareiss: fea7d537c14531b3a699530f5c7776f69f0ed9a9 HEAD; changes:  M HexBareiss/Bareiss.lean;

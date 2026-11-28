@@ -1,0 +1,2 @@
+the 2 statements use 2 different constants; compared in the closure: 9114 constants; all records are the same
+  by library: [(Batteries, 92), (Init, 4560), (Mathlib, 4411), (OAI, 51)]

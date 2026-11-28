@@ -1,0 +1,3 @@
+===== part 2: axioms =====
+axioms in the closure of the 2 theorems: [Classical.choice, propext, Quot.sound]
+closure of the 2 theorems in the solution environment: 82496 constants

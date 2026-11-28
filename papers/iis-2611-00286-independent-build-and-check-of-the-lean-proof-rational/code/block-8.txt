@@ -1,0 +1,9 @@
+package HexBareiss, commit: fea7d537c14531b3a699530f5c7776f69f0ed9a9
+status --short:  M HexBareiss/Bareiss.lean
+diff --stat:   1 file changed, 21 insertions(+), 21 deletions(-)
+----- git apply --check -R PATCH   (exit code 0 means: the patch is applied)
+exit code: 0
+----- git apply --check PATCH      (exit code 1 means: the patch is applied)
+error: patch failed: HexBareiss/Bareiss.lean:237
+error: HexBareiss/Bareiss.lean: patch does not apply
+exit code: 1

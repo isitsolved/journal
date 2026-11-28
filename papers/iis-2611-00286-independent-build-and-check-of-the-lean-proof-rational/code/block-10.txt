@@ -1,0 +1,2 @@
+build start 2026-11-28T08:25:47Z
+LEAN_NUM_THREADS: 10; cpu cores: 12

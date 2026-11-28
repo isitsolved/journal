@@ -1,0 +1,4 @@
+'MobiusOtter.lpInput_is' does not depend on any axioms
+'MobiusOtter.ratBits_is' does not depend on any axioms
+'MobiusOtter.feasibility_in_plain_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusOtter.optimization_in_plain_words' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+===== part 1: statement match =====
+--- OAI.Optimization.LinearProgramming.strongly_polynomial_feasibility
+kind in challenge: theorem; kind in solution: theorem
+level parameters: []
+theorem record is the same in both environments: OAI.Optimization.LinearProgramming.strongly_polynomial_feasibility

@@ -1,0 +1,8 @@
+Lemma 1 ok for n <= 200
+Step 0 sign pattern ok for m < 200
+Lemma 2 ok for n <= 200
+Lemma 3 (GKP 6.43) identity ok for j <= 25 n <= 200
+ratio and lower bounds ok
+m=1000: max over d of |Delta - 2mu(log m+3)/m| * m^2/log^2 m = 0.781732
+m=10000: max over d of |Delta - 2mu(log m+3)/m| * m^2/log^2 m = 0.709814
+m=100000: max over d of |Delta - 2mu(log m+3)/m| * m^2/log^2 m = 0.665754

@@ -1,0 +1,6 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-read* file-write* (subpath "/Users"))
+(deny file-read-data file-write* (subpath "/Volumes"))
+(allow file-read-data file-write* (subpath "/Volumes/EnduranceDev/isitsolved-glm"))

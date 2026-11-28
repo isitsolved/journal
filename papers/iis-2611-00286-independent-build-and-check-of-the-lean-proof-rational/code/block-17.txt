@@ -1,0 +1,1 @@
+RESULT: the readable form and the explicit form of all statements are the same in the two logs

@@ -1,0 +1,5 @@
+'OAI.LinearAlgebra.SpectralBooks.square_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.LinearAlgebra.SpectralBooks.dual_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.LinearAlgebra.SpectralBooks.rectangular_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.LinearAlgebra.SpectralBooks.formalOmega_square_eq_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.LinearAlgebra.MatrixExponent.omega_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+A  a=15,m=5,k=1: P/lcm = 30, lcm/D = 5, G = P/D = 150
+B  Theorem 1 + window identity: 19800 windows (k<=6, m<=10, a<=300), 0 failures
+   (D | P, G = gcd(P,E), G | M, C = lcm(F_1..F_m)^k equals lcm(F_1^k..F_m^k), window lcm identity)
+C  periodicity: G(a + pi(M)) = G(a) for a = 1..200 whenever pi(M) <= 1500
+   (m <= 2: M = 1, G = 1; (m,k) = (3,1): pi = 24; (3,2): 384; (4,1): 1296);
+   least period t* seen in exact data divides pi(M) in every case where t* <= 1000:
+   (3,k): t* = 3; (4,k): 12; (5,1): 100 (pi(M) = 121,500,000); (5,2): 500; (6,1): 300
+D  Theorem 2: 2400 prefixes (k<=6, n<=400), 0 failures; closing sentence checked for p<200, k<=2, n<=200
+E  rational lemma: 20000 random signed instances (up to 6 terms, minimal B and multiples of it), 0 failures
+F  max over a=20..300 of |D(a) 5^{k(m+1)/2} G(a) / phi^{k((m+1)a+m(m+1)/2)} - 1| * phi^{2a}:
+   1.00 (m,k=0,1), 0.62 (1,1), 0.71 (3,1), 0.72 (5,1), 1.44 (5,2), 2.17 (8,3), so the error is O(phi^{-2a})
+TOTAL failures: 0

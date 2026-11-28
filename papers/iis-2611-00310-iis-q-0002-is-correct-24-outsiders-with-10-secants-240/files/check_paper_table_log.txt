@@ -1,0 +1,28 @@
+PASS: the ten blocks of Table 1 are on 6 points; each point is in 5 blocks; each pair of points is in exactly 2 blocks
+PASS: the other ten triples form a design with the same two properties
+PASS: the types have 80, 80, 32 and 12 vectors
+SET A (0,D) (0,R) (1,Dbar) (1,R) (2,U): points 236, lines 0, coordinate hash 1d6a5c73bd44d4cd99e40cf97644dd4a0c37f1bd39e3f6edfc47fd9756240efe
+PASS: set A has 236 points
+PASS: set A has 0 lines
+SET B (0,Dbar) (0,R) (1,Dbar) (1,R) (2,U): points 236, lines 240, coordinate hash 0ca1e40dc29e92497feca5551babcfabe12c9e8ff38477c8a6bbff73b8aeb845
+FIRST LINE of set B: 0000111 1000122 2000100
+PASS: set B has 236 points
+PASS: set B has 240 lines
+SET C (0,Dbar) (0,R) (1,D) (1,R) (2,U): points 236, lines 0, coordinate hash b99bf664fd91728e4f06ad9565af255e8bef0be43a4a7fe9b07016783eb65004
+PASS: set C has 236 points
+PASS: set C has 0 lines
+SET D (0,D) (0,R) (1,D) (1,R) (2,U): points 236, lines 240, coordinate hash 2dd3a787a1d3704d23d031daa2db33f4d9a9a91125725dd04ed03acd32d19028
+FIRST LINE of set D: 0001101 1001202 2001000
+PASS: set D has 236 points
+PASS: set D has 240 lines
+PASS: the coordinate hash of set A is the hash of the question
+PASS: the count by hand gives 10 * 3 * 2 * 4 = 240 lines
+PASS: each line of set B has one point in each layer, and the two points of weight 3 have one block as support
+PASS: each line of set D has one point in each layer, and the two points of weight 3 have one block as support
+PASS: the three points 0110010 1120020 2100000 add to 0
+PASS: the three points are in set B and form one of its lines
+PASS: 125 is not a block of Table 1
+PASS: the first point is not in set A; the two other points are in set A
+PASS: the second point is not in set C; the two other points are in set C
+WITNESS LINE of set B: 0110010 1120020 2100000
+ALL CHECKS PASSED

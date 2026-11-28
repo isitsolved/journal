@@ -1,0 +1,4 @@
+lines that report a file with different bytes: 0
+lines 'Only in' my project: 0
+lines 'Only in' the tarball: 595
+the challenge file against the tarball: same bytes

@@ -1,0 +1,8 @@
+===== part 3: kernel replay =====
+initial kernel environment has 0 constants
+  Nat.add is in it: false; Nat is in it: false; Quot is in it: false
+Lean default kernel accepts the solution
+quotient constants agree
+closure size: 82496; of which unsafe or partial: 0; constants different after the replay: 0
+replay time: 88749 ms
+ALL THREE CHECKS PASS

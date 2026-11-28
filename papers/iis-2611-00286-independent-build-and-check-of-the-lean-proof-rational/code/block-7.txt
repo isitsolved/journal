@@ -1,0 +1,4 @@
+entries that are the same in all fields: 22
+entries that are different: 1
+  HexBareiss: field inherited: mine True; claimant False
+entries that are different in a field other than inherited, or that are missing in the manifest of the claimant: 0
