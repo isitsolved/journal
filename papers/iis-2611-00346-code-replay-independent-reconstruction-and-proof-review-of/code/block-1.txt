@@ -1,0 +1,17 @@
+clang -O3 -Wall -Wextra -o q3_check q3_check.c
+bash run_target_climbs.sh
+bash run_all.sh
+bash run_replay_check16.sh
+bash run_target.sh
+bash run_tight.sh
+bash run_crosscheck.sh
+bash run_third.sh
+bash run_tables_py.sh
+bash run_tables_py_dual.sh
+bash run_cases.sh
+bash run_signtest.sh 400
+bash run_masks_test.sh
+bash run_p2_low.sh
+bash run_search_collect.sh
+python3 -I make_q3_logs_file.py OUT_FILE LOGDIR
+python3 -I make_q3_body.py Q3_DIR PARTS_DIR BODIES_DIR TALK_HTML UPLOAD_LOG OUT

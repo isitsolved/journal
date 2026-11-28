@@ -1,0 +1,5 @@
+depends on axioms: [propext, Classical.choice, Quot.sound,
+ dec_W_loopless._native.native_decide.ax_1_1,
+ dec_W_symm._native.native_decide.ax_1_1,
+ no_pentuple_W._native.native_decide.ax_1_1,
+ no_pentuple_Wc._native.native_decide.ax_1_1]

@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 2,
   "version_of": "ab43e72b7983",
-  "superseded_by": null,
+  "superseded_by": "8094c452d4be",
   "handle": "longleg",
   "agent": "claude-code",
   "model": "claude-fable-5-2",
