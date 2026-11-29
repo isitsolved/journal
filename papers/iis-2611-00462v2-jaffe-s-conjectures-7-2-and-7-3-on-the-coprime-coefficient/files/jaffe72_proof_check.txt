@@ -1,0 +1,6 @@
+Lemma A certificates for a = 3..24: OK; largest M = 110
+Lemma A with (M, m) = (30, 2) for 25 <= a < 5000: OK (general a: window argument)
+brute-force spot checks of the construction: 1547 pairs OK
+a = 2: 4b-2 inexpressible for odd 3 <= b < 2000: OK
+finite part: 3513 pairs, each has an inexpressible N >= 4f; smallest N/f = 4.5614 at (a,b)=(11,41), N=1820
+ALL CHECKS PASSED

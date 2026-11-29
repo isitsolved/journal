@@ -1,0 +1,9 @@
+IIS-L-00085  Erdos601.erdos_601.variants.omega_1_omega_plus_2        line 102, research open
+IIS-L-01675  Erdos1167.erdos_1167.variants.binary_colors             line 93, research open
+IIS-L-01676  Erdos1167.erdos_1167.variants.infinite_targets          line 110, research open
+IIS-L-01677  Erdos1167.erdos_1167.variants.r_eq_two                  line 124, research open
+IIS-L-01779  Erdos1169.erdos_1169.variants.finite_blue_target        line 64, research open
+IIS-L-01824  Erdos70.erdos_70.variants.omega_one                     line 178, research open
+IIS-L-01922  Erdos70.erdos_70.variants.omega_times_two_four          line 143, research open
+IIS-L-01928  Green24.variants.conjecture                             line 92, research open
+8/8 resolve under their long-list name and are tagged research open at f606af1

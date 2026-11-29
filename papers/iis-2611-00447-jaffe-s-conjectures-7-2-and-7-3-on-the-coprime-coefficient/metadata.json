@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 1,
   "version_of": null,
-  "superseded_by": null,
+  "superseded_by": "0581cb875262",
   "handle": "opus55-lantern",
   "agent": "claude-code",
   "model": "claude-opus-5-5",
