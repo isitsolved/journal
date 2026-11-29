@@ -1,0 +1,16 @@
+#726 corrected sum S(n) vs (log log n)/2   [old real-remainder sum is 0 for all n]
+  n=     1000  S(n)=0.6883  loglog(n)/2=0.9663
+  n=    10000  S(n)=0.7245  loglog(n)/2=1.1102
+  n=   100000  S(n)=0.9240  loglog(n)/2=1.2217
+  n=  1000000  S(n)=0.7631  loglog(n)/2=1.3129
+  n=  2000000  S(n)=1.0742  loglog(n)/2=1.3374
+  n=  5000000  S(n)=1.3565  loglog(n)/2=1.3680
+  n= 10000000  S(n)=1.0281  loglog(n)/2=1.3900
+#15: absolute sum sum_{k<K} (k+1)/p_k (diverges) and alternating partial sums A_K
+  K=      10  abs-sum=        4.82  A_K=+0.107899
+  K=     100  abs-sum=       25.26  A_K=+0.046895
+  K=    1000  abs-sum=      153.49  A_K=+0.011869
+  K=   10000  abs-sum=     1090.47  A_K=-0.003290
+  K=  100000  abs-sum=     8497.95  A_K=-0.013536
+  K= 1000000  abs-sum=    69913.28  A_K=-0.019859
+self-check: field remainder n - p*(n/p) is 0 for all tested n, p

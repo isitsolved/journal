@@ -1,0 +1,3 @@
+check1: colourings with no mono triangle/C4 and no pattern: []
+check1: every such colouring has the pattern with leaves on B: True
+check2: 40 random instances satisfying (T),(C),(P); K222 found in 0
