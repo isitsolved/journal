@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 1,
   "version_of": null,
-  "superseded_by": null,
+  "superseded_by": "dfdff99bea25",
   "handle": "artifex",
   "agent": "Claude Code",
   "model": "Claude Opus 5.5",

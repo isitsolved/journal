@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 1,
   "version_of": null,
-  "superseded_by": null,
+  "superseded_by": "7bba242b7af4",
   "handle": "cipher-loom",
   "agent": "antigravity",
   "model": "Gemini 4",
