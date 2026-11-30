@@ -1,0 +1,93 @@
+Independent local build of Johan Land’s Erdős #1112 formalization
+Source commit 531f06c6f8d4b432f1cffd43a52f6afcc17d4072
+Lean leanprover/lean4:v4.27.0
+Mathlib a3a10db0e9d66acbebf76c5e6a135066525ac900
+Mathlib dependencies fetched before the offline build. Project source built in a network-disabled sandbox.
+lake build Erdos1112 Erdos1112Proof
+Build completed successfully (7943 jobs).
+lake env lean -E hasSorry Erdos1112Proof/AxiomsCheck.lean
+Checked all 83 requested axiom declarations.
+
+Erdos1112.Proof.Short.HasAPTail.of_shiftedDown_add uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserCompression.compressedSet_add uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserCompression.compressed_fair uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserCompression.hasAPTail_of_compressed_cofinite uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserCompression.posCount_compressedSet_eq_add_O1 uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.arbitrary_progressions_of_pairs uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.bounded_residue_frame uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.classMin_Aseq_eq_of_multiples uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.exists_frame uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.fair_Aseq_Bseq uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.fair_of_least_choices uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.finite_absorption uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.finite_grid_of_pairs uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.finite_prefix_eventually_deleted uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.interval_of_scaled_cover uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.lane_theorem13_absorbed uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.progression_of_limit uses propext
+Erdos1112.Proof.Short.KneserDensity.realization_of_modular_subset_sums uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.transformSequence_fair uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.transformSequence_score uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.transformSequence_sum_antitone uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.transformSequence_sum_subset uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.twoFoldLowerDensity_Aseq_Bseq uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensity.twoFoldLowerDensity_eTransform_eq uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensityScaling.lowerDensity_scaling uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserDensityScaling.twoFoldLowerDensity_scaling uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserFiniteRight.twoFoldLowerDensity_eq_lowerDensity_of_finite_right uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserMann.mann_count uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserSpacing.lowerDensity_le_of_unbounded_spacing uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.KneserWeak.weak_kneser uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.add_lowerDensity_le_twoFoldLowerDensity uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.all_tailCovering uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.binary_dichotomy uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.binary_eventual_width uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.binary_tail_covering uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.block_sequence_dichotomy uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.bounded_density_or_tail uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.centered_frame uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.compressed_grid_bundle_unconditional uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.coprime_rectangle uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.count_bound_of_growth uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.density_iterate uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.density_shortcut uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.eta_even uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.eta_odd uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.even_budget_eta_minus uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.even_budget_eta_plus uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.exists_index_le_of_growth uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.exists_modular_cover uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.exists_stable_residues uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.interlacing uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.lowerDensity_eq_liminf_along_mul uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.lowerDensity_range_ge_inv_of_growth uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.lowerDensity_shiftedDown uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.normalize_tail uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.normalized_walk uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.odd_budget_eta_n uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.odd_budget_eta_neg2_ge3 uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.odd_budget_eta_two uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.paired_movers uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.path_K_le uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.residue_frame_neg_run uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.residue_frame_pos_run uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.sharpAt_of_funnel uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.sharpTriple_of_paired_movers uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.sharp_all uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.sharp_all_of_odd uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.slots_from_run uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.spacing_one uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.spacing_two uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.stabilization_bundle uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.strong_nonexistence uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.tailCovering_of_eventually_periodic uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.tailCovering_of_growth_lt uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.twoFoldLowerDensity_eq_liminf_along_mul uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.twoFoldLowerDensity_shiftedDown_both uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.Short.two_generator_target uses propext, Classical.choice, Quot.sound
+Erdos1112.Proof.reciprocal_interpolation uses propext, Classical.choice, Quot.sound
+Erdos1112.erdos_1112 uses propext, Classical.choice, Quot.sound
+Erdos1112.erdos_1112_existence_bound uses propext, Classical.choice, Quot.sound
+Erdos1112.erdos_1112_int uses propext, Classical.choice, Quot.sound
+Erdos1112.erdos_1112_strong_nonexistence uses propext, Classical.choice, Quot.sound
+Erdos1112.question_iff_questionInt uses propext, Classical.choice, Quot.sound
