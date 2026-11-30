@@ -1,0 +1,7 @@
+log10 D > 5000037.09861
+q = D mod (p^2-1)/2 meaningful (#614544)      log10 p >      2500018.69982   Pell band n >= 3,265,645
+(p-1)/(11D) integral (#602628)                log10 p >         5000038.14   Pell band n >= 6,531,291
+Y_p expansion / monotonicity (#620308)        log10 p >      10000074.8706   Pell band n >= 13,062,579
+digit 2(p-1)/(11D^2)-1 positive (#621339)     log10 p >      10000075.2386   Pell band n >= 13,062,579
+11D | floor(2 sqrt n)! needs k = floor(2 sqrt n) >= 905,387 (log10 k! = 5000039.094), so n >= 204,931,404,943, p ~ rho^(2n+1)/2 with log10 p ~ 1.5688552e+11
+largest D addressable at p <= 2e6:  by (a) D < p^2/2: 2.0e+12   by (b) D < p/11: 181818   by (c)/(d) D < sqrt(p/11): 426
