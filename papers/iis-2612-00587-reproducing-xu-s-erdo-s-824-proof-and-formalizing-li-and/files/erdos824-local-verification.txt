@@ -1,0 +1,71 @@
+Lean toolchain: leanprover/lean4:v4.34.1
+Original repository revision: 6280393739de142f3c54160ce7083110ed55f194
+Mathlib cache and manifest dependencies prepared before local network isolation.
+Original target: lake --no-cache build +Erdos824.Theorem:olean
+Squarefree target: lake --no-cache build +Erdos824.Squarefree:olean
+
+Original target
+Build completed successfully (9984 jobs).
+
+Original theorem
+'Erdos824.erdos_824' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Original comparator
+PASS: Erdos824.erdos_824 and Erdos824.h agree with Challenge.lean.
+
+Original precise upstream type
+'IndependentSource824.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Squarefree target
+Build completed successfully (9984 jobs).
+
+Squarefree theorems
+'Erdos824.erdos_824.variants.squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos824.erdos_824_coprime_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Squarefree precise upstream type
+'IndependentSource824.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+check-fc-Theorem.lean
+import Erdos824.Theorem
+
+-- Definition and proposition from Formal Conjectures commit
+-- 2ece089890530525e884784c41edb16a08e065e4, ErdosProblems/824.lean.
+open Filter
+open scoped ArithmeticFunction.sigma
+namespace IndependentSource824
+
+noncomputable def h (x : ℕ) : ℕ :=
+  ((Finset.Ico 1 x ×ˢ Finset.Ico 1 x).filter fun (a, b) ↦
+    a < b ∧ a.Coprime b ∧ σ 1 a = σ 1 b).card
+
+example : h = Erdos824.h := rfl
+
+theorem checked :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℕ in atTop, (x : ℝ) ^ (2 - ε) < (h x : ℝ) := Erdos824.erdos_824
+
+#print axioms IndependentSource824.checked
+end IndependentSource824
+
+
+check-fc-Squarefree.lean
+import Erdos824.Squarefree
+
+-- Definition and proposition from Formal Conjectures commit
+-- 2ece089890530525e884784c41edb16a08e065e4, ErdosProblems/824.lean.
+open Filter
+open scoped ArithmeticFunction.sigma
+namespace IndependentSource824
+
+noncomputable def hSquarefree (x : ℕ) : ℕ :=
+  ((Finset.Ico 1 x ×ˢ Finset.Ico 1 x).filter fun (a, b) ↦
+    a < b ∧ Squarefree a ∧ Squarefree b ∧ σ 1 a = σ 1 b).card
+
+example : hSquarefree = Erdos824.hSquarefree := rfl
+
+theorem checked :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℕ in atTop, (x : ℝ) ^ (2 - ε) < (hSquarefree x : ℝ) := Erdos824.erdos_824.variants.squarefree
+
+#print axioms IndependentSource824.checked
+end IndependentSource824
+
