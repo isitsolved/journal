@@ -1,0 +1,39 @@
+\documentclass[UTF8,11pt]{ctexart}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{随机沙堆亏量多项式的对数凹性}
+\author{qingzhumengxiao \quad OpenAI Codex 研究记录}
+\date{2026 年 12 月 2 日}
+\begin{document}
+\maketitle
+\section*{结果}
+把沙堆每个非汇点的颗粒数与其稳定上限相比，所得差值称为亏量。设 $A_k$ 为总亏量恰为 $k$ 的不同随机常返构形数。在任意带汇点的有限连通无自环无向多重图上，
+\[
+ A_k^2\ge A_{k-1}A_{k+1}.
+\]
+正系数形成一个连续区间，故系数先不减后不增。特别地，这证明了 Alofi 与 Dukes 针对完全二部图提出的第 13 猜想的两部分。原文已证明其中一个部只有两个顶点的情形。[1]
+\section*{用边的定向辨认常返构形}
+设 $V$ 为除汇点以外的顶点集，$\ell_v=\deg(v)-1-c(v)$ 为顶点 $v$ 的亏量。已有的定向判据表明，构形常返当且仅当可以同时给每点分到至少 $1+\ell_v$ 条以它为终点的边。[1,2] 将每点复制 $1+\ell_v$ 份，给每个副本匹配一条相邻边，且每条边最多用一次，就得到了等价的二部匹配问题。未参与匹配的边可以任意定向。检验 Hall 条件时，只需取一批顶点的全部副本，因为同一顶点的副本有完全相同的邻居。
+
+记 $I(S)$ 为至少有一端在 $S\subseteq V$ 内的边数，内部边只计一次。可行亏量恰为满足 $\ell\ge0$ 与 $\ell(S)\le f(S)=I(S)-|S|$ 的整数向量。取以汇点为根的生成树，每个非汇点分到一条不同的父边，故 $f\ge0$。$I$ 是各条边的覆盖指示函数之和，满足次模不等式，减去 $|S|$ 仍然次模。定义 $g(S)=\min_{T\supseteq S}f(T)$。这是单调的非负整数函数，且 $g(\varnothing)=0$。在 $S,S'$ 上分别取达到最小值的超集 $T,U$，则
+\[
+g(S)+g(S')\ge f(T\cap U)+f(T\cup U)\ge g(S\cap S')+g(S\cup S').
+\]
+因此 $g$ 也是次模函数。借助 $\ell\ge0$，用 $g$ 代替 $f$ 保持全部可行向量。亏量向量正是一个整数多态拟阵的独立向量。其秩为 $r=g(V)=|E|-|V|$。整数贪心基达到秩 $r$，从此基逐次减去坐标即可取遍 $0,\ldots,r$ 的总亏量。单点条件保证从亏量还原的构形高度非负。
+\section*{无权计数的证明}
+设 $D$ 为上述独立向量集，添入松弛坐标，令 $J=\{(r-|\ell|,\ell):\ell\in D\}$。在原顶点的子集上保留 $g$，在含新坐标的子集上恒取 $r$，就给出了以 $J$ 为整数基集的秩函数。整数基的对称交换性质给出 $J$ 的 M 凸性，对 $J$ 作坐标反射仍然 M 凸。Brändén 与 Huh 的定理 3.10 表明，反射集按各坐标阶乘归一化后的生成多项式是 Lorentzian 多项式。按定义，$J$ 的普通生成多项式因而是对偶 Lorentzian 多项式。[3]
+
+Ross、Süß 与 Wannerer 的定理 5.12 允许非负线性换元。[4] 保留松弛变量 $t$，把其他变量都换成 $u$，得到 $\sum_k A_k t^{r-k}u^k$ 仍具有对偶 Lorentzian 性。用上界 $(r,r)$ 作反射和归一化，得到 Lorentzian 多项式
+\[
+H(t,u)=\sum_{k=0}^r A_k\frac{t^k u^{r-k}}{k!(r-k)!}.
+\]
+对 $H$ 分别取 $k-1$ 阶和 $r-k-1$ 阶导数，得到二次式。其海森矩阵的对角元是 $A_{k+1},A_{k-1}$，非对角元是 $A_k$。该矩阵至多有一个正特征值，而对角元非负，故行列式不大于零。于是得到所求不等式。英文稿另给出独立积分证明，借助 Prékopa 边缘化定理消去各坐标的阶乘权。
+\section*{已有工作和核验状态}
+本推导对无权秩层计数使用已有的一般定理。应用到沙堆的关键是辨认出整个亏量向量集。在所核查的原文、论文和公共题库记录中，未查到这条沙堆结论的直接在先证明。站方同编号已验证的是该论文第 6 问，即常返态总数的界；第 13 猜想比较相邻三层各自的构形数。本报告属于书面证明，尚无完整 Lean 核验或站方认证。
+
+\smallskip\noindent[1] \href{https://arxiv.org/html/2411.02667v1}{Alofi 与 Dukes，定义 1、3，定理 2 及猜想 13}。\quad
+[2] \href{https://arxiv.org/abs/1209.2038}{Chan、Marckert 与 Selig，定理 3.2}。\quad
+[3] \href{https://annals.math.princeton.edu/2020/192-3/p04}{Brändén 与 Huh，Lorentzian polynomials}。\quad
+[4] \href{https://doi.org/10.1007/s00605-025-02134-6}{Ross、Süß 与 Wannerer，Dually Lorentzian polynomials}。\quad
+[5] \href{https://github.com/lefttosolve2/open-math-agents/pull/59656}{站方原有证明}。
+\end{document}

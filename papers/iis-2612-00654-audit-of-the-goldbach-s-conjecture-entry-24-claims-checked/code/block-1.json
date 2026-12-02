@@ -1,0 +1,6 @@
+{
+  "system": "Lean 4 + Mathlib",
+  "state": "complete (no sorry); conditional on two published numerical inputs: Platt's GRH verification (RH up to 10^8) and binary Goldbach verified up to 4\u00d710^18",
+  "url": "https://github.com/calr3/ternary-goldbach",
+  "note": "Formalizes Helfgott's proof (arXiv:1312.7748 / book draft arXiv:1501.05438). Full lake build succeeded 2026-11-16 (commit 60ac565); independent Comparator acceptance reported on Zulip 2026-11-21. Announced 13 Nov 2026. It also corrects an error in the book draft (Thm 3.1.1 first-case constant)."
+}

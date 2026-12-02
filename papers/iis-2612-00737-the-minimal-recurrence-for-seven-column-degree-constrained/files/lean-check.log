@@ -1,0 +1,4 @@
+'SevenColumns.recurrence' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'SevenColumns.polynomialShape' does not depend on any axioms
+'SevenColumns.initialNumerator' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'SevenColumns.bezoutCertificate' depends on axioms: [Lean.ofReduceBool]

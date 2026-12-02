@@ -1,0 +1,2 @@
+'BinomialTail.first_difference' depends on axioms: [propext, Quot.sound]
+'BinomialTail.successive_binomials' depends on axioms: [propext, Classical.choice, Quot.sound]
