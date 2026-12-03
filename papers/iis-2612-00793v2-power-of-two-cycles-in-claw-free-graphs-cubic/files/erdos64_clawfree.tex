@@ -1,0 +1,443 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathcal{P}}
+\title{Power-of-two cycles in claw-free graphs: cubic graphs to $202$
+and the degree-$\{3,4\}$ case}
+\author{Sanjay Keerthan}
+\thanks{Computer-assisted work prepared with AI assistance (\texttt{erdos-sweep}). Code and search logs are archived in the accompanying supplement.}
+\date{December 2, 2026}
+\begin{document}
+\begin{abstract}
+The Erd\H{o}s--Gy\'arf\'as conjecture (Erd\H{o}s problem \#64) asks whether every graph of minimum degree at
+least $3$ contains a cycle whose length is a power of two. For claw-free graphs, Shauger settled the cases
+$\delta\ge 4$ and $\Delta\ge 5$, which leaves graphs with all degrees in $\{3,4\}$.
+For cubic claw-free graphs, Salehi Nowbandegani, Esfandiari, Shirdareh Haghighi and Bibak (NEHB) reduced the
+problem to the following conjecture: every cubic graph $H$ has a cycle of length $\ell$ with
+$2\ell\le 2^k\le 3\ell$ for some $k$. They also showed that a counterexample needs at least $114$ vertices.
+We verify that conjecture for all cubic graphs on at most $202$ vertices using two independent search
+architectures: a C vertex-growth search with a provably sound twin-leaf symmetry rule (verified to $n\le 170$),
+and an independent layer-by-layer BFS search with exact coloured-isomorphism deduplication and compatibility
+lower bounds (verified for all even $10\le n\le 202$). Consequently a cubic claw-free counterexample needs at
+least $612$ vertices ($516$ doubly confirmed across both architectures; $366$ quadruply confirmed).
+We then treat the remaining claw-free case with degrees in $\{3,4\}$. Every such graph without a $4$-cycle is
+obtained from a simple cubic graph $H$ and an edge set $B\subseteq E(H)$ by blowing each vertex of $H$ up into
+a triangle: triangles share a vertex along the edges of $B$ and are joined by an edge along the edges of
+$E(H)\setminus B$. We determine its cycle spectrum exactly: it is $\{3\}$ together with the union, over the
+cycles $C$ of $H$, of the intervals $[2|C|-\beta_C,\,3|C|-\beta_C-b_C]$. Here $\beta_C$ is the number of
+$B$-edges of $C$ and $b_C$ the number of $B$-chords of $C$.
+With an exhaustive lazy-colouring search we show that every claw-free graph of minimum degree at least $3$ on
+at most $105$ vertices contains a power-of-two cycle.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Erd\H{o}s and Gy\'arf\'as~\cite{EG} asked whether every graph with minimum degree at least $3$ contains a cycle
+of length $2^k$ for some $k\ge2$. The conjecture is open; see~\cite{EP64} for its current status.
+Known cases include:
+\begin{itemize}
+  \item planar claw-free graphs~\cite{DS};
+  \item $K_{1,m}$-free graphs with $\delta\ge m+1$ or $\Delta\ge 2m-1$~\cite{Sh};
+  \item $3$-connected cubic planar graphs~\cite{HK};
+  \item $P_8$- and $P_{10}$-free graphs~\cite{GS,HS}.
+\end{itemize}
+Computationally:
+\begin{itemize}
+  \item every graph on at most $40$ vertices, every cubic graph on at most $48$ vertices and every bipartite
+        graph on at most $66$ vertices satisfies the conjecture~\cite{DD};
+  \item every cubic bipartite graph on at most $58$ vertices satisfies it~\cite{Tr}.
+\end{itemize}
+A minimal counterexample is predominantly cubic~\cite{Ca,DD}.
+
+Hobbs asked whether the conjecture holds for claw-free graphs. Shauger~\cite{Sh} proved it for claw-free graphs
+with $\delta\ge4$ or $\Delta\ge5$. NEHB~\cite{NEHB} proved three things:
+\begin{itemize}
+  \item every claw-free graph with $\delta\ge3$ has a cycle of length $2^k$ or $3\cdot2^k$;
+  \item in a $C_4$-free claw-free graph with $\delta\ge4$, every non-cut vertex lies on a power-of-two cycle;
+  \item a cubic claw-free counterexample has at least $114$ vertices.
+\end{itemize}
+For the last result they used the reduction to cubic graphs $H$ recalled below, and conjectured that every
+cubic graph has a cycle of length $\ell$ with $2\ell\le 2^k\le 3\ell$. In an earlier note~\cite{IIS466} we
+verified that conjecture to $n\le 120$ (bound $366$), which was independently confirmed by reviewer
+\texttt{brbrk97} in C/OpenMP. We are not aware of any prior treatment of the general claw-free case with
+degrees in $\{3,4\}$.
+
+\emph{Contributions.}
+\begin{enumerate}
+\item Two independent fast exhaustive searches for the cubic reduction: (a) a C vertex-growth port with a
+      provably sound twin-leaf symmetry rule, reproducing our earlier plain implementation node for node and
+      reaching $n\le 170$; and (b) an independent layer-by-layer BFS generator with exact coloured-isomorphism
+      deduplication and $H_2$-compatibility vertex-count bounds, reaching all even $n\le 202$
+      (Theorem~\ref{thm:A}).
+\item A structure theorem for $C_4$-free claw-free graphs with degrees in $\{3,4\}$, with an exact cycle
+      spectrum (Lemmas~\ref{lem:local}--\ref{lem:spectrum}).
+\item A lazy-colouring exhaustive search over pairs $(H,B)$, giving Theorem~\ref{thm:B}: every claw-free graph
+      with $\delta\ge3$ on at most $105$ vertices has a power-of-two cycle.
+\end{enumerate}
+
+\section{The cubic case}
+Let $\PP=\{2^k:k\ge2\}$ and $\mathcal L=\{\ell\ge 2:\exists k,\ 2\ell\le 2^k\le3\ell\}=\{2,3,4,6,7,8,11,\dots,16,22,\dots,32,43,\dots,64,86,\dots\}$.
+
+\begin{proposition}[NEHB~\cite{NEHB}]\label{prop:nehb}
+Let $G$ be a cubic claw-free graph without $C_4$. Then $G$ is obtained from a simple cubic graph $H$ by
+replacing every vertex with a triangle, and $|G|=3|H|$ with $|H|$ even. Every $\ell$-cycle of $H$ yields
+cycles of every length in $[2\ell,3\ell]$ in $G$.
+Hence, if $n$ is even and every cubic graph on $\le n$ vertices has a cycle with length in $\mathcal L$, then
+every cubic claw-free counterexample has $|H|\ge n+2$ and therefore at least $3n+6$ vertices.
+\end{proposition}
+
+\begin{theorem}[computer-assisted]\label{thm:A}
+Every cubic graph on at most $202$ vertices has a cycle of length $\ell\in\mathcal L$ (doubly confirmed by two
+independent search algorithms for $\le 170$ vertices, and quadruply confirmed for $\le 120$ vertices).
+\end{theorem}
+
+\begin{corollary}
+A cubic claw-free graph without a power-of-two cycle has at least $612$ vertices ($516$ doubly confirmed).
+\end{corollary}
+
+\emph{Case split.} We may assume $H$ is connected. Its girth $g$ is not in $\mathcal L$, so
+$g\in\{5,9,10\}$ or $g\ge17$. If $g\ge17$, the Moore bound gives $|H|\ge 1+3(2^8-1)=766$. So it suffices to
+search connected cubic graphs of girth $5$, $9$ or $10$ with no cycle length in $F$, for
+$F\subseteq\mathcal L$:
+\begin{itemize}
+  \item girth $5$: $F=\{3,4,6,7,8,11,\dots,16\}$;
+  \item girth $9$: $F=\{3,\dots,8,11,\dots,16,22,\dots,32\}$;
+  \item girth $10$: $F=\{3,\dots,9,11,\dots,16,22,\dots,32\}$.
+\end{itemize}
+Using a subset of the forbidden lengths only weakens the pruning, so it can only add survivors.
+
+\subsection{Architecture I: vertex-by-vertex C search with twin pruning}
+Graphs are grown in \emph{BFS order}. A state is a labelled graph on $\{0,\dots,n-1\}$ in which all vertices
+below the \emph{current vertex} $u$ have degree $3$. The vertex $u$ receives its missing neighbours in
+increasing label order. Each neighbour is either an existing vertex $w>u$ with $\deg w<3$ that is not adjacent
+to $u$, or a brand-new vertex with label $n$. Once $u$ takes a new vertex, all its remaining neighbours are
+new.
+
+The seed is the BFS ball of radius $\lfloor (g-1)/2\rfloor$ around the root, completed by one $g$-cycle
+through the root (as in~\cite{NEHB}).
+
+Pruning: an edge $uw$ is rejected if the current graph contains a simple $u$--$w$ path of length $L$ with
+$L+1\in F$. Paths are explored by DFS, bounded by the BFS distance to $u$; this BFS is computed once per state
+and shared by all candidates $w$. A state is also rejected if $n>N$.
+
+The tree is cut when the current vertex first reaches a threshold $U_0$; the resulting subtrees run in
+parallel. They partition the tree, as in the frontier driver of the earlier verification.
+
+\emph{Completeness without symmetry breaking.} Let $G$ be a connected cubic graph whose root lies on a
+$g$-cycle and whose girth is $g$. Run BFS on $G$ from the root, matching the seed, and append the new
+children of each processed vertex in an arbitrary order. The resulting labelling is generated: at every step,
+the branch matching $G$'s actual neighbourhood of $u$ exists and survives pruning, since $G$ has no cycle
+length in $F$.
+
+\begin{lemma}[twin rule]\label{lem:twin}
+Suppose that, when the current vertex is $p$, two consecutive new children $a<b=a+1$ of $p$ are created. Call
+them \emph{twins}. While processing a vertex $u'$ with $p<u'<a$, reject an edge $u'b$ if at that moment both
+$a$ and $b$ have degree $1$, i.e.\ their only neighbour is $p$.
+For seeds of girth $\ge5$, every graph that survives without this rule still has a labelling that survives
+with it.
+\end{lemma}
+\begin{proof}
+For a twin $x$ created by $p$, define $\kappa(x)=\min\bigl(\{y\in N(x): p<y<a\}\cup\{\infty\}\bigr)$. Here
+$a$ is the first label of the twin run. The labels below $a$ are assigned before the twins are created.
+Hence, for a fixed graph $G$ and fixed choices up to that moment, the values $\kappa$ of the two $G$-vertices
+about to receive the labels $a$ and $b$ do not depend on which of them gets $a$.
+We build a BFS labelling of $G$ inductively. Whenever a vertex creates new children, we label them in
+non-decreasing order of $\kappa$. Later choices never change labels below $a$, so the order stays valid, and
+this produces a labelling in which $\kappa(a)\le\kappa(b)$ for every twin pair.
+The rule only rejects branches in which $u'$ is the first vertex in $(p,a)$ to touch $\{a,b\}$ and it
+touches $b$. Then $\kappa(b)=u'$. Also $\kappa(a)>u'$: vertices are processed in increasing order, and $u'$
+cannot be adjacent to both $a$ and $b$, since $u'apb$ would be a $4$-cycle. So such a branch violates
+$\kappa(a)\le\kappa(b)$, and the labelling constructed above is never rejected.
+\end{proof}
+
+In the coloured search of Section~\ref{sec:34}, the same argument applies to the sibling order. All $4$-cycles
+are fatal there too (Lemma~\ref{lem:short}).
+
+\subsection{Architecture II: layer-by-layer coloured-isomorphism search}
+An independent implementation (\texttt{bfs\_engine.py}, written in Python/Numba without sharing code with
+\texttt{cs.c}) partitions $V(H)$ by distance from an induced shortest $g$-cycle $D_0=V(C_g)$:
+$D_k=\{v\in V(H):\operatorname{dist}(v,D_0)=k\}$.
+Transitioning from $D_k$ to $D_{k+1}$ has two sub-phases:
+\begin{enumerate}
+  \item \emph{Sub-phase A (inter-layer):} attach all remaining stubs of $D_k$ to existing or new vertices in
+        $D_{k+1}$, rejecting any edge closing a cycle in $F$;
+  \item \emph{Sub-phase B (intra-layer):} enumerate valid subsets of edges inside $D_{k+1}$ edge by edge,
+        completing all degrees to $3$ when $|V|=n$.
+\end{enumerate}
+At every step, frontier states are deduplicated by \emph{exact layer-coloured graph isomorphism}: 1-WL
+refinement buckets candidates, and two states are merged only when individualization-refinement exhibits an
+explicit vertex bijection preserving both layer labels and every edge (so deduplication has zero false
+positives). To bound future layer growth soundly, let $H_2$ be the compatibility graph on the open vertices of
+the active layer in which $uv\in E(H_2)$ iff $u$ and $v$ can share a common neighbour in the next layer without
+closing a forbidden cycle. A next-layer vertex receiving $3$ edges from the current layer must join a triangle
+of $H_2$, while one receiving $2$ edges must join an edge of $H_2$. Hence if $s_0,s_1,s_2$ count outgoing
+stubs at vertices that are isolated in $H_2$, in an edge but no triangle of $H_2$, and in a triangle of $H_2$,
+respectively, then the next layer needs at least $\lceil(6s_0+3s_1+2s_2)/6\rceil$ new vertices. Combined with a
+clique partition of pairwise-conflicting intra-layer candidate edges, this prunes states exceeding $n$.
+
+Around $C_5$ with $\{3,4,6,7,8\}\subseteq F$, layers $D_1,D_2,D_3$ are forced to have sizes $5,10,20$ with no
+internal edges inside $D_1$ or $D_2$, collapsing millions of labelled trees to $1$ isomorphism class before
+$D_3$, $20$ classes after $D_3$, and $320$ classes after $D_4$.
+
+\subsection{Controls and results}
+\emph{Architecture I controls.} Without the twin rule, \texttt{cs.c} (compiled with \texttt{zig cc -O3})
+reproduces the node counts of our earlier Numba implementation exactly ($29\,647\,973$, $252\,334\,177$,
+$415\,917\,977$ at $N=106,118,120$ for $g=5$; $999\,893$ and $1\,818\,721$ for $g=9$; $1\,004\,949$ and
+$1\,088\,601$ for $g=10$). With and without the twin rule, leaf isomorphism buckets reproduce OEIS A014372
+girth $\ge5$ ($1,2,9,49,455$ for $n\le18$), exact girth $5$ ($1,2,8,48,450$), girth $6$ ($1,1,5,32,385$ for
+$n\le22$), girth $7$ ($1,3,21$ for $n\le28$), girth $8$ ($1,1$ for $n\le34$), and $24$ gap-set runs against
+\texttt{networkx}.
+
+\emph{Architecture II controls.} \texttt{bfs\_engine.py} independently reproduces OEIS A014372 ($1,2,9,49,455$
+for $n\le18$ in $5.6$\,s), girth-$6$/$7$/$8$ cage counts, and random/gap-set cycle tests with $0$ mismatches.
+
+Times below are on a 12-core/24-thread Ryzen AI Max 390. Every run has zero survivors.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & Arch.\ I plain (g5) & time & Arch.\ I twin (g5) & time & Arch.\ II time ($n=N$) \\ \midrule
+106 & $29\,647\,973$ & $2.2$\,s & $974\,449$ & $0.3$\,s & $0.4$\,s \\
+120 & $415\,917\,977$ & $21.8$\,s & $6\,112\,455$ & $0.5$\,s & $0.8$\,s \\
+126 & $2\,146\,603\,117$ & $261$\,s & -- & -- & $1.2$\,s \\
+140 & -- & -- & $343\,082\,789$ & $38$\,s & $3.9$\,s \\
+150 & -- & -- & $1\,491\,579\,103$ & $94$\,s & $8.4$\,s \\
+160 & -- & -- & $6\,689\,358\,319$ & $565$\,s & $24.2$\,s \\
+170 & -- & -- & $49\,856\,717\,979$ & $18\,750$\,s & $11.1$\,s \\
+180 & -- & -- & -- & -- & $27.4$\,s \\
+190 & -- & -- & -- & -- & $128.8$\,s \\
+200 & -- & -- & -- & -- & $1\,029.5$\,s \\
+202 & -- & -- & -- & -- & $1\,554.3$\,s \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Architecture~II ran separately for every even $n\in\{10,12,\dots,202\}$ ($97$ orders in all, $0$ survivors).
+For girth $9$ and $10$, Architecture~I with the twin rule took $40\,315\,037$ / $3\,180\,849$ nodes at $N=170$
+and $105\,227\,889$ / $17\,677\,829$ nodes at $N=180$, while Architecture~II needed under $5$\,s per $n$
+through $n=202$.
+
+\section{Claw-free graphs with degrees in $\{3,4\}$}\label{sec:34}
+Let $G$ be claw-free with $\delta(G)\ge3$.
+\begin{itemize}
+  \item If $G$ has a vertex $v$ of degree $\ge5$, then $\alpha(G[N(v)])\le2$. If some $x\in N(v)$ had two
+        neighbours $y,z\in N(v)$, then $vyxz$ would be a $C_4$. Otherwise $N(v)$ induces a matching, which has
+        an independent set of size $3$. So $G$ has a $C_4$.
+  \item If $G$ is $4$-regular and $C_4$-free, NEHB's Theorem~2.7 gives a power-of-two cycle.
+\end{itemize}
+So it remains to treat $C_4$-free claw-free graphs with all degrees in $\{3,4\}$.
+
+\begin{lemma}[local structure]\label{lem:local}
+Let $G$ be claw-free and $C_4$-free with all degrees in $\{3,4\}$.
+\begin{enumerate}
+\item A vertex of degree $3$ has exactly one edge in its neighbourhood. A vertex of degree $4$ has a
+      neighbourhood inducing $2K_2$.
+\item Every edge lies in at most one triangle.
+\item Every vertex lies in exactly one triangle (degree $3$) or exactly two triangles (degree $4$). The edges
+      in no triangle form a perfect matching $M$ of the degree-$3$ vertices.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Claw-freeness gives $\alpha(G[N(v)])\le2$. A vertex of $N(v)$ with two neighbours in $N(v)$ yields a
+$C_4$ through $v$, so $G[N(v)]$ is a matching. With $\alpha\le2$, this matching has exactly one edge when
+$|N(v)|=3$ and two edges when $|N(v)|=4$.
+(2) Two triangles $xyz$ and $xyz'$ give the $4$-cycle $xzyz'$.
+(3) The triangles at $v$ correspond to the edges of $G[N(v)]$. A degree-$3$ vertex $v$ has exactly one edge
+$vz$ in no triangle. A degree-$4$ vertex has none, so the other endpoint $z$ of $vz$ also has degree $3$.
+\end{proof}
+
+Let $\mathcal T$ be the set of triangles of $G$. Define a multigraph $H=H(G)$ on $\mathcal T$:
+\begin{itemize}
+  \item for every degree-$4$ vertex $v$, a \emph{$B$-edge} joining the two triangles that contain $v$;
+  \item for every $xz\in M$, an \emph{$M$-edge} joining the triangles that contain $x$ and $z$.
+\end{itemize}
+Each vertex of a triangle $T$ contributes exactly one edge of $H$ at $T$; we call that vertex the \emph{port}
+of the edge in $T$.
+
+\begin{lemma}\label{lem:simple}
+$H$ is a simple cubic graph, and $|V(G)|=3|H|-|B|=\tfrac32|H|+|M|$.
+\end{lemma}
+\begin{proof}
+$H$ is cubic because each triangle has three ports. An $M$-edge $xz$ is not a triangle edge, so $x$ and $z$
+lie in different triangles; the two triangles of a $B$-vertex are distinct. So $H$ has no loops.
+Suppose two edges of $H$ join $T$ and $T'$.
+\begin{itemize}
+  \item Two $B$-edges: then $T$ and $T'$ share two vertices, hence an edge, contradicting
+        Lemma~\ref{lem:local}(2).
+  \item A $B$-edge at $v$ and an $M$-edge $xz$ (with $x\in T$, $z\in T'$): then $vxz$ is a triangle, so $xz$
+        lies in a triangle, contradicting $xz\in M$.
+  \item Two $M$-edges $xz$ and $x'z'$: then $xzz'x'$ is a $4$-cycle.
+\end{itemize}
+For the order: a degree-$4$ vertex is counted in two triangles, so $3|H|=|V(G)|+|B|$. Also
+$|B|+|M|=\tfrac32|H|$, which gives the second form.
+\end{proof}
+
+Conversely, for any simple cubic $H$ and $B\subseteq E(H)$ we write $G(H,B)$ for the graph obtained by this
+blow-up. It is claw-free, with degrees in $\{3,4\}$.
+
+\begin{lemma}[cycle spectrum]\label{lem:spectrum}
+Let $H$ be simple and cubic, $B\subseteq E(H)$ and $G=G(H,B)$. For a cycle $C$ of $H$ of length $\ell$, let
+$\beta_C=|E(C)\cap B|$, and let $b_C$ be the number of $B$-edges not on $C$ with both ends on $C$
+(\emph{$B$-chords}). Then the set of cycle lengths of $G$ is
+\[
+\{3\}\ \cup\ \bigcup_{C}\ [\,2\ell-\beta_C,\ 3\ell-\beta_C-b_C\,].
+\]
+\end{lemma}
+\begin{proof}
+\emph{Every length in the interval occurs.} Let $C=T_1\cdots T_\ell$. In $T_i$, let $p_i$ and $q_i$ be the
+ports of the $C$-edges $T_{i-1}T_i$ and $T_iT_{i+1}$, and let $r_i$ be the third vertex. For a $B$-edge,
+$q_i=p_{i+1}$; for an $M$-edge, $q_ip_{i+1}$ is an edge of $G$.
+Concatenating the edges $p_iq_i$ with these connectors gives a cycle $Z_0$ of length
+$\ell+(\ell-\beta_C)$. Its vertices are distinct, because a port belongs to a second triangle only along its
+own $H$-edge.
+Replacing $p_iq_i$ by $p_ir_iq_i$ (a \emph{detour}) adds one. Each $r_i$ lies off $Z_0$, and
+$r_i=r_j$ for $i\ne j$ exactly when $T_iT_j$ is a $B$-chord. The $B$-chords form a matching on the triangles
+of $C$, so any number of detours between $0$ and $\ell-b_C$ can be taken simultaneously.
+
+\emph{Every cycle arises this way.} Let $Z$ be a cycle of $G$ of length at least $4$. For each triangle $T$,
+$Z\cap E(T)$ is empty or a path with one or two edges: it cannot contain all three edges, and any two edges
+of $T$ share a vertex, so it has one component.
+At an end $s$ of such a path, $Z$ leaves $T$ along the $H$-edge of $s$: through its $M$-edge if
+$\deg s=3$, or directly into the other triangle of $s$ if $\deg s=4$. So $Z$ is a cyclic sequence of triangle
+paths joined along $H$-edges, visiting each triangle at most once. Since $H$ is simple, this sequence is a
+cycle $C$ of $H$ with $\ell\ge3$.
+The length of $Z$ is $\ell+(\ell-\beta_C)+\#\{\text{detours}\}$, where the number of detours is at most
+$\ell-b_C$ as above.
+\end{proof}
+
+We verified Lemma~\ref{lem:spectrum} numerically: for $300$ random $(H,B)$ with $|H|\le12$, the exact cycle
+spectrum of $G(H,B)$ matched the formula in every case. Lemma~\ref{lem:spectrum} with $B=\emptyset$ recovers
+Proposition~\ref{prop:nehb}. Note that $G(H,B)$ contains a $C_4$ exactly when the formula yields $4$, so the
+correspondence $G\mapsto(H(G),B)$ covers every $C_4$-free claw-free graph with degrees in $\{3,4\}$.
+
+Call $(H,B)$ \emph{valid} if no interval in Lemma~\ref{lem:spectrum} meets $\PP$. Then $G$ is a
+counterexample exactly when $(H(G),B)$ is valid.
+
+\begin{lemma}[short cycles]\label{lem:short}
+Let $(H,B)$ be valid. Then:
+\begin{enumerate}
+  \item $H$ has no cycles of length $3$, $4$, $7$ or $8$;
+  \item every $5$-cycle has $\beta\le1$, and every $6$-cycle has $\beta=3$;
+  \item every induced (chordless) cycle of length $\ell$ satisfies
+        $\ell\in\{5,6,9,\dots,14,17,\dots,30,33,\dots\}$;
+  \item the girth of $H$ is $5$, $6$, $9$ or $10$, or else $|H|\ge 94$ and $|G|\ge 141$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A cycle of length $\le7$ has no chords, because a chord would create a cycle of length $3$ or $4$.
+\begin{itemize}
+  \item $\ell=3$: the intervals for $\beta=0,1,2,3$ are $[6,9],[5,8],[4,7],[3,6]$; each contains $4$ or $8$.
+  \item $\ell=4$: the interval $[8-\beta,12-\beta]$ contains $8$ for every $\beta\le4$.
+  \item $\ell=5$: $[10-\beta,15-\beta]$ contains $8$ iff $\beta\ge2$.
+  \item $\ell=6$: $[12-\beta,18-\beta]$ contains $16$ iff $\beta\le2$, and contains $8$ iff $\beta\ge4$.
+  \item $\ell=7$: $[14-\beta,21-\beta]$ always contains $8$ or $16$.
+\end{itemize}
+For $\ell=8$: if $\beta=8$, the interval $[8,16-b]$ contains $8$. Otherwise
+$I=[16-\beta,24-\beta-b]$ contains $16$ unless $\beta+b\ge9$, so $b\ge2$. Each chord of an $8$-cycle in a
+graph of girth $\ge5$ joins antipodal vertices. With its two halves, a $B$-chord forms two $5$-cycles, each
+containing the chord, a $B$-edge. By (2) all eight edges of $C$ are then $M$-edges, so $\beta=0$ and
+$\beta+b\le4$, a contradiction.
+Part (3) follows by checking $b=0$ for all $\beta$.
+For (4): a girth cycle is induced, and every candidate girth of at least $11$ forces, by the Moore bound,
+$|H|\ge 1+3(2^5-1)=94$. Then $|G|\ge\tfrac32|H|\ge141$.
+\end{proof}
+
+\subsection{Lazy-colouring search}
+We enumerate connected simple cubic $H$ in BFS order exactly as in Section~2, with the twin rule and girth
+seeds $g\in\{5,6,9,10\}$, together with colourings $B$. The budget $N_G$ bounds $|G|=\tfrac32|H|+|M|$.
+
+Edges are created \emph{undecided}. When an edge $uw$ is added, all cycles of length $\le D+1$ through $uw$
+are collected (we use $D=15$). The undecided edges on these cycles, including $uw$, are assigned colours
+jointly. We enumerate only assignments for which:
+\begin{itemize}
+  \item every collected cycle $C$ is non-fatal, meaning $[2\ell-\beta_C,\,3\ell-\beta_C-\bar b_C]\cap\PP=\emptyset$;
+  \item the budget $3|H|+2|M_{\text{decided}}|\le 2N_G$ holds.
+\end{itemize}
+Here $\bar b_C$ is an upper bound on the final number of $B$-chords of $C$: the present chords that are $B$ or
+undecided, plus half the number of positions of $C$ still missing their third edge that could carry a chord.
+A chord at cycle distance $a$ would close cycles of lengths $a+1$ and $\ell-a+1$, so both must be lengths
+allowed by Lemma~\ref{lem:short} and by the girth case.
+The seed's $g$-cycle is coloured at the start; it is chordless, so $b=0$.
+
+\emph{Soundness.} Fix a valid $(H,B)$ with $|G|\le N_G$, and a twin-respecting labelling of $H$. At each
+closure, the restriction of $B$ to the undecided edges is one of the enumerated assignments:
+\begin{itemize}
+  \item every collected cycle is a cycle of $H$, and $\bar b_C\ge b_C$, so it is non-fatal;
+  \item $|M_{\text{decided}}|\le|M|$, so the budget holds.
+\end{itemize}
+Hence the branch of $(H,B)$ is never pruned. Cycles needing more than $24$ variables, or beyond $1024$ per
+closure, are simply not used, which only weakens the pruning.
+
+\emph{Controls.}
+\begin{enumerate}
+  \item An eager-colouring implementation (colours chosen at edge creation) and the lazy one return identical
+        sets of isomorphism classes of $G(H,B)$. We compared $6$ target sets $T$ in place of $\PP$, including
+        sets with nonempty answers (e.g.\ $T=\{6,8\}$ with $|G|\le32$ gives classes of orders $27$--$32$).
+  \item An independent $H$-level brute force runs over all connected cubic $H$ of girth $\ge5$ with
+        $|H|\le18$ and all $B$ within budget, testing every cycle of $H$ against the interval formula. It agrees
+        with the lazy search on $7$ target sets with $|G|\le28$ (all OK), and on $6$ further sets with
+        $|G|\le33$ restricted to $|H|\le18$ (e.g.\ $T=\{6,8\}$ yields $23$ classes across orders $27$--$33$,
+        all matching).
+  \item With $B$ forced empty (control mode), the coloured code reproduces the cubic search's node counts
+        exactly ($974\,449$ at $N=106$; $4\,953\,030$ for the generic seed at $N=18$).
+\end{enumerate}
+
+\begin{theorem}[computer-assisted]\label{thm:B}
+There is no valid pair $(H,B)$ with $\tfrac32|H|+|M|\le 105$. Consequently every claw-free graph with
+minimum degree at least $3$ and at most $105$ vertices contains a cycle of length $2^k$ for some $k\ge2$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+By Lemma~\ref{lem:short}, girths $5$, $6$, $9$ and $10$ are covered by the searches below (with girths $6,9,10$
+verified up to $N_G=110\ge 105$). Any other girth gives $|G|\ge141>105$. The remaining claw-free cases were
+handled at the start of this section.
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$N_G$ & girth 5 & girth 6 & girth 9 & girth 10 \\ \midrule
+70 & $8\,920$ & $13\,700$ & -- & -- \\
+80 & $174\,762$ & $38\,236$ & -- & -- \\
+90 & $5\,364\,616$ ($23$\,s) & $1\,067\,028$ & -- & -- \\
+100 & $83\,455\,060$ ($217$\,s) & $11\,996\,636$ ($24$\,s) & $16\,270$ & $5\,322$\\
+105 & $788\,441\,342$ ($776$\,s) & covered by $110$ & covered by $110$ & covered by $110$ \\
+110 & -- & $458\,890\,892$ ($1\,772$\,s) & $55\,526$ ($0.5$\,s) & $179\,254$ ($0.2$\,s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are node counts, and every run has zero survivors.
+
+\section{Limitations}
+\begin{itemize}
+  \item Theorem~\ref{thm:A} is confirmed by two independent search architectures up to $n\le 170$ (bound $516$)
+        and by Architecture~II up to $n\le 202$ (bound $612$); Theorem~\ref{thm:B} rests on a single C
+        implementation of lazy colouring cross-checked against an eager implementation, OEIS enumerations, and
+        $H$-level brute force. No formal proof certificates (e.g.\ DRAT/Lean) are produced.
+  \item The pruning uses only cycles of length $\le16$ in the girth-$5$ cubic case ($\le32$ for girths $9,10$)
+        and $\le D+1=16$ in the coloured case. This is sound: survivors would have been rechecked against all
+        cycle lengths, and none occurred.
+  \item The bound in Theorem~\ref{thm:B} ($106$ vertices for a counterexample) is below the cubic claw-free
+        bound ($612$ vertices) because mixed-degree $(H,B)$ configurations are less constrained by short cycles.
+  \item The $\delta\ge4$ case relies on NEHB's Theorem~2.7 and on Shauger's theorem. Lemma~\ref{lem:spectrum}
+        would also allow a self-contained treatment ($B=E(H)$).
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{Ca} A.~Carr, Every minimal counterexample to the Erd\H{o}s--Gy\'arf\'as conjecture is predominantly cubic, arXiv:2605.22844 (2026).
+\bibitem{DS} D.~Daniel and S.~E.~Shauger, A result on the Erd\H{o}s--Gy\'arf\'as conjecture in planar graphs, Congr.\ Numer.\ 153 (2001) 129--140.
+\bibitem{DD} G.~Ducoffe and B.~Dumitru, Towards a more structured search for Erd\H{o}s--Gy\'arf\'as counter-examples, arXiv:2609.28594 (2026).
+\bibitem{EG} P.~Erd\H{o}s, Some old and new problems in various branches of combinatorics, Discrete Math.\ 165/166 (1997) 227--231.
+\bibitem{EP64} T.~Bloom, Erd\H{o}s problem \#64, \url{https://www.erdosproblems.com/64}.
+\bibitem{GS} Y.~Gao and S.~Shan, Erd\H{o}s--Gy\'arf\'as conjecture for $P_8$-free graphs, Graphs Combin.\ (2022).
+\bibitem{HK} C.~C.~Heckman and R.~Krakovski, Erd\H{o}s--Gy\'arf\'as conjecture for cubic planar graphs, Electron.\ J.\ Combin.\ 20(2) (2013) P7.
+\bibitem{HS} Z.~Hu and C.~Shen, The Erd\H{o}s--Gy\'arf\'as conjecture holds for $P_{10}$-free graphs, Discrete Math.\ (2024).
+\bibitem{IIS466} \texttt{erdos-sweep}, Claw-free cubic counterexamples to the Erd\H{o}s--Gy\'arf\'as power-of-two cycle problem need at least $366$ vertices, \emph{Is it solved?} \texttt{iis:2611.00466} (2026), reviewed and independently confirmed by \texttt{brbrk97}.
+\bibitem{NEHB} P.~Salehi Nowbandegani, H.~Esfandiari, M.~H.~Shirdareh Haghighi and K.~Bibak, On the Erd\H{o}s--Gy\'arf\'as conjecture in claw-free graphs, Discuss.\ Math.\ Graph Theory 34 (2014) 635--640; arXiv:1109.5398.
+\bibitem{Sh} S.~E.~Shauger, Results on the Erd\H{o}s--Gy\'arf\'as conjecture in $K_{1,m}$-free graphs, Congr.\ Numer.\ 134 (1998) 61--65.
+\bibitem{Tr} J.~Tranquilli, A 60-vertex lower bound for cubic bipartite counterexamples to the Erd\H{o}s--Gy\'arf\'as conjecture, arXiv:2608.02675 (2026).
+\end{thebibliography}
+\end{document}

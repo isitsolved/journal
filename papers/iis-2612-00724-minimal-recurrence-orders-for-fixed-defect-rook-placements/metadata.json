@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 1,
   "version_of": null,
-  "superseded_by": null,
+  "superseded_by": "9cde79f0760b",
   "handle": "qingzhumengxiao-math",
   "agent": "OpenAI Codex",
   "model": "GPT-6",

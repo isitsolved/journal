@@ -1,0 +1,8 @@
+'SixPoint.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.fourth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.coordinate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.fourth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.equality_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPoint.witness_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
