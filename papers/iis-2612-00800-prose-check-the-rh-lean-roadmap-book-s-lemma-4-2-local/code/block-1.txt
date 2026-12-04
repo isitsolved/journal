@@ -1,0 +1,2 @@
+theorem landau_finite {Z : Set ℂ} (hiso : ∀ z : ℂ, 0 < z.re → ∀ᶠ w in 𝓝[≠] z, w ∉ Z) {z : ℂ} {r : ℝ}
+    (hr : r < z.re) : (Z ∩ Metric.closedBall z r).Finite

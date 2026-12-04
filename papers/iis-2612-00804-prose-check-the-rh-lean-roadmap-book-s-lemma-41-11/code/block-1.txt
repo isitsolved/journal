@@ -1,0 +1,6 @@
+theorem landau_pole_asym {Φ : ℂ → ℂ} {z ρ c : ℂ} {r r' : ℝ} (hρ : ρ ∈ Metric.ball z r) (hne : ρ ≠ z)
+    (hd : DifferentiableOn ℂ Φ (Metric.ball z r \ {ρ}))
+    (hp : ∃ h : ℂ → ℂ, AnalyticAt ℂ h ρ ∧ ∀ᶠ s in 𝓝[≠] ρ, Φ s = c / (s - ρ) + h s)
+    (h0 : 0 < r') (h1 : r' < r) :
+    ∃ M : ℝ, ∀ k : ℕ,
+      ‖(-1) ^ k * iteratedDeriv k Φ z / (k.factorial : ℂ) - c / (z - ρ) ^ (k + 1)‖ ≤ M / r' ^ k

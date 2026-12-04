@@ -1,0 +1,6 @@
+theorem UpperTheory.Comparison₂.formB : ∀ Λ : Level, Λ.FormB
+def FormB : Prop := ∀ la : ℝ, 1 < la → Λ.FormBAt la
+def FormBAt (la : ℝ) : Prop :=
+  ∀ θ : ℝ, 0 < θ → θ < 1 → HasWindows {x | Λ.Gm x ≤ x ^ θ} la → Λ.ZeroFreeAbove θ
+def HasWindows (S : Set ℝ) (la : ℝ) : Prop :=
+  ∀ y : ℝ, ∃ Y : ℝ, y ≤ Y ∧ ∀ x : ℝ, Y ≤ x → x ≤ Y ^ la → x ∈ S

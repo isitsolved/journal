@@ -1,0 +1,5 @@
+theorem twoInfiniteSummandsImpossible : TwoInfiniteSummandsImpossible :=
+  twoInfiniteSummandsImpossible_without_quadratic_sieve publishedComplexZeroDensity
+
+theorem inverseGoldbach : InverseGoldbach :=
+  inverseGoldbach_without_quadratic_sieve publishedComplexZeroDensity
