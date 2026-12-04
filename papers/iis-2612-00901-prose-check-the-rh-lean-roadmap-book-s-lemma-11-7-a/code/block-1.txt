@@ -1,0 +1,10 @@
+def lgN (p x : ℕ) : ℕ := if x = 0 then 0 else Nat.log p x + 1
+def FactorialLg : Prop :=
+  ∀ (p m : ℕ), p.Prime → (m : ℝ) / ((p : ℝ) - 1) - lgN p m ≤ (padicValNat p m.factorial : ℝ)
+theorem factorialValuationLowerBound : FactorialLg := by
+  intro p m hp
+  have : Fact p.Prime := ⟨hp⟩
+  have h1 := sub_one_mul_padicValNat_factorial (p := p) m
+  have h2 := Nat.digit_sum_le p m
+  have h3 := digits_sum_le_lgN p m hp.one_lt
+  ...

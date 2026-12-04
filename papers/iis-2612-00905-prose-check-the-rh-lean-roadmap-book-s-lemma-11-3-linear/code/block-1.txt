@@ -1,0 +1,23 @@
+def linS {K ι : Type} [Field K] [Fintype ι] (b : ι → K) : MvPowerSeries ι K :=
+  ∑ x, MvPowerSeries.C (b x) * MvPowerSeries.X x
+def shiftPoly (b : κ → ι → K) (Q : MvPolynomial ι K) : MvPolynomial κ (MvPolynomial ι K) :=
+  MvPolynomial.aeval (fun x : ι => (MvPolynomial.C (MvPolynomial.X x) +
+    ∑ k, MvPolynomial.C (MvPolynomial.C (b k x)) * MvPolynomial.X k : _)) Q
+def hasseDir (b : κ → ι → K) (β : κ →₀ ℕ) (Q : MvPolynomial ι K) : MvPolynomial ι K :=
+  MvPolynomial.coeff β (shiftPoly b Q)
+def jetPair (P : MvPolynomial ι K) (Th : MvPowerSeries ι K) : K :=
+  ∑ κ ∈ P.support, MvPolynomial.coeff κ P * ((mfact κ : ℕ) : K) * MvPowerSeries.coeff κ Th
+def JetPairingHasseIdentity : Prop :=
+  ∀ (K ι κ : Type) [Field K] [Fintype ι] [Fintype κ] (b : κ → ι → K) (β : κ →₀ ℕ)
+    (Q : MvPolynomial ι K) (G : MvPowerSeries ι K),
+    jetPair Q ((∏ k, linS (b k) ^ β k) * G) =
+      ((∏ k, (β k).factorial : ℕ) : K) * jetPair (hasseDir b β Q) G
+def HasseDerivIntegralHomogeneous : Prop :=
+  ∀ (K ι κ : Type) [NormedField K] [IsUltrametricDist K] [Fintype κ] (b : κ → ι → K)
+    (β : κ →₀ ℕ) (Q : MvPolynomial ι K),
+    ((∀ n, ‖MvPolynomial.coeff n Q‖ ≤ 1) → (∀ k x, ‖b k x‖ ≤ 1) →
+      ∀ n, ‖MvPolynomial.coeff n (hasseDir b β Q)‖ ≤ 1) ∧
+    (∀ d, Q.IsHomogeneous d → (hasseDir b β Q).IsHomogeneous (d - ∑ k, β k)) ∧
+    (∀ d, Q.IsHomogeneous d → d < ∑ k, β k → hasseDir b β Q = 0)
+theorem e_one_identity : JetPairingHasseIdentity := e_one_identity_of
+theorem e_one_integral : HasseDerivIntegralHomogeneous := e_one_integral_of

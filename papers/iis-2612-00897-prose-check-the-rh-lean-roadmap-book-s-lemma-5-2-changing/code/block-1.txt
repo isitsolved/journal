@@ -1,0 +1,13 @@
+def toE (φ : Frame) : φ.GG →* Multiplicative (E0 × φ.A) where
+  toFun g := Multiplicative.ofAdd ((Multiplicative.toAdd (sgn2 g.1.2), Multiplicative.toAdd (sgn2 g.1.1)), φ.iotaInv g.2)
+theorem UpperTheory.Comparison₂.toE_bij :
+    ∀ φ : Frame, Function.Bijective (toE φ) ∧ toE φ φ.iod = Multiplicative.ofAdd sgc0 ∧ toE φ φ.cc = Multiplicative.ofAdd cconj ∧
+      (∀ t, toE φ (φ.tau1 t) = Multiplicative.ofAdd ((0 : E0), t)) ∧ ∀ g : φ.GG, g ∈ φ.Psi ↔ InPhi (Multiplicative.toAdd (toE φ g))
+theorem UpperTheory.Comparison₂.chr_bij :
+    ∀ φ : Frame, Function.Bijective (chr φ) ∧ chr φ 0 = 1 ∧ chr φ chC = φ.chC ∧ chr φ psC = φ.psC ∧
+      (∀ ψ g, ((chr φ ψ g : ℂˣ) : ℂ) = ψ (Multiplicative.toAdd (toE φ g))) ∧
+      (∀ ψ, ψ ∈ PsiA φ.A0 ↔ Frame.TrivialOnFirstFactor (chr φ ψ)) ∧ ∀ ψ, chr φ ψ ∈ φ.Xp ↔ (ψ ∈ PsiA φ.A0 ∧ ψ sgc0 = 1)
+-- frame:  GG = (ℤˣ × ℤˣ) × Multiplicative A,  cc = (c0, 1) with c0 = (-1, -1),  iod = ((1, -1), 1),
+--         tau1 t = ((1, 1), iota t),  Psi = ker chD,  chD g = g.1.2,  chQ g = g.1.1
+-- sgn2 s = if s = 1 then 0 else 1;  sgc0 = ((1,0),0);  cconj = ((1,1),0);  InPhi g = (g.1.1 = 0)
+-- chC g = if g.1.1 = 0 then 1 else -1;  psC g = if g.1.2 = 0 then 1 else -1   (characters of E0 × H)

@@ -1,0 +1,20 @@
+def ChargeLemma : Prop :=
+  ∀ (n : ℕ) (s s' : ZMod n) (a a' d : ℕ), a' < a → s + (a : ZMod n) = s' + (a' : ZMod n) →
+    IsLeast {e : ℕ | 1 ≤ e ∧ s + (e : ZMod n) = s'} d → d ≤ a
+def ExcessGainBound : Prop :=
+  ∀ (n : ℕ) (p : ℝ) (TT : Finset (ZMod n)) (D : ZMod n → Finset ℕ) (al cap : ZMod n → ℝ)
+    (de v : ℝ) (i ch : ZMod n → ℕ → ℝ) (E : Finset ℕ),
+    1 < p → (∀ s, 0 ≤ al s) → (∀ s, 0 ≤ cap s) → (∀ s e, 0 ≤ i s e) → (∀ s e, 0 ≤ ch s e) →
+    (∀ s e, e ∉ E → i s e = 0 ∧ ch s e = 0) → (∀ s e, 2 * e + 1 ∉ D s → ch s e = 0) →
+    gamP p * ∑ s ∈ TT, al s - ∑ s ∈ TT, ∑ e ∈ E, ch s e - ∑ s ∈ TT, ∑ e ∈ E, i s e - de ≤ v →
+    (∀ s ∈ TT, ∀ e, 2 * e + 1 ∈ D s → ch s e + i s e ≤ al s / p ^ (2 * e + 1)) →
+    (∀ s ∈ TT, ∀ e, 2 * e + 1 ∉ D s →
+      i s e ≤ min (al s / p ^ (2 * e + 1)) (cap (s + ((2 * e + 1 : ℕ) : ZMod n)))) →
+    excessGain p TT D al cap de ≤ v
+def excessGain {n : ℕ} (p : ℝ) (TT : Finset (ZMod n)) (D : ZMod n → Finset ℕ) (al cap : ZMod n → ℝ)
+    (de : ℝ) : ℝ :=
+  ∑ s ∈ TT, ∑' e : ℕ,
+    (if 2 * e + 1 ∈ D s then 0 else max (al s / p ^ (2 * e + 1) - cap (s + ((2 * e + 1 : ℕ) : ZMod n))) 0)
+    - de
+theorem cyclicShiftLeast : ChargeLemma := ...
+theorem excessGainBound : ExcessGainBound := ...

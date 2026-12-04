@@ -1,0 +1,21 @@
+def CountLoc : Prop :=
+  ∀ (p n' : ℕ) (W Qq : Type) [CommRing W] [IsDomain W] [IsDiscreteValuationRing W] [Field Qq] [Algebra W Qq],
+    IsFractionRing W Qq → Irreducible (p : W) → Nat.card (W ⧸ Ideal.span {(p : W)}) = p ^ n' →
+    ∀ (N N' g i : ℕ), N' = N + g → ∀ (A : Submodule W (Fin N → Qq)) (B : Submodule W (Fin N' → Qq)),
+      IsLattice W A → IsLattice W B → ∀ x : Matrix (Fin N') (Fin N) Qq,
+      Nat.card {B1 : Submodule W (Fin N' → Qq) // IsEdge p n' i ⟨B1, B⟩ ∧ ∀ y ∈ A, x.mulVec y ∈ B1} =
+        ∑ l ∈ range (i + 1), (p ^ n') ^ ((i - l) * (g - l)) * Formalism.G0.gaussBinom (p ^ n') g l *
+          Nat.card {A1 : Submodule W (Fin N → Qq) // IsEdge p n' (i - l) ⟨A, A1⟩ ∧ ∀ y ∈ A1, x.mulVec y ∈ B}
+def IsEdge (p n' r : ℕ) (e : Edge W Qq k) : Prop :=
+  IsLattice W e.src ∧ IsLattice W e.tgt ∧ e.src ≤ e.tgt ∧ (∀ x ∈ e.tgt, (p : W) • x ∈ e.src) ∧
+    Nat.card (↥e.tgt ⧸ Submodule.comap e.tgt.subtype e.src) = p ^ (n' * r)
+theorem countLoc : CountLoc := ...
+def RestTmFQ : Prop := ∀ (v : X.Pl) (i j : ℕ), ∀ F ∈ X.FQ j, X.Tm v i j F ∈ X.FQ j
+def RestHecke : Prop :=
+  ∀ v, ∃ u m : ℕ → X.G.Kf, (∀ l ∈ Icc 1 X.mm, X.vEqK (u l) 0) ∧ (∀ l ∈ Icc 1 X.mm, X.vEqK (m l) (X.vm v l)) ∧
+    ∀ j < X.mm, ∀ i : ℕ, ∀ F ∈ X.FQ j, X.ecal v i (j + 1) (X.Kz j F) =
+      (u (j + 1) ^ i) • X.Kz j (∑ l ∈ range (i + 1),
+        (MvPolynomial.eval (fun x : Fin (X.t + 1) => m (j + 1) * X.qh v x.val)
+          (MvPolynomial.esymm (Fin (X.t + 1)) X.G.Kf l)) • X.ecal v (i - l) j F)
+theorem heckeCondition_of_adm (D : Formalism.BasicNotions.D7) (X : Sys p) (Y : Pend X) (hA : admitted D X Y) (hC : CountLoc) (hT : RestTmFQ X) :
+    RestHecke X

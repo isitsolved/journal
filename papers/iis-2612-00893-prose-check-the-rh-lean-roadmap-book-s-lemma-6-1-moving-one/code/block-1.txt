@@ -1,0 +1,10 @@
+def DerivInt (D : ArithData H) (ell : AddChar (E0 × H) ℂ → ℂ) (Cd : ℝ) : Prop :=
+  (∀ ψ : AddChar (E0 × H) ℂ, ψ ≠ 0 → ∀ y z : ℝ, 1 ≤ y → 1 ≤ z →
+      ‖GPsi D ell ψ y - GPsi D ell ψ z‖ ≤ |y - z| * (Real.log (max y z) + Cd + ‖ell ψ‖)) ∧
+  (∀ y z : ℝ, 1 ≤ y → 1 ≤ z → |Gz y - Gz z| ≤ Cd * |y - z|)
+lemma move (D : ArithData H) (ell : AddChar (E0 × H) ℂ → ℂ) {x Cd y : ℝ} (hx : 3 ≤ x) (hCd : 0 ≤ Cd)
+    (hy : |y - x| ≤ 1) (hDer : DerivInt D ell Cd) (ψ : AddChar (E0 × H) ℂ) (hψ0 : ψ ≠ 0) :
+    ‖GPsi D ell ψ y - GPsi D ell ψ x‖ ≤ Real.log (x + 1) + Cd + ‖ell ψ‖
+lemma triv (D : ArithData H) (ell : AddChar (E0 × H) ℂ → ℂ) {x Cd : ℝ} (hx : 3 ≤ x) (hCd : 0 ≤ Cd)
+    (hDer : DerivInt D ell Cd) (ψ : AddChar (E0 × H) ℂ) (hψ0 : ψ ≠ 0) :
+    ‖GPsi D ell ψ x‖ ≤ x * (Real.log x + Cd + ‖ell ψ‖)

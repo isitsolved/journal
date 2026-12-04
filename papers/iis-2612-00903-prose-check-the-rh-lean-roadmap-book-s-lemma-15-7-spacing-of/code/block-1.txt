@@ -1,0 +1,14 @@
+structure HCParam (R : Ranks) where
+  u : Fin R.k → ℚ
+  v : Fin (R.k - 1) → ℚ
+  b : Fin R.m → ℚ
+  e : Fin R.m → ℚ
+  u_gt_v : ∀ i : Fin (R.k - 1), v i < u ⟨i.1, by omega⟩
+  v_gt_u : ∀ i : Fin (R.k - 1), u ⟨i.1 + 1, by omega⟩ < v i
+  u_last_gt : ∀ (h : 0 < R.k) (h' : 0 < R.m), -b ⟨0, h'⟩ < u ⟨R.k - 1, by omega⟩
+  gap_be : ∀ j : Fin R.m, ((R.t : ℚ) + 3) / 2 ≤ e j - b j
+  gap_eb : ∀ j : Fin R.m, ∀ h : j.1 + 1 < R.m, ((R.t : ℚ) + 3) / 2 ≤ b ⟨j.1 + 1, h⟩ - e j
+  e_int : ∀ j : Fin R.m, ∃ z : ℤ, e j = z
+  u_half : ∀ i : Fin R.k, ∃ z : ℤ, u i = z + 1 / 2
+  v_int : ∀ i : Fin (R.k - 1), ∃ z : ℤ, v i = z
+  b_int : ∀ j : Fin R.m, ∃ z : ℤ, b j = z

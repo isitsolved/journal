@@ -1,0 +1,17 @@
+def rhoP (p : ℝ) : ℝ := 1 / (p ^ 2 - 1)
+def gamP (p : ℝ) : ℝ := p * rhoP p
+def deLoss {S : Type} [Fintype S] (p r0 r1 : ℕ) (TT : Finset S) (al ls : S → ℕ) : ℝ :=
+  ∑ s, ((r1 : ℝ) * lgN p (al s) + (r0 : ℝ) * r1 * lgN p (ls s)) + ∑ s ∈ TT, ((lgN p (al s) : ℝ)) ^ 2
+def StarArith : Prop :=
+  ∀ (S : Type) [Fintype S] (p r0 r1 : ℕ) (TT : Finset S) (al ls : S → ℕ)
+    (e : S → Fin r1 → ℕ) (a : S → Fin r0 × Fin r1 → ℕ) (i : S → ℕ → ℕ) (E : Finset ℕ) (i0 i2 : ℕ),
+    p.Prime → (∀ s, s ∉ TT → al s = 0) → (∀ s, ∑ b, e s b = al s) →
+    (∀ s, ∑ x, a s x ≤ ls s) → (∀ s e', e' ∉ E → i s e' = 0) → (∀ s, s ∉ TT → ∀ e', i s e' = 0) →
+    (∀ s e', p ^ (2 * e' + 1) * i s e' ≤ al s) →
+    (∑ s, ∑ x, a s x + ∑ s, ∑ e' ∈ E, i s e' = ∑ s, ls s) → p * i2 ≤ ∑ s, ls s →
+    gamP p * ∑ s ∈ TT, (al s : ℝ) - i0 - ∑ s ∈ TT, ∑ e' ∈ E, (i s e' : ℝ) - deLoss p r0 r1 TT al ls ≤
+      (∑ s, ∑ b, (padicValNat p (e s b).factorial : ℝ)) +
+        (∑ s, ∑ e' ∈ E, (padicValNat p (i s e').factorial : ℝ)) +
+        (∑ s, ∑ x, (padicValNat p (a s x).factorial : ℝ)) -
+        rhoP p * (∑ s, ((al s : ℝ) + ls s)) - (i0 + ∑ s, ∑ e' ∈ E, (i s e' : ℝ) + i2)
+theorem gainFactorialInequality : StarArith := ...

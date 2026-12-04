@@ -1,0 +1,12 @@
+theorem chain_ge (s : ℕ → ℝ) (n : ℕ)
+    (hstep : ∀ i < n, ∀ x ∈ (M.lat i).L, ∃ y, M.emb (i + 1) y = C.K i (M.emb i x) ∧
+      VGe D w (M.lat (i + 1)).L y (s i))
+    (x : (M.lat 0).V) (hx : x ∈ locW D.what₂.places w (M.lat 0).L) :
+    ∀ i ≤ n, ∃ y, M.emb i y = Formalism.ThetaLiftIndependence.chainOpM C.wt C.Kmap i (M.emb 0 x) ∧
+      VGe D w (M.lat i).L y (∑ j ∈ Finset.range i, s j)
+def VGe (D : D7) (w : D.what₂.places.Pl) {V : Type} ... (Λ : Submodule (𝓞 D.what₂.LL) V) (y : V) (s : ℝ) : Prop :=
+  ∃ (a : D.what₂.LL) (z : V), z ∈ locW D.what₂.places w Λ ∧ y = a • z ∧
+    (a = 0 ∨ ur D w s ≤ (vAdd (D.plEq w) a : ℝ))
+def chainOpM ... : (m : ℕ) → (ι 0 → M 0) → (ι m → M m)
+  | 0, f => f
+  | m + 1, f => kerOpM (w m) (K m) (chainOpM w K m f)

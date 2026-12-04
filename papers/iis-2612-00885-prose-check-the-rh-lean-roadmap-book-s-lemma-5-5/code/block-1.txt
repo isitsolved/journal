@@ -1,0 +1,7 @@
+def OrthoRam : Prop := by
+  classical
+  exact
+  ∀ (D : ArithData H) (p i : ℕ), p.Prime → 1 ≤ i → ∀ g : E0 × H,
+    (1 / ((PhiSet (H := H)).card : ℂ)) * ∑ ψ : AddChar (E0 × H) ℂ, starRingEnd ℂ (ψ g) * primVal D ψ (p ^ i)
+      = if g - i • D.frob p ∈ D.inertia p then 2 / (Nat.card (D.inertia p) : ℂ) else 0
+theorem orthogonality_ramified : OrthoRam (H := H)

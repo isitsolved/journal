@@ -1,0 +1,12 @@
+theorem UpperTheory.Top.ordAny :
+    ∀ (M : ℕ) [NeZero M] (Ξ : Subgroup (DirichletCharacter ℂ M)), ∃ c e0 : ℕ, 1 ≤ c ∧ c ≤ Nat.card Ξ ∧
+      ∀ e ≥ e0, (AnyGrp.frame Ξ e).ord = c * 2 ^ e
+theorem o_eq : (frame Ξ e).o = Nat.card Ξ
+theorem UpperTheory.Top.kerChiAny :
+    ∀ (ψ : PChar) (e q d : ℕ) (hH : HostHyp q d) (hc : Nat.Coprime ψ.N (q * d)) (he : 2 ≤ e)
+      (hs : ∀ l : ℕ, l.Prime → l ≠ 2 → l ∣ ψ.N → jacobiSym (-(d : ℤ)) l = 1),
+      KerChi ψ (AnyGrp.host (Subgroup.zpowers ψ.χ) e hH hc he hs)
+def KerChi (ψ : PChar) {φ : Frame} (H : HostRaw φ) : Prop :=
+  ψ.N ∣ H.QS ∧ ∀ (a : ℕ) (h : a.Coprime H.condN), H.art (ZMod.unitOfCoprime a h) = 1 ↔
+    (a ≡ 1 [MOD 2 ^ (φ.e + 2)] ∨ a + 1 ≡ 0 [MOD 2 ^ (φ.e + 2)]) ∧ ψ.val a = 1 ∧
+      jacobiSym (a : ℤ) H.q = 1 ∧ jacobiSym (a : ℤ) H.d = 1

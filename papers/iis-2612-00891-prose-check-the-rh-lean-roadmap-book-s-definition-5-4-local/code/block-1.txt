@@ -1,0 +1,8 @@
+def cosetMean (I : AddSubgroup (E0 × H)) (h : E0 × H) (ψ : AddChar (E0 × H) ℂ) : ℂ := by
+  classical
+  exact (∑ x ∈ univ.filter (fun x => x ∈ I), ψ (h + x)) / ((univ.filter (fun x => x ∈ I)).card : ℂ)
+def primVal (D : ArithData H) (ψ : AddChar (E0 × H) ℂ) (n : ℕ) : ℂ :=
+  ∏ p ∈ n.primeFactors, cosetMean (D.inertia p) (n.factorization p • D.frob p) ψ
+def GPsi (D : ArithData H) (ell : AddChar (E0 × H) ℂ → ℂ) (ψ : AddChar (E0 × H) ℂ) (y : ℝ) : ℂ :=
+  if ψ = 0 then ((Gz y : ℝ) : ℂ) else
+    (∑ n ∈ Icc 1 ⌊y⌋₊, (Λ n : ℂ) * primVal D ψ n * ((y / n - 1 : ℝ) : ℂ)) + (y : ℂ) * ell ψ

@@ -1,0 +1,10 @@
+def e1 (h : H) : E0 × H := (((1 : ZMod 2), (0 : ZMod 2)), h)
+def Th (D : ArithData H) (ell : AddChar (E0 × H) ℂ → ℂ) (T2 : Finset H) (b y : ℝ) (u0 t : H) : ℂ :=
+  (1 / ((PhiSet (H := H)).card : ℂ)) * ∑ s ∈ T2, ∑ ψ : AddChar (E0 × H) ℂ,
+    ψ (-(e1 (s + u0 - t))) * ((b : ℂ) * GPsi D ell ψ y)
+lemma sum_A (A0 : AddSubgroup H) [Fintype A0] (ψ : AddChar (E0 × H) ℂ) (s t : H) (hs : s ∈ A0) :
+    ∑ u : A0, ψ (-(e1 (s + (u : H) - t))) = if ψ ∈ PsiA A0 then (Fintype.card A0 : ℂ) * ψ (e1 t) else 0
+lemma sum_Th (A0 : AddSubgroup H) [Fintype A0] (D : ArithData H) (ell : AddChar (E0 × H) ℂ → ℂ) (T2 : Finset H)
+    (hT2 : ∀ s ∈ T2, s ∈ A0) (b y : ℝ) (t : H) :
+    ∑ u : A0, Th D ell T2 b y u t
+      = (((Fintype.card A0 : ℝ) * (b * (delta2 T2 / 2)) : ℝ) : ℂ) * ∑ ψ ∈ PsiA A0, ψ (e1 t) * GPsi D ell ψ y

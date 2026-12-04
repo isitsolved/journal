@@ -1,0 +1,15 @@
+obtain ⟨k, hk1, hka⟩ : ∃ k : ℝ, 1 ≤ k ∧ k ^ (2 + 8 * eps) = c := ⟨c ^ (1 / (2 + 8 * eps)), ...⟩   -- k = λ
+-- M ≥ max(1, y, Y1, k^3, k^400), W ≥ M, so 1 ≤ W, k^3 ≤ W (hk3), k^400 ≤ W (hMk400.trans hWM)
+have hlem : (k * W) ^ ((3 : ℝ) / 2) ≤ W ^ (2 : ℝ)                -- from k^3 ≤ W
+refine ⟨k * W, _, fun x hZx hxZ => ?_⟩                             -- Z = k W, Z ≤ x ≤ Z^(3/2)
+have hxW2 : x ≤ W ^ (2 : ℝ) := hxZ.trans hlem
+have hx1 : W ≤ x := ...
+obtain ⟨x', rfl⟩ : ∃ x', x = k * x' := ⟨x / k, by field_simp⟩    -- x' = v
+have hWx' : W ≤ x' ; have hx'x : x' ≤ k * x'
+have hpow : (k * x') ^ (2 + 8 * eps) = c * x' ^ (2 + 8 * eps)
+· rw [hpow]; exact mul_le_mul_of_nonneg_left hpage.1 hc0          -- x^(2+8ε) ≤ c 2^a
+· rw [hpow]; calc c * 2 ^ (e x') ≤ c * (2 * x' ^ (2 + 8 * eps)) ... -- c 2^a ≤ 2 x^(2+8ε)
+· apply Nat.floor_mono                                              -- ⌊(k x')^400⌋ ≤ ⌊x'^401⌋
+  rw [Real.mul_rpow hk0 hx'0, show (401 : ℝ) = 1 + 400 by norm_num, Real.rpow_add ..., Real.rpow_one]
+  exact mul_le_mul_of_nonneg_right (hMk400.trans (hWM.trans hWx')) (Real.rpow_nonneg hx'0 _)
+· exact Real.sqrt_le_sqrt (Real.exp_le_exp.2 (Real.rpow_le_rpow hx'0 hx'x heps.le))  -- e^(v^ε/2) ≤ e^(x^ε/2)

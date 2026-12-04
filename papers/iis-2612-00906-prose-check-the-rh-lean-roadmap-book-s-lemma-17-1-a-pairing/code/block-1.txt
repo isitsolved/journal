@@ -1,0 +1,11 @@
+def intW {LL : Type} [Field LL] (Pl : Rows.Places LL) (w : Pl.Pl) : Subring LL where
+  carrier := {x | (0 : WithTop ℤ) ≤ Pl.val w x}
+  ...
+def locW {LL : Type} [Field LL] [NumberField LL] (Pl : Rows.Places LL) (w : Pl.Pl)
+    {V : Type} [AddCommGroup V] [Module LL V] [Module (𝓞 LL) V] (L : Submodule (𝓞 LL) V) :
+    Submodule (intW Pl w) V :=
+  Submodule.span (intW Pl w) (L : Set V)
+theorem pair_core (D : D7) (w : D.what₂.places.Pl) {V : Type} [AddCommGroup V] [Module D.what₂.LL V] [Module (𝓞 D.what₂.LL) V]
+    (Λ : Submodule (𝓞 D.what₂.LL) V) (g : V →ₛₗ[D.what₂.embLL] ℂ) (B : ℝ)
+    (h : ∀ x ∈ Λ, ∃ y : D.what₂.LL, D.what₂.embLL y = g x ∧ (y = 0 ∨ B ≤ (vAdd (D.plEq w) y : ℝ))) :
+    ∀ z ∈ locW D.what₂.places w Λ, ∃ y : D.what₂.LL, D.what₂.embLL y = g z ∧ (y = 0 ∨ B ≤ (vAdd (D.plEq w) y : ℝ))

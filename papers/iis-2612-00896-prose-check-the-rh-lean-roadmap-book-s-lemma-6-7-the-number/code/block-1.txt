@@ -1,0 +1,15 @@
+private theorem card_PsiA_index {H : Type} [AddCommGroup H] [Fintype H] [DecidableEq H] (A0 : AddSubgroup H) :
+    (PsiA A0).card = 4 * A0.index := by
+  classical
+  let π : E0 × H →+ E0 × (H ⧸ A0) := (AddMonoidHom.id E0).prodMap (QuotientAddGroup.mk' A0)
+  ...
+  have inj : Function.Injective (fun χ : AddChar (E0 × (H ⧸ A0)) ℂ => χ.compAddMonoidHom π) := ...
+  have himg : PsiA A0 = Finset.univ.image (fun χ : AddChar (E0 × (H ⧸ A0)) ℂ => χ.compAddMonoidHom π) := ...
+  rw [himg, Finset.card_image_of_injective _ inj, Finset.card_univ, AddChar.card_eq, ...]
+theorem UpperTheory.Comparison₂.card_PsiA :
+    ∀ φ : Frame, (PsiA φ.A0).card = 4 * φ.o
+theorem index_A0_eq_o : φ.A0.index = φ.o
+-- in the frame:
+def A0 : AddSubgroup φ.A := AddSubgroup.zmultiples φ.a0
+def n0 : ℕ := addOrderOf φ.a0
+def o : ℕ := φ.ord / φ.n0          -- with Nat.card φ.A = φ.ord

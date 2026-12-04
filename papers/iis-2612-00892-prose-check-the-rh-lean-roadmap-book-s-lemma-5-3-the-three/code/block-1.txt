@@ -1,0 +1,2 @@
+theorem UpperTheory.Comparison₂.hostFactsS :
+    ∀ (φ : Frame) (H : HostAx φ), HostFactsS (arith H.toHostRaw) (insert H.q H.small)
