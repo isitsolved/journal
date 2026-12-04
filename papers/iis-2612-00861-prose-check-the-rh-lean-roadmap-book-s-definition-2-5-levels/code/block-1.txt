@@ -1,0 +1,13 @@
+structure KSet where
+  KEPT : Finset PChar
+  one_mem : PChar.one ∈ KEPT
+  inv_mem : ∀ ψ ∈ KEPT, ψ.inv ∈ KEPT
+  psK : Option PChar
+  psK_spec : ∀ ψ, psK = some ψ → ψ ∈ KEPT ∧ ψ.χ.Odd ∧ ψ.IsReal
+structure Level extends KSet where
+  o : ℕ
+def wt (ψ : PChar) : ℝ := if Λ.psK = some ψ then 1 else (3 * (Λ.o : ℝ) + 1)⁻¹
+def Gm (y : ℝ) : ℝ := Formalism.Gz y + ∑ ψ ∈ Λ.Nt, Λ.wt ψ * (An.gChi ψ.χ y).re
+def ZeroFreeAbove (θ : ℝ) : Prop := ∀ ψ ∈ Λ.KEPT, ψ.ZeroFreeAbove θ
+def Level.ofSub {M : ℕ} [NeZero M] (Ξ : Subgroup (DirichletCharacter ℂ M)) : Level  -- KEPT = image PChar.of, psK = none, o = Nat.card Ξ
+def Level.cyc (ψ : PChar) : Level := Level.ofSub (Subgroup.zpowers ψ.χ)
