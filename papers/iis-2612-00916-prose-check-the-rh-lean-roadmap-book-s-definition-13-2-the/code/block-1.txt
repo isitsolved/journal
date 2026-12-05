@@ -1,0 +1,7 @@
+def Iprod (S : X.Pl → ℝ) (VV : Finset X.Pl) : Submodule X.G.O (X.Fm 0) :=
+  Submodule.span X.G.O {F | ∃ BB ⊆ VV, ∃ Lv : List X.Pl, Lv.Nodup ∧ Lv.toFinset = BB ∧
+    ∃ F0 ∈ scale ((algebraMap X.G.O X.G.Kf X.vp) ^ (∑ v ∈ VV \ BB, ⌈S v * (X.eO : ℝ)⌉)) (X.Int 0),
+      F = Lv.foldr (fun v F' => (X.yv v)^[X.mm] F') F0}
+def scale (c : Kf) (M : Submodule O X) : Submodule O X := M.map ((LinearMap.lsmul Kf X c).restrictScalars O)
+-- fields:  vp : G.O, unif : Irreducible vp, eO : ℕ, eO_spec : Associated (p : G.O) (vp ^ eO);
+--          Fm j (the spaces M_j), Int j (the lattices Λ_j), yv v : Fm 0 → Fm 0

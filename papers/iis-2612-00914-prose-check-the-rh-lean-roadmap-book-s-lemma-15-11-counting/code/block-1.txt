@@ -1,0 +1,10 @@
+theorem sum_orbits (D : D7) (j p : ℕ) (T : Finset (Bool × HH D))
+    (hT : ∀ z, ∃! r, r ∈ T ∧ ∃ e : ℕ, posPl D p r e = z) :
+    (∑ z : Bool × HH D, FOrb D j p z) / (nP D p : ℝ) = ∑ r ∈ T, FOrb D j p r
+noncomputable def primeClass {φ : Formalism.HC.Frame} (H : Formalism.HC.HostRaw φ) (p : ℕ) : PrimeClass :=
+  if p ∈ H.small then .ram2 else if p = H.q then .ramQ else if p = H.d then .ramD
+  else if jacobiSym (-(H.d : ℤ)) p = 1 then .splitK
+  else if H.psAt p = 1 then .signal
+  else .inertClass
+-- positions:  partner t e = (decide (IsSg p ∧ Odd e), t + e • h),  posPl z e = (z.1 xor (partner z.2 e).1, (partner z.2 e).2)
+--             nP = if IsSg p then 2 * addOrderOf (2 • h) else addOrderOf h;   H.small = H.QS.primeFactors

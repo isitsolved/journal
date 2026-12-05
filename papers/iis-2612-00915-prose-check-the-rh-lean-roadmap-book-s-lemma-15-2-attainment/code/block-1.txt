@@ -1,0 +1,10 @@
+def oddLevels (d : ℕ) : Finset ℕ := (Finset.range d).filter Odd
+def IsFlow (D : ZMod d → ℝ) (x : ZMod d → ℕ → ℝ) : Prop :=
+  (∀ s i, 0 ≤ x s i) ∧
+    ∀ s : ZMod d, (∑ i ∈ oddLevels d, (l : ℝ) ^ i * x s i) + (∑ i ∈ oddLevels d, x (s - (i : ZMod d)) i) ≤ D s
+def flowVal (x : ZMod d → ℕ → ℝ) : ℝ := ∑ s : ZMod d, ∑ i ∈ oddLevels d, x s i
+theorem exists_opt_flow (hl : 1 ≤ l) (D : ZMod d → ℝ) (hD : 0 ≤ D) :
+    ∃ x, IsFlow l d D x ∧ ∀ y, IsFlow l d D y → flowVal d y ≤ flowVal d x
+def FOrb (D : D7) (j p : ℕ) (z : Bool × HH D) : ℝ :=
+  lpF p (nP D p) (fun s => ((D.R.k : ℝ) - 1) * wPl D j (posPl D p z s.val))
+theorem FOrb_step (D : D7) (j p : ℕ) (z : Bool × HH D) (e : ℕ) : FOrb D j p (posPl D p z e) = FOrb D j p z

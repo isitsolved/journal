@@ -1,0 +1,32 @@
+k!-version (A126959):
+1 1 1 True True
+2 3 3 True True
+3 12 12 True True
+4 58 58 True True
+5 352 352 True True
+6 2376 2376 True True
+7 19296 19296 True True
+8 168912 168912 True True
+9 1670976 1670976 True True
+10 18000000 18000000 True True
+lcm-version (A101459):
+1 1 1 True True
+2 3 3 True True
+3 12 12 True True
+4 29 29 True True
+5 176 176 True True
+6 198 198 True True
+7 1608 1608 True True
+8 3519 3519 True True
+9 11604 11604 True True
+10 12500 12500 True True
+11 152720 152720 True True
+12 160970 160970 True True
+13 2292000 2292000 True True
+14 2417700 2417700 True True
+15 2549904 2549904 True True
+16 5336115 5336115 True True
+other multiples L = c*lcm(1..k), k<=9, c in 1..5:
+non-multiple L (expected to fail sometimes), k=4, L=1..30:
+[1, 2, 3, 4, 5, 6, 7, 8, 11, 13, 14, 15, 16, 17, 18, 19, 20, 23, 25, 26, 27, 28, 29, 30]
+ALL OK

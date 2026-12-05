@@ -1,0 +1,3 @@
+'Erdos260.erdos_260' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos260.cor_erdos260' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos260.thm_main_density' depends on axioms: [propext, Classical.choice, Quot.sound]
