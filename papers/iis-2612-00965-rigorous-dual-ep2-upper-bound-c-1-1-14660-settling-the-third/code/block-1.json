@@ -1,0 +1,9 @@
+{
+  "side": "upper",
+  "family": "piecewise-exponential-ep2",
+  "A": "1",
+  "B_cert": "1.14660",
+  "x_max": 26.0,
+  "knots_num_den": [[0, 1], "..."],
+  "c_num_den": [[1, 1], "..."]
+}

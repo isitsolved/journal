@@ -1,0 +1,17 @@
+theta (1, 2, 2, 2) DP == brute force: True
+theta (1, 2, 3, 3) DP == brute force: True
+theta (1, 3, 3, 3) DP == brute force: True
+theta (2, 2, 3) DP == brute force: True
+theta (1, 4, 4) DP == brute force: True
+theta (1, 2, 3, 4) DP == brute force: True
+theta (3, 3, 3, 1, 2) DP == brute force: True
+q-lift (1, 2, 2) q = 2 lift [1, 11, 29, 14, 1] formula [1, 11, 29, 14, 1] match: True
+q-lift (1, 2, 2) q = 3 lift [1, 16, 59, 33, 1] formula [1, 16, 59, 33, 1] match: True
+q-lift (1, 2, 3) q = 2 lift [1, 13, 58, 93, 26, 1] formula [1, 13, 58, 93, 26, 1] match: True
+q-lift (2, 2, 2) q = 3 lift [1, 19, 141, 312, 92, 1] formula [1, 19, 141, 312, 92, 1] match: True
+q-lift (1, 2, 3, 2) q = 2 lift [1, 17, 104, 280, 304, 49, 1] formula [1, 17, 104, 280, 304, 49, 1] match: True
+Ex 2.2 (1,25,26,26): rank 75 (W72,W73,W74) = (49120475, 933425, 17850) | paper (49120475, 933425, 17850): True | W73^2 < W72*W74: True
+Ex 3.2 (1,27,28,28): rank 81 (W77..W80) = (1648585224, 75732840, 1264437, 22275) | paper (1648585224, 75732840, 1264437, 22275): True
+59-lift: rank 82 ground set 4957 | W~78 > W~79: True | W~79 < W~80: True | log10 W~78..80 = [146.00574, 145.99921, 146.01598]
+peaks in W~: 2 (unimodal iff 1)
+ALL CHECKS PASSED
