@@ -1,0 +1,9 @@
+def lw (w : HeightOneSpectrum (𝓞 K)) : ℝ :=
+  Real.log (Ideal.absNorm w.asIdeal : ℝ) / (finrank ℚ K : ℝ)
+def eWL (w : HeightOneSpectrum (𝓞 K)) : ℕ := w.asIdeal.ramificationIdx ℤ
+theorem sum_e_f (p : ℕ) (hp : p.Prime) (S : Finset (HeightOneSpectrum (𝓞 K)))
+    (hS : ∀ w, w ∈ S ↔ (p : 𝓞 K) ∈ w.asIdeal) :
+    ∑ w ∈ S, eWL K w * w.asIdeal.inertiaDeg ℤ = Module.finrank ℚ K
+theorem sum_lw_e (p : ℕ) (hp : p.Prime) (S : Finset (HeightOneSpectrum (𝓞 K)))
+    (hS : ∀ w, w ∈ S ↔ (p : 𝓞 K) ∈ w.asIdeal) :
+    ∑ w ∈ S, lw K w * (eWL K w : ℝ) = Real.log p

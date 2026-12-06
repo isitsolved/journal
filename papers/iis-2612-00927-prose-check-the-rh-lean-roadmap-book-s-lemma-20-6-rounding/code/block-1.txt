@@ -1,0 +1,8 @@
+def lwP (w : D.what₂.places.Pl) : ℝ := lw D.what₂.LL (D.plEq w)
+def sz (w : D.what₂.places.Pl) (y : ℝ) : ℝ :=
+  2 * lwP w * ((D.what₂.places.ramIdx w : ℝ) * y)
+theorem round_le (D : D7) (L : SizeData₂ D) (hdef : DV.NprimeDef D L) (u : D.what₂.Word)
+    (hX : ∀ v, IsUnit ((D.div.Nu u).X v).det)
+    (hfg : (D.div.Nu u).L.FG) (hne : (D.div.Nu u).L ≠ ⊥) :
+    |(D.div.Nu u).mu - (L.NuH u).mu - ∑ w ∈ L.supp, SizeData₂.sz w (L.sg u w)| ≤
+      2 * ∑ w ∈ L.supp.filter (fun w => L.sg u w ≠ 0), SizeData₂.lwP w

@@ -1,0 +1,20 @@
+def DivIntoDualShift : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K] [StarRing K] (d D : ℕ)
+    (R : Submodule (𝓞 K) (Fin D → K)) (B : (Fin d → K) →ₗ[K] (Fin D → K) →ₗ[K] K)
+    (n : HeightOneSpectrum (𝓞 K) → ℕ) (M : ∀ w, Submodule (𝓞 K) (Fin (n w) → K))
+    (π : ∀ w, Matrix (Fin D) (Fin (n w)) K) (ι : HeightOneSpectrum (𝓞 K) → Matrix (Fin D) (Fin D) K)
+    (P : ∀ w, (Fin d → K) →ₗ[K] (Fin (n w) → K) →ₗ[K] K) (ζ : HeightOneSpectrum (𝓞 K) → K),
+    (∀ w, ζ w ≠ 0) → (∀ w, vw w (ζ w) = 0) →
+    (∀ w (φ : Fin d → K) (F : Fin (n w) → K), P w φ F = ζ w * B φ ((ι w).mulVec ((π w).mulVec F))) →
+    ∀ (N N' : Submodule (𝓞 K) (Fin d → K)) (σ : HeightOneSpectrum (𝓞 K) → ℝ) (τ : HeightOneSpectrum (𝓞 K) → ℤ),
+    (∀ w, ∀ φ ∈ N, ∀ F ∈ M w, P w φ F = 0 ∨ σ w ≤ (vw w (P w φ F) : ℝ)) →
+    (∀ w, τ w ≤ ⌈σ w⌉) → IsShift N N' τ →
+    (∀ w, localization₂ w.asIdeal R = localization₂ w.asIdeal (matLat (ι w) (matLat (π w) (M w)))) →
+    ∀ φ ∈ N', ∀ x ∈ R, B φ x ∈ Set.range (algebraMap (𝓞 K) K)
+theorem divisor_into_dual_shift : DivIntoDualShift := by
+  intro K _ _ _ d D R B n M π ι P ζ hζ0 hζ hP N N' σ τ hσ hτ hsh hR φ hφ
+  refine divisor_into_dual_lattice K D R (B φ) n M π ι (fun w => P w φ) ζ hζ0 hζ (fun w F => hP w φ F) ?_ hR
+  intro w F hF
+  refine shift_pairing_formula K d w N N' (τ w) (hsh w) ((P w).flip F) ?_ φ hφ
+  ...
+    exact le_trans (hτ w) (Int.ceil_le.mpr h)

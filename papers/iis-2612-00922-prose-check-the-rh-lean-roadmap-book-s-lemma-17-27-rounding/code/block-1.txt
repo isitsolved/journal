@@ -1,0 +1,13 @@
+def ur (D : D7) (w : D.what₂.places.Pl) (y : ℝ) : ℝ := (D.what₂.places.ramIdx w : ℝ) * y
+def adm2 (D : D7) (L : SizeData₂ D) : Prop :=
+  ∀ u (w : D.what₂.places.Pl) (φ : (D.div.Nu u).V), φ ∈ L.NuLat u →
+    ∀ F ∈ (D.what₂.Mtilde (D.what₂.muAt w)).carrier, F ∈ D.what₂.V0 (D.what₂.muAt w) →
+      ∃ y : D.what₂.LL, D.what₂.embLL y = D.what₂.perCol u (D.what₂.muAt w) (D.jN u φ) F ∧
+        (y = 0 ∨ ((⌊ur D w (L.sg u w)⌋ : ℤ) : ℝ) ≤ (vAdd (D.plEq w) y : ℝ))
+def UnroundedValuationBound (D : D7) (L : SizeData₂ D) : Prop :=
+  ... (same quantifiers and representative) ...
+        (y = 0 ∨ ur D w (L.sg u w) ≤ (vAdd (D.plEq w) y : ℝ))
+theorem valuation_bound_of_unrounded (D : D7) (L : SizeData₂ D) (h : UnroundedValuationBound D L) : adm2 D L := by
+  intro u w φ hφ F hF hV
+  obtain ⟨y, hy, h'⟩ := h u w φ hφ F hF hV
+  exact ⟨y, hy, h'.imp_right fun h'' => (Int.floor_le _).trans h''⟩

@@ -1,0 +1,8 @@
+def ur (D : D7) (w : D.what₂.places.Pl) (y : ℝ) : ℝ := (D.what₂.places.ramIdx w : ℝ) * y
+def Iu (D : D7) (L : SizeData₂ D) (u : D.what₂.Word) :
+    FractionalIdeal (nonZeroDivisors (𝓞 D.what₂.LL)) D.what₂.LL :=
+  ∏ w ∈ L.supp, ((D.plEq w).asIdeal : FractionalIdeal (nonZeroDivisors (𝓞 D.what₂.LL)) D.what₂.LL) ^
+    (-(⌊ur D w (L.sg u w)⌋))
+def NprimeDef (D : D7) (L : SizeData₂ D) : Prop :=
+  ∀ u, (D.div.Nu u).L = Submodule.span (𝓞 D.what₂.LL)
+    {x | ∃ a ∈ Iu D L u, ∃ y ∈ L.NuLat u, x = (a : D.what₂.LL) • y}

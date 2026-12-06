@@ -1,0 +1,10 @@
+theorem mu_smul_ideal (b : Basis ι K V) (X : InfinitePlace K → Matrix ι ι ℂ)
+    (hX : ∀ v, IsUnit (X v).det) (M : Submodule (𝓞 K) V) (hM : M.FG) (hM0 : M ≠ ⊥)
+    (𝔟 : Ideal (𝓞 K)) (h𝔟 : 𝔟 ≠ ⊥) :
+    muDef b X (𝔟 • M) = muDef b X M - 2 * Real.log (Ideal.absNorm 𝔟 : ℝ) / (finrank ℚ K : ℝ)
+def muDef (b : Basis ι K V) (X : InfinitePlace K → Matrix ι ι ℂ) (L : Submodule (𝓞 K) V) : ℝ :=
+  2 * slope (Formalism.HermitianLatticesTheory.realize b X) L - Real.log 2 + logDisc K / (Module.finrank ℚ K : ℝ)
+def logDisc : ℝ := Real.log |(NumberField.discr K : ℝ)|
+def slope (ρ : V →+ E) (N : Submodule R V) : ℝ := Formalism.F.slope (zl ρ N)
+def realize (b : Module.Basis ι K V) (X : InfinitePlace K → Matrix ι ι ℂ) :
+    V →+ EuclideanSpace ℝ (InfinitePlace K × ι × Fin 2) := ...

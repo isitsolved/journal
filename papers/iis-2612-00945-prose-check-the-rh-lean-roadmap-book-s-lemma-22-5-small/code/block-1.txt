@@ -1,0 +1,23 @@
+def FirstKind : Prop :=
+  ∃ C : ℝ, ∀ (e J : ℕ) (Y X' ρ p₀ : ℝ) (s : Finset ℕ), 1 ≤ e → 1 ≤ J → 1 ≤ Y →
+    0 ≤ ρ → ρ ≤ 1 / 2 → 8 ≤ p₀ → 2 ≤ X' →
+    (∀ p ∈ s, p.Prime ∧ p ≠ 2 ∧
+      (((p : ℝ) ≤ Y ∧ ∃ hl : Nat.Coprime p (4 * 2 ^ e), orderOf (LocalQuadraticParts.hOf e p hl) ≤ J) ∨
+        (p₀ ≤ p ∧ ∃ i : ℕ, 1 ≤ i ∧ X' * (1 - ρ) ≤ (p : ℝ) ^ i ∧ (p : ℝ) ^ i ≤ X' * (1 + ρ)))) →
+    ∑ p ∈ s, Real.log p / p ≤
+      C * J * Real.log (2 ^ e * Y) ^ 2 / (2 : ℝ) ^ e +
+        (⌊Real.log X'⌋₊ : ℝ) * ((4 * ρ + 1 / p₀) * Real.log (2 * X'))
+theorem first_kind_bound : FirstKind := by
+  obtain ⟨C, hC⟩ := first_kind_bucket_bound
+  refine ⟨C, ?_⟩ ...
+-- Formalism/SizeWindowBrackets/ChainSlopeWindows/AdmissibleSchurLemma.lean, line 960:
+theorem first_kind_bucket_bound : FirstKindBucket := by
+  obtain ⟨C, hC⟩ := LocalQuadraticParts.ordersSumY_of LocalQuadraticParts.powTwoPowEqOneIff_holds
+  refine ⟨C, ?_⟩ ...
+-- Formalism/RankGapBounds/RankGapProofs/PmModulusFacts.lean, lines 252-253:
+theorem ordersSumY_of (hI : OrdersIff) : OrdersSumY := by
+  refine ⟨12, ?_⟩ ...
+lemma first_le {C₁ : ℝ} (hC₁ : <the bound of FirstKind with constant C₁>) {P : Par} {e K : ℝ} (hCord : C₁ ≤ P.Cord)
+    (hW : Windows P e K) (hL : LargeX P.x P.ε e K) (Ps : Finset ℕ) (cl : ℕ → PClass) (hPs : ∀ p ∈ Ps, p.Prime ∧ p ≠ 2)
+    (hF : FirstHyp P Ps cl) (m T : ℝ) (hm : 0 ≤ m) (hT : 0 ≤ T) :
+    4 * m * T * P.a * (∑ p ∈ Ps.filter (fun p => cl p = PClass.first), Real.log p / p) ≤ tOrders P m T + tBand P m T

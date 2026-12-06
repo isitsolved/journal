@@ -1,0 +1,10 @@
+theorem mu_index_sum (b : Basis ι K V) (X : InfinitePlace K → Matrix ι ι ℂ) (hX : ∀ v, IsUnit (X v).det)
+    {M N : Submodule (𝓞 K) V} (hM : M.FG) (hNM : N ≤ M) (hN0 : N ≠ ⊥) (hrk : rkK N = rkK M) :
+    (∀ v, DV.lenLoc v N M ≠ ⊤) ∧ ∀ S : Finset (HeightOneSpectrum (𝓞 K)), (∀ v, v ∉ S → DV.lenLoc v N M = 0) →
+      muDef b X N = muDef b X M - (∑ v ∈ S, 2 * lw K v * ((DV.lenLoc v N M).toNat : ℝ)) / (rkK M : ℝ)
+theorem mu_eq (hN' : DV.NprimeDef D L) (hNu : DV.NuDef D L) (hc : Lnk.NuCommens D L) (u : D.what₂.Word)
+    (hle : L.NuLat u ≤ DV.MramL D u) (hr : 0 < (D.div.Nu u).rank)
+    (hoff : ∀ w, w ∉ L.supp → DV.lenLoc (D.plEq w) (L.NuLat u) (DV.MramL D u) = 0 ∨ L.lenMN u w = 0) :
+    (D.div.Nu u).mu = (LocalQuadraticParts.MuH D u).mu + ∑ w ∈ L.supp, 2 * SizeData₂.lwP w * (⌊DV.ur D w (L.sg u w)⌋ : ℝ) -
+      (∑ w ∈ L.supp, 2 * SizeData₂.lwP w * ((L.lenMN u w : ℝ) * (D.what₂.places.ramIdx w : ℝ))) /
+        ((D.div.Nu u).rank : ℝ)

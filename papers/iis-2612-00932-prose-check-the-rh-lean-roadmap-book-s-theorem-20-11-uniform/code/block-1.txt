@@ -1,0 +1,13 @@
+theorem nprimeMuR_at (hQD : SizeQD L) (hG : SizeG L) (hdef : DV.NprimeDef D L) (hZ : L.ZeroAbove)
+    (hlat : ∀ u, (D.div.Nu u).L.FG ∧ 0 < (D.div.Nu u).rank) (CT CG : ℝ)
+    (hT : ∀ u, Real.log ((D.mem u).A.T : ℝ) ≤ CT * L.sc.X'' D.R.n)
+    (hC : ∀ u, Real.log ((D.mem u).C.DGam : ℝ) ≤ CG * L.sc.X'' D.R.n) (u : D.what₂.Word) :
+    |(D.div.Nu u).mu - (L.NuH u).mu - ∑ w ∈ L.supp, SizeData₂.sz w (L.sg u w)| ≤
+      (2 * (Real.log 4 + 3 + CT + CG)) * L.sc.X'' D.R.n := by
+  have hXpp : 0 ≤ L.sc.X'' D.R.n := (lt_trans one_pos L.sc.one_lt_alt).le.trans (x_le_Xpp L.sc D.R)
+  have h := nprimeMu_at D L hdef hZ hXpp u (D.div_good.2 u) (hlat u).1 (ne_bot_of_rank_pos _ (hlat u).2)
+  have h2 := log_g_le L hG 0
+  have h3 := log_g_le L hG 1
+  have h4 := log_d_le L hQD
+  ...
+  linarith

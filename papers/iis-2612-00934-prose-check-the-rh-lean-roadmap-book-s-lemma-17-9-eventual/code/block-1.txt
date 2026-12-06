@@ -1,0 +1,16 @@
+def LevelPrimeCoprimeStabiliser (D : D7) : Prop := ∀ u, ¬ (D.mem u).A.T ∣ (D.mem u).C.DGam
+theorem eventually_level_prime_coprime_stabiliser_of_design {𝒞 : FamClass} {C0 eps : ℝ} {Fm : FamP eps} (hc : Des 𝒞 C0 Fm) :
+    ∃ x0 : ℝ, ∀ x, x0 ≤ x → ∀ (_ : Fm.x1 < x) (i : Fm.Ix x), WeightDegreeSizes.LevelPrimeCoprimeStabiliser (Fm.D x i) := by
+  unfold Des at hc
+  obtain ⟨⟨⟨_, hsm⟩, _⟩, _, hTu, _⟩ := hc
+  obtain ⟨xs, hs⟩ := hsm
+  obtain ⟨xt, ht⟩ := hTu
+  refine ⟨max xs xt, fun x hx hx1 i => ?_⟩
+  ...   -- hle: a prime divisor of DGam is ≤ 2fN_m+1;  hge: b^(m/2) ≤ T_u;  then Lemma 17.7's chain
+  linarith
+theorem closed_eventually_levelPrimeCoprimeStabiliser (𝒞 : FamClass) (C0 : ℝ) :
+    Closed (Des 𝒞 C0) fun Fm _ => ∃ x0 : ℝ, ∀ x, x0 ≤ x → ∀ (_ : Fm.x1 < x) (i : Fm.Ix x),
+      WeightDegreeSizes.LevelPrimeCoprimeStabiliser (Fm.D x i) := by
+  refine ⟨1, one_pos, fun eps _ _ => ⟨⟨0, fun _ => 0, fun _ => 0, fun _ => 0⟩, ?_⟩⟩
+  intro Fm CH hc _
+  exact eventually_level_prime_coprime_stabiliser_of_design hc

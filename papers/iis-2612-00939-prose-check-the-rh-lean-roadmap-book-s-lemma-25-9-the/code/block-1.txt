@@ -1,0 +1,6 @@
+lemma T2 {x Y m nT aE b k : ℝ} (hx0 : 0 < x) (hY1 : 1 ≤ Y) (hnT0 : 0 ≤ nT) (hm0 : 0 ≤ m) (hb : 0 ≤ b)
+    (hk0 : 0 < k) (hk1 : x * m ≤ k) (haE : aE ≤ 2 * x * b) :
+    nT * aE * (m ^ 2 / k) ≤ 2 * Y * (nT * m * b) := by
+  have hmk : m ^ 2 / k ≤ m / x := by
+    rw [div_le_div_iff₀ hk0 hx0]; nlinarith
+  ...

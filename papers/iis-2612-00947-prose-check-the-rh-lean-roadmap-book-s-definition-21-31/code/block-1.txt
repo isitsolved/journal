@@ -1,0 +1,18 @@
+def LinkDIV_at {D : D7} (L : SizeData₂ D) (C Cabs CH : ℝ) : Prop :=
+  D.div.OneMapIntoCC ∧ sFrame D.div.Nu D.div.h + D.div.https://github.com/rh-lean-roadmap/rh-lean-roadmap/blob/50ebae812f28746800a1c297346956fbf1c4099e/.muMax ≤ L.sc.x ^ CH * L.sc.b ∧
+  L.ZeroAbove ∧ BesselId D ∧ D.https://github.com/rh-lean-roadmap/rh-lean-roadmap/blob/50ebae812f28746800a1c297346956fbf1c4099e/Full ∧
+  (∀ u, D.div.Bk u ≠ 0 → Formalism.HN.htMap (D.div.Nu u).b (D.div.Nu u).X D.div.https://github.com/rh-lean-roadmap/rh-lean-roadmap/blob/50ebae812f28746800a1c297346956fbf1c4099e/.dualB D.div.https://github.com/rh-lean-roadmap/rh-lean-roadmap/blob/50ebae812f28746800a1c297346956fbf1c4099e/.dualX (D.div.Bk u) ≤ D.div.h u) ∧
+  (∀ u, D.div.https://github.com/rh-lean-roadmap/rh-lean-roadmap/blob/50ebae812f28746800a1c297346956fbf1c4099e/.muDual + D.div.h u - L.Fo ≤ L.MAIN u +
+    C * (D.host.TT.card : ℝ) * L.sc.a * L.La + C * (D.R.m : ℝ) * (L.B0 + L.Nc) * L.sc.x ^ (Cabs * L.sc.eps)) ∧
+  (∀ u, ∀ j ∈ SizeData₂.lifts D, |(∑ w ∈ L.supp, SizeData₂.sz w (L.E u j w)) -
+    (∑ t : D.host.TT, (L.aT t : ℝ)) * Real.log ((D.host.g 0 : ℝ) * (D.host.g 1 : ℝ))| ≤ C * L.B0) ∧
+  (∀ u u', |(D.div.h u + (∑ t : D.host.TT, (L.aT t : ℝ)) * Real.log ((D.mem u).A.T : ℝ)) -
+    (D.div.h u' + (∑ t : D.host.TT, (L.aT t : ℝ)) * Real.log ((D.mem u').A.T : ℝ))| ≤
+    C * ((D.host.TT.card : ℝ) * L.sc.a * L.La + (D.R.m : ℝ) * L.B0))
+def MAIN (u : D.what₂.Word) : ℝ :=
+  ∑ t : D.host.TT, ((D.R.m : ℝ) * (phF (L.aT t) - (L.aT t : ℝ) * L.logOm) - (L.aT t : ℝ) * Real.log ((D.mem u).A.T : ℝ))
+def cc : Submodule (𝓞 K) (Module.Dual K D.https://github.com/rh-lean-roadmap/rh-lean-roadmap/blob/50ebae812f28746800a1c297346956fbf1c4099e/.V) := D.https://github.com/rh-lean-roadmap/rh-lean-roadmap/blob/50ebae812f28746800a1c297346956fbf1c4099e/.dualL
+def OneMapIntoCC : Prop := ∀ u, (D.Nu u).L.map ((D.Bk u).restrictScalars (𝓞 K)) ≤ D.cc
+def BesselId (D : D7) : Prop :=
+  D.BuRational ∧ ∃ V : D.what₂.EE ≃ₗᵢ[ℂ] D.what₂.EE, ∀ u, ∃ a : ℂ, a ≠ 0 ∧
+    ∃ U : D.what₂.Mu u ≃ₗᵢ[ℂ] D.what₂.Mu u, ∀ φ F, D.what₂.Bu u φ F = a * D.besS u (U φ) (V F)

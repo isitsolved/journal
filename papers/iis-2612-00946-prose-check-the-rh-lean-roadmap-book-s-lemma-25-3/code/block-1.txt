@@ -1,0 +1,13 @@
+lemma ch_top_main_eq ... (Dd : Data U0 W Top m f) (tr : U0 → H) (D : ArithData H) (N : ℕ)
+    (ell : AddChar (E0 × H) ℂ → ℂ) (TT : Finset H) (a : H → ℝ) (w : H → Fin m → E0 × H → ℝ)
+    (eT : Top ≃ TT) (eP : Fin f ≃ PhiSet (H := H)) (hId : IdentU Dd tr D N ell TT a w eT eP) (u0 : U0) :
+    Dd.Main u0 = ∑ t ∈ TT, ∑ j : Fin m, (MAIN ell (a t) (w (tr u0) j)).re
+def IdentU ... : Prop :=
+  (∀ τ, Dd.aT τ = a (eT τ)) ∧ (∀ u j ρ, Dd.w u j ρ = w (tr u) j (eP ρ)) ∧
+  Dd.gam = Real.eulerMascheroniConstant ∧ Dd.LpL = (ell chC).re ∧
+  (∀ u, Dd.ASK u = ∑ t ∈ TT, ∑ j : Fin m, ASK D N (a t) t (w (tr u) j))
+def Main (u0 : U0) : ℝ :=
+  ∑ j : Fin m, ∑ t, D.aT t * (Real.log (D.aT t) - 1 - D.gam + D.LpL - (1 / (f : ℝ)) * ∑ ρ : Fin f, Real.log (D.w u0 j ρ))
+def MAIN (ell : AddChar (E0 × H) ℂ → ℂ) (a : ℝ) (w : E0 × H → ℝ) : ℂ :=
+  (a : ℂ) * (((Real.log a - 1 - Real.eulerMascheroniConstant : ℝ) : ℂ) + ell chC
+    - (((1 / ((PhiSet (H := H)).card : ℝ)) * ∑ ρ ∈ PhiSet (H := H), Real.log (w ρ) : ℝ) : ℂ))

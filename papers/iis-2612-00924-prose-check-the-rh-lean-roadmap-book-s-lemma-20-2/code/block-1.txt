@@ -1,0 +1,7 @@
+theorem mu_frac (b : Basis ι K V) (X : InfinitePlace K → Matrix ι ι ℂ)
+    (hX : ∀ v, IsUnit (X v).det) (I : FractionalIdeal (nonZeroDivisors (𝓞 K)) K) (hI : I ≠ 0)
+    (M N : Submodule (𝓞 K) V)
+    (hN : N = Submodule.span (𝓞 K) {x | ∃ a ∈ I, ∃ y ∈ M, x = (a : K) • y})
+    (hfg : N.FG) (hN0 : N ≠ ⊥) :
+    muDef b X N = muDef b X M -
+      2 * Real.log ((FractionalIdeal.absNorm I : ℚ) : ℝ) / (finrank ℚ K : ℝ)

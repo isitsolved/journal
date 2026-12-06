@@ -1,0 +1,18 @@
+def ZeroAbove : Prop := ∀ u, ∀ j ∈ lifts D, ∀ w, L.sc.X'' D.R.n < (D.what₂.places.resChar w : ℝ) →
+  D.what₂.places.resChar w ≠ (D.mem u).A.T →
+  D.what₂.places.resChar w ∉ ({D.host.g 0, D.host.g 1} : Finset ℕ) →
+  D.what₂.places.resChar w ≠ D.host.d → ¬ D.what₂.places.resChar w ∣ (D.mem u).C.DGam →
+  L.gain j w = 0 ∧ L.E u j w = 0
+theorem sg_eq_zero (D : D7) (L : SizeData₂ D) (hZ : L.ZeroAbove) (u : D.what₂.Word) (w : D.what₂.places.Pl)
+    (h1 : L.sc.X'' D.R.n < (D.what₂.places.resChar w : ℝ))
+    (h2 : D.what₂.places.resChar w ≠ (D.mem u).A.T)
+    (h3 : D.what₂.places.resChar w ∉ ({D.host.g 0, D.host.g 1} : Finset ℕ))
+    (h4 : D.what₂.places.resChar w ≠ D.host.d)
+    (h5 : ¬ D.what₂.places.resChar w ∣ (D.mem u).C.DGam) : L.sg u w = 0
+theorem nprimeMu_at (D : D7) (L : SizeData₂ D) (hdef : DV.NprimeDef D L) (hZ : L.ZeroAbove)
+    (hXpp : 0 ≤ L.sc.X'' D.R.n) (u : D.what₂.Word)
+    (hX : ∀ v, IsUnit ((D.div.Nu u).X v).det)
+    (hfg : (D.div.Nu u).L.FG) (hne : (D.div.Nu u).L ≠ ⊥) :
+    |(D.div.Nu u).mu - (L.NuH u).mu - ∑ w ∈ L.supp, SizeData₂.sz w (L.sg u w)| ≤
+      2 * (L.sc.X'' D.R.n * Real.log 4 + (Real.log ((D.mem u).A.T : ℝ) + (Real.log (D.host.g 0 : ℝ) +
+        (Real.log (D.host.g 1 : ℝ) + (Real.log (D.host.d : ℝ) + Real.log ((D.mem u).C.DGam : ℝ))))))

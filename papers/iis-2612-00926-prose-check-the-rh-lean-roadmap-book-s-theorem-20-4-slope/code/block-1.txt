@@ -1,0 +1,10 @@
+def NprimeDef (D : D7) (L : SizeData₂ D) : Prop :=
+  ∀ u, (D.div.Nu u).L = Submodule.span (𝓞 D.what₂.LL)
+    {x | ∃ a ∈ Iu D L u, ∃ y ∈ L.NuLat u, x = (a : D.what₂.LL) • y}
+def NuH (u : D.what₂.Word) : HLat D.what₂.LL := { D.div.Nu u with L := L.NuLat u }
+def lwP (w : D.what₂.places.Pl) : ℝ := lw D.what₂.LL (D.plEq w)
+theorem mu_diff (D : D7) (L : SizeData₂ D) (hdef : DV.NprimeDef D L) (u : D.what₂.Word)
+    (hX : ∀ v, IsUnit ((D.div.Nu u).X v).det)
+    (hfg : (D.div.Nu u).L.FG) (hne : (D.div.Nu u).L ≠ ⊥) :
+    (D.div.Nu u).mu - (L.NuH u).mu =
+      ∑ w ∈ L.supp, 2 * SizeData₂.lwP w * (⌊DV.ur D w (L.sg u w)⌋ : ℝ)

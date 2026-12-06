@@ -1,0 +1,10 @@
+def OverT (w : D.what₂.places.Pl) : Prop := D.what₂.places.resChar w = (D.mem u).A.T
+abbrev ET (w : D.what₂.places.Pl) : ℝ := EatT D u w
+def ETDef (L : SizeData₂ D) : Prop :=
+  ∀ w, OverT D u w → L.tau w = 0 ∧
+    ∀ j ∈ SizeData₂.lifts D, L.gain j w = 0 ∧ L.F j w = 0 ∧ L.E u j w = ET D u w
+def LevelPrimeSizes (D : D7) (L : SizeData₂ D) : Prop := ∀ u, Formalism.MainNotions.product_first_zeroth_parts.ETDef D u L
+theorem sizeData_at_level_primes {X : ErrX D} {K : Consts} {c : ErrC} (P : ParameterChoice' D L) (hF : L.FDef)
+    (hE : L.EDef X K c) : LevelPrimeSizes D L
+theorem sg_atT (hE : LevelPrimeSizes D L) (u : D.what₂.Word) (w : D.what₂.places.Pl)
+    (hw : D.what₂.places.resChar w = (D.mem u).A.T) : L.sg u w = -((D.R.m : ℝ) * EatT D u w)

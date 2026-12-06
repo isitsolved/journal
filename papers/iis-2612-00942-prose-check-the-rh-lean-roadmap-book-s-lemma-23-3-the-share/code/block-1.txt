@@ -1,0 +1,5 @@
+theorem thmF_share {I : Type} [Fintype I] (m : I → ℕ) (x : ∀ i, Fin (m i) → ℝ) (s u τ : ℝ)
+    (hu : 0 ≤ u) (hτ : 0 ≤ τ) (hsum : (∑ i, (m i : ℝ)) * s ≤ ∑ i, ∑ j, x i j)
+    (hle : ∀ i j, x i j ≤ s + u) :
+    (∑ i, ((univ.filter (fun j => x i j < s - τ)).card : ℝ)) ≤
+      (∑ i, (m i : ℝ)) * (u / (u + τ))

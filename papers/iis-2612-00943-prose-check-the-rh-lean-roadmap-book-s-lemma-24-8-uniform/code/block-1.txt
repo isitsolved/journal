@@ -1,0 +1,3 @@
+lemma phi_bound {u H X b U : ℝ} (hu : 0 ≤ u) (hH : 0 < H) (hHX : H ≤ X * b) (hb : 0 < b)
+    (hX : 0 < X) (huU : u ≤ U) :
+    u * Real.log (1 + H / u) ≤ Real.log (1 + X) * (U + b)

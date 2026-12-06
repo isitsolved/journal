@@ -1,0 +1,25 @@
+structure Ranks extends Formalism.HC.Frame where
+  k : ℕ
+  m : ℕ
+  t : ℕ
+  k_even : Even k
+  m_even : Even m
+  t_odd : Odd t
+  two_le_m : 2 ≤ m
+  m_add_three_le_k : m + 3 ≤ k
+  rank_add_five_le : k + m - 1 + 5 ≤ t
+  three_m_lt_t : 3 * m < t
+  m_le_f : m ≤ 2 * ord
+  f_le_k : 2 * ord ≤ k
+  ...
+def f : ℕ := 2 * R.n
+def N (j : ℕ) : ℕ := R.k + j * (R.t + 1)
+def szCond (_L : SizeData₂ D) : ℝ := (D.host.QS : ℝ) * D.host.q * D.host.d
+def SizeCond : Prop := szCond L ^ 36 * (D.R.t : ℝ) ^ 150 ≤ Real.sqrt L.sc.b
+-- inside the proof of eventually_level_prime_coprime_stabiliser_of_design (PlugDgt.lean):
+  have ht7 : 7 ≤ (Fm.D x i).R.t := by omega
+  have key : 2 * (Fm.D x i).R.f * (Fm.D x i).R.N (Fm.D x i).R.m + 1 < (Fm.D x i).R.t ^ 5 := ...
+  have hsc : (1 : ℝ) ≤ ((Fm.D x i).host.QS : ℝ) * (Fm.D x i).host.q * (Fm.D x i).host.d := ...
+  have ht300 : ((Fm.D x i).R.t : ℝ) ^ 300 ≤ (Fm.L x i).sc.b := ...
+  have hbm : (Fm.L x i).sc.b ≤ (Fm.L x i).sc.b ^ (((Fm.D x i).R.m : ℝ) / 2) := ...
+  have hkeyR : ((2 * f * N m + 1 : ℕ) : ℝ) < ... (T_u)
