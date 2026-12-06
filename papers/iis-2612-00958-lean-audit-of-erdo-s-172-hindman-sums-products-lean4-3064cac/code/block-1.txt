@@ -1,0 +1,1 @@
+'HindmanSumsProducts.hindman_finite_sums_products' depends on axioms: [propext, Classical.choice, Quot.sound]
