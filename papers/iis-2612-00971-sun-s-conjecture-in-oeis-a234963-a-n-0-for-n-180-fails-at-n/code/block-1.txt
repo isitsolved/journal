@@ -1,0 +1,2 @@
+python check.py            # about 6 minutes, plain Python
+python check.py --fermat   # repeats all 5964 Fermat tests; about 15 core-hours, needs gmpy2
