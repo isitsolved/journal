@@ -1,0 +1,16 @@
+  supp : Finset D.what₂.places.Pl          -- fields of SizeData₂
+  gain : ℕ → D.what₂.places.Pl → ℝ
+  F : ℕ → D.what₂.places.Pl → ℝ
+  E : D.what₂.Word → ℕ → D.what₂.places.Pl → ℝ
+  tau : D.what₂.places.Pl → ℝ
+  io : D.what₂.places.Pl → ℝ
+  drop : Set ℕ
+def lw (w : HeightOneSpectrum (𝓞 K)) : ℝ := Real.log (Ideal.absNorm w.asIdeal : ℝ) / (finrank ℚ K : ℝ)
+def lwP (w : D.what₂.places.Pl) : ℝ := lw D.what₂.LL (D.plEq w)
+def sz (w : D.what₂.places.Pl) (y : ℝ) : ℝ := 2 * lwP w * ((D.what₂.places.ramIdx w : ℝ) * y)
+def gainD (j : ℕ) (w : D.what₂.places.Pl) : ℝ := if D.what₂.places.resChar w ∈ L.drop then 0 else L.gain j w
+def sg (u : D.what₂.Word) (w : D.what₂.places.Pl) : ℝ := ∑ j ∈ lifts D, (L.gainD j w + L.F j w - L.E u j w)
+def Fo : ℝ := ∑ j ∈ lifts D, ∑ w ∈ L.supp, sz w (L.F j w)
+def Ga : ℝ := ∑ w ∈ L.supp, sz w ((∑ j ∈ lifts D, L.gainD j w) - L.tau w)
+def Ee (u : D.what₂.Word) : ℝ := ∑ j ∈ lifts D, ∑ w ∈ L.supp, sz w (L.E u j w)
+def IOsum : ℝ := ∑ w ∈ L.supp, SizeData₂.lwP w * (D.what₂.places.ramIdx w : ℝ) * L.io w

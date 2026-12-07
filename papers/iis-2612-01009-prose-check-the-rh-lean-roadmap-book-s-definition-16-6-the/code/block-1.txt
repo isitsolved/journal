@@ -1,0 +1,16 @@
+def Exc (D : D7) (p : ℕ) : Prop := p ∣ D.host.condN * D.host.g 0 * D.host.g 1
+def gainS (X : Inst D L) (K : Consts) (p j : ℕ) : ℝ :=
+  if (IsResidueClassZero D p ∨ IsSg D p) ∧ ¬ Exc D p then (if IsCs D p then 0 else gainP X K (aL L) (bL L) p j) else 0
+def vDG (D : D7) (u : D.what₂.Word) (w : D.what₂.places.Pl) : ℝ :=
+  (padicValNat (D.what₂.places.resChar w) (D.mem u).C.DGam : ℝ)
+def ES (L : SizeData₂ D) (Xe : ErrX D) (K : Consts) (ce : ErrC) (u : D.what₂.Word) (j : ℕ) (w : D.what₂.places.Pl) : ℝ :=
+  Eval L Xe K ce u j w
+def lowS (L : SizeData₂ D) (Xe : ErrX D) (K : Consts) (ce : ErrC) (sp : ℝ) (u : D.what₂.Word) (w : D.what₂.places.Pl) : ℝ :=
+  (∑ j ∈ SizeData₂.lifts D, (L.F j w - ES L Xe K ce u j w)) + sp * vDG D u w
+def totS (X : Inst D L) (K : Consts) (Xe : ErrX D) (ce : ErrC) (sp : ℝ) (u : D.what₂.Word) (w : D.what₂.places.Pl) : ℝ :=
+  (∑ j ∈ SizeData₂.lifts D, (gainS X K (D.what₂.places.resChar w) j + L.F j w - ES L Xe K ce u j w)) + sp * vDG D u w
+def IsCs (D : D7) (p : ℕ) : Prop := IsResidueClassZero D p ∧ Odd (addOrderOf (hP D p)) ∧ hP D p ≠ 0
+def gainP (X : Inst D L) (K : Consts) (a b : HH D → ℤ) (p j : ℕ) : ℝ :=
+  if (IsResidueClassZero D p ∧ hP D p = 0) ∨ L.sc.X'' D.R.n < (p : ℝ) then 0 else
+    (∑ t0 ∈ VV X K a b p, max (gU X K a b p j t0 - Pr X K b p j t0) (max (g0 X K a b p j t0) 0)) +
+    ∑ t0 ∈ reps X p \ VV X K a b p, max (g0 X K a b p j t0) 0

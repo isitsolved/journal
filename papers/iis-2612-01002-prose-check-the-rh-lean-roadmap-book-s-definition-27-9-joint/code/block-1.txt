@@ -1,0 +1,34 @@
+def admitted (A1 Ct : ℝ) (e t : ℝ → ℕ) : Prop :=
+  ∀ x ≥ (2 : ℝ), 2 ≤ e x ∧ (2 : ℝ) ^ e x ≤ x ^ A1 ∧ 2 ≤ t x ∧ (t x : ℝ) ≤ x ^ Ct
+def PrimePair (m q d : ℕ) : Prop := q.Prime ∧ q % 8 = 3 ∧ d.Prime ∧ d % 16 = 7 ∧ (q * d).Coprime m
+def InRange (J X Y : ℝ) : Prop := X ^ (1 / J) ≤ Y ∧ Y ^ (2 : ℝ) ≤ X
+def BaAt (M : AbF) (eps : ℝ) (e t : ℝ → ℕ) (q d : ℕ) (x : ℝ) : Prop :=
+  ∀ (E : Type) [Field E] [NumberField E], IsCompField M (e x) q d E → BoundedHeightTwoPlaceCondition E (t x) (Real.exp (x ^ (4 * eps / 5)))
+def HVAt (ψ : PChar) (C eps : ℝ) (e t : ℝ → ℕ) (q d : ℕ) (x : ℝ) : Prop :=
+  ∀ (E : Type) [Field E] [NumberField E] [IsCMField E], IsChiField ψ (e x) q d E →
+    VVplusLe E (t x) (((condF E : ℝ) * t x) ^ C + C * Real.exp (x ^ (4 * eps / 5)))
+def JointWin (Ct : ℝ) : Prop :=
+  ∀ (ψ : PChar) (eps A1 : ℝ), 0 < eps → eps < 1 / 52 → ∀ e t : ℝ → ℕ, admitted A1 Ct e t →
+    ∃ (J C P X0 : ℝ), 0 < J ∧ ∀ X ≥ X0, ∀ q d : ℕ, PrimePair ψ.N q d →
+      2 * X ^ Ct + 1 < (q : ℝ) → 2 * X ^ Ct + 1 < (d : ℝ) → P < (q : ℝ) → P < (d : ℝ) →
+      Real.log ((q : ℝ) * d) ≤ X ^ (eps / (4 * J)) →
+      ∃ Y : ℝ, InRange J X Y ∧ ∀ x : ℝ, Y ≤ x → x ≤ Y ^ (2 : ℝ) →
+        BaAt (AbF.ofChar ψ) eps e t q d x ∧ HVAt ψ C eps e t q d x
+-- LengthEqAddEigen.lean
+def ShaPlus (D : LData E Ω l) (e : ℕ) : Submodule ℤ_[l] (H1 (qzTw D (e : ℤ))) :=
+  Sha D e ⊓ (cAct D e).eigenspace ((-1) ^ e)
+def VVat (l : ℕ) [Fact l.Prime] (E : Type) [Field E] [NumberField E] (t : ℕ) (B : ℝ) : Prop :=
+  ∀ (Ω : Type) [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω] (D : LData E Ω l),
+    (∀ e : ℕ, 0 < e → e < t → shaLen D (e : ℤ) ≠ ⊤) ∧ ∑ e ∈ Finset.Ico 1 t, ((shaLen D (e : ℤ)).toNat : ℝ) ≤ B
+def BoundedHeightTwoPlaceCondition (E : Type) [Field E] [NumberField E] (t : ℕ) (B : ℝ) : Prop := VVat 2 E t B
+def VVplusLe (E : Type) [Field E] [NumberField E] [IsCMField E] (t : ℕ) (B : ℝ) : Prop :=
+  ∀ (Ω : Type) [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω] (ld : ∀ (p : ℕ) [Fact p.Prime], LData E Ω p),
+    (∀ (p : ℕ) [Fact p.Prime] (e : ℕ), p ≠ 2 → 0 < e → e < t → plusLen (ld p) e ≠ ⊤) ∧
+    ∀ S : Finset Nat.Primes, (∀ l ∈ S, (l : ℕ) ≠ 2) →
+      ∑ l ∈ S, Real.log (l : ℕ) *
+        ∑ e ∈ Finset.Ico 1 t, ((@plusLen E Ω _ _ _ _ _ _ l ⟨l.2⟩ (@ld l ⟨l.2⟩) e).toNat : ℝ) ≤ B
+-- StmtFields.lean
+def condF (E : Type) [Field E] [NumberField E] : ℕ :=
+  sInf {N : ℕ | 0 < N ∧ Nonempty (E →ₐ[ℚ] CyclotomicField N ℚ)}
+theorem isCompField_ofChar (ψ : PChar) (e q d : ℕ) (E : Type) [Field E] [NumberField E] :
+    IsCompField (AbF.ofChar ψ) e q d E ↔ IsChiField ψ e q d E

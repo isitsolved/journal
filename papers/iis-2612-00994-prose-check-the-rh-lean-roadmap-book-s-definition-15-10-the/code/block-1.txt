@@ -1,0 +1,20 @@
+def FInert (D : D7) (j p : ℕ) : ℝ :=
+  if IsResidueClassZero D p ∧ hP D p = 0 then ∑ τ : D.what₂.Tau, ((D.R.k : ℝ) - 1) * wj D j τ / ((p : ℝ) ^ 2 - 1)
+  else (∑ z : Bool × HH D, FOrb D j p z) / (nP D p : ℝ)
+def FRamD (D : D7) (j : ℕ) : ℝ :=
+  -(((D.R.k : ℝ) - 1) / 2) * ∑ t : HH D, min (wPl D j (false, t)) (wPl D j (true, t))
+def fockDeg (D : D7) (j : ℕ) : ℤ :=
+  ∑ τ : D.what₂.Tau, ((∑ a, |D.what₂.kaBig j τ a|) + ∑ a, |D.what₂.kaSmall j τ a|)
+def FTypeG (D : D7) (j : ℕ) : ℝ := -((fockDeg D j : ℝ)) / 2
+def FvalP {D : D7} (L : SizeData₂ D) (j p : ℕ) : ℝ :=
+  if p ∈ L.gTypes then FTypeG D j
+  else if D.host.cls p = PrimeClass.ramD then FRamD D j
+  else if (IsResidueClassZero D p ∨ IsSg D p) ∧ (p : ℝ) ≤ L.sc.X'' D.R.n then FInert D j p
+  else 0
+def Fval {D : D7} (L : SizeData₂ D) (j : ℕ) (w : D.what₂.places.Pl) : ℝ := FvalP L j (D.what₂.places.resChar w)
+def SizeData₂.FDef {D : D7} (L : SizeData₂ D) : Prop :=
+  ∀ j ∈ SizeData₂.lifts D, ∀ w, L.F j w = Fval L j w
+-- DataParams₂.lean
+def X'' (n : ℕ) : ℝ := s.a / s.w'' n
+def gTypes {D : D7} (_L : SizeData₂ D) : Finset ℕ := {D.host.g 0, D.host.g 1}
+def lifts (D : D7) : Finset ℕ := Finset.Icc 1 D.R.m

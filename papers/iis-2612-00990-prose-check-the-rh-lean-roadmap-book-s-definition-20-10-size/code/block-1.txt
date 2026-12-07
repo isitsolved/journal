@@ -1,0 +1,15 @@
+def ez : ℝ := s.eps / s.J
+def L : ℝ := s.x ^ s.eps
+def szTh : ℝ := L.sc.eps / 100
+def SizeQD : Prop :=
+  L.sc.x ^ (L.sc.ez / 6) ≤ Real.log D.host.q ∧
+  L.sc.x ^ (L.sc.ez / 5 - L.sc.ez / 100) ≤ Real.log D.host.q ∧
+  Real.log D.host.q ≤ L.sc.x ^ (L.sc.eps / 5 + szTh L) ∧
+  L.sc.x ^ (L.sc.ez / 5 - L.sc.ez / 100) ≤ Real.log D.host.d ∧
+  Real.log D.host.d ≤ L.sc.x ^ (L.sc.eps / 5 + szTh L) ∧
+  |L.logDerivativeAtOne| ≤ L.sc.x ^ L.sc.eps ∧
+  1 ≤ D.host.rdE ∧ D.host.rdE ≤ (D.host.QS : ℝ) / 2 * Real.sqrt ((D.host.q : ℝ) * D.host.d)
+def SizeG : Prop :=
+  ∀ i j : Fin 2, ((D.R.k : ℝ) * L.sc.b) ^ 8 ≤ (D.host.g i : ℝ) ∧ (D.host.g i : ℝ) ≤ 2 * (D.host.g j : ℝ) ∧
+    Real.log (D.host.g i : ℝ) ≤ L.sc.x ^ szTh L * L.sc.L
+  -- in the size datum: logDerivativeAtOne : ℝ,  logDerivative_at_one_eq : logDerivativeAtOne = dlogL D 1

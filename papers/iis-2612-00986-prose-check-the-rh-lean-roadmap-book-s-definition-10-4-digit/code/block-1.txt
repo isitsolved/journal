@@ -1,0 +1,15 @@
+def NN (k1 t j : ℕ) : ℕ := k1 + 1 + j * (t + 1)
+def nu (t : ℕ) (lam0 : Fin n' → Fin (k1 + 1) → ℤ) (w : ℕ → Fin n' → ℤ) (j : ℕ) (s : Fin n') (i : ℕ) : ℤ :=
+  if 1 ≤ i ∧ i ≤ k1 + 1 then lamI lam0 s i + w j s
+  else if k1 + 1 < i ∧ i ≤ NN k1 t j then -w ((i - (k1 + 2)) / (t + 1) + 1) s + w j s
+  else 0
+def al (TT : Finset (Fin n')) (lam0) (s : Fin n') : ℤ := if s ∈ TT then lamI lam0 s 1 - lamI lam0 s 2 else 0
+def lsz (t) (TT) (lam0) (w) (j : ℕ) (s : Fin n') : ℤ := (∑ i ∈ Icc 1 (NN k1 t j), nu t lam0 w j s i) - al TT lam0 s
+def lgp (p : ℕ) (x : ℤ) : ℕ := if x ≤ 0 then 0 else Nat.log p x.toNat + 1
+def de (p t : ℕ) (TT) (lam0) (w) (j : ℕ) : ℝ :=
+  ∑ s : Fin n', ((NN k1 t j : ℝ) * lgp p (al TT lam0 s) +
+      (NN k1 t (j - 1) : ℝ) * (NN k1 t j : ℝ) * lgp p (lsz t TT lam0 w j s)) +
+    ∑ s ∈ TT, ((lgp p (al TT lam0 s) : ℝ)) ^ 2
+def lgN (p x : ℕ) : ℕ := if x = 0 then 0 else Nat.log p x + 1
+def deLoss (p r0 r1 : ℕ) (TT : Finset S) (al ls : S → ℕ) : ℝ :=
+  ∑ s, ((r1 : ℝ) * lgN p (al s) + (r0 : ℝ) * r1 * lgN p (ls s)) + ∑ s ∈ TT, ((lgN p (al s) : ℝ)) ^ 2

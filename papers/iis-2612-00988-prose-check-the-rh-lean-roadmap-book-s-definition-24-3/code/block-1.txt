@@ -1,0 +1,6 @@
+def Lam5 (u0 : U0) : ℝ :=
+  (∑ j : Fin m, (1 / (f : ℝ)) * ∑ ρ : Fin f, Real.log (D.w u0 j ρ * D.v / π)) + (m : ℝ) * D.lg
+    - C.cCount * (D.La + (m : ℝ) ^ 2 * D.La / D.k)
+def Main (u0 : U0) : ℝ :=
+  ∑ j : Fin m, ∑ t, D.aT t * (Real.log (D.aT t) - 1 - D.gam + D.LpL
+    - (1 / (f : ℝ)) * ∑ ρ : Fin f, Real.log (D.w u0 j ρ))

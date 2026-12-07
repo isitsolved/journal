@@ -1,0 +1,17 @@
+def eQ (D : D7) (j : ℕ) (τ : D.what₂.Tau) : ℚ :=
+  if h : 1 ≤ j ∧ j ≤ D.R.m then (D.hc τ).e ⟨j - 1, by omega⟩ else 0
+def sigPar (D : D7) (τ : D.what₂.Tau) (i : ℕ) : ℚ :=
+  if h : i < D.R.k - 1 then (D.hc τ).v ⟨i, h⟩
+  else if hb : i - (D.R.k - 1) < D.R.m then -(D.hc τ).b ⟨i - (D.R.k - 1), hb⟩ else 0
+def aPlusQ (D : D7) (j : ℕ) (τ : D.what₂.Tau) (i : ℕ) : ℚ :=
+  sigPar D τ i + eQ D j τ - ((D.R.nV : ℚ) - 1 - 2 * (i : ℚ)) / 2 -
+    (((D.R.k : ℚ) + j - 1) - ((D.R.m : ℚ) - j)) / 2
+def aMinusQ (D : D7) (j : ℕ) (τ : D.what₂.Tau) (c : ℕ) : ℚ :=
+  (if h : j + c < D.R.m then (D.hc τ).b ⟨j + c, h⟩ else 0) - eQ D j τ - ((D.R.t : ℚ) + 1 + 2 * (c : ℚ)) / 2
+def KapDef (D : D7) : Prop :=
+  ∀ j, 1 ≤ j → j ≤ D.R.m → ∀ τ,
+    (∀ i : Fin (D.R.sigW j).1, (D.what₂.kaBig j τ i : ℚ) = aPlusQ D j τ i) ∧
+    (∀ c : Fin (D.R.sigW j).2, (D.what₂.kaSmall j τ c : ℚ) = -aMinusQ D j τ c)
+theorem aPlusQ_eq (D : D7) (j : ℕ) (τ : D.what₂.Tau) (i : ℕ) :
+    aPlusQ D j τ i = sigPar D τ i + eQ D j τ - ((D.R.k : ℚ) + j - 1 - 1 - i) - ((D.R.t : ℚ) + 1) / 2
+def sigW (j : ℕ) : ℕ × ℕ := (R.k + j - 1, R.m - j)        -- Params.lean

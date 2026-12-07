@@ -1,0 +1,22 @@
+def nT (_ : Data U0 W Top m f) : ℝ := (Fintype.card Top : ℝ)
+def sumA : ℝ := ∑ t, D.aT t
+def LoP : ℝ := C.cLoss * D.nT * (m : ℝ) * D.b * D.x ^ (C.eLoss * D.ε)
+def Vvar : ℝ :=
+  2 * (m : ℝ) * C.cE * D.B0 + C.cH * (D.nT * D.a * D.La + (m : ℝ) * D.B0)
+    + D.sumA * (C.cCount * Real.log D.k)
+def MLo5 : ℝ :=
+  C.cSl1 * D.LoP C + C.cSl1 * D.nT * (m : ℝ) * (D.a / D.k + D.b') * (C.cCount * (m : ℝ) * D.L)
+    + C.cSl1 * Xpp + 1
+def UBar5 : ℝ :=
+  C.cSlope * D.nT * D.a * D.La * (2 + (m : ℝ) / D.k) + D.Vvar C + C.cSl1 * (m : ℝ) * D.B0
+    + MLo5 D C Xpp
+def ErrX5at (u0 : U0) : ℝ :=
+  D.sumA * (C.cCount * (D.La + (m : ℝ) ^ 2 * D.La / D.k))
+    + (C.cDiv * D.nT * D.a * D.La + C.cDiv * (m : ℝ) * (D.B0 + D.Nc) * D.x ^ (C.eDiv * D.ε))
+    + (m : ℝ) * C.cE * D.B0
+    + C.cSlope * D.nT * D.a * D.La * (1 + (m : ℝ) / D.k)
+    + Real.log (Fintype.card (W u0) : ℝ)
+    + D.LoP C
+    + MLo5 D C Xpp
+    + (1 - D.delBar)⁻¹ * (4 * Real.log (1 + D.x ^ C.cHH) * (UBar5 D C Xpp + D.b)
+        + (D.etaBar + 4 * Real.sqrt D.eBar) * (D.x ^ C.cHH * D.b))

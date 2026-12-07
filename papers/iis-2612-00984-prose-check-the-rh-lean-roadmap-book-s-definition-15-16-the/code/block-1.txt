@@ -1,0 +1,21 @@
+structure SizeData₂ (D : D7) where
+  ...
+  supp : Finset D.what₂.places.Pl
+  gain : ℕ → D.what₂.places.Pl → ℝ
+  F : ℕ → D.what₂.places.Pl → ℝ
+  E : D.what₂.Word → ℕ → D.what₂.places.Pl → ℝ
+  tau : D.what₂.places.Pl → ℝ
+  io : D.what₂.places.Pl → ℝ
+  gain_supp : ∀ j w, w ∉ supp → gain j w = 0
+  F_supp : ∀ j w, w ∉ supp → F j w = 0
+  E_supp : ∀ u j w, w ∉ supp → E u j w = 0
+  tau_supp : ∀ w, w ∉ supp → tau w = 0
+  io_supp : ∀ w, w ∉ supp → io w = 0
+  ...
+  not_inert : ∀ w, D.host.cls (D.what₂.places.resChar w) ≠ .signal →
+    D.host.cls (D.what₂.places.resChar w) ≠ .inertClass → (∀ j, gain j w = 0) ∧ tau w = 0 ∧ io w = 0
+  drop : Set ℕ
+  ...
+def lifts (D : D7) : Finset ℕ := Finset.Icc 1 D.R.m
+def gainD (j : ℕ) (w : D.what₂.places.Pl) : ℝ := if D.what₂.places.resChar w ∈ L.drop then 0 else L.gain j w
+def sg (u : D.what₂.Word) (w : D.what₂.places.Pl) : ℝ := ∑ j ∈ lifts D, (L.gainD j w + L.F j w - L.E u j w)

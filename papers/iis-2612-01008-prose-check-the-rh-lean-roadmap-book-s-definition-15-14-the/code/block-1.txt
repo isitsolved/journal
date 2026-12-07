@@ -1,0 +1,13 @@
+def NoGain {D : D7} {L : SizeData₂ D} (X : G.Inst D L) (K : G.Consts) (Cr : ℝ) (p : ℕ) : Prop :=
+  ((p : ℝ) < L.sc.X' * (1 + Cr * G.rhoB D K L.sc) ∧ G.IsResidueClassZero D p ∧
+    ((addOrderOf (G.hP D p) : ℝ) < L.sc.x ^ (L.sc.eps / 4) ∨
+      (L.sc.p0 D.R.k ≤ (p : ℝ) ∧ ∃ i : ℕ, 1 ≤ i ∧ |(p : ℝ) ^ i - L.sc.X'| ≤ G.rhoB D K L.sc * L.sc.X') ∨
+      (G.Cand D L K p ∧ L.sc.x ^ (-L.sc.eps) < G.Sig X K (G.aL L) (G.bL L) p))) ∨
+  L.sc.X'' D.R.n < (p : ℝ) ∨ ¬ (G.IsResidueClassZero D p ∨ G.IsSg D p) ∨ G.IsCs D p
+def DropDef (Gi : G.Inst D L) (K : G.Consts) (Cr : ℝ) : Prop :=
+  ∀ p : ℕ, p.Prime → (p ∈ L.drop ↔ NoGain Gi K Cr p ∧ ∀ u, p ≠ (D.mem u).A.T)
+def A : ℝ := 26
+def p0 (k : ℕ) : ℝ := (k : ℝ) ^ 2 * s.x ^ A
+def gainD (j : ℕ) (w : D.what₂.places.Pl) : ℝ :=
+  if D.what₂.places.resChar w ∈ L.drop then 0 else L.gain j w
+def IsCs (D : D7) (p : ℕ) : Prop := IsResidueClassZero D p ∧ Odd (addOrderOf (hP D p)) ∧ hP D p ≠ 0

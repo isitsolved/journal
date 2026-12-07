@@ -1,0 +1,9 @@
+def szTh : ℝ := L.sc.eps / 100
+def SizeM : Prop :=
+  L.sc.x ^ (-szTh L) * Real.sqrt (L.sc.x * L.sc.delta1) ≤ (D.R.m : ℝ) ∧
+    (D.R.m : ℝ) ≤ L.sc.x ^ szTh L * Real.sqrt (L.sc.x * L.sc.delta1)
+theorem sqrt_xd (s : Scale) : Real.sqrt (s.x * s.delta1) = s.x ^ ((1 : ℝ) / 2 - s.eps / 16)
+theorem winA (sM : SizeM L) : (D.R.m : ℝ) ≤ L.sc.x ^ ((1 : ℝ) / 2 + L.sc.eps / 2) :=
+  (m_le sM).trans (rpow_mono' _ (by unfold szTh; linarith [L.sc.eps_pos]))
+theorem winL (sM : SizeM L) : L.sc.x ^ ((1 : ℝ) / 2 - L.sc.eps) ≤ (D.R.m : ℝ) :=
+  (rpow_mono' _ (by unfold szTh; linarith [L.sc.eps_pos])).trans (m_ge sM)

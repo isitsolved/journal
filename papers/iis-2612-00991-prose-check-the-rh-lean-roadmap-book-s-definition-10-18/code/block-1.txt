@@ -1,0 +1,4 @@
+def applyD {σ τ Kc : Type} [Field Kc] (P : MvPolynomial σ (MvPolynomial τ ℤ)) (f : MvPowerSeries σ Kc) :
+    MvPolynomial τ Kc :=
+  ∑ n ∈ P.support, ((∏ x ∈ n.support, ((n x).factorial : Kc)) * MvPowerSeries.coeff n f) •
+    MvPolynomial.map (Int.castRingHom Kc) (MvPolynomial.coeff n P)

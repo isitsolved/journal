@@ -1,0 +1,40 @@
+def kills {G : Type} (A : Type) [Group G] [CommGroup A] (H : Subgroup G) : Subgroup (G →* A) where
+  carrier := {ξ | H ≤ ξ.ker}
+abbrev AfE : Type := E ⊗[F] FiniteAdeleRing (𝓞 F) F
+abbrev RInt : Subring (AfE F E) := tensInt (F := F) (FiniteAdeleRing (𝓞 F) F) (intOE E) (intAd F)
+def ratId : Eˣ →* (AfE F E)ˣ := Units.map (inclE (F := F) (E := E) (FiniteAdeleRing (𝓞 F) F)).toMonoidHom
+def idF : (FiniteAdeleRing (𝓞 F) F)ˣ →* (AfE F E)ˣ :=
+  Units.map (Algebra.TensorProduct.includeRight : FiniteAdeleRing (𝓞 F) F →ₐ[F] AfE F E).toRingHom.toMonoidHom
+def intU : Subgroup (AfE F E)ˣ := (RInt F E).toSubmonoid.units
+def congU (I : Ideal (RInt F E)) : Subgroup (AfE F E)ˣ :=
+  (Units.map (Ideal.Quotient.mk I).toMonoidHom).ker.map (Units.map (RInt F E).subtype.toMonoidHom)
+def congN (N : ℕ) : Subgroup (AfE F E)ˣ := congU F E (Ideal.span {(N : RInt F E)})
+def suppAt (v : HeightOneSpectrum (𝓞 F)) : Subgroup (AfE F E)ˣ :=
+  ⨅ (v' : HeightOneSpectrum (𝓞 F)) (_ : v' ≠ v), (Units.map (prV (E := E) v').toMonoidHom).ker
+def inertAt (v : HeightOneSpectrum (𝓞 F)) : Subgroup (AfE F E)ˣ := intU F E ⊓ suppAt E v
+def wildAt (v : HeightOneSpectrum (𝓞 F)) : Subgroup (AfE F E)ˣ :=
+  congU F E (Ideal.span {((plc v : ℕ) : RInt F E)}).radical ⊓ suppAt E v
+def SplitAt (v : HeightOneSpectrum (𝓞 F)) : Prop :=
+  ∃ P P' : HeightOneSpectrum (𝓞 E), P ≠ P' ∧
+    Ideal.map (algebraMap (𝓞 F) (𝓞 E)) v.asIdeal = P.asIdeal * P'.asIdeal
+def DegOne (v : HeightOneSpectrum (𝓞 F)) : Prop :=
+  (Ideal.absNorm v.asIdeal).Prime ∧ ((Ideal.absNorm v.asIdeal : ℕ) : 𝓞 F) ∉ v.asIdeal ^ 2
+def GoodPl (S : Set ℕ) (v : HeightOneSpectrum (𝓞 F)) : Prop := SplitAt E v ∧ DegOne v ∧ plc v ∉ S
+abbrev Chr : Type := (AfE F E)ˣ →* Lˣ
+def openChr : Subgroup (Chr F E L) where
+  carrier := {ξ | ∃ N : ℕ, 0 < N ∧ congN F E N ≤ ξ.ker}
+def finChar : Subgroup (Chr F E L) :=
+  kills Lˣ (ratId F E).range ⊓ openChr F E L ⊓ CommGroup.torsion (Chr F E L)
+def tupGrp (S : Set ℕ) : Subgroup (Chr F E L) :=
+  finChar F E L ⊓ kills Lˣ (idF F E).range ⊓ (⨅ v : HeightOneSpectrum (𝓞 F), kills Lˣ (wildAt E v)) ⊓
+    ⨅ (v : HeightOneSpectrum (𝓞 F)) (_ : ¬ GoodPl E S v), kills Lˣ (inertAt E v)
+abbrev Tup (S : Set ℕ) : Type := ↥(tupGrp F E L S)
+-- CompactFixesLattice.lean, StatementC.lean, StatementT.lean
+def tensInt (R) (S₁ : Subring E) (S₂ : Subring R) : Subring (E ⊗[F] R) :=
+  Subring.closure (Set.range (fun x : S₁ => (x : E) ⊗ₜ[F] (1 : R)) ∪ Set.range (fun y : S₂ => (1 : E) ⊗ₜ[F] (y : R)))
+def intAd (F : Type) [Field F] [NumberField F] : Subring (FiniteAdeleRing (𝓞 F) F) where
+  carrier := {a | ∀ v, a v ∈ v.adicCompletionIntegers F}
+def intOE (E : Type) [Field E] [NumberField E] : Subring E := (algebraMap (𝓞 E) E).range
+def prV (v : HeightOneSpectrum (𝓞 F)) : E ⊗[F] FiniteAdeleRing (𝓞 F) F →+* E ⊗[F] v.adicCompletion F :=
+  (Algebra.TensorProduct.map (AlgHom.id F E) (evalV F v)).toRingHom
+def plc (w : HeightOneSpectrum (𝓞 K)) : ℕ := ringChar (𝓞 K ⧸ w.asIdeal)

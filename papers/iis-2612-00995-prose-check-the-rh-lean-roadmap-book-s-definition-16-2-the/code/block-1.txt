@@ -1,0 +1,18 @@
+def VV (X) (K) (a b : HH D → ℤ) (p : ℕ) : Finset (HH D) :=
+  if Cand D L K p ∧ Sig X K a b p ≤ L.sc.x ^ (-L.sc.eps) then goodReps X p else ∅
+def Sv (X) (K) (a b) (p : ℕ) (t0 : HH D) : ℝ :=
+  (⌈∑ j ∈ SizeData₂.lifts D, max 0 (gU X K a b p j t0 - Pr X K b p j t0 - max (g0 X K a b p j t0) 0)⌉ : ℤ)
+def yProd (Y : LatInst D) (u) (w) (hg) (VV' : Finset (HH D)) (F : (D.gat u w hg).Fn) : (D.gat u w hg).Fn :=
+  (VV'.toList.map (fun t0 => ((D.gat u w hg).yv (Y.vOf u w hg t0))^[D.R.m])).foldr (fun f g => f ∘ g) id F
+def NP (X : Inst D L) (Y : LatInst D) (K : Consts) (u) (w)
+    (hg : GIdx D.host (D.mem u).A.T (D.what₂.places.resChar w)) : Submodule (D.gat u w hg).O (D.gat u w hg).Fn :=
+  let p := D.what₂.places.resChar w
+  let G := D.gat u w hg
+  let VVp := VV X K (aL L) (bL L) p
+  Submodule.span G.O {F' | ∃ VV' ⊆ VVp, ∃ F ∈ G.M,
+      F' = yProd Y u w hg VV' (((p : G.O) ^ (∑ t0 ∈ VVp \ VV', ⌈Sv X K (aL L) (bL L) p t0⌉.toNat)) • F)} ⊓
+    G.M.map (((p : G.O) ^ ⌈tauP X K (aL L) (bL L) p⌉.toNat) • LinearMap.id) ⊓ Y.Vram u w hg
+def InNP (X) (Y) (K) (c : LatCmp D) (u) (w) (x : ((D.fm u).lat 0).V) : Prop :=
+  (∃ hg : GIdx D.host (D.mem u).A.T (D.what₂.places.resChar w), c.cmp u w hg x ∈ NP X Y K u w hg) ∨
+  (VV X K (aL L) (bL L) (D.what₂.places.resChar w) = ∅ ∧ x ∈ LT.Sram D u w)
+def Sram (w) : Submodule (Ow D w) (Vl D u 0) := (D.fm u).S 0 w ⊓ (D.fm u).ramSub.restrictScalars (Ow D w)

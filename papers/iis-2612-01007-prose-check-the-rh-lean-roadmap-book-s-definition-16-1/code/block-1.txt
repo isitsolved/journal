@@ -1,0 +1,20 @@
+def intW {LL : Type} [Field LL] (Pl : Rows.Places LL) (w : Pl.Pl) : Subring LL where
+  carrier := {x | (0 : WithTop ℤ) ≤ Pl.val w x}
+def locW {LL : Type} [Field LL] [NumberField LL] (Pl : Rows.Places LL) (w : Pl.Pl)
+    {V : Type} [AddCommGroup V] [Module LL V] [Module (𝓞 LL) V] (L : Submodule (𝓞 LL) V) :
+    Submodule (intW Pl w) V :=
+  Submodule.span (intW Pl w) (L : Set V)
+def VGe (D : D7) (w : D.what₂.places.Pl) {V : Type} [AddCommGroup V] [Module D.what₂.LL V] [Module (𝓞 D.what₂.LL) V]
+    (Λ : Submodule (𝓞 D.what₂.LL) V) (y : V) (s : ℝ) : Prop :=
+  ∃ (a : D.what₂.LL) (z : V), z ∈ locW D.what₂.places w Λ ∧ y = a • z ∧
+    (a = 0 ∨ ur D w s ≤ (vAdd (D.plEq w) a : ℝ))
+def ColGe0 (D : D7) (u : D.what₂.Word) (w : D.what₂.places.Pl) (x : ((D.fm u).lat 0).V) (s : ℝ) : Prop :=
+  ∃ y : ((D.fm u).lat D.R.m).V, (D.fm u).emb D.R.m y = (D.mem u).C.col ((D.fm u).emb 0 x) ∧
+    VGe D w ((D.fm u).lat D.R.m).L y s
+def ColGeTw {D : D7} (T : TwForms D) (u : D.what₂.Word) (μ : D.what₂.Tup) (w : D.what₂.places.Pl)
+    (x : ((D.fm u).lat 0).V) (s : ℝ) : Prop :=
+  ∃ y : ((T.fm u μ).lat D.R.m).V, (T.fm u μ).emb D.R.m y = (D.chTw u μ).col (D.e0Tw u μ ((D.fm u).emb 0 x)) ∧
+    VGe D w ((T.fm u μ).lat D.R.m).L y s
+def ColGe {D : D7} (T : TwForms D) (u : D.what₂.Word) (μ : D.what₂.Tup) (w : D.what₂.places.Pl)
+    (x : ((D.fm u).lat 0).V) (s : ℝ) : Prop :=
+  (μ = D.what₂.mu0 → ColGe0 D u w x s) ∧ (μ ≠ D.what₂.mu0 → ColGeTw T u μ w x s)

@@ -1,0 +1,14 @@
+def bcoef (N k a : ℕ) : ℚ := (N : ℚ) ^ ((k : ℤ) - 1) * (Polynomial.bernoulli k).eval ((a : ℚ) / N)
+def genB (k : ℕ) (Φ : ZMod N → R) : R := ∑ a ∈ Icc 1 N, Φ (a : ZMod N) * algebraMap ℚ R (bcoef N k a)
+def Bprim (k : ℕ) (χ : DirichletCharacter R N) : R := genB k (χ.primitiveCharacter : ZMod χ.conductor → R)
+def den (N k : ℕ) : ℕ := N * primorial (k + 1)
+def bnd (N k : ℕ) : ℝ := 16 * (N : ℝ) ^ (k + 1) * (k.factorial : ℝ)
+theorem b_primmem : ∀ {R} [CommRing R] [Algebra ℚ R] {N} [NeZero N] (k : ℕ) (χ : DirichletCharacter R N),
+    (∀ A : Subalgebra ℚ R, (∀ u, χ u ∈ A) → Bprim k χ ∈ A) ∧ (∀ A : Subring R, (∀ u, χ u ∈ A) → (den N k : R) * Bprim k χ ∈ A) ∧
+    IsIntegral ℤ ((den N k : R) * Bprim k χ) ∧ IsIntegral ℤ ((den N k : R) * genB k χ)
+theorem b_nzC : ∀ {N} [NeZero N] (χ : DirichletCharacter ℂ N) (k : ℕ), 1 ≤ k → χ (-1) = (-1) ^ k →
+    Bprim k χ ≠ 0 ∧ (2 ≤ k → genB k χ ≠ 0)
+theorem b_denupper : ∀ {N} [NeZero N] (k : ℕ) (χ : DirichletCharacter ℂ N),
+    ‖(den N k : ℂ) * genB k χ‖ ≤ bnd N k ∧ ‖(den N k : ℂ) * Bprim k χ‖ ≤ bnd N k ∧ 1 ≤ bnd N k
+theorem b_primlevel : ∀ {R} [CommRing R] [Algebra ℚ R] {N} (k : ℕ) (χ : DirichletCharacter R N), 0 < N → 1 ≤ k →
+    genB k χ = Bprim k χ * ∏ p ∈ N.primeFactors, (1 - primVal χ p * (p : R) ^ (k - 1))

@@ -1,0 +1,25 @@
+abbrev E0 := ZMod 2 × ZMod 2
+def InPhi (g : E0 × H) : Prop := g.1.1 = 0
+def cconj : E0 × H := ((1, 1), 0)
+def topPl (t : H) : E0 × H := ((0, 0), t)
+def partner (t : H) (g : E0 × H) : E0 × H := cconj + g + topPl t
+structure ArithData (H : Type) [AddCommGroup H] [Fintype H] [DecidableEq H] where
+  q1 : ℕ
+  d : ℕ
+  inertia : ℕ → AddSubgroup (E0 × H)
+  frob : ℕ → E0 × H
+def IsInert (D : ArithData H) (p : ℕ) : Prop :=
+  p.Prime ∧ p ≠ 2 ∧ p ≠ D.q1 ∧ p ≠ D.d ∧ ¬ InPhi (D.frob p)
+def askP (D : ArithData H) (N : ℕ) (a : ℝ) (t : H) (w : E0 × H → ℝ) (p : ℕ) : ℝ :=
+  ∑ i ∈ (Icc 1 N).filter (fun i => ¬ InPhi (i • D.frob p)),
+    max (a / (p : ℝ) ^ i - w (partner t (i • D.frob p))) 0
+def askD (D : ArithData H) (N : ℕ) (a : ℝ) (t : H) (w : E0 × H → ℝ) : ℝ := by
+  classical
+  exact ∑ i ∈ Icc 1 N, ∑ g ∈ univ.filter (fun g => g - i • D.frob D.d ∈ D.inertia D.d ∧ ¬ InPhi g),
+    max (a / (D.d : ℝ) ^ i - w (partner t g)) 0
+def ASK (D : ArithData H) (N : ℕ) (a : ℝ) (t : H) (w : E0 × H → ℝ) : ℝ := by
+  classical
+  exact (∑ p ∈ (range (N + 1)).filter (IsInert D), 2 * Real.log p * askP D N a t w p)
+    + Real.log D.d * askD D N a t w
+-- in Lnk.Mod.data:
+  ASK u0 := ∑ t ∈ M.TT, ∑ j : Fin M.m, ASK M.AD N (M.a t) t (M.w u0 j)

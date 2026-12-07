@@ -1,0 +1,13 @@
+def lpFeasible (l d : ℕ) [NeZero d] (Ds : ZMod d → ℝ) : Set ℝ :=
+  {y | ∃ xs : ZMod d → ℕ → ℝ, (∀ s i, 0 ≤ xs s i) ∧
+    (∀ s i, (¬ Odd i ∨ d ≤ i) → xs s i = 0) ∧
+    (∀ s, (∑ i ∈ Finset.range d, (l : ℝ) ^ i * xs s i) + (∑ i ∈ Finset.range d, xs (s - (i : ZMod d)) i) ≤ Ds s) ∧
+    y = ∑ s, ∑ i ∈ Finset.range d, xs s i}
+def lpF (l d : ℕ) [NeZero d] (Ds : ZMod d → ℝ) : ℝ :=
+  (l : ℝ) / ((l : ℝ) ^ 2 - 1) * (∑ s, Ds s) - sSup (lpFeasible l d Ds)
+def FOrb (D : D7) (j p : ℕ) (z : Bool × HH D) : ℝ :=
+  lpF p (nP D p) (fun s => ((D.R.k : ℝ) - 1) * wPl D j (posPl D p z s.val))
+def posPl (D : D7) (p : ℕ) (z : Bool × HH D) (e : ℕ) : Bool × HH D :=
+  (xor z.1 (partner D p z.2 e).1, (partner D p z.2 e).2)
+def partner (t : B.H) (e : ℕ) : Bool × B.H := (decide (B.IsSg p ∧ Odd e), t + e • h)
+def nP : ℕ := if B.IsSg p then 2 * addOrderOf (2 • h) else addOrderOf h

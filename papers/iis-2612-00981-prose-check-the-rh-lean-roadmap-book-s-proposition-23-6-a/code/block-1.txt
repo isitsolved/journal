@@ -1,0 +1,7 @@
+def LayerCake : Prop :=
+  ∀ (D : ℕ) (x : Fin D → ℝ) (a HH : ℝ) (w : ℝ → ℝ), 0 < D → 0 ≤ HH →
+    (∀ j, a - HH ≤ x j) →
+    IntervalIntegrable (fun τ => min 1 (w τ)) MeasureTheory.volume 0 HH →
+    (∀ τ ∈ Set.Icc (0 : ℝ) HH, ((univ.filter (fun j => x j < a - τ)).card : ℝ) ≤ w τ * D) →
+    a - (∫ τ in (0 : ℝ)..HH, min 1 (w τ)) ≤ (∑ j, x j) / D
+theorem layer_cake_formula : LayerCake := ...

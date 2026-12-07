@@ -1,0 +1,21 @@
+structure DefSide (Bs : DefBase K) where
+  nV : Bs.Tup → ℕ
+  Mt : ∀ t, Submodule (𝓞 K) (Fin (nV t) → K)
+  dQ : Bs.Tup → ℕ
+  Pq : ∀ t, Matrix (Fin (dQ t)) (Fin (nV t)) K
+def abelian₂ (t : Bs.Tup) : Submodule (𝓞 K) (Fin (Df.dQ t) → K) := matLat (Df.Pq t) (Df.Mt t)
+structure IndefData {Bs : DefBase K} (Df : DefSide Bs) where
+  μ : HeightOneSpectrum (𝓞 K) → Bs.Tup
+  D : ℕ
+  ι : ∀ t, Matrix (Fin D) (Fin (Df.dQ t)) K
+def https://github.com/rh-lean-roadmap/rh-lean-roadmap/blob/50ebae812f28746800a1c297346956fbf1c4099e/ : Submodule (𝓞 K) (Fin S.D → K) :=
+  glueLat fun w => matLat (S.ι (S.μ w)) (Df.abelian₂ (S.μ w))
+def matLat {d d' : ℕ} (φ : Matrix (Fin d') (Fin d) K) (L : Submodule (𝓞 K) (Fin d → K)) :
+    Submodule (𝓞 K) (Fin d' → K) :=
+  L.map ((Matrix.mulVecLin φ).restrictScalars (𝓞 K))
+def glueLat {K : Type} [Field K] [NumberField K] {D : ℕ}
+    (L : HeightOneSpectrum (𝓞 K) → Submodule (𝓞 K) (Fin D → K)) : Submodule (𝓞 K) (Fin D → K) :=
+  ⨅ w : HeightOneSpectrum (𝓞 K), Formalism.HermitianLatticesTheory.localization₂ w.asIdeal (L w)
+def locS (S : Submonoid R) (L : Submodule R W) : Submodule R W where
+  carrier := {x | ∃ s ∈ S, s • x ∈ L}
+def localization₂ (p : Ideal R) [p.IsPrime] (L : Submodule R W) : Submodule R W := locS p.primeCompl L

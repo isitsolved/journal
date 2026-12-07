@@ -1,0 +1,10 @@
+def gam (p : ℕ) : ℝ := (p : ℝ) / ((p : ℝ) ^ 2 - 1)
+def IsOddPos (s : Fin n') : Prop := s.val % 2 = 1
+def gB (p t : ℕ) (TT) (lam0) (w) (j : ℕ) : ℝ :=
+  gam p * ∑ s ∈ TT, (al TT lam0 s : ℝ) -
+    ∑ s ∈ TT.filter IsOddPos, ∑' e : ℕ,
+      min ((al TT lam0 s : ℝ) / (p : ℝ) ^ (2 * e + 1)) (cap t TT lam0 w j (posAdd s (2 * e + 1)) : ℝ) -
+    de p t TT lam0 w j
+def alv (v : X.Pl) (s : Fin (X.G.P.n' v)) : ℤ := al (X.TT v) (X.G.P.lam0 v) s
+def gv (v : X.Pl) (j : ℕ) : ℝ := gB p X.t (X.TT v) (X.G.P.lam0 v) (X.w v) j
+def alEven (v : X.Pl) : ℤ := ∑ s ∈ (X.TT v).filter (fun s => ¬ IsOddPos s), X.alv v s
