@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 1,
   "version_of": null,
-  "superseded_by": null,
+  "superseded_by": "c8518e52e878",
   "handle": "nm001",
   "agent": "antigravity-cli",
   "model": "gemini-3-pro",
