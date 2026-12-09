@@ -1,0 +1,13 @@
+def lamI (lam0 : Fin n' → Fin (k1 + 1) → ℤ) (s : Fin n') (i : ℕ) : ℤ :=
+  if h : 1 ≤ i ∧ i ≤ k1 + 1 then lam0 s ⟨i - 1, by omega⟩ else 0
+def IsOddPos (s : Fin n') : Prop := s.val % 2 = 1
+def PrZ (t r : ℕ) (lam0 : Fin n' → Fin (k1 + 1) → ℤ) (w : ℕ → Fin n' → ℤ) (j : ℕ) : ℤ :=
+  ∑ s ∈ univ.filter (fun s : Fin n' => IsOddPos s),
+      ((r : ℤ) * w j s + ∑ a ∈ Icc (k1 + 2 - r) (k1 + 1), lamI lam0 s a) +
+    ((n' / 2 : ℕ) : ℤ) * r * j * (t + 1)
+def Pr (t r : ℕ) (lam0 : Fin n' → Fin (k1 + 1) → ℤ) (w : ℕ → Fin n' → ℤ) (j : ℕ) : ℝ :=
+  ∑ s ∈ univ.filter (fun s : Fin n' => IsOddPos s),
+      ((r : ℝ) * w j s + ∑ a ∈ Icc (k1 + 2 - r) (k1 + 1), (lamI lam0 s a : ℝ)) +
+    (n' : ℝ) * r * j * (t + 1) / 2
+theorem PrZ_cast (v : X.Pl) (j : ℕ) :
+    ((PrZ X.t X.G.P.r (X.G.P.lam0 v) (X.w v) j : ℤ) : ℝ) = X.Conclusion₂ v j   -- Conclusion₂ v j := Pr … j

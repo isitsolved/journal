@@ -1,0 +1,3 @@
+def keptA (Λ : Level) (H : HostRaw φ) : Finset (AddChar (E0 × φ.A) ℂ) :=
+  Finset.univ.filter fun ψ => H.Kept Λ.KEPT (chr φ ψ)
+def koOf (Λ : Level) : ℝ := ∑ ψ ∈ Λ.KEPT, ‖An.logDerivativeAtOne ψ.χ‖

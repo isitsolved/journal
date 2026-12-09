@@ -1,0 +1,3 @@
+theorem each_unit_bound_statement {U0 : Type} [Fintype U0] {W : U0 → Type}
+    [∀ u0, Fintype (W u0)] [∀ u0, Nonempty (W u0)] {Top : Type} [Fintype Top] {m f : ℕ}
+    (D : Data U0 W Top m f) (C : Consts) (Xpp : ℝ) : PointwiseBoundVariant D C Xpp

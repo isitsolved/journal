@@ -1,0 +1,6 @@
+def GamMult (D : D7) (n : ℕ) : Prop :=
+  ∀ u μ i, i ≤ D.R.m → ∀ c : (D.chTw u μ).cls i, Nat.card ((D.chTw u μ).stab i c) ∣ n
+def DGamDef (D : D7) : Prop :=
+  ∀ u μ, GamMult D (D.chTw u μ).DGam ∧ (D.chTw u μ).DGam = (D.mem D.u₀).C.DGam
+theorem DGamDef.one {D : D7} (h : DGamDef D) (u u' : D.what₂.Word) (μ : D.what₂.Tup) :
+    (D.chTw u' μ).DGam = (D.mem u).C.DGam

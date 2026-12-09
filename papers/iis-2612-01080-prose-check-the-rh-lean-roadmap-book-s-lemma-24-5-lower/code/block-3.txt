@@ -1,0 +1,14 @@
+def ph (y : ℝ) : ℝ := y * Real.log y - y
+def wmean (d X : ι → ℝ) : ℝ := (∑ i, d i * X i) / (∑ i, d i)
+def s (u0 : U0) : ℝ := wmean (D.d u0) (fun u => D.muN u0 u - D.h u0 u)
+def HidaSetting : Prop :=
+  0 < D.x ∧ 0 < D.b ∧ 0 ≤ D.a ∧ 0 ≤ D.b' ∧ 0 < D.k ∧ 0 < D.v ∧ 0 < f ∧
+  (∀ t, 0 ≤ D.aT t) ∧ (∀ u0 j ρ, 0 < D.w u0 j ρ) ∧ (∀ u0 u, 0 < D.d u0 u) ∧ (∀ u0 u, 0 < D.T u0 u) ∧
+  (∀ u0 u, D.muN u0 u ≤ D.muMaxN u0 u) ∧ 0 ≤ C.cSl1 ∧ D.delBar < 1 ∧ 0 ≤ D.etaBar ∧ 0 ≤ D.eBar ∧ D.eBar ≤ 1 / 4
+def DIV : Prop :=
+  ∀ u0 (u : W u0), D.muCC u0 + D.h u0 u - D.Fo u0 ≤
+    (∑ t, ((m : ℝ) * (ph (D.aT t) - D.aT t * D.logOm) - D.aT t * Real.log (D.T u0 u)))
+      + C.cDiv * D.nT * D.a * D.La + C.cDiv * (m : ℝ) * (D.B0 + D.Nc) * D.x ^ (C.eDiv * D.ε)
+def Slopes : Prop :=
+  ∀ u0 (u : W u0), -(C.cSlope * D.nT * D.a * D.La * (1 + (m : ℝ) / D.k)) ≤ D.muM u0 u ∧
+    D.muMaxM u0 u ≤ C.cSlope * D.nT * D.a * D.La

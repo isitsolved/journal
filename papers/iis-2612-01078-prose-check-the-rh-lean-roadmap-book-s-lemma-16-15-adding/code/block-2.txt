@@ -1,0 +1,13 @@
+def IntegralKernelValuation (D : D7) (Dx : DivX D) (T : TwForms D) (sp : ℝ) : Prop :=
+  DGamDef D → ∀ u (w : D.what₂.places.Pl), D.what₂.places.resChar w ≠ D.host.d →
+    D.what₂.places.resChar w ∉ ({D.host.g 0, D.host.g 1} : Finset ℕ) →
+    D.what₂.places.resChar w ≠ (D.mem u).A.T → ∀ i < D.R.m,
+    (∀ x ∈ ((D.fm u).lat i).L, ∃ y, (D.fm u).emb (i + 1) y = (D.mem u).C.K i ((D.fm u).emb i x) ∧
+      VGe D w ((D.fm u).lat (i + 1)).L y (-((if i = 0 then 1 - sp else 1) * vDG D u w))) ∧
+    ∀ μ, DV.Used D μ → μ ≠ D.what₂.mu0 → D.what₂.places.resChar w ∉ Dx.Qp μ →
+      ∀ x ∈ ((T.fm u μ).lat i).L, ∃ y, (T.fm u μ).emb (i + 1) y = (D.chTw u μ).K i ((T.fm u μ).emb i x) ∧
+        VGe D w ((T.fm u μ).lat (i + 1)).L y (-((if i = 0 then 1 - sp else 1) * vDG D u w))
+def IsotypicPartsInternalDirectSum (D : D7) (Dx : DivX D) (T : TwForms D) (sp : ℝ) : Prop :=
+  IntegralKernelValuation D Dx T sp
+def ColGe (T : TwForms D) (u) (μ) (w) (x : ((D.fm u).lat 0).V) (s : ℝ) : Prop :=
+  (μ = D.what₂.mu0 → ColGe0 D u w x s) ∧ (μ ≠ D.what₂.mu0 → ColGeTw T u μ w x s)

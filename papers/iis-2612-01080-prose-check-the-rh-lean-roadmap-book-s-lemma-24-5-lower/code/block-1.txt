@@ -1,0 +1,9 @@
+def Lam5 (u0 : U0) : ℝ :=
+  (∑ j : Fin m, (1 / (f : ℝ)) * ∑ ρ : Fin f, Real.log (D.w u0 j ρ * D.v / π)) + (m : ℝ) * D.lg
+    - C.cCount * (D.La + (m : ℝ) ^ 2 * D.La / D.k)
+def K5v5 (u0 : U0) : ℝ :=
+  C.cSlope * D.nT * D.a * D.La * (1 + (m : ℝ) / D.k) + (m : ℝ) * (D.sumA * D.lg + C.cE * D.B0)
+    + D.SDiv - D.sumA * Lam5 D C u0 + D.EDiv C
+lemma s_lower5 (hS : D.HidaSetting C) (hDIV : D.DIV C) (hE : EComp5 D C) (hCount : Count5 D C)
+    (hSl : D.Slopes C) (hSN : QuotientSlopeBoundsWith D C Xpp) (u0 : U0) :
+    D.Ga u0 + D.muCC u0 - K5v5 D C u0 - wmean (D.d u0) (Lo5 D C Xpp u0) ≤ D.s u0

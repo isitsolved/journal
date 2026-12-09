@@ -1,0 +1,9 @@
+structure HostFactsS (D : ArithData H) (S : Finset ℕ) : Prop where
+  d_prime : D.d.Prime
+  two_mem : 2 ∈ S
+  q1_mem : D.q1 ∈ S
+  d_not_mem : D.d ∉ S
+  unram : ∀ p : ℕ, p.Prime → p ∉ S → p ≠ D.d → D.inertia p = ⊥
+  split_inertia : ∀ p ∈ S, ∀ x ∈ D.inertia p, InPhi x
+  split_frob : ∀ p ∈ S, InPhi (D.frob p)
+  inertia_d : ∀ x, x ∈ D.inertia D.d ↔ x = 0 ∨ x = sgc0

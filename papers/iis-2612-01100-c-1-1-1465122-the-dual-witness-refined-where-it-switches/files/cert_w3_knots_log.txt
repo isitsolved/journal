@@ -1,0 +1,8 @@
+K = 720 cells on [0, 1.5], 721 nonzero jumps; V0 = [39.760939 +/- 1.44e-7], V1 = [98.658620 +/- 9.60e-8], V2 = [378.92216 +/- 7.16e-7]
+tail: |g| <= 0.397604 for |x| >= 100.0
+[0, X] covered by 87127 panels (80726 splits); largest panel bound [1.14651250000 +/- 4.90e-13]; max midpoint |g| = 1.146512277990 near x = 0.000008
+CERTIFIED: C(1) <= sup|g| < 91721/80000
+
+real	3m53.491s
+user	3m52.020s
+sys	0m0.033s

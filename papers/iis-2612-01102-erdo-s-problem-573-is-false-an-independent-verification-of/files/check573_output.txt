@@ -1,0 +1,11 @@
+types 1306 vertices 860654 formula 860654
+edges 282195003 formula 282195003
+  checked type 0 of 1306
+  checked type 200 of 1306
+  checked type 400 of 1306
+  checked type 600 of 1306
+  checked type 800 of 1306
+  checked type 1000 of 1306
+  checked type 1200 of 1306
+PASS: G_659 has 860654 vertices, 282195003 edges, no triangle and no 4-cycle.
+ratio e/(n/2)^1.5 at q=659: 0.9996579527695136

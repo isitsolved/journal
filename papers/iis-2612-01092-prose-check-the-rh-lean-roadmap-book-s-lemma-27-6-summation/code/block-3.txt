@@ -1,0 +1,2 @@
+def bnd (N k : ℕ) : ℝ := 16 * (N : ℝ) ^ (k + 1) * (k.factorial : ℝ)
+def minusLen (D : LData E Ω l) (e : ℕ) : ℕ∞ := Module.length ℤ_[l] (ShaMinus D e)

@@ -1,0 +1,3 @@
+def ChosenWall : Prop :=
+  ∃ x0 : ℝ, ∀ x ≥ x0, ∀ i : Fm.Ix x, ChW_at (Fm.Gx x i) Fm.GK
+theorem chosenWS_of_wall (h : ChosenWall Fm) : ChosenWS Fm

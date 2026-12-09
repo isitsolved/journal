@@ -1,0 +1,29 @@
+def partner (D : D7) (p : ℕ) (t : HH D) (e : ℕ) : Bool × HH D :=
+  (decide (IsSg D p ∧ Odd e), t + e • hP D p)
+structure Inst (D : D7) (L : SizeData₂ D) where
+  bs : HH D → HH D → HH D
+  bs_orb : ∀ h t, ∃ i : ℕ, bs h t + i • h = t
+  bs_step : ∀ h t, bs h (t + h) = bs h t
+  off : ℕ → Bool × HH D → ℝ   -- with the three offset ranges
+def fill (X : Inst D L) (b : HH D → ℤ) (j : ℕ) (z : Bool × HH D) : ℝ :=
+  (if z.1 = false ∧ z.2 ∈ D.host.TT then (b z.2 : ℝ) else 0) + X.off j z
+def kaJ (D : D7) (j : ℕ) : ℝ := ((D.R.k : ℝ) + (2 * (j : ℝ) - 1) * ((D.R.t : ℝ) + 1)) / 2
+def fillG (X : Inst D L) (b : HH D → ℤ) (j : ℕ) (z : Bool × HH D) : ℝ := fill X b j z - kaJ D j
+def stepP (D : D7) (p : ℕ) : HH D := if IsSg D p then 2 • hP D p else hP D p
+def nP (D : D7) (p : ℕ) : ℕ := if IsSg D p then 2 * addOrderOf (2 • hP D p) else addOrderOf (hP D p)
+def topsOn (X : Inst D L) (p : ℕ) (t0 : HH D) : Finset (HH D) :=
+  D.host.TT.filter (fun t => X.bs (stepP D p) t = t0)
+def al (L : SizeData₂ D) (a : HH D → ℤ) (s : HH D) : ℝ := (a s : ℝ) - 2 * cG L
+def capU (X : Inst D L) (b : HH D → ℤ) (p j : ℕ) (s : HH D) (e : ℕ) : ℝ :=
+  fillG X b j (partner D p s e) + cG L
+def IsDist (D : D7) (p : ℕ) (s s' : HH D) (e : ℕ) : Prop :=
+  0 < e ∧ partner D p s e = (false, s') ∧ ∀ e', 0 < e' → e' < e → partner D p s e' ≠ (false, s')
+def Excl (D : D7) (p : ℕ) (s : HH D) (e : ℕ) : Prop :=
+  Odd e ∧ ∃ s' ∈ D.host.TT, s' ≠ s ∧ IsDist D p s s' e
+def dl (X : Inst D L) (K : Consts) (p : ℕ) (t0 : HH D) : ℝ :=
+  K.dl1 * (nP D p : ℝ) * Nm D ^ 2 * Real.logb p (2 * L.sc.a) +
+    K.dl2 * (Nv X p t0 : ℝ) * Real.logb p (2 * L.sc.a) ^ 2
+def g0 (X : Inst D L) (K : Consts) (a b : HH D → ℤ) (p j : ℕ) (t0 : HH D) : ℝ :=
+  (∑ s ∈ topsOn X p t0, ∑' e : ℕ,
+    if Odd e ∧ ¬ Excl D p s e then max 0 (al L a s / (p : ℝ) ^ e - capU X b p j s e) else 0) -
+    dl X K p t0

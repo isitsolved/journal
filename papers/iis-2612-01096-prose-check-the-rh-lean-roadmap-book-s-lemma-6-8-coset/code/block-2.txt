@@ -1,0 +1,7 @@
+def PsiA (A0 : AddSubgroup H) : Finset (AddChar (E0 × H) ℂ) := univ.filter fun ψ => ∀ s ∈ A0, ψ (0, s) = 1
+def CharsA (ell) (A0 : AddSubgroup H) (Kp : Finset (AddChar (E0 × H) ℂ)) (TT : Finset H) (c M Ko CE ε x : ℝ) : Prop :=
+  0 ∈ Kp ∧ (∀ ψ ∈ Kp, ψ ∈ PsiA A0 ∧ ψ sgc0 = 1) ∧ ((PsiA A0).card : ℝ) ≤ M ∧
+  (∀ ψ ∈ Kp, (¬ ∀ h : H, ψ (0, h) = 1) →
+    ‖(∑ t ∈ TT, ψ (0, t)) - (c : ℂ) * (TT.card : ℂ)‖ ≤ M * x ^ (-1 + ε) * (TT.card : ℝ)) ∧
+  (∀ ψ ∈ Kp, ψ ≠ 0 → ‖ell ψ‖ ≤ Ko) ∧
+  (∀ ψ ∈ PsiA A0, ψ ∉ Kp → ‖ell ψ‖ ≤ CE * Real.log x)

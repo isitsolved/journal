@@ -1,0 +1,8 @@
+def sumA : ℝ := ∑ t, D.aT t
+def HComp : Prop :=
+  ∀ u0 (u u' : W u0),
+    |(D.h u0 u + ∑ t, D.aT t * Real.log (D.T u0 u)) - (D.h u0 u' + ∑ t, D.aT t * Real.log (D.T u0 u'))|
+      ≤ C.cH * (D.nT * D.a * D.La + (m : ℝ) * D.B0)
+def Vvar : ℝ :=
+  2 * (m : ℝ) * C.cE * D.B0 + C.cH * (D.nT * D.a * D.La + (m : ℝ) * D.B0)
+    + D.sumA * (C.cCount * Real.log D.k)

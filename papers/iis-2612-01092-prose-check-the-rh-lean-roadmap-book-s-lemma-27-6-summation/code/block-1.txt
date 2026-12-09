@@ -1,0 +1,1 @@
+theorem primeBound_of (h : PsiBound) : PrimeBound := prime_of actEx actFacts prodVal atPrime h

@@ -1,0 +1,21 @@
+A. all 14 face doubled areas equal weight/2 exactly in Q[u]/(P)   (sum of weights = 4616 = 2N)
+   two distinct real roots of P isolated to width < 2^-1690: [2113.0086576096946, 2113.088818157313]
+B. patch 1: all 10 vertices in Q(u_1); 91 face pairs separated by an edge line (exact signs);
+   total face area = 1154 = area of Q(u) = (u + (N-u))/2 = 1154  => faces tile Q(u)
+B. patch 2: all 10 vertices in Q(u_2); 91 face pairs separated by an edge line (exact signs);
+   total face area = 1154 = area of Q(u) = (u + (N-u))/2 = 1154  => faces tile Q(u)
+C. shears glue the two tiled patches along the straight seam x=L1(y) into the trapezoid with
+   parallel sides U=u1+u2 (bottom) and 2N-U (top), height 1; each face of weight w is fanned into w
+   equal triangles of doubled area 1/2 -> 9232 equal-area triangles in total (two patches).
+   base ratio r = top/bottom = (2N-U)/U ~ 0.092260655715762276338
+D. P squarefree mod 223 and mod 1259; irreducible mod 223 (Rabin test) => P irreducible over Q;
+   mod 1259: P = (x-872) * (irreducible of degree 29) => Gal(P) contains a 29-cycle fixing a root (Dedekind),
+   so the stabiliser of every root is transitive on the other 29 roots: Gal(P) is 2-transitive.
+E. certified root w of P with |w - (-0.786494120397 + 35.904325179283 i)| < 1e-20: non-real, Re w < 0.
+   => r has the REAL conjugate sigma(r) = (2N-2Re w)/(2Re w) in [-2935.5419630521, -2935.5419630521] < 0.
+   (r itself is positive: 0.0922606557157623; and r is irrational since it has a conjugate != r)
+PASS: independent verification of an equidissection of a trapezoid whose base ratio has a negative real conjugate.
+
+real	0m38.607s
+user	0m38.512s
+sys	0m0.012s

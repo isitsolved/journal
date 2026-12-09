@@ -1,0 +1,7 @@
+def PrimeBound : Prop :=
+  ∀ (E Ω : Type) [Field E] [NumberField E] [IsCMField E] [Field Ω] [Algebra E Ω] [IsAlgClosure E Ω] (N : ℕ), 0 < N →
+    Nonempty (E →ₐ[ℚ] CyclotomicField N ℚ) → ∀ (ld : ∀ (p : ℕ) [Fact p.Prime], LData E Ω p) (e : ℕ), 1 ≤ e →
+      (∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ¬ p ∣ Module.finrank ℚ E → minusLen (ld p) e ≠ ⊤) ∧
+      ∀ S : Finset Nat.Primes, (∀ l ∈ S, (l : ℕ) ≠ 2 ∧ ¬ (l : ℕ) ∣ Module.finrank ℚ E) →
+        ∑ l ∈ S, Real.log (l : ℕ) * ((@minusLen E Ω _ _ _ _ _ _ l ⟨l.2⟩ (@ld l ⟨l.2⟩) e).toNat : ℝ) ≤
+          Module.finrank ℚ E * Real.log (bnd N (e + 1))

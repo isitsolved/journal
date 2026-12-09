@@ -1,0 +1,4 @@
+theorem FamCore.coverS_carry {eps : ℝ} (Fm : FamCore eps) (x : ℝ) (hx : Fm.x1 < x) (i0 : Fm.Ix x) (av bv : ℕ → ℤ)
+    (hc : ∀ t, (Fm.L x i0).aT t = av t ∧ (Fm.L x i0).bT t = bv t)
+    (u0 : ℕ) (hu : u0 < (Fm.D x i0).R.n) :
+    ∃ i : Fm.Ix x, (Fm.D x i).host.u0.val = u0 ∧ ∀ t, (Fm.L x i).aT t = av t ∧ (Fm.L x i).bT t = bv t

@@ -1,0 +1,18 @@
+def J (q n : ℕ) : ℂ := ((jacobiSym (n : ℤ) q : ℤ) : ℂ)
+def Ind {N : ℕ} (ψ : DirichletCharacter ℂ N) (f : ℕ → ℂ) (M : ℕ) : Prop :=
+  ψ.IsPrimitive ∧ ∀ n : ℕ, n.Coprime M → ψ (n : ZMod N) = f n
+def GoodC (Q : ℝ) {N : ℕ} [NeZero N] (ψ : DirichletCharacter ℂ N) : Prop :=
+  ψ ≠ 1 ∧ (N : ℝ) ≤ Q ∧ ZeroFreeBox Q ψ
+def Box (Q C τ Y X : ℝ) {N : ℕ} [NeZero N] (ψ : DirichletCharacter ℂ N) : Prop :=
+  GoodC Q ψ ∧ ‖logDerivLAtOne ψ‖ ≤ C * Real.log Y ∧ ∀ y ∈ Set.Icc Y X, ‖Gchi ψ y‖ ≤ y ^ (1 / 2 + τ)
+def BoxAll (Q C τ Y X : ℝ) (f : ℕ → ℂ) (M : ℕ) : Prop :=
+  ∀ (N : ℕ) [NeZero N] (ψ : DirichletCharacter ℂ N), Ind ψ f M → Box Q C τ Y X ψ
+def GoodQ (N₀ : ℕ) (C τ Y X z : ℝ) (q : ℕ) : Prop :=
+  ∀ ξ : DirichletCharacter ℂ N₀, BoxAll (N₀ * Real.exp z) C τ Y X (fun n => ξ n * J q n) (N₀ * q)
+def GoodD (N₀ : ℕ) (C τ Y X z z' : ℝ) (q d : ℕ) : Prop :=
+  ∀ ξ : DirichletCharacter ℂ N₀, ∀ a : ℕ, a ≤ 1 →
+    BoxAll (N₀ * Real.exp (z + z')) C τ Y X (fun n => ξ n * J q n ^ a * J d n) (N₀ * q * d)
+-- SecondEstimateOfIntervalHypothesis.lean
+def logDerivLAtOne χ := deriv (DirichletCharacter.LFunction χ) 1 / DirichletCharacter.LFunction χ 1
+def Gchi χ y := (∑ n ∈ Icc 1 ⌊y⌋₊, Λ n * χ n * (y / n - 1)) + y * logDerivLAtOne χ
+def ZeroFreeBox Q χ := ∀ s : ℂ, 1 - 1 / 400 < s.re → |s.im| ≤ Q → DirichletCharacter.LFunction χ s ≠ 0

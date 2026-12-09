@@ -1,0 +1,4 @@
+def chr (φ : Frame) (ψ : AddChar (E0 × φ.A) ℂ) : φ.Char := (ψ.toMonoidHom.comp (toE φ)).toHomUnits
+def HostAddCharCompatible (H : HostRaw φ) (ell : AddChar (E0 × φ.A) ℂ → ℂ) : Prop :=
+  ∀ ψ : AddChar (E0 × φ.A) ℂ, ψ ≠ 0 → ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
+    (∀ n : ℕ, n ≠ 0 → χ (n : ZMod N) = primVal (arith H) ψ n) → ell ψ = An.logDerivativeAtOne χ

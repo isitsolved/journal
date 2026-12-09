@@ -1,0 +1,11 @@
+def K0v5 : ℝ :=
+  D.sumA * (C.cCount * (D.La + (m : ℝ) ^ 2 * D.La / D.k))
+    + D.EDiv C + (m : ℝ) * C.cE * D.B0 + C.cSlope * D.nT * D.a * D.La * (1 + (m : ℝ) / D.k)
+lemma Ga_bound5 (hS : D.HidaSetting C) (hDIV : D.DIV C) (hE : EComp5 D C)
+    (hH : D.HComp C) (hCount : Count5 D C) (hSl : D.Slopes C) (hSN : QuotientSlopeBoundsWith D C Xpp)
+    (hSI : D.SlopeIneq) (hHH : D.HHBound C) (hFP : D.FParams) (u0 : U0) :
+    D.Ga u0 ≤ D.Main u0 + Real.log (Fintype.card (W u0) : ℝ) + K0v5 D C
+      + wmean (D.d u0) (Lo5 D C Xpp u0)
+      + (1 - D.delBar)⁻¹ * (4 * Real.log (1 + D.x ^ C.cHH)
+          * (D.K3 C + wmean (D.d u0) (Lo5 D C Xpp u0) + D.b)
+        + (D.etaBar + 4 * Real.sqrt D.eBar) * (D.x ^ C.cHH * D.b))

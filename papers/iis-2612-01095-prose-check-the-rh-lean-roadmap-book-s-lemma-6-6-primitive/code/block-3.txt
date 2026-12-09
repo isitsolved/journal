@@ -1,0 +1,6 @@
+abbrev abelian₂ (n : ℕ) : ℝ := (ArithmeticFunction.vonMangoldt n : ℝ)
+def G (y : ℝ) : ℝ := (∑ n ∈ Finset.Icc 1 ⌊y⌋₊, abelian₂ n * max (y / n - 1) 0) - y * (Real.log y - 1 - Real.eulerMascheroniConstant)
+def sumLamChi χ y : ℂ := ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, (abelian₂ n : ℂ) * χ (n : ZMod N) * ((max (y / n - 1) 0 : ℝ) : ℂ)
+def gChi χ y : ℂ := if χ = 1 then ((G y : ℝ) : ℂ) else sumLamChi χ y + (y : ℂ) * logDerivativeAtOne χ
+def dir (θ : φ.Char) : DirichletCharacter ℂ H.condN := MulChar.ofUnitHom (θ.comp H.art)
+def prim (θ : φ.Char) : PChar := PChar.of (H.dir θ)

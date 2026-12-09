@@ -1,0 +1,3 @@
+theorem Erdos573.erdos_573_disproved :
+  ¬ ((fun n : ℕ => (cycleExtremalNumber {3, 4} n : ℝ)) ~[atTop]
+     (fun n : ℕ => ((n : ℝ) / 2) ^ (3 / 2 : ℝ)))

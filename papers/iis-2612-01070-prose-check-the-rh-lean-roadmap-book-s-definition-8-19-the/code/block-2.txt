@@ -1,0 +1,16 @@
+def gChi χ y := if χ = 1 then G y else sumLamChi χ y + y * logDerivativeAtOne χ
+def Induces χ (f : ℕ → ℂ) (M : ℕ) : Prop := χ.IsPrimitive ∧ ∀ a : ℕ, a.Coprime M → χ (a : ZMod N) = f a
+def psC : φ.Char := (Units.map (Int.castRingHom ℂ).toMonoidHom).comp φ.chQ
+def TrivialOnFirstFactor (θ : φ.Char) : Prop := ∀ s ∈ φ.A0, θ (φ.tau1 s) = 1
+def Xp : Set φ.Char := {θ | TrivialOnFirstFactor θ ∧ θ φ.iod = 1}
+def Xm : Set φ.Char := {θ | TrivialOnFirstFactor θ ∧ θ φ.iod = -1}
+def dir (θ : φ.Char) : DirichletCharacter ℂ H.condN := MulChar.ofUnitHom (θ.comp H.art)
+def IsPrimOf (θ : φ.Char) (χ : DirichletCharacter ℂ N) : Prop := An.Induces χ (H.dirAt θ) H.condN
+def Kept (S : Finset PChar) (θ : φ.Char) : Prop := ∃ ψ ∈ S, H.IsPrimOf θ ψ.χ
+def Bounded (S : Finset PChar) : Set φ.Char := {θ | (θ ∈ φ.Xp ∧ ¬ H.Kept S θ) ∨ θ ∈ φ.Xm}
+def KeptInXp (S : Finset PChar) : Prop := ∀ ψ ∈ S, ∃ θ ∈ φ.Xp, H.IsPrimOf θ ψ.χ
+def BoundedCharsPointwise (S : Finset PChar) (x eps : ℝ) : Prop :=
+  ∀ θ ∈ H.Bounded S, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), H.IsPrimOf θ χ →
+    ‖An.gChi χ x‖ ≤ x ^ ((1 : ℝ) / 2 + eps)
+def ExceptionalCharacterKept (S : Finset PChar) (psK : Option PChar) : Prop :=
+  (∀ ψ, psK = some ψ → H.IsPrimOf φ.psC ψ.χ) ∧ (psK = none → ¬ H.Kept S φ.psC)

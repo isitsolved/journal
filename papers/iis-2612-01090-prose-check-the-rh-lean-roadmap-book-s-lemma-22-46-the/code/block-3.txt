@@ -1,0 +1,5 @@
+def aWin {D : D7} (L : SizeData₂ D) (a : ℤ) : Prop :=
+  L.sc.a ≤ (a : ℝ) ∧ (a : ℝ) ≤ L.sc.a + L.sc.a / ((D.R.k : ℝ) * L.sc.x ^ (Scale.A / 2))
+  bTop_eq : ∀ x, x1 < x → ∀ i, bTop x = (L x i).sc.b' +
+    2 * ((D x i).R.n : ℝ) * (L x i).sc.delta1 * x ^ eps * (L x i).LaG * (L x i).sc.b' / ((D x i).R.k : ℝ)
+def A : ℝ := 26        -- Scale.A

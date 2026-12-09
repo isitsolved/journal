@@ -1,0 +1,16 @@
+def ColumnValuationAwayFromTypePrimes … : Prop :=
+  L.FDef → ErrDefs D L Xe lev K ce → ∀ u (w : D.what₂.places.Pl), D.what₂.places.resChar w ≠ (D.mem u).A.T →
+    D.what₂.places.resChar w ∉ ({D.host.g 0, D.host.g 1} : Finset ℕ) →
+    ∀ μ, DV.Used D μ → D.what₂.places.resChar w ∉ Dx.Qp μ → ∀ x ∈ LT.Sram D u w, ColGe T u μ w x (lowS L Xe K ce sp u w)
+def OrbitsWithoutOperator … : Prop :=      -- 16.14(i)
+  L.FDef → ErrDefs D L Xe lev K ce → ∀ u w, p ≠ T_u → ((IsResidueClassZero D p ∧ hP D p ≠ 0) ∨ IsSg D p) →
+    ¬ Exc D p → (p : ℝ) ≤ L.sc.X'' D.R.n → ∀ μ, DV.Used D μ → p ∉ Dx.Qp μ → ∀ x ∈ LT.Sram D u w,
+      ColGe T u μ w x ((∑ j ∈ SizeData₂.lifts D, g0S X K p j) + lowS L Xe K ce sp u w)
+def MediumInertPrimeLengthBound … : Prop :=      -- 16.14(ii)
+  L.FDef → ErrDefs … → ∀ u w, p ≠ T_u → IsResidueClassZero D p → hP D p = 0 → ¬ Exc D p → (p : ℝ) ≤ L.sc.X'' D.R.n →
+    ∀ μ, DV.Used D μ → p ∉ Dx.Qp μ → ∀ x ∈ LT.Sram D u w,
+      ColGe T u μ w x ((∑ j ∈ SizeData₂.lifts D, (L.F j w - EatC L ce j p - vDG D u w)) + sp * vDG D u w)
+def LossAtDiscriminant … : Prop :=      -- 16.14(iii)
+  L.FDef → ErrDefs … → ∀ u w, p ≠ T_u → D.host.cls p = PrimeClass.ramD →
+    ∀ μ, DV.Used D μ → p ∉ Dx.Qp μ → ∀ x ∈ LT.Sram D u w,
+      ColGe T u μ w x ((∑ j ∈ SizeData₂.lifts D, (L.F j w - EatD D j - vDG D u w)) + sp * vDG D u w)

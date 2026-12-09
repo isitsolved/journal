@@ -1,0 +1,18 @@
+def gam (p : ℕ) : ℝ := (p : ℝ) / ((p : ℝ) ^ 2 - 1)
+def stepP (D : D7) (p : ℕ) : HH D := if IsSg D p then 2 • hP D p else hP D p
+def nP (D : D7) (p : ℕ) : ℕ := if IsSg D p then 2 * addOrderOf (2 • hP D p) else addOrderOf (hP D p)
+def topsOn (X : Inst D L) (p : ℕ) (t0 : HH D) : Finset (HH D) :=
+  D.host.TT.filter (fun t => X.bs (stepP D p) t = t0)
+def IsV (X : Inst D L) (p : ℕ) (t : HH D) : Prop :=
+  ∃ i : ℕ, i < nP D p ∧ Even i ∧ X.bs (stepP D p) t + i • hP D p = t
+def al (L : SizeData₂ D) (a : HH D → ℤ) (s : HH D) : ℝ := (a s : ℝ) - 2 * cG L
+def capU (X : Inst D L) (b : HH D → ℤ) (p j : ℕ) (s : HH D) (e : ℕ) : ℝ :=
+  fillG X b j (partner D p s e) + cG L
+def dl (X : Inst D L) (K : Consts) (p : ℕ) (t0 : HH D) : ℝ :=
+  K.dl1 * (nP D p : ℝ) * Nm D ^ 2 * Real.logb p (2 * L.sc.a) +
+    K.dl2 * (Nv X p t0 : ℝ) * Real.logb p (2 * L.sc.a) ^ 2
+def gU (X : Inst D L) (K : Consts) (a b : HH D → ℤ) (p j : ℕ) (t0 : HH D) : ℝ :=
+  gam p * (∑ s ∈ topsOn X p t0, al L a s) -
+    (∑ s ∈ (topsOn X p t0).filter (fun s => ¬ IsV X p s), ∑' e : ℕ,
+      if Odd e then min (al L a s / (p : ℝ) ^ e) (capU X b p j s e) else 0) -
+    dl X K p t0

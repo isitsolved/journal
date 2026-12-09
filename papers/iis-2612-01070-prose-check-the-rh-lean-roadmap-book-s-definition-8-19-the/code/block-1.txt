@@ -1,0 +1,16 @@
+structure Level extends KSet where   -- KSet: KEPT ∋ 1, closed under inv; psK : Option PChar (odd, real, in KEPT)
+  o : ℕ
+def Level.ofSub (Ξ : Subgroup (DirichletCharacter ℂ M)) : Level where
+  KEPT := (Finset.univ.filter fun χ => χ ∈ Ξ).image PChar.of   ...   psK := none   ...   o := Nat.card Ξ
+def Level.cyc (ψ : PChar) : Level := Level.ofSub (Subgroup.zpowers ψ.χ)
+def lam (γ : φ.A) : ℝ := (if γ ∈ φ.A0 then 4 else 3) / (3 * (φ.o : ℝ) + 1)
+def Shares (TT : Finset φ.A) (δ : ℝ) : Prop :=
+  ∀ γ : φ.A, |((TT.filter fun t => t - γ ∈ φ.A0).card : ℝ) - φ.lam γ * (TT.card : ℝ)| ≤ δ * (TT.card : ℝ)
+structure EAtH (Λ : Level) {φ : Frame} (H : HostRaw φ) (TT : Finset φ.A) (x eps C : ℝ) : Prop where
+  o_eq : φ.o = Λ.o
+  kept : H.KeptInXp Λ.KEPT
+  ps : H.ExceptionalCharacterKept Λ.KEPT Λ.psK
+  shares : φ.Shares TT (x ^ (-1 + eps))
+  bdG : H.BoundedCharsPointwise Λ.KEPT x eps
+  bdL : ∀ θ ∈ H.Bounded Λ.KEPT, ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), H.IsPrimOf θ χ →
+    ‖An.logDerivativeAtOne χ‖ ≤ C * Real.log x

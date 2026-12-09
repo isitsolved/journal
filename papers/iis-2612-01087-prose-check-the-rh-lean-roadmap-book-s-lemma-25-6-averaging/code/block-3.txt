@@ -1,0 +1,4 @@
+def fPl (H : Type) … : ℝ := ((PhiSet (H := H)).card : ℝ)
+def delta2 (T2 : Finset H) : ℝ := (T2.card : ℝ) / (Fintype.card H : ℝ)
+def ThinScales (D) (ell) (X' θ : ℝ) : Prop := ∀ ψ, ∀ y : ℝ, X' / 3 ≤ y → ‖GPsi D ell ψ y‖ ≤ y * θ
+def CostWindows (x f b η θ : ℝ) : Prop := 2 * f * (x + 1) * θ ≤ 1 / x ∧ 6 * f * (x + 1) * (η + 1) ≤ b / x

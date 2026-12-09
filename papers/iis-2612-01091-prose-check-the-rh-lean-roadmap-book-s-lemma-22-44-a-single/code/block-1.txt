@@ -1,0 +1,8 @@
+def LossFS (Fm : FamP eps) (eL : ℝ) : Prop :=
+  ∃ C x0 : ℝ, 0 ≤ C ∧ ∀ x ≥ x0, x ∈ Fm.Win → ∃ (i0 : Fm.Ix x) (av bv : ℕ → ℤ),
+    (∀ t ∈ Fm.TTn x, aWin (Fm.L x i0) (av t) ∧ (Fm.L x i0).sc.b' ≤ (bv t : ℝ) ∧ (bv t : ℝ) ≤ Fm.bTop x) ∧
+    (∃ i1 : Fm.Ix x, ∀ t, (Fm.L x i1).aT t = av t ∧ (Fm.L x i1).bT t = bv t) ∧
+    ∀ i : Fm.Ix x, (∀ t, (Fm.L x i).aT t = av t ∧ (Fm.L x i).bT t = bv t) → Loss_at (Fm.L x i) C eL
+def LossesSmallShares (Fm : FamP eps) : Prop :=
+  ∃ C x0 : ℝ, 0 ≤ C ∧ ∀ x ≥ x0, ∀ i : Fm.Ix x, ChW_at (Fm.Gx x i) Fm.GK → Loss_at (Fm.L x i) C 0
+theorem lossF_of_7 (Fm : FamP eps) (h : LossesSmallShares Fm) (hW : ChosenWS Fm) : LossFS Fm 0

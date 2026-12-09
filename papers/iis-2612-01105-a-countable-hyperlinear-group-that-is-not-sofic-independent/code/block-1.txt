@@ -1,0 +1,2 @@
+theorem exists_countable_hyperlinear_not_sofic :
+    ∃ (G : Type) (_ : Group G), Countable G ∧ IsHyperlinearGroup G ∧ ¬ IsSoficGroup G

@@ -1,0 +1,7 @@
+theorem each_unit_bound_statement … : PointwiseBoundVariant D C Xpp := by
+  intro hS hDIV hE hH hCount hSl hSN hLoss hSI hHH hFP u0
+  …
+  have h2 := weighted_mean_lower_bound_le D C Xpp hS hCount u0
+  have hIO := mul_le_mul_of_nonneg_left (hLoss u0).2 hcSl1
+  have hML : wmean (D.d u0) (Lo5 D C Xpp u0) ≤ MLo5 D C Xpp := by
+    unfold MLo5; unfold K7v5 at h2; linarith

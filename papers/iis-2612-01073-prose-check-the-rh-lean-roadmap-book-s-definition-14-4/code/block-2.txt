@@ -1,0 +1,2 @@
+theorem nc_summable_min (p : ℕ) (hp : 2 ≤ p) (y : ℝ) (z : ℕ → ℝ) (hz : ∀ e, 0 ≤ z e) :
+    Summable fun e : ℕ => min (y / ((p : ℝ)) ^ (2 * e + 1)) (z e)

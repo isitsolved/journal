@@ -1,0 +1,4 @@
+def K7v5 : ℝ :=
+  C.cSl1 * D.nT * (m : ℝ) * (D.a / D.k + D.b') * (C.cCount * (m : ℝ) * D.L) + C.cSl1 * Xpp + 1
+lemma weighted_mean_lower_bound_le (hS : D.HidaSetting C) (hCount : Count5 D C) (u0 : U0) :
+    wmean (D.d u0) (Lo5 D C Xpp u0) ≤ C.cSl1 * D.IO u0 + K7v5 D C Xpp

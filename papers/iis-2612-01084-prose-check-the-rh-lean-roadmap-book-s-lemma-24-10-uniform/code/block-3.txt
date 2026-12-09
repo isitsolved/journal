@@ -1,0 +1,6 @@
+def Lo5 (u0 : U0) (u : W u0) : ℝ :=
+  C.cSl1 * D.IO u0 + C.cSl1 * D.nT * (m : ℝ) * (D.a / D.k + D.b') * Real.log (D.T u0 u) + C.cSl1 * Xpp + 1
+def LossBounds : Prop := ∀ u0, D.ASK u0 - D.Ga u0 ≤ D.LoP C ∧ D.IO u0 ≤ D.LoP C
+def MLo5 : ℝ :=
+  C.cSl1 * D.LoP C + C.cSl1 * D.nT * (m : ℝ) * (D.a / D.k + D.b') * (C.cCount * (m : ℝ) * D.L) + C.cSl1 * Xpp + 1
+def LoP : ℝ := C.cLoss * D.nT * (m : ℝ) * D.b * D.x ^ (C.eLoss * D.ε)

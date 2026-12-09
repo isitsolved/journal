@@ -1,0 +1,3 @@
+lemma u_function_le_mean (hS : D.HidaSetting C) (hE : EComp5 D C) (hH : D.HComp C) (hCount : Count5 D C)
+    (hSl : D.Slopes C) (hSN : QuotientSlopeBoundsWith D C Xpp) (u0 : U0) :
+    D.uF u0 ≤ D.K3 C + wmean (D.d u0) (Lo5 D C Xpp u0)

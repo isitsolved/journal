@@ -1,0 +1,4 @@
+def PointwiseBoundVariant : Prop :=
+  D.HidaSetting C → D.DIV C → EComp5 D C → D.HComp C → Count5 D C → D.Slopes C →
+    QuotientSlopeBoundsWith D C Xpp → LossBounds D C → D.SlopeIneq → D.HHBound C → D.FParams →
+    ∀ u0, D.ASK u0 ≤ D.Main u0 + ErrX5at D C Xpp u0

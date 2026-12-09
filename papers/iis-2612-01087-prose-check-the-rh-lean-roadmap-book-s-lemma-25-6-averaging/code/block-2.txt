@@ -1,0 +1,9 @@
+def PsiA (A0 : AddSubgroup H) : Finset (AddChar (E0 × H) ℂ) := univ.filter fun ψ => ∀ s ∈ A0, ψ (0, s) = 1
+def SizesA (A0) (TT T2 : Finset H) (a : H → ℝ) (w : H → Fin m → E0 × H → ℝ) (N : ℕ) (x b b' η X' θ : ℝ) : Prop :=
+  0 ≤ η ∧ 0 < X' ∧ 0 < b' ∧ b' * X' ≤ x * b ∧ 0 ≤ θ ∧ (∀ t ∈ TT, |a t / b - x| ≤ 1) ∧
+  (∀ u0 ∈ A0, ∀ j ρ, InPhi ρ → 0 < w u0 j ρ) ∧
+  (∀ u0 ∈ A0, ∀ j ρ, IsThickAt T2 u0 ρ → b ≤ w u0 j ρ ∧ w u0 j ρ ≤ b + η + 1) ∧
+  (∀ u0 ∈ A0, ∀ j ρ, InPhi ρ → ¬ IsThickAt T2 u0 ρ → w u0 j ρ ≤ 2 * b') ∧
+  (∀ u0 ∈ A0, ∀ j t ρ, t ∈ TT → InPhi ρ → a t / w u0 j ρ ≤ N)
+def gapA (D) (N) (ell) (TT : Finset H) (a : H → ℝ) (w : H → Fin m → E0 × H → ℝ) (u0 : H) : ℝ :=
+  ∑ t ∈ TT, ∑ j : Fin m, (ASK D N (a t) t (w u0 j) - (MAIN ell (a t) (w u0 j)).re)

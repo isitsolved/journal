@@ -1,0 +1,6 @@
+def sgc0 : E0 × H := ((1, 0), 0)
+def partner (t : H) (g : E0 × H) : E0 × H := cconj + g + topPl t
+def De (D : ArithData H) (ell : AddChar (E0 × H) ℂ → ℂ) (a : ℝ) (t : H) (w : E0 × H → ℝ) : ℂ :=
+  (1 / ((PhiSet (H := H)).card : ℂ)) * ∑ g ∈ univ.filter (fun g : E0 × H => ¬ InPhi g),
+    ∑ ψ : AddChar (E0 × H) ℂ, starRingEnd ℂ (ψ g) * ((w (partner t g) : ℝ) : ℂ)
+      * GPsi D ell ψ (a / w (partner t g))
