@@ -1,0 +1,9 @@
+def PsiBound : Prop :=
+  ∀ (E Ω : Type) … [IsCMField E] … [IsAbelianGalois ℚ E] (N : ℕ) [NeZero N] (ρ : (ZMod N)ˣ →* (E ≃ₐ[ℚ] E)),
+    IsCycAct Ω N ρ → ∀ (l : ℕ) [Fact l.Prime], l ≠ 2 → ¬ l ∣ Module.finrank ℚ E →
+    ∀ (O : Subalgebra ℤ_[l] (PadicAlgCl l)) [IsDiscreteValuationRing O] [Module.Finite ℤ_[l] O] (e : ℕ), 1 ≤ e →
+    ∀ ψ : (E ≃ₐ[ℚ] E) →* Oˣ, chiOf ρ ψ (-1) = (-1) ^ (e + 1) →
+    ∀ a : O, (a : PadicAlgCl l) = alN (e + 1) (chiOf ρ ψ) → psiLen (l := l) Ω e ψ ≤ IsDiscreteValuationRing.addVal O a
+def psiLen … (e : ℕ) (ψ : (E ≃ₐ[ℚ] E) →* Oˣ) : ℕ∞ :=
+  Module.length O (shaEig (twist₂ l (chiO ℚ Ω l O ^ (-(e : ℤ)))) l (galOf ℚ E Ω) ⊤
+    ((ψ.comp (AlgEquiv.restrictNormalHom E)).comp (⊤ : Subgroup (G ℚ Ω)).subtype))

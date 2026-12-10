@@ -1,0 +1,7 @@
+def BeJetInt (p : ℕ) [Fact p.Prime] (be : MvPowerSeries (Fin 2) (K0 p)) : Prop :=
+  MvPowerSeries.constantCoeff be = 0 ∧
+    ∀ n : Fin 2 →₀ ℕ, ((∏ x ∈ n.support, (n x).factorial : ℕ) : K0 p) * MvPowerSeries.coeff n be ∈
+      Set.range (algebraMap (WW p) (K0 p))
+
+def BeJetOfProp : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (be : MvPowerSeries (Fin 2) (K0 p)), BeProp p be → BeJetInt p be

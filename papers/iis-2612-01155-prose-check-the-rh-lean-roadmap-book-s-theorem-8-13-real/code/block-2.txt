@@ -1,0 +1,6 @@
+def ThinH : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∀ B eps : ℝ, 0 < eps → eps < 1 / 52 → ∃ x0 : ℝ, ∀ x ≥ x0, ∀ (φ : Frame) (H : HostRaw φ),
+    ((ordCompl[2] H.QS : ℕ) : ℝ) ≤ B → Real.log (H.condN : ℝ) ≤ 2 * x ^ (eps / 5) * Real.log x ^ 2 → RealBox H →
+      H.ChebyshevCharacterBound x eps c
+theorem thinH : UpperTheory.Top.ThinH := by
+  refine ⟨1, one_pos, fun B eps he he52 => ?_⟩

@@ -1,0 +1,4 @@
+def NoRel (T : Finset ℕ) (L : ℕ) : Prop :=
+  ∀ s₁ ∈ T, ∀ s₂ ∈ T, ∀ s₃ ∈ T, s₁ ≠ s₂ → s₁ ≠ s₃ → s₂ ≠ s₃ →
+    ∀ i j : ℤ, 0 < |i| → |i| ≤ L → 0 < |j| → |j| ≤ L → i ≠ j →
+      j * ((s₂ : ℤ) - s₁) ≠ i * ((s₃ : ℤ) - s₁)

@@ -1,0 +1,3 @@
+def req : HostReq := fun _ s R H _ => G s R.toFrame H.toHostAx H.TT R.t
+def GChi (ψ : PChar) : FReq := fun s _ H TT t =>
+  EAtH (Level.cyc ψ) H.toHostRaw TT s.x s.eps 4 ∧ VVle H.E t (Real.sqrt s.b)

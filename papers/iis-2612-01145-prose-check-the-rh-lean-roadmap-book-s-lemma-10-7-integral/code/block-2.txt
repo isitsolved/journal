@@ -1,0 +1,10 @@
+def Simeq {ι : Type} (f g : MvPowerSeries ι (K0 p)) : Prop :=
+  MvPowerSeries.constantCoeff (f - g) = 0 ∧
+    ∃ h : MvPowerSeries ι (WW p), MvPowerSeries.constantCoeff h = 0 ∧
+      expS p (inParam p (f - g)) = 1 + MvPowerSeries.map (algebraMap (WW p) (K0 p)) h
+structure BeProp (be : MvPowerSeries (Fin 2) (K0 p)) : Prop where
+  ab : ∀ n : Fin 2 →₀ ℕ, MvPowerSeries.coeff n be ≠ 0 → 1 ≤ n 0 ∧ 1 ≤ n 1
+  add1 : Simeq p (sub2 p be (X 0 + X 1) (X 2) - sub2 p be (X 0) (X 2) - sub2 p be (X 1) (X 2)) 0
+  add2 : Simeq p (sub2 p be (X 0) (X 1 + X 2) - sub2 p be (X 0) (X 1) - sub2 p be (X 0) (X 2)) 0
+  conj : ∀ α : WW p, (sigW p)^[2] α = α →
+    Simeq p (sub2 p be (C α * X 0) (X 1)) (sub2 p be (X 0) (C (sigW p α) * X 1))

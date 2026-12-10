@@ -1,0 +1,4 @@
+theorem UpperTheory.Top.winPairs :
+    ∀ (ψ : PChar) (eps c : ℝ), 0 < eps → eps < 1 / 52 → 1 ≤ c → VWinAt ψ 401 → PairEx →
+      ∃ J : ℝ, 1 ≤ J ∧ ∀ y : ℝ, ∃ Z : ℝ, y ≤ Z ∧ ∀ x : ℝ, Z ≤ x → x ≤ Z ^ ((3 : ℝ) / 2) →
+        ∃ (Y : ℝ) (q d e : ℕ), WinDatum ψ eps J c x Y q d e

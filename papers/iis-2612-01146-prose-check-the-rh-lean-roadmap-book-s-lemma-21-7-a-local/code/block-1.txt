@@ -1,0 +1,6 @@
+theorem muMax_le (hN' : DV.NprimeDef D L) (hc : Lnk.NuCommens D L) (u : D.what₂.Word)
+    (hr : 0 < (D.div.Nu u).rank) (k : D.what₂.places.Pl → ℕ)
+    (hloc : ∀ w ∈ L.supp, DV.LocLe (D.plEq w) (k w) (L.NuLat u) (DV.MramL D u))
+    (hloc0 : ∀ w, w ∉ L.supp → DV.LocLe (D.plEq w) 0 (L.NuLat u) (DV.MramL D u)) :
+    (D.div.Nu u).muMax ≤ (LocalQuadraticParts.MuH D u).muMax +
+      ∑ w ∈ L.supp, 2 * SizeData₂.lwP w * ((⌊DV.ur D w (L.sg u w)⌋ : ℝ) - (k w : ℝ))

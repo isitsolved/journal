@@ -1,0 +1,235 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\qp}[2]{(#1;#2)_\infty}
+\title[Conjectures on parity-separated partitions]{Proofs of Conjectures 10.1 and 10.3 on partitions with parts separated by parity}
+\author{Ji\v{r}\'{\i} Krop\'a\v{c}}\address{Independent Researcher}
+\date{December 2026. DRAFT --- not yet independently refereed.}
+\begin{document}\sloppy
+\begin{abstract}
+We prove, for their full conjectured ranges, Conjectures~10.1 and~10.3 of Alanazi, Kalita, Mahanta and Saikia (arXiv:2611.38934),
+in both conventions. The proofs combine exact computation with explicit, effective forms of the circle method.
+The key inputs are closed forms for the relevant generating functions:
+$q^{ou}_{ed}$ is a combination of $(-q;q)_\infty$, $(-q^2;q^2)_\infty$ and a pentagonal false theta function,
+$p^{ed}_{ou}$ is expressed through Ramanujan's third-order mock theta function $f(q)$,
+and $q^{eu}_{od}$ through the function $\sigma(q)$ of Andrews, Dyson and Hickerson.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+We use the notation of \cite{AKMS}. For a parity class $L$ (the \emph{lower} class) and $U$ (the \emph{upper} class),
+$p^{U}_{L}(n)$ counts partitions of $n$ in which every part of class $L$ is smaller than every part of class $U$; letters $e,o$ denote even/odd
+and $u,d$ unrestricted/distinct parts, and $q^{U}_{L}$ is the same count with the part $1$ forbidden. In Convention~(BW) partitions with parts
+from only one class are counted; Convention~(A) excludes those whose lower class is empty (unless $L=eu$), see \cite[\S1]{AKMS}.
+Write $d(n)$ for the number of partitions of $n$ into distinct parts and $p(n)$ for the partition function.
+
+\begin{theorem}[Conjecture 10.3, Convention (A)]\label{thmA}
+In Convention~(A), $q^{od}_{eu}(n) > 5\,q^{eu}_{od}(n)$ for all even $n\ge 2$.
+\end{theorem}
+\begin{theorem}[Conjecture 10.1, Convention (BW)]\label{thmB}
+In Convention~(BW), $q^{eu}_{od}(n) > q^{ou}_{ed}(n)$ for all even $n>6$. More precisely $q^{ou}_{ed}(2m)\le p(m)$ for all $m\ge 4$.
+\end{theorem}
+\begin{theorem}[Conjecture 10.1, Convention (A)]\label{thmD}
+In Convention~(A), $q^{ou}_{ed}(n) > q^{eu}_{od}(n)$ for all odd $n>15$.
+\end{theorem}
+\begin{theorem}[Conjecture 10.3, Convention (BW)]\label{thmC}
+In Convention~(BW), $p^{ed}_{ou}(n) > 2\,p^{ou}_{ed}(n)$ for $n=23$ and all $n\ge 25$.
+\end{theorem}
+Proposition~10.5 of \cite{AKMS} shows that the inequalities of Conjecture~10.3 hold for all sufficiently large $n$; the content of
+Theorems~\ref{thmA} and~\ref{thmC} is the explicit range. Theorem~\ref{thmB} follows from $q^{ou}_{ed}(2m)\le p(m)$ together with
+the bound $q^{eu}_{od}(n)\ge p(n/2)+1$ noted in \cite[Remark~10.2]{AKMS}; the inequality $q^{ou}_{ed}(2m)\le p(m)$ was observed there numerically for $n\le 400$.
+The $(BW)$ inequalities are \emph{second-order} statements: the main terms of the two sides of the natural decompositions cancel,
+and one needs asymptotics with explicit error terms at the next order. The following identities make this possible.
+
+\begin{theorem}\label{thmF}
+Let $T(z)=\sum_{k\ge1}\bigl(z^{k(3k-1)/2}-z^{k(3k+1)/2}\bigr)$ and $f(q)=\sum_{n\ge0}q^{n^2}/(-q;q)_n^2$. Then, in Convention~(BW),
+\begin{align}
+\sum_{n\ge1} q^{ou}_{ed}(n)q^n &= \tfrac12\qp{-q^2}{q^2}+\tfrac12\bigl(1-2q-T(-q)\bigr)\qp{-q}{q}-1, \label{eq:Q}\\
+\sum_{n\ge1} p^{ed}_{ou}(n)q^n &= \tfrac12\qp{-q}{q}-1+\tfrac12\qp{-q^2}{q^2}\bigl(2-f(-q)\bigr). \label{eq:G}
+\end{align}
+and, with $\sigma(q)=\sum_{n\ge0}q^{n(n+1)/2}/(-q;q)_n$,
+\begin{equation}\label{eq:E}
+\sum_{n\ge1} q^{eu}_{od}(n)q^n = \frac{\qp{-q}{q^2}}{2(1+q)}-1+\frac{2-\sigma(-q)}{2(1+q)\qp{q^2}{q^2}}.
+\end{equation}
+\end{theorem}
+Consequently $p^{ed}_{ou}(n)=\tfrac12 d(n)+\tfrac12 d(n/2)+\tfrac12\sum_{0\le j<n/2} d(j)\,|\alpha(n-2j)|$ (with $d(n/2)=0$ for odd $n$),
+where $f(q)=1+\sum_{n\ge1}\alpha(n)q^n$; this exhibits $p^{ed}_{ou}$ as a convolution of distinct-part partitions with the even/odd rank
+differences $\alpha(n)=N(0,2;n)-N(1,2;n)$.
+
+\subsection*{Computations} All counts below were computed in exact integer arithmetic by two independent dynamic programmes over
+part sizes (ascending and descending), cross-checked against brute-force enumeration for $n\le46$ and against Table~1 of \cite{AKMS}.
+The identities \eqref{eq:Q}, \eqref{eq:G} and \eqref{eq:E} were in addition checked coefficientwise for $n\le 3000$, $3000$ and $1500$.
+\begin{itemize}
+\item All inequalities of Conjectures 10.1 and 10.3 hold for $n\le 30\,000$; $q^{ou}_{ed}(2m)\le p(m)$ for $4\le m\le 15\,000$.
+\item Using \eqref{eq:Q}, \eqref{eq:G} (exact integers for $d$, $\alpha$, $q^{ou}_{ed}$), Theorem~\ref{thmC} holds for $n\le 150\,000$;
+the minimum of $p^{ed}_{ou}/(2p^{ou}_{ed})$ over $n=23$, $n\ge25$ is $1.0076$ (at $n=23$), and the ratio is $9.39$ at $n=150\,000$.
+\item $(-1)^{k-1}\alpha(k)>0$ for $1\le k\le 150\,000$.
+\item Using \eqref{eq:Q} and \eqref{eq:E}, Theorem~\ref{thmD} holds for all odd $17\le n\le 300\,000$; the minimum of
+$q^{ou,(A)}_{ed}/q^{eu}_{od}$ is $1.071$ (at $n=19$), and the ratio is $7.6$ near $n=300\,000$.
+\end{itemize}
+
+\section{Proof of Theorem~\ref{thmA}}
+Write $n=2m$ and $X(n)=q^{eu,(A)}_{od}(n)$. Partitions of $n$ into even parts lie in $Q^{od}_{eu}(n)$, so $q^{od}_{eu}(2m)\ge p(m)$ and
+it suffices to show $p(m)>5X(2m)$; by computation this holds for $8\le m\le 15\,000$, and for $m\le 7$ the conjecture was checked directly.
+Let $m\ge 15\,001$.
+
+\emph{Generating function.} Let $2r+1$ $(r\ge1)$ be the largest odd part. The other odd parts form a subset of $\{3,\dots,2r-1\}$ and the even parts
+are $\ge 2r+2$. With $x=q^2$ and $P(x)=\prod_{i\ge1}(1-x^i)^{-1}$,
+\begin{gather*}\sum_m X(2m)x^m=P(x)H(q),\qquad H=\sum_{r\ge2}q^{2r+1}E_r\prod_{i=1}^{r}(1-x^i),\\ E_r=\tfrac12\Bigl[\prod_{i<r}(1+q^{2i+1})-\prod_{i<r}(1-q^{2i+1})\Bigr].\end{gather*}
+\emph{Monotonicity.} Adding $2$ to the largest part injects $X(2m)$ into $X(2m+2)$, so $X(2m)\le(1-x)x^{-m}P(x)H(q)$ for $0<x<1$.
+
+\emph{Bounding $H$.} Put $x=e^{-t}$, $t\le t_0=\pi/\sqrt{6\cdot15001}$. Since $c_i:=(1-x^i)(1+q^{2i+1})\le\min(1,2it)$,
+$T_r:=q^{2r+1}E_r\prod_{i\le r}(1-x^i)\le\tfrac12(1-x^r)\prod_{i<r}c_i$. Then $T_2\le 2t^2$; for $3\le r\le K=\lfloor 1/(4t)\rfloor$,
+$T_r\le 2^{r-2}r!\,t^r$ with ratio $\le\frac12$, so these contribute $\le24t^3$; the terms $r>K$ contribute $\le 7.39\,t^{-3/2}e^{-0.4233/t}\le t^3$.
+Hence $H\le 2t^2(1+12.5t)$.
+
+\emph{Modularity.} $P(e^{-t})=\sqrt{t/2\pi}\,e^{\pi^2/6t-t/24}P(e^{-4\pi^2/t})$ and $P(e^{-4\pi^2/t})\le1.001$. With $t=\pi/\sqrt{6m}$,
+$mt+\pi^2/6t=\mu_0:=\pi\sqrt{2m/3}$ and $X(2m)\le 1.001\cdot 2t^3\sqrt{t/2\pi}(1+12.5t)e^{\mu_0}$.
+
+\emph{Lower bound for $p(m)$.} By Lehmer's bound in the form \cite[(12)]{DP}, $p(m)\ge 0.99\frac{\sqrt3}{12m}e^{\mu_0}$ for $m\ge15\,001$.
+Therefore $5X(2m)/p(m)\le 66.8(1+12.5t)m^{-3/4}\le 0.056$. \qed
+
+\section{Proof of Theorem~\ref{thmB}}
+\subsection{The identity \eqref{eq:Q}}
+Let $z=-q$. A partition counted by $q^{ou,(BW)}_{ed}$ either has no odd part, giving $\qp{-q^2}{q^2}-1$, or has smallest odd part $2k+1$, $k\ge1$,
+giving $(-q^2;q^2)_k\,q^{2k+1}/(q^{2k+1};q^2)_\infty$. Since $(q^{2k+1};q^2)_\infty^{-1}=(q;q^2)_k\qp{-q}{q}$ and
+$(q;q^2)_k(-q^2;q^2)_k=(-z;z)_{2k}$,
+\[\sum_n q^{ou}_{ed}(n)q^n=\qp{-q^2}{q^2}-1-\qp{-q}{q}\sum_{k\ge1}(-z;z)_{2k}z^{2k+1}.\]
+Telescoping gives $\sum_{n\ge0}z^{n+1}(-z;z)_n=\qp{-z}{z}-1$, and the Rogers--Fine identity \cite[(14.1)]{Fine}
+\[\sum_n\frac{(aq)_n}{(bq)_n}t^n=\sum_n\frac{(aq)_n(atq/b)_nb^nt^nq^{n^2}(1-atq^{2n+1})}{(bq)_n(t)_{n+1}},\]
+with base $z$, $b\to0$, $a=-1$, $t=-z$, gives
+$\sum_{n\ge0}(-1)^nz^{n+1}(-z;z)_n=T(z)$. Taking the even-index part and using $\qp{-z}{z}\qp{-q}{q}=\qp{-q^2}{q^2}$ yields \eqref{eq:Q}.
+
+Writing $c(q)=1-2q-T(-q)$ we have $c(q)=-2q+q^{-1/24}\sum_{\nu\ge1}\chi(\nu)q^{\nu^2/24}$, where $\chi$ has period $24$,
+$\chi=1$ on $\{1,5,7,11\}$, $\chi=-1$ on $\{13,17,19,23\}$ and $\chi=0$ otherwise.
+
+\subsection{An explicit circle method}
+Let $n=2m$, $t=\pi/\sqrt{12n}$, $\tau=t-i\theta$, $q=e^{-\tau}$, $A=\pi^2/(12t)$, so $nt+A=2A=\mu_0=\pi\sqrt{2m/3}$.
+By \eqref{eq:Q}, $q^{ou}_{ed}(n)\le\frac12 d(m)+\frac1{2\pi}\int_{-\pi}^{\pi}\frac12|c(q)||\qp{-q}{q}|e^{nt}\,d\theta$.
+
+\emph{(a) $c$ near $q=1$.} The partial sums of $\chi$ have mean $2$; subtracting means and summing by parts three times,
+with $Y_3$ the third (mean-corrected) partial sum, which is periodic with mean $-21$ and $|Y_3+21|\le 23$, we obtain for $g(x)=e^{-sx^2}$, $s=\tau/24$:
+\begin{gather*}\sum_{\nu\ge1}\chi(\nu)g(\nu)=2g(1)+2(g(1)-g(2))-21(g(1)-2g(2)+g(3))+R,\\ |R|\le 23\int_0^\infty|g'''|.\end{gather*}
+For $|\arg s|\le\pi/4$, $\int_0^\infty|g'''|\le|s|\int_0^\infty(8x^3+12x)e^{-x^2/\sqrt2}dx=(8+6\sqrt2)|s|<16.5|s|$.
+Substituting gives $|c(e^{-\tau})|\le C|\tau|$ for $|\theta|\le t$, with $C=\frac{1}{24}\bigl[48+6+21(2+41|s|)+23\cdot16.5\bigr]e^{\sqrt2t/24}\le 19.9$.
+
+\emph{(b) Major arc $|\theta|\le t$.} $\qp{-q}{q}=2^{-1/2}e^{\pi^2/12\tau+\tau/24}\,\frac{P(e^{-4\pi^2/\tau})}{P(e^{-2\pi^2/\tau})}$, the last
+factor being $\le1.001$ in modulus. Using $\mathrm{Re}(1/\tau)\le t^{-1}(1-\theta^2/2t^2)$ and $|\tau|\le t(1+\theta^2/2t^2)$, the major arc contributes at most
+$\frac{C}{2\pi\sqrt2}1.001\,e^{t/24}t^2\sqrt{2\pi/A}\,(1+\tfrac1{2A})\,e^{\mu_0}$.
+
+\emph{(c) Minor arc.} $|c(q)|\le 2+e^{t/24}\sqrt{6\pi/t}$. Moreover $\log|\qp{-q}{q}|\le\log\qp{-r}{r}-\Delta$ with
+$\Delta=\frac{r}{1-r^2}-\mathrm{Re}\frac{q}{1-q^2}$, $r=e^{-t}$, and $\mathrm{Re}\frac{q}{1-q^2}=\frac{r(1-r^2)\cos\theta}{(1-r^2)^2+4r^2\sin^2\theta}$, whence
+$\Delta\ge(1-t)^3(1-t^2/6)^2/(4t)\ge0.24/t$ for $t\le\theta\le\pi$.
+
+\emph{(d) Conclusion.} Combining with $p(m)\ge0.99\frac{\sqrt3}{12m}e^{\mu_0}$ ($m\ge15\,001$) we get
+$q^{ou}_{ed}(2m)/p(m)\le 0.645$ at $m=15\,001$; the bound is an explicit expression decreasing in $m$ (the main term is $\propto m^{-1/4}$,
+the remaining terms are $O(\mathrm{poly}(m)e^{-c\sqrt m})$). Together with the computation for $m\le15\,000$ this proves $q^{ou}_{ed}(2m)\le p(m)$ for all $m\ge4$. \qed
+
+\begin{remark} Numerically $c(e^{-\tau})/\tau\to4$, so $q^{ou}_{ed}(n)\sim 2\tau_n d(n)$ with $\tau_n=\pi/\sqrt{12n}$, and
+$q^{ou}_{ed}(2m)/p(m)\approx 1.004\,m^{-1/4}$. \end{remark}
+
+\section{Proof of Theorem~\ref{thmC}}
+\subsection{The identity \eqref{eq:G}} With smallest even part $2k$, partitions counted by $p^{ed}_{ou}$ contribute
+$q^{2k}(-q^{2k+2};q^2)_\infty/(q;q^2)_k=\qp{-q^2}{q^2}\,z^{2k}/(-z;z)_{2k}$ ($z=-q$), and those without even part $1/(q;q^2)_\infty-1$.
+Telescoping gives $\sum_{n\ge0}z^n/(-z;z)_n=2-1/\qp{-z}{z}$. For the alternating sum let $S(t)=\sum_{n\ge0}t^n/(-z;z)_n$ ($|t|<1$).
+Since $t^{n+1}/(-z;z)_n=t^{n+1}(1+z^{n+1})/(-z;z)_{n+1}$, one gets $(1-t)S(t)=2-S(tz)$.
+By the Rogers--Fine identity with $a=0$, $b=-1$, $S(t)=R(t):=\sum_{n\ge0}(-t)^nz^{n^2}/\bigl((-z;z)_n(t;z)_{n+1}\bigr)$ for $|t|<1$;
+$R$ is meromorphic in $|t|<|z|^{-1}$ and holomorphic near $t=-1$, so $(1-t)R(t)=2-R(tz)$ continues analytically to $t=-1$.
+As $(-1;z)_{n+1}=2(-z;z)_n$, $R(-1)=\frac12f(z)$, while $R(z\cdot(-1))=S(-z)$. Hence
+$\sum_n(-z)^n/(-z;z)_n=S(-z)=2-2R(-1)=2-f(z)$ (this is the classical $f(q)=1+\sum_{n\ge1}(-1)^{n-1}q^n/(-q;q)_n$), and taking even parts yields \eqref{eq:G}. Also $p^{ou}_{ed}=q^{ou}_{ed}+[q^n]\,q\qp{-q}{q}$, i.e.
+$2p^{ou}_{ed}(n)=2q^{ou}_{ed}(n)+2d(n-1)$.
+
+\subsection{Inputs} We use two published effective bounds.
+\begin{itemize}
+\item \cite[Thm.~1.1]{GZ}: $\alpha(n)=(-1)^{n+1}\frac{\sqrt6}{\sqrt{24n-1}}e^{l(n)/2}+E(n)$, $|E(n)|<4.30\cdot10^{23}\,2^{q(n)}|D_n|^2e^{l(n)/3}$,
+$D_n=1-24n$, $l(n)=\pi\sqrt{|D_n|}/6$, $q(n)=\log|D_n|/|\log\log|D_n|-1.1714|$. The relative error is $<0.63$ for $n\ge 50\,000$;
+with the computation this gives $(-1)^{k-1}\alpha(k)>0$ for all $k\ge1$, so all terms in the convolution formula for $p^{ed}_{ou}$ are positive.
+\item \cite[Thm.~1.3, Lemmas 2.1--2.2]{DJ}: $d(n)=M(n)(1\pm\nu^{-6})$ for $\nu=\nu(n)=\pi\sqrt{24n+1}/(6\sqrt2)\ge43$, $M(n)=\frac{\sqrt2\pi^2}{12\nu}I_1(\nu)$,
+and $\frac{e^s}{\sqrt{2\pi s}}(1-\frac1{2s})\le I_1(s)\le\sqrt{\tfrac{2}{\pi s}}e^s$ for $s\ge26$.
+\end{itemize}
+
+\subsection{The range $n\ge150\,001$}
+\emph{Lower bound.} $p^{ed}_{ou}(n)\ge L(n):=\frac12\sum_{|j-n/4|\le n^{3/4}}d(j)|\alpha(n-2j)|$, bounded below by Laplace's method:
+$\phi(j)=\nu(j)+l(n-2j)/2$ is concave, $\phi(j)\ge\phi(n/4)-|\phi'(n/4)|W-\frac K2(j-n/4)^2$ on the window ($W=n^{3/4}$,
+$K=\max|\phi''|$), the prefactors are minimised over the window, and $\sum_{j}e^{-Kx^2/2}\ge\sqrt{2\pi/K}\,(1-\mathrm{erfc}(W\sqrt{K/2}))-1$.
+
+\emph{Upper bound.} $2q^{ou}_{ed}(n)\le(\text{major}+\text{minor})e^{\pi\sqrt{n/3}}+d(n/2)$ by \S3 (which applies verbatim to every $n$), and $d$ is bounded by \cite{DJ}.
+Call the resulting bound $U(n)$.
+
+\emph{Covering.} $p^{ed}_{ou}$ is non-decreasing (adjoin a part $1$) and $U$ is increasing, so on a block $[a,b]$ it suffices that $L(a)>U(b)$.
+A covering of $[150\,001,10^{12}]$ by $419\,064$ blocks gives $\min L(a)/U(b)=1.17$. For $n\ge10^{12}$, writing
+$L(n)\ge e^{\mu_0}n^{-1/2}c_L$ and $U(n)\le e^{\mu_0}n^{-3/4}(K_c+K_an^{-1/2}+\zeta)$, $\mu_0=\pi\sqrt{n/3}$, with all correction factors evaluated at $10^{12}$
+(each is monotone in $n$), we get $c_L=0.1741$, $K_c=0.7598$, $K_a=4.832$, $\zeta<10^{-10^5}$, hence $L/U\ge0.229\,n^{1/4}\ge229$.
+The floating-point evaluations were checked against 40-digit arithmetic at 2000 random points (maximal deviation of logarithms $4.7\cdot10^{-10}$,
+against a margin of $\log1.17=0.157$). \qed
+
+
+\section{Proof of Theorem~\ref{thmD}}
+For odd $n$, Convention~(A) removes from $Q^{ou}_{ed}(n)$ exactly the partitions into odd parts $\ge3$ and nothing from $Q^{eu}_{od}(n)$.
+Write $O(n)=q^{ou,(A)}_{ed}(n)$ and $E(n)=q^{eu}_{od}(n)$. By \eqref{eq:Q},
+$O(n)=\tfrac12[q^n]\,\bigl(-1-T(-q)\bigr)\qp{-q}{q}$ for odd $n$, and
+$-1-T(-q)=-2+q^{-1/24}\sum_{\nu\ge1}\chi(\nu)q^{\nu^2/24}$.
+
+\subsection{The identity \eqref{eq:E}}
+If the smallest even part is $2k$, the odd parts form a subset of $\{3,\dots,2k-1\}$, giving
+$(-q^3;q^2)_{k-1}q^{2k}/(q^{2k};q^2)_\infty=\frac{z^{2k}(z;z)_{2k-1}}{(1-z)\qp{q^2}{q^2}}$ with $z=-q$.
+Telescoping gives $\sum_{n\ge0}z^{n+1}(z;z)_n=1-\qp{z}{z}$, and
+$\sum_{n\ge0}(-1)^nz^{n+1}(z;z)_n=\sigma(z)-1$ by \cite{A86,ADH,Coh} (see \cite[(1.5)]{LNR}). Taking odd indices and using $\qp{z}{z}=\qp{-q}{q^2}\qp{q^2}{q^2}$ gives \eqref{eq:E}.
+For $n=2m+1$ this yields $E(n)=\tfrac12[q^n](-q^3;q^2)_\infty+\tfrac12[x^m]B_o(x)P(x)$ with $P(x)=1/\qp{x}{x}$,
+\[B_o(x)=\frac1{2y}\Bigl(\frac{h(-y)}{1+y}-\frac{h(y)}{1-y}\Bigr),\qquad y=\sqrt x,\quad h=2-\sigma.\]
+Both $O$ and $E$ are non-decreasing in odd $n$: adding $2$ to the largest part is injective.
+
+\subsection{Lower bound for $O(n)$}
+Five-fold summation by parts with the periodic coefficients $\chi$ (exact rational arithmetic; the successive means are $2,2,-21,-44,267$
+and the last mean-corrected partial sum is bounded by $334$) gives
+$-1-T(-e^{-\tau})=2\tau+E_2(\tau)$ with $|E_2|\le C_2|\tau|^2$, $C_2\le 545$, for $|\arg\tau|\le\arctan\frac12$.
+On the major arc $|\theta|\le t/2$, $t=\pi/\sqrt{12n}$, the main term is
+$\frac{\sqrt2}{2\pi}t^2e^{2A}J(A)$ with $A=\pi^2/(12t)=nt$ and
+$\mathrm{Re}\,J(A)=\int_{-1/2}^{1/2}\mathrm{Re}\bigl[(1-i\varphi)e^{-i\psi}\bigr]e^{-A\varphi^2/(1+\varphi^2)}d\varphi$, $\psi=A\varphi^3/(1+\varphi^2)$;
+$\cos\psi-\varphi\sin\psi\ge1-\psi^2/2-|\varphi|\psi$ gives $\mathrm{Re}\,J(A)\ge\sqrt{\pi/A}\,\mathrm{erf}(\sqrt A/2)-O(A^{-3/2})$ explicitly.
+The remaining major-arc terms are bounded by Gaussian moments, and the minor arc as in \S3 with $\Delta\ge\frac{4r^3\sin^2(t/2)}{\varepsilon(\varepsilon^2+4r^2\sin^2(t/2))}$.
+
+\subsection{Upper bound for $E(n)$}
+From $h(y)=1-\sum_{k\ge0}(-1)^ky^{k+1}(y;y)_k$ and $h(-y)=1+\sum_{k\ge0}y^{k+1}(-y;-y)_k$,
+\[\frac{h(-y)}{1+y}-\frac{h(y)}{1-y}=(1-y^2)y^3\bigl(2+y+y^4\bigr)+R_m-R_p,\]
+with $R_p=-\sum_{k\ge3}(-1)^ky^{k+1}\prod_{i=2}^k(1-y^i)$ and $R_m=\sum_{k\ge4}y^{k+1}\prod_{i=2}^k(1-(-y)^i)$.
+On the major arc $|\theta|\le t_x/2$ ($x=e^{-s}$, $t_x=\pi/\sqrt{6m}$, $y=e^{-u}$, $u=s/2$) the first terms of $R_p,R_m$ are
+$O(|u|^2)$ by $|1-y^i|\le i|u|$. The long tails are bounded using $|1-e^{-w}|^2\le(1-e^{-a})^2+\delta^2a^2e^{-a}$
+($a=\mathrm{Re}\,w$, $|\mathrm{Im}\,w|\le\delta a$, $\delta=\frac12$), $|1+e^{-w}|\le1+e^{-a}$ and a comparison of sums with integrals:
+the relevant partial integrals satisfy $\sup_{X\ge X_0}\int_0^X(f_e+f_o)\le-0.17$, so the tails are $O(e^{-0.17/(2\mathrm{Re}\,u)})$.
+Altogether $|B_o(e^{-s})|\le C_B|s|$ with $C_B\le2.06$. On the minor arc the Hecke-type representation of \cite{ADH}
+$\sigma(q)=\sum_{n\ge0}\sum_{|j|\le n}(-1)^{n+j}q^{n(3n+1)/2-j^2}(1-q^{2n+1})$ gives $|\sigma(y)|\le2\sum_k(2k+1)|y|^{k(k+1)/2}=O(1/t_x)$,
+while $|P(x)|\le P(r)e^{-\Delta_P}$. Finally $[q^n](-q^3;q^2)_\infty\le2e^{\pi\sqrt{n/6}}$.
+
+\subsection{Conclusion}
+Call the two bounds $L(n)\le O(n)$ and $U(n)\ge E(n)$. Then $L/U\ge3.26$ at $n=300\,001$; a covering of the odd
+$n\in[300\,001,10^{12}]$ by $397\,389$ blocks $[a,b]$ with $L(a)>U(b)$ (minimum ratio $1.18$), together with monotonicity of $O$ and $E$,
+covers this range. For $n>10^{12}$, $L/U\ge0.2935\,n^{1/4}$ because all correction factors are monotone in $n$. As a check,
+$L(n)\le O(n)$ and $U(n)\ge E(n)$ were compared with the exact values for $n\le150\,001$. \qed
+
+\section{Remarks}
+\begin{itemize}
+\item By the asymptotics quoted in \cite[proof of Prop.~10.5]{AKMS}, $p^{ed}_{ou}(n)/p^{ou}_{ed}(n)\sim 3^{1/4}2^{-1/2}n^{1/4}$ in Convention (BW); at $n=150\,000$ this predicts $18.3$, against the exact value $18.8$. In \eqref{eq:G} this growth comes from the shadow-free behaviour $\sum_n(-1)^n(-q)^{n(3n+1)/2}/(1+(-q)^n)=-\pi/(2\tau)+O(e^{-c/|\tau|})$ of the Appell--Lerch form of $f$, observed numerically; our proof does not need it.
+\end{itemize}
+
+\section*{Disclosure and data}
+This work was carried out with substantial assistance from an AI system (Claude, Anthropic), which produced the computations, the code and
+the arguments; the author's role was to choose the problems and direct and review the work. Every step has been cross-checked by independent computations, but the proofs have not
+yet been checked by a human expert. All code (exact integer computations, bound evaluations) is available from the author.
+
+\begin{thebibliography}{9}
+\bibitem{AKMS} A.~M.~Alanazi, G.~Kalita, P.~J.~Mahanta, M.~P.~Saikia, \emph{Inequalities and parity biases involving partitions with parts separated by parity}, arXiv:2611.38934v1 (2026).
+\bibitem{ADH} G.~E.~Andrews, F.~J.~Dyson, D.~Hickerson, \emph{Partitions and indefinite quadratic forms}, Invent. Math. 91 (1988), 391--407.
+\bibitem{A86} G.~E.~Andrews, \emph{Ramanujan's ``lost'' notebook V: Euler's partition identity}, Adv. Math. 61 (1986), 156--164.
+\bibitem{Coh} H.~Cohen, \emph{$q$-identities for Maass waveforms}, Invent. Math. 91 (1988), 409--422.
+\bibitem{LNR} Y.~Li, H.~T.~Ngo, R.~C.~Rhoades, \emph{Renormalization and quantum modular forms, Part I: Maass wave forms}, arXiv:1311.3043.
+\bibitem{BCN} [BCN25] as cited in \cite{AKMS}.
+\bibitem{DP} S.~DeSalvo, I.~Pak, \emph{Log-concavity of the partition function}, Ramanujan J. 38 (2015); arXiv:1310.7982.
+\bibitem{DJ} J.~J.~W.~Dong, K.~Q.~Ji, \emph{Higher order Tur\'an inequalities for the distinct partition function}, arXiv:2303.05243.
+\bibitem{Fine} N.~J.~Fine, \emph{Basic Hypergeometric Series and Applications}, AMS, 1988.
+\bibitem{GZ} K.~Gomez, E.~Zhu, \emph{Bounds for coefficients of the $f(q)$ mock theta function and applications to partition ranks}, arXiv:2008.08253.
+\end{thebibliography}
+\end{document}
