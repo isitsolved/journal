@@ -1,0 +1,2 @@
+def geX (x : Kc) (g : ℝ) : Prop :=
+  ∀ (a : ℤ) (b : ℕ), 0 < b → (a : ℝ) ≤ g * b → x ^ b * (p : Kc) ^ (-a) ∈ Oc

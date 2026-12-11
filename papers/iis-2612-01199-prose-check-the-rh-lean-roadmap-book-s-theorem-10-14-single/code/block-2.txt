@@ -1,0 +1,14 @@
+def Conclusion1 (_D : Formalism.BasicNotions.D7) {p : ℕ} [Fact p.Prime] (X : Sys p) (Y : Pend X) : Prop :=
+  ∀ v, ∀ j < X.mm, ∀ (La : X.Lt j) (La' : X.Lt (j + 1)), (X.Pj j).IsLatTup La.2 → (X.Pj (j + 1)).IsLatTup La'.2 →
+    ∀ (φ : Y.Frm j La La'), SConcl (X.om v) Y.Kc Y.Oc (Y.ThV v j La La' φ)
+def ExpansionsMultiply (_D : Formalism.BasicNotions.D7) {p : ℕ} [Fact p.Prime] (X : Sys p) (Y : Pend X) : Prop :=
+  ∀ j < X.mm, ∀ (La : X.Lt j) (La' : X.Lt (j + 1)), (X.Pj j).IsLatTup La.2 → (X.Pj (j + 1)).IsLatTup La'.2 →
+    ∀ (φ : Y.Frm j La La') (K' : Type) [Field K'] [Algebra (K0 p) K'] [Algebra Y.Kc K']
+    [IsScalarTower (K0 p) Y.Kc K'] (R' : Subring K') (vp : K'),
+    vp ^ (p ^ 2 - 1) = (p : K') → Rp p K' vp ≤ R' → (∀ x ∈ Y.Oc, algebraMap Y.Kc K' x ∈ R') →
+    ∃ u : ∀ v : X.Pl, Fin (X.G.P.n' v) → K', (∀ v s, u v s ∈ R') ∧
+      ∀ h' : X.Pl → MvPowerSeries (X.ZA j) K',
+        (∀ v, MvPowerSeries.constantCoeff (h' v) = 0 ∧ ∃ G : MvPowerSeries (X.ZA j) K', IntR R' G ∧
+          h' v = X.hhA K' j v (u v) + MvPowerSeries.C (p : K') * G) →
+        X.InProdA R' j h'
+          (atPi vp (MvPowerSeries.map (algebraMap Y.Kc K') (X.ThZA Y.Kc j (Y.ThA j La La' φ))))

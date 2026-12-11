@@ -1,0 +1,4 @@
+def Ar {n' m : ℕ} (r : ℕ) (lam0 : Fin n' → Fin (m + 1) → ℤ) : ℤ :=
+  ∑ s : Fin n', ∑ i : Fin (m + 1) with i.val < r, lamAt lam0 s i
+def lamAt {n' m : ℕ} (lam0 : Fin n' → Fin (m + 1) → ℤ) (s : Fin n') : Fin (m + 1) → ℤ :=
+  if Even s.val then lam0 s else fun i => -lam0 s i.rev

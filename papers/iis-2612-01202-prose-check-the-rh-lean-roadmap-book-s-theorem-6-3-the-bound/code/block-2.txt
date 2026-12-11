@@ -1,0 +1,15 @@
+def gapA … (u0 : H) : ℝ :=                                                            -- SplitInertia 50–52
+  ∑ t ∈ TT, ∑ j : Fin m, (ASK D N (a t) t (w u0 j) - (MAIN ell (a t) (w u0 j)).re)
+def IdentU … : Prop :=                                                                -- SplitInertia 67–72
+  (∀ τ, Dd.aT τ = a (eT τ)) ∧ (∀ u j ρ, Dd.w u j ρ = w (tr u) j (eP ρ)) ∧
+  Dd.gam = Real.eulerMascheroniConstant ∧ Dd.LpL = (ell chC).re ∧
+  (∀ u, Dd.ASK u = ∑ t ∈ TT, ∑ j : Fin m, ASK D N (a t) t (w (tr u) j))
+def BNBoundsU (Dd : Data U0 W Top m f) (T2 : Finset H) : Prop :=                      -- SplitInertia 74–77
+  Dd.B0 ≤ (2 * (Fintype.card H : ℝ)) * m * Dd.b * Dd.x ^ Dd.ε ∧
+  Dd.Nc ≤ (T2.card : ℝ) * Dd.k * Dd.b * Dd.x ^ Dd.ε
+    / ((Fintype.card H : ℝ) * ((Fintype.card H : ℝ) * Dd.x ^ (-Dd.ε)))
+def CErr (C : Consts) : ℝ := C.eDiv + C.eLoss + 3                                     -- EF 19
+def LargeX (x ε K cHH eK : ℝ) : Prop := Real.log x ≤ x ^ ε ∧ KBig K cHH eK ≤ x ^ ε     -- EF 52
+def errorBracketSizeWindows (x ε : ℝ) (n nT nT2 m : ℕ) (b k aE : ℝ) : ℝ :=            -- EF 133–135
+  (nT : ℝ) * aE * (1 + (m : ℝ) ^ 2 / k)
+    + m * ((2 * n) * m * b * x ^ ε + nT2 * k * b * x ^ ε / (n * (n * x ^ (-ε))))

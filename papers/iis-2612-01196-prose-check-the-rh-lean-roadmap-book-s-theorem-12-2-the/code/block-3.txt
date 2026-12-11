@@ -1,0 +1,4 @@
+def colExp (j : ℕ) (I : X.ColCh j) (i0 : X.Pl → ℕ) (v : X.Pl) (s : Fin (X.G.P.n' v)) (c : ℕ) : ℕ :=
+  if IsOddPos s then ((range (X.colHt v (j + 1) s c)).filter fun i' => (I v s c i').val < i0 v).card
+  else min (X.colHt v (j + 1) s c) (i0 v) -
+    ((range (X.colHt v (j + 1) s c)).filter fun i' => (I v s c i').val < i0 v).card

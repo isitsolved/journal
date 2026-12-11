@@ -1,0 +1,3 @@
+  ∀ K' … (R' : Subring K') (vp : K'), vp ^ (p ^ 2 - 1) = p → Rp p K' vp ≤ R' → (∀ x ∈ R1, … ∈ R') →
+    ∃ u : Fin n' → K', (∀ s, u s ∈ R') ∧ ∀ hh', constantCoeff hh' = 0 →
+      (∃ G, IntR R' G ∧ hh' = hhS p K' u + C p * G) → InClass p R' (ThZ B K' vp (map … Th)) hh'

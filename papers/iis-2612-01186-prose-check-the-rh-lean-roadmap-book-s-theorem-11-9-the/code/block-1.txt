@@ -1,0 +1,14 @@
+def EntryHyp … : Prop :=                                                          -- 170–174
+  p.Prime ∧ 2 < p ∧ ‖(p : K)‖ = (p : ℝ)⁻¹ ∧ (∀ s, ‖u s‖ ≤ 1) ∧ InClass (p : K) (hhS p u) F ∧
+    (∀ s a, ‖ξ s a‖ ≤ 1) ∧ (∀ c i a, ‖T c i a‖ ≤ 1) ∧ ∀ x : TpV ν r1, x.1 ∉ TT → e x = 0
+def EntryStar : Prop :=                                                           -- 176–189
+  ∀ (K : Type) [NormedField K] [IsUltrametricDist K] (p ν r0 r1 C : ℕ) [NeZero ν] … ,
+    EntryHyp p ν r0 r1 C u F TT ξ e l T →
+    jetPair (entryOp ξ e l sf T I) F = 0 ∨
+    ∃ (E : ℕ) (α : PhiI ν r0 r1 E → ℕ) (β : KapI ν r1 E →₀ ℕ),
+      (∀ φ, α φ ≠ 0 → pairFirst φ ∈ TT ∧ pairSecond φ ∈ TT) ∧ (∀ k, β k ≠ 0 → k.1 ∈ TT) ∧
+      (∀ τ, ∑ φ, α φ * dAof p φ τ + ∑ k, β k * dBof p k τ ≤ e τ) ∧
+      hasseDir (bBof p ξ) β (lowOp l sf T I) ≠ 0 ∧
+      ‖jetPair (entryOp ξ e l sf T I) F‖ ≤ (p : ℝ) ^ (-(gamP p * ∑ s ∈ TT, (alN e s : ℝ) -
+        (∑ φ, (α φ : ℝ)) - (∑ k, (β k : ℝ)) - deLoss p r0 r1 TT (alN e) (lsN l sf) +
+        rhoP p * ∑ s, ((alN e s : ℝ) + lsN l sf s)))

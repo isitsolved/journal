@@ -1,0 +1,9 @@
+def SectionClause : Prop :=
+  ∀ φ, IsThetaFunO ψ (dblSp A) B φ →
+    IntegrableOn (fun w => φ (lagr A B w)) 𝓕 ν ∧
+    (∀ h : GA D B, evZero A B ν 𝓕 (omh (1, h) φ) = evZero A B ν 𝓕 φ) ∧
+    (∀ (p : siegel A) (g : GA D (dblSp A)), swSec A B omh ν 𝓕 φ (p * g) =
+      (χB⁻¹ (aP A p) : Circle) * npow (absA D (aP A p)) (sZero A B + (A.rank : ℂ) / 2) * swSec A B omh ν 𝓕 φ g) ∧
+    IsSmoothOn (dblSp A) (swSec A B omh ν 𝓕 φ) ∧
+    ∀ a : GL (Fin A.rank) (AE D), IsMaj A a → IsKFinVec omh (Khat A a) φ →
+      swSec A B omh ν 𝓕 φ ∈ degPS A a χB⁻¹ (sZero A B)

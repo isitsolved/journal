@@ -1,0 +1,15 @@
+def HhDecomp : Prop :=                                                            -- 124–138
+  ∀ (K : Type) [NormedField K] [IsUltrametricDist K] (p ν r0 r1 E D : ℕ) [NeZero ν]
+    (u : ZMod (2 * ν) → K) (TT : Finset (ZMod (2 * ν))) (ξ : ZMod (2 * ν) → Fin r0 → K),
+    p.Prime → 2 < p → ‖(p : K)‖ = (p : ℝ)⁻¹ → (∀ s, ‖u s‖ ≤ 1) → (∀ s a, ‖ξ s a‖ ≤ 1) →
+    D < p ^ (2 * E) →
+    ∃ Z Y : MvPowerSeries (TpV ν r1 ⊕ ZV ν r0 r1) K, Integral Z ∧ Integral Y ∧
+      (∀ n, MvPowerSeries.coeff n Z ≠ 0 → p ≤ lowDeg n) ∧
+      ∀ n : TpV ν r1 ⊕ ZV ν r0 r1 →₀ ℕ, n.degree ≤ D →
+        MvPowerSeries.coeff n (MvPowerSeries.subst (zSub TT ξ) (hhS (r0 := r0) (r1 := r1) p u)) =
+          MvPowerSeries.coeff n
+            (∑ φ : PhiI ν r0 r1 E,
+                MvPowerSeries.C (aAof p u TT ξ φ) * topMonoS (Lw := ZV ν r0 r1) (dAof p φ) +
+              ∑ k : KapI ν r1 E,
+                MvPowerSeries.C (aBof u TT k) * topMonoS (dBof p k) * lowLin (bBof p ξ k) + Z +
+              MvPowerSeries.C (p : K) * Y)

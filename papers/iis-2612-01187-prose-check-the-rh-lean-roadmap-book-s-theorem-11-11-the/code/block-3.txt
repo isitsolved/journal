@@ -1,0 +1,5 @@
+def excessGain {n : ℕ} (p : ℝ) (TT : Finset (ZMod n)) (D : ZMod n → Finset ℕ) (al cap : ZMod n → ℝ)
+    (de : ℝ) : ℝ :=
+  ∑ s ∈ TT, ∑' e : ℕ,
+    (if 2 * e + 1 ∈ D s then 0 else max (al s / p ^ (2 * e + 1) - cap (s + ((2 * e + 1 : ℕ) : ZMod n))) 0)
+    - de

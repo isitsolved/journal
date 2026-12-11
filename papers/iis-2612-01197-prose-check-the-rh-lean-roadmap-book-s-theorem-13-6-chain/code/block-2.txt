@@ -1,0 +1,19 @@
+def Conclusion5 (_D : Formalism.BasicNotions.D7) {p : ℕ} [Fact p.Prime] (X : Sys p) : Prop :=          -- 697–701
+  (∀ v, X.Svv v ≤ (X.mm : ℝ) * gam p * ∑ s ∈ X.TT v, (X.alv v s : ℝ)) ∧
+  ∀ VV : Finset X.Pl, ∀ F ∈ X.Iprod X.Svv VV, X.vGe X.mm (X.chainK X.mm F)
+    (∑ j ∈ Icc 1 X.mm, (∑ v ∈ VV, max (X.gv v j - X.Conclusion₂ v j) (X.g0v v j) + ∑ v ∈ univ \ VV, X.g0v v j) -
+      ∑ j ∈ range X.mm, (X.dG j : ℝ))
+def LowTermBound (_D : Formalism.BasicNotions.D7) {p : ℕ} [Fact p.Prime] (X : Sys p) (Y : Pend X) : Prop :=   -- 708–716
+  ∀ (Gn G0n PRn : X.Pl → ℕ → ℝ) (S : X.Pl → ℝ) (VV : Finset X.Pl),
+    (∀ v ∈ VV, ∀ j ∈ Icc 1 X.mm, Gn v j ≤ X.gv v j) →
+    (∀ v, ∀ j < X.mm, Y.LowAt j v (G0n v (j + 1))) →
+    (∀ v ∈ VV, ∀ j ∈ Icc 1 X.mm, X.Conclusion₂ v j ≤ PRn v j) →
+    (∀ v ∈ VV, ∑ j ∈ Icc 1 X.mm, max (Gn v j - PRn v j - G0n v j) 0 ≤ S v) →
+    ∀ F ∈ X.Iprod S VV, X.vGe X.mm (X.chainK X.mm F)
+      (∑ j ∈ Icc 1 X.mm, (∑ v ∈ VV, max (Gn v j - PRn v j) (G0n v j) + ∑ v ∈ univ \ VV, G0n v j) -
+        ∑ j ∈ range X.mm, (X.dG j : ℝ))
+def Sv (p t m r : ℕ) (TT : Finset (Fin n')) (lam0 : Fin n' → Fin (k1 + 1) → ℤ) (w : ℕ → Fin n' → ℤ) : ℝ :=  -- 86–87
+  ∑ j ∈ Icc 1 m, max (gB p t TT lam0 w j - Pr t r lam0 w j - gA p t TT lam0 w j) 0
+def gam (p : ℕ) : ℝ := (p : ℝ) / ((p : ℝ) ^ 2 - 1)                                                    -- 51
+def Conclusion₂ (v : X.Pl) (j : ℕ) : ℝ := Pr X.t X.G.P.r (X.G.P.lam0 v) (X.w v) j                       -- 327
+def Svv (v : X.Pl) : ℝ := Sv p X.t X.mm X.G.P.r (X.TT v) (X.G.P.lam0 v) (X.w v)                        -- 329

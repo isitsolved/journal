@@ -1,0 +1,13 @@
+def SizeN : Prop :=
+  L.sc.x ^ (2 + 8 * L.sc.eps - szTh L) ≤ (D.R.n : ℝ) ∧ (D.R.n : ℝ) ≤ L.sc.x ^ (2 + 8 * L.sc.eps + szTh L)
+def SizeKRel : Prop :=
+  L.sc.x ^ szTh L * (D.R.m : ℝ) ^ 5 * D.R.f * L.sc.L * L.sc.x ^ L.sc.eps ≤ D.R.k ∧
+  8 * L.CGam * (D.R.m : ℝ) ^ 5 * D.R.f * L.sc.L ≤ D.R.k ∧
+  …
+  Real.log D.R.f ≤ Real.sqrt D.R.rS ∧
+  …
+def SizeG : Prop :=
+  ∀ i j : Fin 2, ((D.R.k : ℝ) * L.sc.b) ^ 8 ≤ (D.host.g i : ℝ) ∧ (D.host.g i : ℝ) ≤ 2 * (D.host.g j : ℝ) ∧
+    Real.log (D.host.g i : ℝ) ≤ L.sc.x ^ szTh L * L.sc.L
+def SizeW : Prop := Real.sqrt L.sc.b ≤ L.sc.w'' D.R.n
+def SizeWords (_L : SizeData₂ D) : Prop := @Fintype.card D.what₂.Word D.wordFin ≤ 2 ^ (D.R.k - 3)

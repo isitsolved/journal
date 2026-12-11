@@ -1,0 +1,20 @@
+def TermBound : Prop :=
+  ∀ (K Tp Lw Φ κ : Type) [NormedField K] [IsUltrametricDist K] [Fintype Tp] [Fintype Lw]
+    [Fintype Φ] [Fintype κ] [DecidableEq Tp] [DecidableEq Lw] (p D dQ : ℕ)
+    (h g Z Y : MvPowerSeries (Tp ⊕ Lw) K) (aA : Φ → K) (dA : Φ → Tp →₀ ℕ) (aB : κ → K)
+    (dB : κ → Tp →₀ ℕ) (b : κ → Lw → K) (e : Tp →₀ ℕ) (Q : MvPolynomial Lw K),
+    p.Prime → ‖(p : K)‖ = (p : ℝ)⁻¹ → MvPowerSeries.constantCoeff h = 0 → InClass (p : K) h g →
+    (∀ φ, ‖aA φ‖ ≤ 1) → (∀ k, ‖aB k‖ ≤ 1) → (∀ k x, ‖b k x‖ ≤ 1) → Integral Z → Integral Y →
+    (∀ n, MvPowerSeries.coeff n Z ≠ 0 → p ≤ lowDeg n) →
+    (∀ n : Tp ⊕ Lw →₀ ℕ, n.degree ≤ D → MvPowerSeries.coeff n h = MvPowerSeries.coeff n
+      (∑ φ, MvPowerSeries.C (aA φ) * topMonoS (Lw := Lw) (dA φ) +
+        ∑ k, MvPowerSeries.C (aB k) * topMonoS (dB k) * lowLin (b k) + Z +
+        MvPowerSeries.C (p : K) * Y)) →
+    (∀ n, ‖MvPolynomial.coeff n Q‖ ≤ 1) → Q.IsHomogeneous dQ → e.degree + dQ = D →
+    jetPair (topMonoP e * lowPoly Q) g = 0 ∨
+    ∃ (α : Φ → ℕ) (β : κ →₀ ℕ) (i2 : ℕ) (n : Lw →₀ ℕ), n ∈ (hasseDir b β Q).support ∧
+      (∀ φ, α φ ≠ 0 → aA φ ≠ 0) ∧ (∀ k, β k ≠ 0 → aB k ≠ 0) ∧
+      (∀ τ, ∑ φ, α φ * dA φ τ + ∑ k, β k * dB k τ ≤ e τ) ∧ p * i2 ≤ n.degree ∧
+      ‖jetPair (topMonoP e * lowPoly Q) g‖ ≤
+        (p : ℝ) ^ (∑ φ, α φ + ∑ k, β k + i2) * ‖((mfact e : ℕ) : K)‖ *
+          ‖(((∑ k, β k).factorial : ℕ) : K)‖ * ‖((mfact n : ℕ) : K)‖

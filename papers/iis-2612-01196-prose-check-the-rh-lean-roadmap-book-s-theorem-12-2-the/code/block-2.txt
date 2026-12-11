@@ -1,0 +1,12 @@
+def PIvS (j : ℕ) (I : X.ColCh j) (i0 : X.Pl → ℕ) (v : X.Pl) : MvPolynomial (X.ZA j) (MvPolynomial (X.FrI j) ℤ) :=   -- 14–16
+  ∏ s : Fin (X.G.P.n' v), ∏ c ∈ range (X.nuv v (j + 1) s 1).toNat,
+    (p : MvPolynomial (X.ZA j) (MvPolynomial (X.FrI j) ℤ)) ^ (X.colExp j I i0 v s c) * X.colFac j I v s c
+def LowAtI (j : ℕ) (v : X.Pl) (i : ℕ) (g : ℝ) : Prop :=                                                            -- 32–36
+  ∀ U : MvPowerSeries (X.EA j ⊕ X.EA j) Y.Kc, IntR Y.Oc (inParamK p Y.Kc U) →
+    ∀ (I : X.ColCh j) (n : X.FrI j →₀ ℕ),
+      Y.geC (MvPolynomial.coeff n (applyD (PIvS X j I (fun _ => i) v)
+        (X.ThZA Y.Kc j (MvPowerSeries.map (algebraMap (K0 p) Y.Kc) (expS p (-Y.PhAt j v)) * U)))) g
+def PlacewiseLowerBoundEvenShift (D : Formalism.BasicNotions.D7) : Prop :=                                         -- 50–51
+  admitted D X Y → ∀ v, ∀ j < X.mm, Y.LowAt j v (X.gv v (j + 1) - X.alEven v)
+def RestBU (D : Formalism.BasicNotions.D7) : Prop :=                                                               -- 53–54
+  admitted D X Y → ∀ v, ∀ j < X.mm, ∀ i ∈ Icc 1 X.G.P.r, LowAtI X Y j v i (X.gv v (j + 1))

@@ -1,0 +1,25 @@
+def GIdx {R : Ranks} (H : Host R) (T p : ℕ) : Prop :=                                         -- LRC/RhoDetPrimeEqMuTildeMulChiPow.lean 68–69
+  p.Prime ∧ 5 ≤ p ∧ H.cls p = .inertClass ∧ HNeZero H p ∧ p ∉ H.levelPrimes ∧ ¬ p ∣ T
+def HNeZero {R : Ranks} (H : Host R) (p : ℕ) : Prop :=                                        -- LRC/DataHost.lean 198–200
+  ∀ (P : Ideal (𝓞 H.E)) [P.IsPrime] [P.LiesOver (Ideal.span {(p : ℤ)})] (σ : H.E ≃ₐ[ℚ] H.E),
+    IsArithFrobAt ℤ σ P → Even (orderOf (H.galE σ).2)
+  gat : ∀ u (w : what₂.places.Pl), GIdx host (mem u).A.T (what₂.places.resChar w) →         -- field of D7, LRC/RhoDetPrimeEqMuTildeMulChiPow.lean 329–330
+    Formalism.MainNotions.G.GAtP (what₂.places.resChar w)
+structure GAtP (p : ℕ) where                                                                  -- GB/DataG.lean 163–175
+  O : Type
+  Kf : Type
+  [ringO : CommRing O]
+  [domO : IsDomain O]
+  [dvrO : IsDiscreteValuationRing O]
+  [fieldK : Field Kf]
+  [algOK : Algebra O Kf]
+  P : Places p O Kf
+  comp : Type
+  [finComp : Fintype comp]
+  lev : comp → Level P
+  e : ℕ
+structure Level … (P : Places p O Kf) where                                                    -- GB/DataG.lean 106–111
+  Γ : Type
+  [grp : Group Γ]
+  act : ∀ v, Γ →* GL (Fin (P.m + 1)) (P.Qq v)
+  χ : Γ →* Oˣ

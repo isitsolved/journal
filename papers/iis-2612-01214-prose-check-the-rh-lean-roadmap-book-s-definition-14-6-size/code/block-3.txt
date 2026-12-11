@@ -1,0 +1,3 @@
+  CGam : ℝ
+  CGam_pos : 0 < CGam
+  Gam_eq : ∀ u, Real.log (D.mem u).A.GamP = CGam * (D.R.m : ℝ) ^ 5 * D.R.f * sc.L

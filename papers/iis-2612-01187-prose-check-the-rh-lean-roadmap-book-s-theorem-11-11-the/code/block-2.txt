@@ -1,0 +1,8 @@
+def dSet (TT : Finset (ZMod (2 * ν))) (s : ZMod (2 * ν)) : Finset ℕ :=                      -- 163–164
+  (TT.filter (fun s' => s'.val % 2 ≠ s.val % 2)).image (fun s' => (s' - s).val)
+def EntryExcessBound : Prop :=                                                             -- 191–199
+  ∀ (K : Type) [NormedField K] [IsUltrametricDist K] (p ν r0 r1 C : ℕ) [NeZero ν] … ,
+    EntryHyp p ν r0 r1 C u F TT ξ e l T →
+    ‖jetPair (entryOp ξ e l sf T I) F‖ ≤ (p : ℝ) ^ (-(excessGain (p : ℝ) TT (dSet TT)
+        (fun s => (alN e s : ℝ)) (fun s => (capN sf s : ℝ)) (deLoss p r0 r1 TT (alN e) (lsN l sf)) +
+      rhoP p * ∑ s, ((alN e s : ℝ) + lsN l sf s)))

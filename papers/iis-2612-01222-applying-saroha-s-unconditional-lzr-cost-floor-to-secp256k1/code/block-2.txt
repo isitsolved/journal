@@ -1,0 +1,6 @@
+$s = 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141'
+$n = [System.Numerics.BigInteger]::Parse(('0' + $s), [Globalization.NumberStyles]::AllowHexSpecifier)
+$B = [System.Numerics.BigInteger]::Pow([System.Numerics.BigInteger]2, 16) *
+     [System.Numerics.BigInteger]::Pow($n, 4)
+$B -gt [System.Numerics.BigInteger]::Pow([System.Numerics.BigInteger]2, 1039) # True
+$B -lt [System.Numerics.BigInteger]::Pow([System.Numerics.BigInteger]2, 1040) # True

@@ -1,0 +1,5 @@
+def SizesAt : Prop :=
+  SizeN L ∧ SizeM L ∧ SizeK L ∧ SizeKRel L ∧ SizeT L ∧ SizeCond L ∧ SizeQD L ∧ SizeTT L ∧
+  SizeLa L ∧ SizeRho L ∧ SizeBot L ∧ SizeDe2 L ∧ SizeLw L ∧ SizeEta L ∧ SizeNodes L ∧
+  SizeLstar L ∧ SizeDel L ∧ SizeW L ∧ SizeBm L ∧ SizeXpp L ∧ SizeG L ∧ SizePde L ∧
+  SizeWords L ∧ 11 ≤ D.host.splitBound
