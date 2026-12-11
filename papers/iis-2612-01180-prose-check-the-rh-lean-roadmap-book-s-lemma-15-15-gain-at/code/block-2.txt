@@ -1,0 +1,2 @@
+  (w ∈ L.supp → (IsResidueClassZero D p ∨ IsSg D p) →
+    ∀ j ∈ SizeData₂.lifts D, L.gain j w = gainP X K (aL L) (bL L) p j)

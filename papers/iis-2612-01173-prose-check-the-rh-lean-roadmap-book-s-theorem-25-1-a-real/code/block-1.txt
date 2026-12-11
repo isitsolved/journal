@@ -1,0 +1,14 @@
+    sA * (cCount * (La + M ^ 2 * La / k))
+      + (cDiv * nT * a * La + cDiv * M * (B0 + Nc) * yD)
+      + M * cE * B0
+      + cSlope * nT * a * La * (1 + M / k)
+      + lW
+      + cLoss * nT * M * b * yL
+      + (cSl1 * (cLoss * nT * M * b * yL) + cSl1 * nT * M * (a / k + b') * (cCount * M * L)
+          + cSl1 * Xpp + 1)
+      + dI * (4 * lH * ((cSlope * nT * a * La * (2 + M / k)
+            + (2 * M * cE * B0 + cH * (nT * a * La + M * B0) + sA * (cCount * lk))
+            + cSl1 * M * B0
+            + (cSl1 * (cLoss * nT * M * b * yL) + cSl1 * nT * M * (a / k + b') * (cCount * M * L)
+                + cSl1 * Xpp + 1)) + b) + et)
+      ≤ yD * yL * y * y * y * (nT * a * (1 + M ^ 2 / k) + M * (B0 + Nc))

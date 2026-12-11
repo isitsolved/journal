@@ -1,0 +1,25 @@
+def LossesSmallShares (Fm : FamP eps) : Prop :=                       -- GSB/LossesSmallShares.lean, 298–299
+  ∃ C x0 : ℝ, 0 ≤ C ∧ ∀ x ≥ x0, ∀ i : Fm.Ix x, ChW_at (Fm.Gx x i) Fm.GK → Loss_at (Fm.L x i) C 0
+def Loss_at (C eL : ℝ) : Prop :=                                       -- GSB/QuadraticLogDerivCongr.lean, 203–209
+  IOsum L ≤ C * D.host.TT.card * D.R.m * L.sc.b * L.sc.x ^ (eL * L.sc.eps) ∧
+  ∀ (e : Formalism.HC.Frame) (m : ℕ) (AD : ArithData e.A) (N : ℕ) (TT : Finset e.A) (a : e.A → ℝ)
+    (w : Fin m → E0 × e.A → ℝ), Reads L e m TT a w → HEq AD (arithOf D.host.toHostRaw) →
+    (∀ j t ρ, t ∈ TT → InPhi ρ → a t / w j ρ ≤ N) →
+    (∑ t ∈ TT, ∑ j : Fin m, ASK AD N (a t) t (w j)) - L.Ga ≤
+      C * D.host.TT.card * D.R.m * L.sc.b * L.sc.x ^ (eL * L.sc.eps)
+def ChW_at (X : G.Inst D L) (K : G.Consts) : Prop :=                  -- GSB/WeightVectorSmallSharesSeven.lean, 30–33
+  ∑ p ∈ cands L K, Real.log p / p *
+      ((if L.sc.x ^ (-L.sc.eps) < G.Sig X K (G.aL L) (G.bL L) p then 2 else 0) +
+        4 * G.Sig X K (G.aL L) (G.bL L) p) ≤ L.sc.x ^ (-9 : ℝ)
+def ChosenTT : Prop := ∃ x0 : ℝ, ∀ x ≥ x0, ∀ i : Fm.Ix x, ChTT_at (Fm.L x i)          -- GSB/Chosen.lean, 67
+def ChTT_at : Prop :=                                                                -- GSB/Chosen.lean, 18–19
+  L.sc.delta1 * D.R.n / 2 ≤ (D.host.TT.card : ℝ) ∧ (D.host.TT.card : ℝ) ≤ 2 * L.sc.delta1 * D.R.n
+def ChosenBadp : Prop := ∃ x0 : ℝ, ∀ x ≥ x0, ∀ i : Fm.Ix x, ChBadp_at (Fm.Gx x i)   -- GSB/WeightVectorSmallSharesSeven.lean, 42
+def ChBadp_at (X : G.Inst D L) : Prop :=                                             -- same file, 17–18
+  ∑ p ∈ largeOrderResiduePrimes L, Real.log p / p * ((badTops X p).card : ℝ) ≤ (D.host.TT.card : ℝ) * L.sc.x ^ (-2 + L.sc.eps)
+def largeOrderResiduePrimes : Finset ℕ :=                                            -- GSB/Chosen.lean, 23–25
+  (Finset.range ⌈L.sc.X'⌉₊).filter (fun p =>
+    p.Prime ∧ G.IsResidueClassZero D p ∧ L.sc.x ^ (L.sc.eps / 4) ≤ (addOrderOf (G.hP D p) : ℝ))
+def LinkG {eps : ℝ} (Fm : FamP eps) : Prop :=                                        -- GlobalTheoremInputs.lean, 138–140
+  ∃ (C x0 : ℝ) (δ : ℝ → ℝ), Filter.Tendsto δ Filter.atTop (nhds 0) ∧
+    ∀ x ≥ x0, ∀ i : Fm.Ix x, LinkG_at (Fm.Gx x i) Fm.GK C ((Fm.L x i).sc.b ^ δ x)

@@ -1,0 +1,11 @@
+def al (TT : Finset (Fin n')) (lam0 : Fin n' → Fin (k1 + 1) → ℤ) (s : Fin n') : ℤ :=      -- 33–34
+  if s ∈ TT then lamI lam0 s 1 - lamI lam0 s 2 else 0
+def IsOddPos (s : Fin n') : Prop := s.val % 2 = 1                                          -- 53
+def vsc (g : ℝ) : X.G.Kf := (algebraMap X.G.O X.G.Kf X.vp) ^ (⌈g * (X.eO : ℝ)⌉)           -- 309
+def vGe (j : ℕ) (F : X.Fm j) (g : ℝ) : Prop := F ∈ scale (X.vsc g) (X.Int j)              -- 311
+def gv (v : X.Pl) (j : ℕ) : ℝ := gB p X.t (X.TT v) (X.G.P.lam0 v) (X.w v) j               -- 323
+def g0v (v : X.Pl) (j : ℕ) : ℝ := gA p X.t (X.TT v) (X.G.P.lam0 v) (X.w v) j              -- 325
+def alEven (v : X.Pl) : ℤ := ∑ s ∈ (X.TT v).filter (fun s => ¬ IsOddPos s), X.alv v s     -- 355
+def MassRatio₂ (_D : Formalism.BasicNotions.D7) {p : ℕ} [Fact p.Prime] (X : Sys p) : Prop :=  -- 661–663
+  ∀ v, ∀ j < X.mm, ∀ G ∈ X.Int j, X.vGe (j + 1) (X.Kz j G)
+    (X.gv v (j + 1) - X.alEven v + ∑ v' ∈ univ.erase v, X.g0v v' (j + 1) - X.dG j)

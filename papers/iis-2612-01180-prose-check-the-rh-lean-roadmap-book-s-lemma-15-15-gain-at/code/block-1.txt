@@ -1,0 +1,6 @@
+  gain_g : ∀ j w, D.what₂.places.resChar w ∈ ({D.host.g 0, D.host.g 1} : Finset ℕ) → gain j w = 0   -- line 104
+  drop : Set ℕ                                                                                        -- line 113
+  drop_alt : ∀ u, (D.mem u).A.T ∉ drop                                                                -- line 114
+def lifts (D : D7) : Finset ℕ := Finset.Icc 1 D.R.m                                                   -- line 208
+def gainD (j : ℕ) (w : D.what₂.places.Pl) : ℝ :=                                                      -- lines 212–213
+  if D.what₂.places.resChar w ∈ L.drop then 0 else L.gain j w
