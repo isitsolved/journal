@@ -1,0 +1,796 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\divu}{\mathrel{\mid_u}}
+
+\title[Exact Two-Slot Divisibility in Shifted Intervals (Erd\H{o}s \#708)]{Exact Two-Slot Divisibility in Shifted Intervals:\\ An Asymptotic Solution to Erd\H{o}s Problem \#708}
+
+\author{Manuel Tr\"oger}
+\email{troegermanuel@icloud.com}
+\date{December 12, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We resolve the strong asymptotic form of Erd\H{o}s Problem \#708 (posed by Erd\H{o}s and Sur\'anyi in 1959). Specifically, we prove that there exists an absolute constant $L_0$ such that for every integer $L \ge L_0$, every subset $A \subseteq \{2,\ldots,L\}$, and every real shift $x \ge 1$, there exists a subset $B \subseteq [x, x+L) \cap \Z$ satisfying
+\[
+  |B| \le 2|A| \qquad\text{and}\qquad \prod_{a \in A} a \;\Big|\; \prod_{b \in B} b.
+\]
+In particular, the Erd\H{o}s--Sur\'anyi function $g(n)$ satisfies the exact bound $g(n) \le 2n$ for all sufficiently large $n \ge n_0$, sharpening the conjectured asymptotic bound $g(n) \le (2+o(1))n$.
+
+The proof combines two self-contained components. First, in the sparse-to-linear regime $L \ge C_0 |A|$ (for an absolute constant $C_0$), we establish the strictly stronger prime-power level covering $|B \cap p^i \Z| \ge |A \cap p^i \Z|$ for all primes $p$ and all $i \ge 1$, via an elementary local-depth Bonferroni interval sieve, a variable-threshold pre-separation ladder, weighted Hall matching, and an Efron--Stein splitting lemma for overloaded smooth marks. Second, in the positive-density regime, we reconstruct a quantitative half-sample divisor certificate with two remainder terms, deduce a standalone dense-end theorem $L \le 6.79252\,|A|$, prove a stability theorem forcing any hypothetical counterexample of positive density into pairs of large primes in $(L^{1/3},L^{2/3}]$, and bridge the remaining positive-density instances to an $o(L)$-sized exceptional set handled by the linear level-covering theorem. All asymptotic theorems are proved purely analytically without external black-box sieves or computer assistance.
+\end{abstract}
+
+\subjclass[2020]{Primary 11N25; Secondary 11A05, 11B25, 05D15}
+\keywords{Erd\H{o}s Problem \#708, divisibility of products, shifted intervals, Hall's marriage theorem, Bonferroni sieve, half-sample certificate}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction and Main Results}
+
+In 1959, Paul Erd\H{o}s and J\'anos Sur\'anyi~\cite{ErSu59} (and later Erd\H{o}s~\cite{Erdos92}, cataloged as Problem~\#708 on Bloom's Erd\H{o}s Problems database~\cite{BloomEP708}) asked for the minimum integer $g(n)$ such that for every $n$-element set $A \subseteq \{2,3,\ldots\}$ with $L = \max A$ and every interval $I = [x, x+L) \cap \Z$ of $L$ consecutive integers, there exists a subset $B \subseteq I$ with $|B| \le g(n)$ satisfying
+\[
+  \prod_{a \in A} a \;\Big|\; \prod_{b \in B} b.
+\]
+Erd\H{o}s conjectured that $g(n) \le (2 + o(1))n$, and even asked whether the exact bound $g(n) \le 2n$ holds, offering a \$100 prize for its resolution.
+
+The problem resists naive greedy or shift-free arguments because an adversary may choose the shift $x$ via the Chinese Remainder Theorem (CRT) to concentrate large prime divisors onto a few ``hubs'' inside $I$ while depleting other progressions. Prior upper bounds for general sets $A$ progressed through $12n$, $6n$, and recently $\lfloor 89n/20 \rfloor + \pi(9n) \approx 4.45n$, leaving the conjectured constant $2$ open for 67 years.
+
+In this paper we prove the exact bound $|B| \le 2|A|$ for all sufficiently large $L$, with no restriction on the ratio $L/|A|$, the prime-factor structure of $A$, or the shift $x \ge 1$.
+
+\begin{theorem}[Main Theorem --- Full Asymptotic Resolution of Erd\H{o}s \#708]\label{thm:main}
+There exists an absolute constant $L_0 \ge 2$ such that for every integer $L \ge L_0$, every subset $A \subseteq \{2,\ldots,L\}$, and every real number $x \ge 1$, there exists a subset $B \subseteq [x, x+L) \cap \Z$ satisfying
+\[
+  |B| \le 2|A| \qquad\text{and}\qquad \prod_{a \in A} a \;\Big|\; \prod_{b \in B} b.
+\]
+Consequently, since every $n$-element subset $A \subseteq \{2,\ldots,L\}$ satisfies $L = \max A \ge n+1$, we have the exact inequality $g(n) \le 2n$ for all integers $n \ge L_0 - 1$. (Because the positive-density bridge in Section~\ref{sec:bridge} proceeds by compactness and contradiction, the threshold $L_0$ is ineffective, and small integers $n < L_0 - 1$ are not treated individually.)
+\end{theorem}
+
+Theorem~\ref{thm:main} is obtained by combining two independent results that meet at the positive-density boundary. The first establishes a strictly stronger prime-power level-covering theorem down to a linear ratio $L \ge C_0 |A|$.
+
+\begin{theorem}[Linear-Threshold Full Prime-Power Level Covering]\label{thm:linear}
+There exist absolute constants $C_0 \ge 1$ and $L_0 \ge 2$ such that for every integer $L \ge L_0$, every subset $A \subseteq \{2,\ldots,L\}$ with $n = |A| \le L/C_0$, and every real $x \ge 1$, there exists a subset $B \subseteq [x, x+L) \cap \Z$ satisfying
+\[
+  |B| \le 2n \qquad\text{and}\qquad |B \cap p^i \Z| \ge |A \cap p^i \Z|
+  \quad\text{for all primes } p \text{ and all integers } i \ge 1.
+\]
+In particular, $\prod_{a \in A} a \mid \prod_{b \in B} b$, and the conclusion holds along every sequence with $L/n \to \infty$.
+\end{theorem}
+
+The second component analyzes the positive-density regime $\liminf |A|/L > 0$. Along the way it yields an unconditional dense-end theorem with an explicit constant.
+
+\begin{theorem}[Standalone Dense-End Bound]\label{thm:dense}
+Let
+\[
+  J := \int_{1/3}^{1/2} \log\!\left(\frac{1-t}{t}\right)\frac{dt}{t}
+     = \int_1^2 \frac{\log y}{1+y}\,dy \in (0.1472206769, 0.1472206770),
+\]
+so that $1/J \in (6.79252412, 6.79252413)$. For every fixed $\delta > 0$, there exists $L_0(\delta)$ such that for all integers $L \ge L_0(\delta)$, all subsets $A \subseteq \{2,\ldots,L\}$ with $n = |A| \ge (J + \delta)L$ (in particular, all $L \le 6.79252\,n$), and all real $x \ge 1$, there exists $B \subseteq [x, x+L) \cap \Z$ with $|B| \le 2n$ and $\prod_{a \in A} a \mid \prod_{b \in B} b$.
+\end{theorem}
+
+\subsection*{Proof Architecture}
+The paper is completely self-contained and proceeds in five stages:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Elementary analytic primitives (Section~\ref{sec:prelims}):} A shift-uniform unitary marking lemma (Lemma~\ref{lem:marking}), a prefix covering lemma (Lemma~\ref{lem:prefix}), and an elementary local-depth Bonferroni interval sieve (Proposition~\ref{prop:sieve}) that avoids all external sieve black boxes.
+  \item \textbf{Pre-separation ladder (Section~\ref{sec:presep}):} A variable sequence of auxiliary windows stripping away elements with $\omega(a) \ge 2\lceil 20\log\log L\rceil$, elements $a \le L^{1-\tau}$, elements with a higher prime power $p^j \ge L^{1/(\log\log L)^2}$ ($j \ge 2$), and elements with many primes above descending thresholds $Y_i$, reducing to squarefree rough parts of bounded cardinality $k \le D^2$.
+  \item \textbf{Linear-threshold theorem (Section~\ref{sec:linear}):} We first handle bounded prime bases $p \le L^b$ ($b < 1/2$) via minimal dense divisors (Section~\ref{subsec:mindiv}), then cross the square-root barrier via weighted Hall matching and partner switching (Section~\ref{subsec:sqrt}), and finally eliminate the last remaining density restriction on smooth marks via an Efron--Stein splitting lemma in the product space of smooth prime powers (Lemma~\ref{lem:split}), proving Theorem~\ref{thm:linear}.
+  \item \textbf{Half-sample certificate and stability (Section~\ref{sec:halfsample}):} Inspired by the Lean~4 half-sample formalization of \texttt{begcdn}~\cite{BegcdnLean}, we give a complete analytic derivation of a half-sample divisor polynomial $C_v(b)$ retaining two quantitative remainder terms (Lemma~\ref{lem:halfsample}). Via LP duality and third-moment control of small primes, this yields Theorem~\ref{thm:dense} and forces any hypothetical positive-density counterexample to consist, up to $o(L)$ exceptions, of products $s p q$ with $p < q \in \mathcal{P} \subseteq (L^{1/3}, L^{2/3}]$ and $s < L^{1/3}$, with $\sum_{b \in I} R(b)\1_{R(b)\ge 2} = o(L)$ (Proposition~\ref{prop:multihit}).
+  \item \textbf{Bridging positive density to $o(L)$ (Section~\ref{sec:bridge}):} A per-prime list lemma (Lemma~\ref{lem:list}) produces a uniform positive reserve on the pairwise disjoint lists $J_p = \{b \in I : p \mid b,\ R(b) = 1\}$. Rounding a vertex of the resulting fractional LP \emph{downward} loses at most $2L^{1/3}$ hits per prime power while strictly preserving integer list budgets $|B_1 \cap J_p| \le k_p$. The remaining $o(L)$ exceptional set $A_0$ is covered at every individual prime-power level by Theorem~\ref{thm:linear}, and a careful overlap-safe recombination $B = B_0 \cup B_1 \cup \bigcup_{p \in \mathcal{P}} C_p$ yields $|B| \le 2|A|$ with zero additive error, completing Theorem~\ref{thm:main}.
+\end{enumerate}
+
+\subsection*{Notation}
+All logarithms are natural. Throughout the paper we write $X = \log L$ and $\ell = \log X = \log\log L$, and $I = [x, x+L) \cap \Z$ for the target interval of $L$ consecutive positive integers starting at $\lceil x \rceil$. For integers $d, b \ge 1$, we write $d \divu b$ to mean that $d$ is a \emph{unitary divisor} of $b$, i.e., $d \mid b$ and $\gcd(d, b/d) = 1$. A \emph{full prime power} of $b$ is a prime power $p^i \parallel b$ with $i \ge 1$. We write $\omega(b)$ for the number of distinct prime factors of $b$, $P^-(b)$ for the smallest prime factor of $b$ (with $P^-(1) = \infty$), $b_Z = \prod_{p \le Z} p^{v_p(b)}$ for the full $Z$-smooth part of $b$, and $p_{(2)}(b)$ for the second-largest distinct prime factor of $b$ (or $1$ if $\omega(b) \le 1$). For a finite set $E \subseteq \N$ and $d \ge 1$, we write $D_E(d) = |E \cap d\Z|$. We write $H_v(w) = (w - v)_+ = \max(0, w - v)$. All implied constants are absolute unless subscripts indicate dependencies; in particular, every error term is uniform in the shift $x \ge 1$.
+
+% =========================================================================
+\section{Elementary Analytical Tools}\label{sec:prelims}
+% =========================================================================
+
+We begin by establishing three completely self-contained analytic lemmas used throughout Sections~\ref{sec:presep}--\ref{sec:linear}.
+
+\subsection{The Unitary Marking Lemma and Prefix Lemma}
+
+\begin{lemma}[Unitary Marking Lemma]\label{lem:marking}
+Let $L$ be sufficiently large, $X = \log L$, $\ell = \log X$, and let $W \subseteq I$ be a subinterval equipped with a finite family $\mathcal{C}$ of unitary marks $c \le L$. At each place $b \in W$, declare every $c' \in \mathcal{C}$ with $c' \divu b$ to be a candidate; whenever the candidate set is nonempty, choose one candidate uniformly at random, independently across places $b \in W$.
+
+Consider a requested list of the form
+\[
+  b = c q l \in W, \qquad \gcd(c, q) = 1,
+\]
+where $c \in \mathcal{C}$, $q = 1$ or $q$ is a prime power, and $l$ ranges over a half-open interval of length $N$. Set $r = \omega(c)$, $f_c = \varphi(c)/c$, and $\mathcal{Q} = \bigcup_{c' \in \mathcal{C}} \{p \text{ prime} : p \mid c'\}$. Assume that
+\begin{equation}\label{eq:marking-hyp}
+  4^r X^{10} \le N \le L, \qquad \max(\mathcal{Q} \cup \{1\}) \le N^2, \qquad |\mathcal{Q}| \le 5N.
+\end{equation}
+Then there are at least $N/(4X)$ list places $b = cql$ with $c \divu b$ at which the number of candidates satisfies:
+\begin{itemize}
+  \item at most $X^{80}$ if $r \le 101\ell$;
+  \item at most $4^r$ if $r \ge 49\ell$ (and at most $(5/2)^r$ when $4^r$ is replaced by $(5/2)^r$ in the sharper range $r \ge 19\ell$ with $|\mathcal{Q}| \le N$, see Remark~\ref{rem:marking-sharp}).
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+We have $1/f_c = O(\log(r+2))$, because primes up to $(r+2)^2$ contribute at most $O(\log(r+2))$ by Mertens' theorem and the at most $r$ larger primes contribute a bounded factor. Since $r \le 2X$, we have $f_c \ge 1/X$ for large $L$.
+
+By inclusion--exclusion, the condition $\gcd(l, c) = 1$ leaves $N f_c + O(2^r)$ list elements (note that $\gcd(c,q)=1$ ensures $c \divu cql \iff \gcd(l,c)=1$). Among these elements, we bound the average number of distinct primes from $\mathcal{Q}$ dividing $l$. For each prime $p \le \sqrt{N}$ with $p \nmid c$, inclusion--exclusion gives $N f_c / p + O(2^r)$ hits, and summing the error over $p \le \sqrt{N}$ yields $O(\sqrt{N}\,2^r) = o(N f_c)$ by~\eqref{eq:marking-hyp}. For $p \mid c$ the count is zero. Since $N \le L$, the contribution of primes $p \le \sqrt{N}$ to the conditional expectation is at most $2\ell$ for large $L$.
+
+For primes $p \in (\sqrt{N}, N^2] \cap \mathcal{Q}$, the unconditional count is at most $N/p + 1$. Their reciprocal sum over $(\sqrt{N}, N^2]$ is $O(1)$ by Mertens, and the $+1$ errors sum to $|\mathcal{Q}| \le 5N$. Dividing by $N f_c$, the conditional mean of the number of extra primes from $\mathcal{Q}$ dividing $l$ is at most
+\[
+  2\ell + O(\log(r+2)).
+\]
+For $r \le 101\ell$ this mean is at most $3\ell$; for $r \ge 49\ell$ it is at most $r/4$. By Markov's inequality, at least half of the coprime hits---hence at least $N/(4X)$ places---have at most $8\ell$ (resp.\ at most $r/2$) extra prime divisors from $\mathcal{Q}$. Every unitary candidate $c' \divu b$ is uniquely determined by the subset of its prime bases dividing $b$. These bases lie among the $r$ bases of $c$, at most one base of $q$, and the counted extra primes dividing $l$. Hence there are at most $2^{109\ell + 1} \le X^{80}$ candidates when $r \le 101\ell$, and at most $2^{r + 1 + r/2} \le 4^r$ candidates when $r \ge 49\ell$.
+\end{proof}
+
+\begin{remark}\label{rem:marking-sharp}
+When $|\mathcal{Q}| \le N$ and $r \ge 19\ell$, the extra primes in $(\sqrt{N}, N^2]$ contribute at most $O(\log(r+2)) + 1/f_c$ to the conditional mean, which is at most $r/8$ for large $L$ (as $2/19 < 1/8$). Markov's inequality leaves at least half the coprime hits with at most $r/4$ extra primes, giving at most $2^{r + 1 + r/4} \le (5/2)^r$ candidates (since $2^5 < (5/2)^4$). Moreover, if places are independently assigned to the right class with probability $\pi$, the expected number of usable places is at least $\pi N / (4 X K)$ where $K$ is the candidate bound; whenever all lower bounds are $\gg X^2$ and there are at most $L^{10}$ lists, Chernoff's bound secures at least half the expectation simultaneously on all lists.
+\end{remark}
+
+\begin{lemma}[Prefix Lemma]\label{lem:prefix}
+Let $L$ be sufficiently large, $H = \lceil L / X^{30} \rceil$, $M = L / X^{300}$, and let $W \subseteq I$ be any subinterval of $H$ consecutive integers. Suppose $\mathcal{V}$ is a multiset of positive integers $v \le M$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $\omega(v) \le 101\ell$ for every $v \in \mathcal{V}$;
+  \item $v\, p_{(2)}(v) \le L / X^{50}$ for every $v \in \mathcal{V}$;
+  \item for every integer $d \ge 1$, the number of occurrences of multiples of $d$ in $\mathcal{V}$ is at most $M/d$.
+\end{enumerate}
+Then there exists a subset $B_W \subseteq W$ with $|B_W| \le |\mathcal{V}|$ such that $|B_W \cap p^i \Z| \ge \#\{v \in \mathcal{V} : p^i \mid v\}$ for all primes $p$ and all $i \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Partition the elements of $\mathcal{V}$ into dyadic bands $D/2 < v \le D$ for powers of two $D \le 2M$. Within each band, set $Y_D = 2L / (D X^{50})$. By~(ii), each $v$ in the band has at most one prime base exceeding $Y_D$, so $v = c q$ where $c = v_{Y_D}$ is the full $Y_D$-smooth part and $q$ is either $1$ or a full prime power $> Y_D$. Reserve disjoint equal-length subintervals of $W$ of length $F \gg H / X^2$, one for each pair $(D, e)$ where $e \in \{0, 1, \ldots, \lfloor \log_2 L \rfloor\}$ is the exponent of $q$ ($e = 0$ if $q = 1$).
+
+In each subinterval $(D, e)$, apply Lemma~\ref{lem:marking} with $\mathcal{C}$ the set of occurring marks $c$. For both the $v$-list ($b = cql$) and the filler list ($b = cl$), the multiplier length is $N = F/v$ or $F/c$, satisfying $N \ge F/D > Y_D$ and $N \gg X^{268}$. Since every prime base of every mark $c \in \mathcal{C}$ is at most $Y_D < N$, condition~\eqref{eq:marking-hyp} holds for $r \le 101\ell$. With $\pi = 1$, Lemma~\ref{lem:marking} and Chernoff simultaneously guarantee at least $N / (8 X^{81})$ marked places on each list. Since $F/M \gg X^{268}$, this strictly exceeds $M/v$ (resp.\ $M/c$). For each mark $c$ and each $q > 1$, choose distinct marked $v$-places for all occurrences of $v = cq$; different prime bases of $q$ may share places because $e$ is fixed within the subinterval. Then pad within the marked $c$-multiples (counting already selected places) up to the exact total number of occurrences of mark $c$ in the subinterval. For $e = 0$, padding alone suffices. Since subintervals and marks are disjoint, this covers every prime-power level in at most $|\mathcal{V}|$ places.
+\end{proof}
+
+\subsection{The Elementary Local-Depth Bonferroni Interval Sieve}
+
+We now prove a completely self-contained elementary interval sieve whose moduli lie a factor $Z^2$ below the list length $N$, uniformly in the shift and in variable smoothness thresholds $Z$.
+
+\begin{proposition}[Uniform Local-Depth Interval Sieve]\label{prop:sieve}
+Let $L$ be sufficiently large, $X = \log L$, and let $Z \ge 2$ satisfy $Z \to \infty$ and $Z^{-2}\log Z = o(1/X)$ as $L \to \infty$ (for instance $Z \ge X^8$). For any $N$ with $Z^{32} \le N \le L$, set
+\[
+  D = \log_Z N \ge 32, \qquad k_0 = \lfloor (D - 8)/4 \rfloor \ge 6, \qquad C = 4k_0 + 8 \le D, \qquad e_D = \frac{1}{10^5 D},
+\]
+and write $V_Z = \prod_{p \le Z}(1 - 1/p)$ and $A_Z = V_Z \log Z$. Then the following hold uniformly in $Z$, $N$, and all shifts:
+\begin{enumerate}[label=(\Alph*)]
+  \item \textbf{Elementary interval sieve.} For every half-open real interval $\mathcal{I} \subset (0, \infty)$ of length $N' \le N$,
+  \begin{equation}\label{eq:sieve-A}
+    \Big|\#\{l \in \mathcal{I} \cap \Z : P^-(l) > Z\} - N' V_Z\Big|
+    \le e_D \frac{N}{\log Z}.
+  \end{equation}
+  Moreover, $1/(2X) \le 1/(2D) \le A_Z \le 1$, and $A_Z \to e^{-\gamma_{\mathrm{E}}}$ as $Z \to \infty$ (in particular $0.55 < A_Z < 0.57$ for large $Z$).
+  \item \textbf{Excluded products on unshifted lists.} On $(0, N]$, there are at most $(A_Z + e_D) N / \log Z$ integers $l$ with $P^-(l) > Z$. Furthermore:
+  \begin{enumerate}[label=(\roman*)]
+    \item If a set of distinct $Z$-rough integers in $(0, N]$ omits all primes in $(Z, N]$, it omits at least $\frac{1}{1000}\frac{N}{\log N} = 100 e_D \frac{N}{\log Z}$ integers.
+    \item If $p > Z$ and a set of distinct $Z$-rough integers in $(0, N]$ has the property that every squarefree element contains exactly one prime factor larger than $p$, then it omits at least $\frac{1}{1000}\frac{N}{\log N} = 100 e_D \frac{N}{\log Z}$ $Z$-rough integers in $(0, N]$.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part (A):} Define dyadic prime blocks $B_j = \{p \text{ prime} : \sqrt{w_j} < p \le w_j\}$ where $w_j = Z^{2^{-j}}$ ($j \ge 0$), stopping once $w_j < 2$. For every $w \ge 2$, $\sum_{p \le w} \lfloor w/p \rfloor \log p \le \log(\lfloor w \rfloor!) \le w \log w$; since $\lfloor w/p \rfloor \ge w/(2p)$ and $\log p > (\log w)/2$ on $B_j$, we obtain
+\[
+  \sum_{p \in B_j} \frac{1}{p} \le 4, \qquad V_j := \prod_{p \in B_j}\left(1 - \frac{1}{p}\right) \ge e^{-8},
+\]
+using $\log(1-v) \ge -2v$ for $0 \le v \le 1/2$.
+
+For any positive integer $l$, let $n_j(l)$ be the number of distinct primes in $B_j$ dividing $l$, and let $I_j(l) = \1_{n_j(l) = 0}$. Set $s_j = 2(k_0 + j) + 1$,
+\[
+  U_j = \sum_{i=0}^{s_j - 1} (-1)^i \binom{n_j}{i}, \qquad T_j = \binom{n_j}{s_j}.
+\]
+By Bonferroni's inequalities, $0 \le I_j \le U_j$ and $U_j - I_j \le T_j$ pointwise. Telescoping the product across blocks gives the pointwise inequalities
+\begin{equation}\label{eq:sieve-B}
+  W^- := \prod_j U_j - \sum_j T_j \prod_{i \ne j} U_i
+  \;\le\; \prod_j I_j \;\le\; \prod_j U_j =: W^+.
+\end{equation}
+Expanding $W^+$ and $W^-$ yields linear combinations of divisibility indicators $\1_{d \mid l}$ over squarefree products $d$ of primes $\le Z$. Each squarefree $d$ appears at most once in $W^+$ and at most once in $W^-$ (in the correction sum of $W^-$, the unique block $j$ containing $s_j$ primes of $d$ is uniquely determined), so every coefficient has magnitude at most $1$. Every occurring modulus satisfies
+\[
+  d \le \prod_{j \ge 0} w_j^{s_j} = Z^{\sum_{j \ge 0} (2k_0 + 2j + 1)2^{-j}} = Z^{4k_0 + 6} = Z^{C-2}.
+\]
+Replacing $\sum_{l \in \mathcal{I}} \1_{d \mid l}$ by $N'/d$ therefore incurs a total rounding error of at most $Z^{C-2}$ for each of $W^+$ and $W^-$, uniformly in the shift of $\mathcal{I}$.
+
+To evaluate the main terms, let $\E$ denote expectation under independent Bernoulli indicators with probabilities $1/p$ for primes $p \le Z$. Then $\E I_j = V_j$ and $0 \le \E U_j - V_j \le \E T_j \le 4^{s_j}/s_j!$. Set $b_j = \E T_j / V_j$ and $i = k_0 + j \ge 6$. For $6 \le i < 24$, $j$ is bounded, so Mertens' theorem gives $\sum_{p \in B_j} 1/p = \log 2 + o(1) < 1$ and $V_j = 1/2 + o(1) > 1/4$ uniformly for large $Z$, whence $b_j \le 4/(2i+1)! < 10^{-8}\,2^{6-i}$. For $i \ge 24$, $s_j \ge 49$ and $s_j! \ge (s_j/e)^{s_j}$ yield
+\[
+  b_j \le e^8 \left(\frac{4e}{s_j}\right)^{s_j} \le 4^{8 - s_j} \le 10^{-8}\,2^{6-i}.
+\]
+Summing gives $b = \sum_j b_j \le 2\cdot 10^{-8}\,2^{6-k_0}$. By independence of blocks, $V_Z$ lies between $\E W^-$ and $\E W^+$, and their difference satisfies
+\[
+  \E W^+ - \E W^- = V_Z \sum_j b_j \prod_{i \ne j}(1 + b_i) \le V_Z b e^b \le 4\cdot 10^{-8}\,2^{6-k_0} V_Z.
+\]
+Since $V_Z^{-1} \ge \sum_{a \le Z} 1/a \ge \log Z$, we obtain~\eqref{eq:sieve-A} from
+\[
+  N' V_Z \cdot 4\cdot 10^{-8}\,2^{6-k_0} + Z^{C-2}
+  \le \bigl(4\cdot 10^{-8}\,2^{6-k_0} + Z^{-2}\log Z\bigr)\frac{N}{\log Z}
+  \le e_D \frac{N}{\log Z},
+\]
+using $D < 4k_0 + 12$ (so $4\cdot 10^{-8}\,2^{6-k_0} < e_D/2$ for all $k_0 \ge 6$) and $Z^{-2}\log Z = o(1/X)$. At $N'=N$, the primes in $(Z, N]$ alone give $(1-o(1))N/\log N$ rough integers, yielding $1/(2X) \le 1/(2D) \le A_Z \le 1$; Mertens' third theorem gives $A_Z \to e^{-\gamma_{\mathrm{E}}}$.
+
+\emph{Part (B):} The upper bound follows immediately from~\eqref{eq:sieve-A} on $(0, N]$, and (i) follows from the prime number theorem. For (ii), we exclude only squarefree products of primes $> Z$ (since $N \ge Z^{32}$ and $0.30 \cdot 32 > 1$, all primes below exceed $Z$):
+\begin{itemize}
+  \item If $p \le N^{2/5}$, every product $q_1 q_2$ of primes with $N^{0.41} < q_1 \le N^{0.44}$ and $N^{0.50} < q_2 \le N/q_1$ has two prime factors $> p$ and is omitted. Since $N/q_1 \in [N^{0.56}, N^{0.59}]$, the prime number theorem gives at least $N/(q_1 \log N)$ choices for $q_2$, and $\sum_{q_1} 1/q_1 = \log(44/41) + o(1) > 1/20$, giving $> \frac{1}{1000} N/\log N$ omitted products.
+  \item If $p > N^{2/5}$, every product $q_1 q_2 q_3$ of primes with $N^{0.30} < q_1 \le N^{0.31}$, $N^{0.32} < q_2 \le N^{0.33}$, and $N^{0.34} < q_3 \le N/(q_1 q_2)$ has zero prime factors $> p$ (since $N/(q_1 q_2) \le N^{0.38} < p$) and is omitted. Since $1/0.38 > 2$, the prime number theorem yields at least $2N/(q_1 q_2 \log N)$ choices for $q_3$, and Mertens gives a total count at least
+  \[
+    \bigl(2\log(31/30)\log(33/32) + o(1)\bigr)\frac{N}{\log N} > \frac{2}{31\cdot 33}\frac{N}{\log N} > \frac{1}{1000}\frac{N}{\log N}. \qedhere
+  \]
+\end{itemize}
+\end{proof}
+
+% =========================================================================
+\section{Pre-Separation and the Variable Window Ladder}\label{sec:presep}
+% =========================================================================
+
+In this section we reduce an arbitrary set $A \subseteq \{2,\ldots,L\}$ (with no density restriction yet) to elements having a small smooth part and a bounded number of simple large prime factors, paying at most two slots per removed element and controlling all reservations on subsequent windows.
+
+Fix positive constants $a_0 = 0.01$, $0 < g < 10^{-9}$, $0 < \alpha < \min(g/100, 10^{-12})$, $0 < \delta < \alpha/1000$, $\tau = \delta/10$, and a sufficiently large integer $D = D(\tau, g, \alpha, \delta)$. Define the descending threshold sequence
+\[
+  U_0 = \ell^2, \qquad U_{i+1} = \sqrt{U_i}, \qquad m = \min\{i \ge 0 : U_i \le D^2\}, \qquad U = U_m, \qquad Y_i = L^{1/U_i}.
+\]
+For sufficiently large $L$, we have $D < U \le D^2$, and we set $Y = Y_m = L^{1/U}$ and $M = D^2$.
+
+\subsection{Interval Partition and Monotone Reservation Bounds}\label{subsec:windows}
+Set $f_i = U_i^{-4}$. Partition $I = [x, x+L) \cap \Z$ from left to right into consecutive disjoint subintervals (rounding lengths down to integers):
+\begin{enumerate}[label=(\arabic*)]
+  \item four initial windows $W_1, W_2, W_3, W_4$, each of length $\lfloor f_0 L \rfloor$;
+  \item for each $i = 0, \ldots, m-1$ in increasing order, two alternating windows $W_{i,\mathrm{even}}, W_{i,\mathrm{odd}}$ of length $\lfloor f_i L \rfloor$;
+  \item four short windows of length $\lfloor D^{-6} L \rfloor$ (one rough window, one mixed window from Section~\ref{subsec:mindiv}, and two additional mixed windows for Section~\ref{subsec:split});
+  \item one auxiliary window of length $\lfloor D^{-1/2} L \rfloor$ (for Section~\ref{subsec:sqrt});
+  \item three $\alpha$-windows $W_{\alpha,1}, W_{\alpha,2}, W_{\alpha,3}$ of length $\lfloor \alpha L \rfloor$ each (for Section~\ref{subsec:sqrt});
+  \item the main window $J_{\mathrm{main}}$ consisting of all remaining places.
+\end{enumerate}
+Since $f_i = f_{i+1}^2$ and $U_{m-1} > D^2$, the total fraction used by~(2) is at most $4 D^{-8}$. Altogether, for large $D$ and $\alpha < g/100$, the main window has length at least $(1 - g)L$.
+
+Each window from~(2) onward is assigned a reservation threshold $B$:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Window group & Threshold $B$ & Minimum list scale $V$ used \\
+\midrule
+Alternating stage $i < m$ & $Y_i$ & $Y_i^{k/2 - 1} \ge Y_i$ \\
+Four short windows & $L^{1/D^2}$ & $Y$ or $L^{0.32}$ \\
+Auxiliary $D^{-1/2}$-window & $L^{\tau}$ & $L^{0.24}$ \\
+Three $\alpha$-windows & $L^{0.1}$ & $L^{0.5-\delta}$ \\
+Main window $J_{\mathrm{main}}$ & $\infty$ & $L^{1/4}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The thresholds $B$ are non-decreasing from left to right. Therefore, for any higher prime power $t = p^j \in [Y_0, T]$ ($j \ge 2$, $T := L^{1/3} X^{40}$), the union of all windows with $B > t$ forms a single contiguous suffix $J_t \subseteq I$. Writing $\lambda_t = \log_L t > 0$, we have
+\[
+  \frac{L - |J_t|}{L} \le 4 U_0^{-4} + 4 \min(\lambda_t, D^{-2})^4 + 4 D^{-6}\1_{\lambda_t \ge 1/D^2} + D^{-1/2}\1_{\lambda_t \ge \tau} + 3\alpha\1_{\lambda_t \ge 0.1}.
+\]
+Dividing by $\lambda_t$ yields at most $4U_0^{-3} + 4D^{-6} + 4D^{-4} + D^{-1/2}/\tau + 30\alpha < 10^{-8}$ for large $D$ and $L$ (as $\alpha < 10^{-12}$), so $(L - |J_t|)/L < \lambda_t / 10^8$.
+
+We adopt the following universal booking convention within every window: a \emph{mark} $m$ with an optional coprime auxiliary prime (or prime power) $q \nmid m$ requests one slot for $m$ and, if present, one for $q$. Distinct marks use disjoint regions within the same window. Within a mark's region, repeated copies of the same auxiliary prime power $q$ are assigned distinct places, whereas distinct auxiliary prime bases may share places; finally, we pad within the mark's multiples (counting already selected places) up to the total number of orders carrying mark $m$. This covers every required prime-power level in exactly one slot per order. A \emph{pure completion} $p^i$ is an unattached single prime-power request deferred until the final step.
+
+\subsection{Four Pre-Separation Classes and Deletion Bounds}
+
+\begin{proposition}[Pre-Separation Ladder]\label{prop:presep}
+Let $L$ be sufficiently large and $A \subseteq \{2,\ldots,L\}$. There is a partition $A = A_{\mathrm{pre}} \sqcup A_{\mathrm{rem}}$ together with a set of booked places $B_{\mathrm{pre}} \subseteq I$ (using $W_1, \ldots, W_4$, the alternating windows, and reserved higher-power slots in $J_t$) and a multiset of pure completions, such that:
+\begin{enumerate}[label=(\roman*)]
+  \item Every prime-power level of $A_{\mathrm{pre}}$ is covered by $B_{\mathrm{pre}}$ plus its pure completions, at a total cost (booked places plus pure completions) of at most $2|A_{\mathrm{pre}}|$.
+  \item Every element $a \in A_{\mathrm{rem}}$ has the unique factorization
+  \[
+    a = s\, p_1 \cdots p_k > L^{1-\tau}, \qquad s = a_Y \le L^{\tau}, \qquad p_1 > \cdots > p_k > Y,
+  \]
+  where all $p_i$ appear with exponent $1$, every full higher prime power $p^j \parallel s$ ($j \ge 2$) satisfies $p^j < Y_0 = L^{1/\ell^2}$, and $1 \le k \le M = D^2$.
+  \item In every window from~(2) onward with threshold $B$, we exclude all places divisible by any higher prime power $t = p^j \in [Y_0, T]$ ($j \ge 2$) with $t < B$. For every subsequent list demanding divisibility by $d$ (with scale $V = L/d$ satisfying the table above, and with full smooth part read at least up to $Y_0$ whenever $d$ contains a higher prime power), the excluded places remove at most $o(V / X^A)$ places for every fixed $A > 0$, uniformly in $x \ge 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We strip four classes sequentially from $A$:
+
+\emph{Class 1 ($\omega(a) \ge 2R$, where $R = \lceil 20\ell \rceil$).} Sort the full prime powers of $a$ in descending order of value and split odd and even positions into two coprime blocks. Write each block as $d = cq$ where $q$ is its largest full prime power. Then the complementary block $e = a/d$ satisfies $\omega(e) \ge r := \omega(c) \ge R - 1 \ge 19\ell$ and $c \le e \le L/d$ (pairing each power of $c$ with the immediately preceding larger power in $e$). Counting $r$-subsets of prime bases in $e$ shows that each fixed $d$ (resp.\ $c$) arises from at most $(L/d)6^{-r}$ (resp.\ $(L/c)6^{-r}$) originals, since $((21/20)\ell)^r / r! < 6^{-r}$.
+
+We book both blocks inside $W_1$ (length $\lfloor f_0 L \rfloor$, $f_0 = \ell^{-8}$), splitting $W_1$ uniformly into at most $10 X^2$ classes by dyadic band $D_0/2 < d \le D_0$ and exponent of $q$. For any list of full scale $V = L/d$ or $L/c$, the multiplier length in $W_1$ is $N = (f_0 + O(1/L))V$. Since $e$ has at least $r$ distinct primes, $V \ge r!$, so $4^r X^{10} \le N$ and every candidate base $p \mid c$ satisfies $p \le e/(r-1)! \le (2L/D_0)/(r-1)!$, forcing $|\mathcal{Q}| \le N$ and $\max \mathcal{Q} \le 2V \le N^2$. By Lemma~\ref{lem:marking} and Remark~\ref{rem:marking-sharp} with Chernoff, each list receives at least $N / (80 X^3 (5/2)^r) > V 6^{-r}$ marked places (as $(12/5)^{19} > e^{16}$ and $1/f_0 = \ell^8$). Booking and padding per mark covers every level in at most $2$ slots per original.
+
+\emph{Class 2 (remaining $a \le L^{1-\tau}$).} Every remaining original has $\omega(a) \le 41\ell$. Assign its full prime powers greedily in descending order to the smaller of two blocks. For each block $d$ and every full prime power $Q \parallel d$, the last step gives $d^2 \le a Q$; pure prime powers become pure completions, while any mixed block $d$ satisfies $d \le L^{2/3}$ and every prime base of $d$ is $\le L/d$.
+
+We book all mixed blocks in $W_2$ (length $\lfloor f_0 L \rfloor$) by unitary marking $d \divu b'$. For $V = L/d$, $N \sim f_0 V$ and $r = \omega(d) \le 41\ell$, inclusion--exclusion leaves $N \varphi(d)/d + O(2^r)$ coprime hits, with conditional mean number of extra bases up to $V$ at most $3\ell$ (via $O(\sqrt{N}\,2^r)$ below $\sqrt{N}$ and $\sum_{\sqrt{N} < p \le V}(N/p + 1)$ above $\sqrt{N}$ since $\pi(V) = o(N)$). Keeping hits with at most $8\ell$ extra bases leaves at least $N/(4X)$ places. At each place, the surviving list of largest scale $V$ shows that every candidate unitary mark at that place is determined by its subset of at most $49\ell$ bases, giving at most $X^{35}$ candidates. Uniform random choice per place and Chernoff yield at least $N/(8X^{36}) > L^{1-\tau}/d$ hits per list, covering every mixed block in one slot.
+
+\emph{Class 3 (remaining $a$ containing a full higher prime power $t = p^j \ge Y_0$, $j \ge 2$).} Pick one such $t$ per original and write $g = a/t$. Dyadic summation gives
+\[
+  S := \sum_{\substack{p^j \ge Y_0 \\ j \ge 2}} \frac{1}{p^j} \ll \frac{X}{\sqrt{Y_0}} = o(X^{-A}) \quad\text{for every fixed } A > 0,
+\]
+so the multiset of cofactors $g$ (and any multiset of divisors of $g$) is $(LS)$-thin, with $LS < L/X^{300}$. Use $W_3$ as the prefix (length $\lfloor f_0 L \rfloor \ge \lceil L/X^{30}\rceil$) and $W_4$ as the reservoir. If $g\, p_{(2)}(g) \le L/X^{50}$, book $g$ in $W_3$ by Lemma~\ref{lem:prefix} and leave $t$ as a pure completion.
+
+Otherwise $g$ has two distinct prime bases $> t/X^{50}$, so $t \le T = L^{1/3}X^{40}$. Set $P_t = t^{1/100}$ and write $g = u z$ with $u = g_{P_t}$ and largest full prime powers $q_1 > q_2$ in $z$. Normally we request mark $tu$ with auxiliary $q_2$ inside $J_t$, and $z/q_2$ in $W_3$; upon redirection we request mark $t$ with auxiliary $q_1$ in $W_4$, and $g/q_1$ in $W_3$. Both prefix remainders satisfy Lemma~\ref{lem:prefix} since $g \le L/Y_0$ and at most one remaining prime base exceeds the removed power.
+
+Inside $J_t$, a place $b'$ is usable for owner $t$ only if $t$ is the \emph{unique} unitary divisor of $b'$ among all higher powers in $[Y_0, T]$ below the window threshold $B$. For fixed $t$, lists for distinct $u$ are disjoint (as $u = (b'/t)_{P_t}$), and foreign unitary owners (necessarily of distinct bases $\le T < L/t$) remove at most $\sum_{t' \ne t} 2(L/t)/t' \le 2(L/t)S$ places across all $u$ combined. On every normal fill or simple-prime list, $N \ge t/X^{50} \ge P_t^{32}$, $d_0 = \log_{P_t} N$, and $e_{d_0} = 1/(10^5 d_0) \ge \lambda_t / 10^7 > (L - |J_t|)/L$. By Proposition~\ref{prop:sieve}, the offer is at least $(A_{P_t} - 3e_{d_0}) N/\log P_t$ while demand is at most $(A_{P_t} - 50e_{d_0}) N/\log P_t$. Redirect all higher powers $q_2$ and any list whose foreign loss exceeds $X^{-2} N / \log P_t$. By Cauchy--Schwarz on the second moment of primes $\le \sqrt{L/(tu)}$ over the disjoint $u$-lists, the distinct redirected pairs for fixed $t$ satisfy
+\[
+  B_t := \sum_{(u, q_2)} \frac{1}{u q_2} \ll X^4 S + \frac{X}{P_t} + X^4 \sqrt{(1+X)S} \le X^{-105}.
+\]
+In $W_4$, Lemma~\ref{lem:marking} (split by dyadic band of $t$ and exponent of $q_1$, $r = 1$, pool size $\le 2t S < N$) supplies at least $N / (80 X^{83}) > X^{-105} V$ marked places per list, covering all redirected orders.
+
+\emph{Class 4 (variable alternating ladder for $i = 0, \ldots, m-1$).} At stage $i$, strip all remaining elements having $k \ge \lceil 2000 \log U_i \rceil$ distinct prime factors $> Y_i$ (all simple by Class 3). Form the even block from $a_{Y_i}$ and the even-indexed descending primes $> Y_i$, and the odd block from the odd-indexed primes $> Y_i$; peel off the largest prime $q$ of each block, leaving mark $(m_b, c)$ with $r = \omega(c) \ge k/2 - 2$ and scale $V \ge Y_i^{k/2 - 1}$. Split $W_{i,\mathrm{even}}$ and $W_{i,\mathrm{odd}}$ equally into $\lfloor U_i \rfloor$ subwindows by $k$, giving multiplier length $N \ge V/(2 U_i^5)$. In $W_{i,\mathrm{even}}$, require $Y_i$-roughness of $l$ (Proposition~\ref{prop:sieve}(A) yields $\ge 0.4 N/\log Y_i$ hits) and count extra primes in $(Y_i, \sqrt{V}]$ (conditional mean $\le 10 \log U_i$); in $W_{i,\mathrm{odd}}$, use all multipliers and count primes in $(Y_i, V]$ (mean $\le 10\log U_i$). Retaining hits with at most $r/2$ extra bases, at each place the surviving list of maximum $V$ shows at most $2^{r + 1 + r/2} \le 4^r$ candidate marks. Uniform random marking and Chernoff yield at least $V / (100 U_i^5 D_j 4^r)$ places ($D_{\mathrm{even}} = \log Y_i$, $D_{\mathrm{odd}} = 1$). Meanwhile, every complement has at least $k/2 - 1$ primes $> Y_i$; choosing the $j_0 = \lfloor k/5 \rfloor$ smallest (product $\le \sqrt{V}$) bounds the demand by
+\[
+  \frac{2V}{D_j}\frac{(2\log U_i)^{j_0}}{j_0!} \le \frac{2V}{D_j}\left(\frac{1}{50}\right)^{j_0} < \frac{V}{100 U_i^5 D_j 4^r},
+\]
+since $50^{1/5}/2 > 1.09$ and $k \ge 2000\log U_i$.
+
+Tracking the smooth part across stages: initially $\log a_{Y_0} \le (41\ell/U_0)X$, and stage $i \to i+1$ adds at most $(2000\log U_i + 1) X / \sqrt{U_i}$. Summing backwards from $U_m > D$ gives $O((\log D)/D) X \le \tau X$ for large $D$, so $a_Y \le L^\tau$ for all $a \in A_{\mathrm{rem}}$, and $k \le U = U_m \le D^2 = M$.
+
+\emph{Deletion bounds~(iii):} For any subsequent list demanding $d \mid b'$ with scale $V = L/d$ in a window of threshold $B$, active higher powers $t < B$ coprime to $d$ satisfy $t \le V$ when $B \le V$ (contributing at most $2 V S$ hits), and in $J_{\mathrm{main}}$ ($V \ge L^{1/4}$) they contribute at most $V S + 2X\sqrt{T} = o(V/X^A)$. For a shared prime base $p \mid d$, either $p^a \parallel d$ has $a = 1$ (so any reserved $p^j \ge Y_0$ adds a factor $p^{j-1} \ge \sqrt{Y_0}$, costing $\le 2X(V/\sqrt{Y_0} + 1)$), or $a \ge 2$ (which forces $p \le \sqrt{Y_0}$ inside the fully read smooth part, where exact valuation reading prohibits any higher power $p^j \ge Y_0$). Thus total reservation losses are $o(V/X^A)$ uniformly in $x$.
+\end{proof}
+
+% =========================================================================
+\section{Proof of Theorem~\ref{thm:linear}: Linear-Threshold Full Level Covering}\label{sec:linear}
+% =========================================================================
+
+We now book the remaining set $A_{\mathrm{rem}}$ from Proposition~\ref{prop:presep} under the linear hypothesis $n = |A| \le L/C_0$.
+
+\subsection{Short Windows, Density Weights, and Minimal Dense Divisors}\label{subsec:mindiv}
+
+\begin{lemma}[Short Rough and Mixed Window Capacity]\label{lem:short-windows}
+There exists $\kappa = \kappa(D) > 0$ such that on any short window of length $\lfloor D^{-6} L \rfloor$ (after removing Class~3 reservations):
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{(Rough window)} For squarefree rough marks $d$ (all primes $> Y$) with optional coprime prime $q > Y$, if every active list scale $V = L/d$ or $L/(dq)$ satisfies $V \ge Y$ and every prime base of $d$ is $\le V$, then all demands $\le \kappa V$ can be booked simultaneously in disjoint mark regions.
+  \item \textbf{(Mixed window)} For marks $m = h e$ with $h \in \mathcal{H}$ (defined in~\eqref{eq:H-def} below: $h \le L^{0.01}$ $Y$-smooth with all full higher prime powers $< Y_0$) and $e$ squarefree with primes $> Y$, with optional coprime prime $q > Y$, if every active list scale $V$ satisfies $V \ge Y^2$ and every base of $e$ is $\le V/Y$, then all demands $\le \kappa V / X$ can be booked simultaneously in disjoint mark regions.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $Z = Y^{1/100}$. Since $Y_0 < Z$ for large $L$, every full prime power of $m$ with base $> Z$ is simple. In case~(ii) we require $b'_Z = m_Z$ (exact $Z$-smooth part, ensured by $Z$-roughness of the multiplier $l$). The multiplier length is $N \ge D^{-6} V/2$. In case~(i), the mean number of extra primes of $l$ in $(Y, V]$ is at most $3\log U$. In case~(ii), Proposition~\ref{prop:sieve}(A) yields at least $0.4 N / \log Z$ $Z$-rough multipliers, and for each $p \in (Z, V/Y]$ at most $2N/(p\log Z)$ hits (as $N/p \ge D^{-6} Y/2 \ge Z^{32}$), giving conditional mean at most $10\log(100U)$.
+
+Retain on each list only hits with at most $40\log(100U)$ extra primes in the counted range; Markov and Proposition~\ref{prop:presep}(iii) leave at least $N/4$ (resp.\ $N/(10\log Z)$) places. At any place $b'$, consider a surviving list of \emph{maximum} scale $V$: every base $> Z$ of any candidate mark at $b'$ lies in the counted range of this maximal list, and hence comes from its own mark ($\le 100 D^2$ bases $> Z$), at most one auxiliary prime $q$, and the $\le 40\log(100U)$ counted extra primes. Thus at most
+\[
+  H := 2^{\lceil 100D^2 + 2 + 40\log(100D^2) \rceil}
+\]
+candidate marks compete at $b'$, with zero assumption on $\omega(b')$. Choosing one candidate uniformly at random per place and applying Chernoff over the $\le 4L^2$ active lists secures capacity $\kappa = D^{-6}/(1000 H)$ simultaneously.
+\end{proof}
+
+\subsection{Crossing the Square-Root Barrier: Weighted Hall and Partner Switching}\label{subsec:sqrt}
+
+Fix $a_0 = 0.01$. First observe that for every $V \in [L^{1/4}, L]$ and sufficiently large $D$, there is an absolute constant $g \in (0, 10^{-9})$ such that both of the following supply gaps hold (meaning $\ge 10g V$ integers up to $V$, or $\ge 10g V/\log Y$ when $Y$-roughness is required):
+\begin{enumerate}[label=(G\arabic*)]
+  \item \emph{$L^{a_0}$-smooth numbers} (optionally $Y$-rough): pick $h > 4/a_0$ fixed and $h$ primes in $(V^{(1-a_0/2)/h}, \allowbreak V^{(1-a_0/4)/h}]$. Multiplying their product $d$ by any (optionally $Y$-rough) factor $\le V/d \in [V^{a_0/4}, V^{a_0/2}]$ has multiplicity at most $(2h)^h$, yielding at least $0.4 (\mu/(2h))^h V / \log Y$ numbers, where $\mu = \frac{1}{2}\log\frac{1-a_0/4}{1-a_0/2}$.
+  \item \emph{Numbers with at least two distinct primes $> L^{a_0}$} (optionally $Y$-rough): pick one prime in $(L^{0.02}, L^{0.03}]$ and one in $(L^{0.04}, L^{0.05}]$ (leaving scale $\ge L^{0.17} \ge Y^{32}$, multiplicity $\le 50^2$).
+\end{enumerate}
+
+We process $A_{\mathrm{rem}}$ through the three $\alpha$-windows $W_{\alpha,1}, W_{\alpha,2}, W_{\alpha,3}$ before defining density weights:
+\begin{itemize}
+  \item \emph{Window $W_{\alpha,1}$ ($k \ge 2$ and $p_2 \ge L^{0.5-\delta}$):} Set $m = a/(p_1 p_2) \le L^{2\delta} =: Z_*$. Book exact mark $b'_{Z_*} = m$ with auxiliary $p_2$, leaving $p_1$ as a pure completion. Demand is $\le \pi(V) \le 4V/X$ on both auxiliary and fill lists, while Proposition~\ref{prop:sieve}(A) offers $\ge 0.3\alpha V / \log Z_* > 4V/X$.
+  \item \emph{Window $W_{\alpha,2}$ (remaining $k \le 2$):} Book exact mark $b'_Y = s$ with auxiliary $p_2$ (if $k=2$), leaving $p_1$ as a pure completion. Demand is $\le 4(1 + 2\log U)V/X$ while offer is $\ge 0.3\alpha V/\log Y$.
+\end{itemize}
+All remaining elements now satisfy $k \ge 3$ and $p_2 < L^{0.5-\delta}$. On this set alone, choose $0 < \xi < 1$ small (after $D$, $\kappa$, $\lambda$, $\theta$, $\beta$ below) and set $\eta_j = \xi^{M+1-j}$ ($0 \le j \le M$), requiring $n/L \le \eta_0 = \xi^{M+1}$. For any squarefree $Y$-rough divisor $d$, define
+\[
+  \nu(d) := \frac{d}{L}\#\{a \text{ remaining} : d \mid a\}.
+\]
+Call $t$ with $\omega(t) = j \ge 1$ \emph{dense} if $\nu(t) > \eta_j$, and let $P$ be the set of dense primes. Then $\sum_{p \in P} 1/p \le M\xi$, and for every non-dense $v$ with $\omega(v) = i < j$,
+\begin{equation}\label{eq:dense-div}
+  \sum_{\substack{t \text{ dense},\ \omega(t) = j \\ v \mid t}} \frac{v}{t} \le \frac{2^M \eta_i}{\eta_j} \le 2^M \xi.
+\end{equation}
+
+\emph{Window $W_{\alpha,3}$ (dense primes above $\sqrt{L}$).} Set $P_> = \{q \in P : q > \sqrt{L}\}$. Every remaining element divisible by $q \in P_>$ has the form $q u$ with $u < \sqrt{L}$ and all prime factors of $u$ at most $L^{0.5-\delta}$. We construct an injective matching of the cofactors $u$ (with their multiplicities $r_u \le \pi(V_u) \le 4V_u/X$, $V_u = L/u$) inside $W_{\alpha,3}$, leaving $q$ as a pure completion. Define $F_u$ to be the multiples $b' = ul \in W_{\alpha,3}$ with $l$ $Y$-rough (after Class~3 reservations) satisfying
+\begin{equation}\label{eq:Fu-prune}
+  \#\{p \mid l : Y < p \le L^{0.5-\delta}\} \le 1.25 \log U.
+\end{equation}
+On length $N = (\lfloor \alpha L \rfloor / L) V_u$, Proposition~\ref{prop:sieve}(A) gives $\ge 0.54 N/\log Y$ rough hits and conditional mean $\le (0.58/0.54)(\log U + o(1)) \le 1.10\log U$ for~\eqref{eq:Fu-prune}, so Markov gives $|F_u| \ge 0.04 \alpha V_u / \log Y$. Set weights $w_u = r_u/|F_u| \le 100/(\alpha U)$. For any fixed $u = s v$, we bound $\frac{1}{|F_u|} \sum_{b' \in F_u} \sum_{u' > u : b' \in F_{u'}} w_{u'}$:
+\begin{itemize}
+  \item Every intersecting $u'$ has $u'_Y = u_Y = s$, say $u' = s v'$. If $\gcd(v, v') = 1$, then $v' \mid l$ uses only primes counted in~\eqref{eq:Fu-prune}, giving at most $2^{1.25\log U}$ choices of $u'$ per place $b'$ and total contribution $\le 100 U^{1.25\log 2 - 1}/\alpha \le 1/8$ (since $1.25\log 2 < 1$).
+  \item If $d = \gcd(u, u') > s$, write $u' = d h'$ with $h' > 1$ $Y$-rough. The common multiplier length is $V_u/h' > Y$, so Proposition~\ref{prop:sieve}(A) at cutoff $Y^{1/40}$ yields $|F_u \cap F_{u'}| \le 80 V_u/(h'\log Y)$. Summing over $u'$ with fixed $d$ gives
+  \[
+    \sum_{u'} \frac{w_{u'}}{h'} \le \frac{25\log Y}{\alpha}\frac{d}{L} \sum_{q \in P_>} \#\{1 < h' \le L/(dq) : P^-(h') > Y\} \ll \frac{M\xi}{\alpha}.
+  \]
+  Summing over $\le 2^M$ choices of $d$ gives $O_D(2^M M\xi/\alpha^2) \le 1/8$ for small $\xi$.
+\end{itemize}
+For any subset $J$ of distinct cofactors, setting $f = \sum_{u \in J} w_u \1_{F_u}$ and $r = \sum_{u \in J} r_u$ gives $\sum f = r$ and $\sum f^2 \le r(100/(\alpha U) + 2 \cdot \frac{1}{4}) \le r$, whence $|\bigcup_{u \in J} F_u| \ge r$ by Cauchy--Schwarz. Hall's theorem gives the required injective matching, without ever banning multiples of $P_>$ from $J_{\mathrm{main}}$.
+
+\emph{Remaining elements (no prime in $P_>$).} Set $P_- = P \setminus P_>$. Every remaining element $a = s p_1 \cdots p_k$ ($k \ge 3$, $p_2 < L^{0.5-\delta}$) is routed into two orders according to how many of its primes lie in $P_-$:
+
+\textbf{Case A (No prime in $P_-$).} Let $c = p_3 \cdots p_k$.
+\begin{itemize}
+  \item If $c p_1$ has no dense divisor, plan mark $s$ with auxiliary $p_2$ in $J_{\mathrm{main}}$ and mark $c$ with auxiliary $p_1$ in the short rough window (demands $\le \xi V$ by definition of $\nu$).
+  \item Otherwise, choose a divisibility-minimal dense divisor $t \mid c p_1$ ($\omega(t) \ge 2$), pick a prime $x_0 \mid \gcd(t, c)$, set $e = c/x_0$, and book mark $x_0$ with auxiliary $p_2$ in the short rough window and mark $s e$ with auxiliary $p_1$ in the first short mixed window. Since $p_2 \nmid t$,~\eqref{eq:dense-div} with $v = x_0$ bounds rough auxiliary demand by $M 2^M \xi L/(x_0 p_2)$ (and fill by $\xi L/x_0$). On the mixed list $(s, e, p_1)$, $v = t/x_0 \mid e p_1$ is non-dense ($\le 2^M$ choices), so~\eqref{eq:dense-div} bounds $\sum 1/x_0 \le 2^M \xi$, and counting the free prime $p_2 \le V/x_0$ via PNT yields demand $O_D(\xi) V/X$ (and similarly for fill after summing $1/p_1$).
+\end{itemize}
+
+\textbf{Case B (At least two primes in $P_-$).} Pick a dense prime $x_0 \ne p_1$ and another prime $y$ so that at least one dense prime remains (for $\{p_2, p_3\}$ take $x_0 = p_3, y = p_1, z = p_2$; otherwise take $y$ to be the second-largest of the remaining primes, preserving $x_0 \le L/(x_0 y)$ even if $p_1 > \sqrt{L}$). Let $z$ be the largest remaining prime and $e$ the product of the rest. Book $x_0$ with auxiliary $y$ in the short rough window (demand $\le M\xi V$ by summing over the third dense prime) and $s e$ with auxiliary $z$ in the first short mixed window (demand $O_D(\xi) V/X$ by summing over $x_0 \in P_-$ and free $y$).
+
+\textbf{Case C (Exactly one prime $x_0 \in P_-$; partner switching).} Let $z > y_0$ be the two largest remaining primes $> Y$. For $x_0 \in P_-$, set $W = L/x_0 \ge \sqrt{L}$. On $J_{\mathrm{main}}$ (after reservations), assign each place divisible by $P_-$ to its \emph{smallest} dividing prime in $P_-$, so the lost set $G_{x_0}$ satisfies $|G_{x_0}| \le (2M\xi + o_L(1))W$. Call $y \notin P$ ($Y < y \le \sqrt{W}$) \emph{bad} for $x_0$ if $|G_{x_0} \cap y\Z| > g W/y$. Since $R(l) = \sum_{Y < p \le \sqrt{W}} \1_{p \mid l}$ satisfies $\sum_l R(l)^2 \le 2W(2\log U + (2\log U)^2)$, Cauchy--Schwarz shows that the bad primes for $x_0$ have reciprocal sum $O_D(\sqrt{\xi}/g)$.
+
+Keep $y = y_0$ if $y_0$ is good; if $y_0$ is bad, then necessarily $x_0 = p_1$ (otherwise $V = W/y_0 \ge x_0$ makes total loss $< gV$), and we switch to any other good prime $y \notin \{x_0, z\}$ if one exists. Set $e$ to the product of remaining primes $> Y$, and always book $s e$ with auxiliary $z$ in the first short mixed window (since switching only occurs when $x_0 = p_1$, $\max(e) \le \max(x_0, y) \le V/Y$ and demand remains $O_D(\xi) V/X$). For the pair $(x_0, y)$:
+\begin{itemize}
+  \item \emph{Good partner $y$:} In $J_{\mathrm{main}}$'s $x_0$-region, at least $(1 - 3g)V$ places remain ($V = W/y \ge L^{1/4}$). Original demand misses either (G1) (if $y_0 > L^{a_0}$) or (G2) (if $y_0 \le L^{a_0}$), hence is $\le (1 - 10g)V$; redirected demand sums over bad $y_0$ and is $O_D(\sqrt{\xi}/g)V < gV$. Book each star $(x_0, y)$ on distinct places, take the union of chosen places for $x_0$ (say $j$ places for $r$ orders), and leave $r - j$ pure $x_0$-completions.
+  \item \emph{No good partner, $k \ge 4$:} Book mark $y_0$ with auxiliary $x_0$ in the short rough window (fill $\le M\xi L/y_0$, auxiliary $O_D(\sqrt{\xi}/g)V$ via a second bad prime).
+  \item \emph{No good partner, $k = 3$:} Here $x_0 = p_1 \le \sqrt{L}$ gives $V \ge z > L^{0.24}$. Book single-prime mark $y_0$ with auxiliary $x_0$ in the $D^{-1/2}$-window (auxiliary demand $\le 30 V/U$, fill $\le M\xi L/y_0$); un-sieved local marking with cutoff $12\log U$ has at most $2 + 12\log U$ single-prime candidates per place and delivers $\ge D^{-1/2} V / (8(2 + 12\log U))$ places, which suffices for large $D$ and small $\xi$.
+\end{itemize}
+
+\emph{Smooth marks in $J_{\mathrm{main}}$.} On $J_{\mathrm{main}}$ outside the $P_-$-regions (disjoint from Case C), the planned smooth-mark orders from Case~A (no dense divisor in $cp_1$) have $V = L/s$ or $L/(s p_2) \ge L^{0.5+\delta-\tau}$. Excluding $P_-$ removes $\le 2M\xi V/\log Y$ places (as $V/p \ge L^{\delta-\tau} \ge Y^{32}$), leaving at least $((1-g)A_Y - 1/(10^5\log_Y V) - 2M\xi - o_L(1)) V/\log Y$ places. Every auxiliary list $(s, p_2)$ automatically misses (G1) or (G2), giving a $10g V/\log Y$ demand gap! For $s = 1$ no fill is needed; for $s$ a single prime power, pure completions cover the unfilled gap after star booking. Thus the \emph{only} remaining potential overflow is the set of overloaded composite smooth marks
+\[
+  \mathcal{T} := \bigl\{s \le L^\tau \text{ $Y$-smooth} : \omega(s) \ge 2,\ m_s > (A_Y - 5g) V_s / \log Y\bigr\},
+\]
+where $m_s$ counts the planned Case~A smooth-mark orders for $s$.
+
+\subsection{Splitting Overloaded Smooth Marks and Exact Integer Balance}\label{subsec:split}
+
+For each $s \in \mathcal{T}$, mark all its planned Case~A rows falling in the region
+\begin{equation}\label{eq:mark-region}
+  L^{0.33} < p_2 \le L^{0.34}, \qquad L^{0.15} < c \le L^{0.18}, \qquad \frac{V_s}{2 c p_2} < p_1 \le \frac{V_s}{c p_2}.
+\end{equation}
+Since $p_1 \ge L^{0.48-\tau}/2 > p_2 > c$, every representation is unique. Summing over all $Y$-rough $c \in (L^{0.15}, L^{0.18}]$ ($\sum 1/c \ge 0.01 U$), $p_2 \in (L^{0.33}, L^{0.34}]$ ($\sum 1/p_2 > 0.01$), and $p_1$ via PNT yields at least $10^{-5} V_s/\log Y$ rough integers in~\eqref{eq:mark-region}. Because $m_s > (A_Y - 5g)V_s/\log Y$ while total rough integers up to $V_s$ are $\le (A_Y + g)V_s/\log Y$, fewer than $6g V_s/\log Y$ are missing from $A$, so at least $10g V_s/\log Y$ rows of mark $s$ are marked (as $g < 10^{-9}$). Removing them from the fill obligation of $s$ reduces its remaining unmarked count $r$ to $r \le (A_Y - 9g) V_s / \log Y$.
+
+To re-book the marked rows of $\mathcal{T}$ across the two additional short mixed windows, we introduce the product probability measure on all $Y$-smooth positive integers (ordering primes $l_1 < \cdots < l_N \le Y$ with independent coordinates $E_i = v_{l_i}$):
+\[
+  \mu(h) := \frac{1}{h} \prod_{p \le Y}\left(1 - \frac{1}{p}\right), \qquad \mu(E_i = e) = \left(1 - \frac{1}{l_i}\right) l_i^{-e}.
+\]
+Define the admissible target set
+\begin{equation}\label{eq:H-def}
+  \mathcal{H} := \bigl\{h \text{ $Y$-smooth} : h \le L^{0.01},\ \text{every full prime power } p^j \parallel h\ (j \ge 2)\text{ satisfies } p^j < Y_0\bigr\}.
+\end{equation}
+Conditioning on any prefix or suffix of coordinates matching some $s \in \mathcal{T}$ leaves $\E[\log(\text{free part})] \le 2\log Y$ and higher-power tail $o(1)$, so at least half of the conditional mass lies in $\mathcal{H}$. Moreover, by Efron--Stein orthogonality of the centered conditional expectations $\E[\1_F \mid E_i] - \mu(F)$, for every event $F$ and every $v \ge 2\mu(F) > 0$,
+\begin{equation}\label{eq:efron-stein}
+  \sum_{i, e : \mu(F \mid E_i = e) > v} \mu(E_i = e) \le \frac{4\mu(F)}{v^2}.
+\end{equation}
+
+\begin{lemma}[Product-Space Splitting Lemma]\label{lem:split}
+Let $0 < \lambda < 1$, $\theta = \lambda/100$, and $\beta = \lambda \theta^2 / 1000$. Suppose $\mathcal{S} \subseteq \mathcal{T}$ satisfies $\mu(\mathcal{S}) \le \beta$ and $\mu(\mathcal{S} \mid E_i = e) \le \beta$ for all $i, e$. Then for each $s \in \mathcal{S}$ there is a probability distribution over cuts $0 \le i \le N$ and pairs $(h_1, h_2) \in \mathcal{H}^2$ such that $h_1$ agrees with $s$ on coordinates $1,\ldots,i$, $h_2$ agrees with $s$ on coordinates $i+1,\ldots,N$, and for both sides $j \in \{1, 2\}$,
+\begin{equation}\label{eq:split-bound}
+  \sum_{s \in \mathcal{S}} \mu(s) \Prb_s(h_j = h) \le \lambda \mu(h) \qquad \forall h \in \mathcal{H}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Given any subsets $B_1, B_2 \subseteq \mathcal{H}$, call $s \in \mathcal{S}$ \emph{blocked} if no cut $i$ admits $h_1 \in \mathcal{H}\setminus B_1$ and $h_2 \in \mathcal{H}\setminus B_2$. We first show
+\begin{equation}\label{eq:split-block}
+  \mu\{s \in \mathcal{S} : s \text{ blocked}\} \le \frac{\lambda}{4}(\mu(B_1) + \mu(B_2)).
+\end{equation}
+Let $F_1$ (resp.\ $F_2$) be the union in the full product space of all prefix cylinders (resp.\ suffix cylinders) occurring in $\mathcal{S}$ that have no extension in $\mathcal{H}\setminus B_1$ (resp.\ $\mathcal{H}\setminus B_2$). Maximal cylinders on each side are disjoint and each places $\ge 1/2$ of its mass in $\mathcal{H}$, hence in $B_j$; thus $\mu(F_j) \le 2\mu(B_j)$. If $\max(\mu(F_1), \mu(F_2)) \ge \theta/2$, then $\mu(\mathcal{S}) \le \beta \le \lambda\theta/16$ gives~\eqref{eq:split-block}. Otherwise neither empty prefix nor empty suffix is blocked. Every blocked $s \in \mathcal{S}$ then has a \emph{first} blocked prefix length $i \ge 1$ (event $A_{i,e}$ determined by coordinates $1,\ldots,i$ with $E_i = e$), and its suffix from coordinate $i$ to $N$ must also be blocked (event $C_i \subseteq F_2$ determined by coordinates $i,\ldots,N$, else cutting after $i-1$ would succeed). On the full product space, $A_{i,e}$ and $C_i$ are conditionally independent given $E_i = e$. Dropping $\1_{\mathcal{S}}$ on pairs $(i, e)$ with $\mu(F_2 \mid E_i = e) \le \theta$ gives total contribution $\le \theta \sum_{i,e} \mu(A_{i,e}) \le \theta \mu(F_1) \le 2\theta \mu(B_1)$; restoring $\1_{\mathcal{S}}$ on pairs with $\mu(F_2 \mid E_i = e) > \theta$ and applying~\eqref{eq:efron-stein} gives $\le \beta \cdot 4\mu(F_2)/\theta^2 \le 8\beta\mu(B_2)/\theta^2$. Since $2\theta + 8\beta/\theta^2 < \lambda/4$, this proves~\eqref{eq:split-block}.
+
+For any nonnegative weights $w_1, w_2$ on $\mathcal{H}$, applying~\eqref{eq:split-block} to $B_j = \{h : w_j(h) > t/2\}$ and integrating over $t \ge 0$ yields
+\[
+  \sum_{s \in \mathcal{S}} \mu(s) \min_s(w_1(h_1) + w_2(h_2)) \le \frac{\lambda}{2} \sum_{j=1}^2 \sum_{h \in \mathcal{H}} \mu(h) w_j(h).
+\]
+Consider minimizing the continuous convex functional
+\[
+  \Phi := \sum_{j=1}^2 \sum_{h \in \mathcal{H}} (u_j(h) - \lambda\mu(h))_+^2,
+  \qquad u_j(h) := \sum_{s \in \mathcal{S}} \mu(s)\Prb_s(h_j = h),
+\]
+over the compact product of simplices of distributions for $s \in \mathcal{S}$. If $\Phi > 0$ at a minimizer, setting $w_j(h) = (u_j(h) - \lambda\mu(h))_+$ and moving infinitesimally toward an optimal choice per $s$ yields directional derivative $\le 2(\frac{\lambda}{2} - \lambda)\sum w_j \mu < 0$, contradiction. Thus $\Phi = 0$, proving~\eqref{eq:split-bound}.
+\end{proof}
+
+\begin{proof}[Completion of the Proof of Theorem~\ref{thm:linear}]
+Choose $0 < \lambda < 1$ so that $(2D^2 + 20\log(D^2) + 20)\lambda \le \kappa/16$, set $\theta, \beta$ as in Lemma~\ref{lem:split}, and choose $\xi > 0$ small enough that $\mu(\mathcal{T}) \le \frac{A_Y}{A_Y - 5g}\frac{n}{L} \le 2\xi^{M+1} \le \min(\beta/2, \lambda\beta^2/8)$. Call a prime power $t = l_i^e$ \emph{conspicuous} if $\mu(\mathcal{T} \mid E_i = e) > \beta$ (necessarily $e \ge 1$ since $\mu(E_i = 0) \ge 1/2$). By~\eqref{eq:efron-stein}, the set $\mathcal{Q}$ of conspicuous prime powers satisfies
+\begin{equation}\label{eq:conspicuous}
+  \sum_{t \in \mathcal{Q}} \frac{1}{t} \le \frac{8\mu(\mathcal{T})}{\beta^2} \le \lambda.
+\end{equation}
+Let $\mathcal{S} \subseteq \mathcal{T}$ consist of those $s \in \mathcal{T}$ having no full prime power in $\mathcal{Q}$. For every $s \in \mathcal{T}\setminus\mathcal{S}$, fix one full prime power $t = t(s) \in \mathcal{Q}$.
+
+\emph{Re-booking marked rows of $s \in \mathcal{S}$:} Draw $(i, h_1, h_2)$ independently per marked row from Lemma~\ref{lem:split}, delete its old planned orders $(s, p_2)$ and $(c, p_1)$, and instead book mark $h_1 p_2$ (no auxiliary) in the first new short mixed window ($V \ge L^{0.65}$) and mark $h_2 c$ with auxiliary $p_1$ in the second new short mixed window ($V = L/(h_2 c p_1) \ge s p_2 / h_2 \ge L^{0.32}$). By~\eqref{eq:split-bound}, $\sum_{s \in \mathcal{S}} \Prb_s(h_j = h)/s \le \lambda/h$, so expected demands are $\le 2\lambda U V/X$ (window~1), $\le 10\lambda V/X$ (window~2 auxiliary), and $\le 20\lambda\log U \cdot V/X$ (window~2 fill).
+
+\emph{Re-booking marked rows of $s \in \mathcal{T}\setminus\mathcal{S}$:} Delete its old rough order $(c, p_1)$, and instead book mark $(s/t)c$ with auxiliary $p_1$ in the second new short mixed window (deterministic demand $\le 10\lambda V/X$ auxiliary and $\le 20\lambda\log U \cdot V/X$ fill by~\eqref{eq:conspicuous}), while retaining the auxiliary star request $p_2$ on the $s$-list of $J_{\mathrm{main}}$ (crediting only $t$ and $p_2$ there).
+
+Because $V \ge L^{0.32}$ and the number of lists is polynomial in $L$, Chernoff's bound fixes a deterministic realization of the random choices in $\mathcal{S}$ where all combined demands in both new mixed windows stay below $\kappa V/X$; Lemma~\ref{lem:short-windows}(ii) then books them simultaneously. Deleting the cancelled old orders only lightens the remaining old lists without recomputing any density weights.
+
+\emph{Exact main-window level balance for $s \in \mathcal{T}\setminus\mathcal{S}$:} Let $r$ be the unmarked rows and $d$ the marked rows of $s$, so $r \le (A_Y - 9g)V_s/\log Y$. In $J_{\mathrm{main}}$'s $s$-list, fulfill every auxiliary star request $p_2$ (for both unmarked and marked rows; unconditional $10g$ gap applies per star), let $j \le r + d$ be the size of their union, and pad within the $s$-list only up to $J := \max(r, j)$ places (possible since the list offers $\ge r$ places and already contains $j$). Credit $r$ of these $J$ places as full copies of $s$ and the remaining $J - r$ places only as copies of $t$, leaving exactly $d - (J - r) \ge 0$ pure completions $t$. Every level of $s/t$ for the $d$ marked rows was already paid in the second new mixed window, no $t$-level at any place is double-counted, and the integer slot cost is $J + (d - (J - r)) = r + d$ (valid even when $j < r$, $j > r$, $r = 0$, or $d = 0$).
+
+Finally, for every prime $p$ with $r_p$ remaining pure completions, select from the complement of the already booked set up to $r_p$ integers of highest $p$-valuation and take the union over all $p$. If $c_i$ hits at level $p^i$ were already booked, the union achieves at least $\min(c_i + r_p, |I \cap p^i \Z|) \ge |A \cap p^i \Z|$ hits, at total cost $\le \sum_p r_p$. Every original in $A$ has spent at most two slots, and the parameter chain
+\[
+  a_0 \to g \to \alpha \to \delta \to \tau \to D \to \kappa \to \lambda \to (\theta, \beta) \to \xi \to C_0 := \xi^{-(D^2 + 1)} \to L_0
+\]
+is strictly acyclic and independent of $A$ and $x$. This completes the proof of Theorem~\ref{thm:linear}.
+\end{proof}
+
+% =========================================================================
+\section{The Half-Sample Certificate, Stability, and the Dense End}\label{sec:halfsample}
+% =========================================================================
+
+We now analyze the positive-density regime $\liminf |A|/L > 0$, proving Theorem~\ref{thm:dense} and establishing sharp structural stability for any hypothetical counterexample sequence.
+
+\subsection{The Half-Sample Divisor Polynomial with Two Remainder Terms}
+
+Inspired by the Lean~4 half-sample certificate of \texttt{begcdn}~\cite{BegcdnLean}, we construct an explicit divisor polynomial $C_v(b)$ retaining two quantitative remainder terms. The proof below is completely self-contained and imports no external Lean code or unproved theorem.
+
+\begin{lemma}[Half-Sample Certificate]\label{lem:halfsample}
+Let $L \ge 1$ be an integer, $\mathcal{P}$ a subset of primes $\le L$, and $0 \le z_p \le 1$ ($p \in \mathcal{P}$). For any positive integer $b$, let $I_p(b) = \1_{p \mid b}$, $u(b) = \sum_{p \in \mathcal{P}} z_p I_p(b)$, and let $T_{\mathrm{all}}(b)$ be the random sum of $z_p$ over an independent fair ($\frac{1}{2}$-probability) subsample of the dividing primes $p \in \mathcal{P}$ of $b$. For any $v \in [0, 1]$, there exists a polynomial $C_v(b)$ in $\{I_p(b)\}_{p \in \mathcal{P}}$ supported on squarefree products $d \le L$ from $\mathcal{P}$ with all coefficients of magnitude at most $1$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item For every positive integer $b$,
+  \begin{equation}\label{eq:hs-ub}
+    C_v(b) \;\le\; 2\,\E H_v(T_{\mathrm{all}}(b)) \;\le\; H_v(u(b)).
+  \end{equation}
+  \item For every $1 \le b \le L$, letting $p > r$ be the two largest primes in $\mathcal{P}$ dividing $b$ (padded with price $0$ if fewer than two divide $b$) and $T$ the fair subsample sum of the remaining dividing primes in $\mathcal{P}$,
+  \begin{equation}\label{eq:hs-lb}
+    C_v(b) \;\ge\; \E\bigl[H_v(z_p + T) + H_v(z_r + T)\bigr]
+    \;=\; u(b) - 2v + \E\bigl[(v - z_p - T)_+ + (v - z_r - T)_+\bigr].
+  \end{equation}
+  In particular, $C_v(b) \ge 0$ for all $1 \le b \le L$.
+  \item \emph{(Strict shifted loss)} For $v = 1$ and any $b \ge 1$ divisible by at least two distinct primes $p, r \in \mathcal{P}$ with $z_p, z_r \ge 0.9$,
+  \begin{equation}\label{eq:hs-loss}
+    H_1(u(b)) - C_1(b) \;\ge\; 0.4.
+  \end{equation}
+  \item \emph{(Periodic transfer)} Suppose $\sum_{p \in \mathcal{P}} 1/p \le K$ for a fixed $K > 0$, and let $G(b)$ be any polynomial supported on squarefree products $d \le L$ from $\mathcal{P}$ whose coefficients may depend on $b \bmod Q$ (for a fixed integer $Q \ge 1$) and are bounded in magnitude by a fixed constant. Then, uniformly in $x \ge 1$,
+  \begin{equation}\label{eq:hs-transfer}
+    \sum_{b \in I} G(b) = \sum_{a = 1}^L G(a) + o_{K, Q}(L).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a descending list $J$ of primes in $\mathcal{P}$ and $D \le L$, approximate $E(J) = \prod_{t \in J}(1 - I_t/2)$ by recursive polynomials $l_D(J), u_D(J)$, both equal to $1$ on the empty list, and for $J = (t, J')$ defined by
+\[
+  (l_D, u_D)(J) :=
+  \begin{cases}
+    (0,\ u_D(J')), & D t > L, \\
+    \bigl(l_D(J') - \frac{1}{2} I_t u_{Dt}(J'),\ u_D(J') - \frac{1}{2} I_t l_{Dt}(J')\bigr), & D t \le L.
+  \end{cases}
+\]
+By induction, $l_D \le E \le u_D$ everywhere, and every nonzero monomial $W \subseteq J$ satisfies $D \prod_{t \in W} t \le L$ with coefficient of magnitude $\le 2^{-|W|}$. Writing $h(J) = \prod_{t \in J,\, I_t = 1} t$, if $D h(J) c \le L$ for an upper bound $c \ge 1$ on all primes in $J$, then the cutoff branch $D't > L$ is never entered along any dividing prime and both $l_D, u_D$ equal $E(J)$ exactly. Under the weaker condition $D h(J) \le L$, induction gives
+\begin{equation}\label{eq:sieve-poly-pos}
+  0 \le l_D(J) \qquad\text{and}\qquad u_D(J) \le 2 E(J):
+\end{equation}
+indeed, for $I_t = 0$ this is immediate; for $I_t = 1$, $Dt \le L$ and $D h(J') t \le L$ makes $(l_D, u_D)(J') = (E(J'), E(J'))$ exact, while $(l_{Dt}, u_{Dt})(J')$ satisfies~\eqref{eq:sieve-poly-pos} inductively, giving $l_D(J) \ge E(J') - 2E(J')/2 = 0$ and $u_D(J) \le E(J') = 2E(J)$.
+
+Write $\Delta_z F(w) = F(w + z) - F(w)$. Peeling off the two largest primes in $\mathcal{P}$ gives the identity
+\[
+  2\,\E H_v(T_{\mathrm{all}}) = \sum_{p \in \mathcal{P}} I_p H_v(z_p) + \frac{1}{2}\sum_{\substack{p, r \in \mathcal{P} \\ p > r}} I_p I_r\, \E\bigl[\Delta_{z_p}\Delta_{z_r} H_v(T_{<r})\bigr],
+\]
+where $T_{<r}$ is the fair subsample sum on $J = \{t \in \mathcal{P} : t < r\}$. By convexity and 1-Lipschitzness of $H_v$, $F := \Delta_{z_p}\Delta_{z_r} H_v$ takes values in $[0, 1]$. Define $C_v(b)$ by replacing each inner expectation $\E F(T_{<r})$ by
+\begin{equation}\label{eq:hs-row}
+  \sum_{\substack{S \subseteq J \\ D = p r \prod_{t \in S} t \le L}} 2^{-|S|} \Bigl(\prod_{t \in S} I_t\Bigr) F\Bigl(\sum_{t \in S} z_t\Bigr)\, l_D(J \setminus S).
+\end{equation}
+Since $l_D \le E$ and $F \ge 0$, $C_v \le 2\,\E H_v(T_{\mathrm{all}})$ holds everywhere, and pairing every subsample with its complement gives $H_v(a) + H_v(b) \le H_v(a+b)$, yielding~\eqref{eq:hs-ub}. For any monomial support with $k + 2$ primes, its two largest primes $p, r$ are unique and the remaining $k$ primes split between $S$ and $l_D$ in at most $2^k$ ways, each contributing magnitude at most $\frac{1}{2}\cdot 2^{-k}$, so all coefficients have magnitude $\le 1$.
+
+For $1 \le b \le L$, every dividing pair $p > r$ satisfies $p r h(J) \le b \le L$, so every row~\eqref{eq:hs-row} is nonnegative by~\eqref{eq:sieve-poly-pos}. Moreover, every dividing pair except possibly the top pair $(p_{\max}, r_{\max})$ misses a strictly larger dividing prime $> r$, so $p r h(J) r \le b \le L$ and its row is exact! Dropping only the nonnegative top row leaves $2\,\E H_v(T_{\mathrm{all}}) - \frac{1}{2}\E\Delta_{z_p}\Delta_{z_r} H_v(T) = \E[H_v(z_p + T) + H_v(z_r + T)]$, proving~\eqref{eq:hs-lb}.
+
+For~\eqref{eq:hs-loss}, if $b$ has exactly two dividing primes $p, r$ with $z_p, z_r \ge 0.9$, then $H_1(u) - 2\,\E H_1(T_{\mathrm{all}}) = (z_p + z_r - 1)/2 \ge 0.4$. Adding any further dividing prime with price $z \ge 0$ increases $H_1(u)$ by $z$ while increasing $2\,\E H_1(T_{\mathrm{all}})$ by at most $z$, so~\eqref{eq:hs-loss} holds even on arbitrarily large CRT hubs.
+
+Finally, for~\eqref{eq:hs-transfer}, given any $\delta > 0$, choose a finite set of primes of reciprocal sum $> K + \log(1/\delta)$, and let $F$ be its subset outside $\mathcal{P}$. Every monomial support $d \le L$ of $G$ avoids all primes in $F$, so the number of supports is at most $\prod_{p \in F}(1 - 1/p) L + O_{\delta, K}(1) \le \delta L + O_{\delta, K}(1)$. Each congruence $d \mid b$ and $b \equiv r \pmod Q$ differs in count by at most $1$ between $[1, L]$ and $I$, yielding~\eqref{eq:hs-transfer}.
+\end{proof}
+
+\subsection{Stability of Counterexamples and Proof of Theorem~\ref{thm:dense}}
+
+Consider a hypothetical counterexample sequence $(L, A, x)$ with $L \to \infty$ and $\liminf n/L > 0$ for which no $B \subseteq I$ with $|B| \le 2n$ satisfies $\prod_A a \mid \prod_B b$.
+
+\begin{proposition}[Stability and Multi-Hit Bound]\label{prop:multihit}
+Along any counterexample sequence with $L \to \infty$ and $\liminf n/L > 0$, there exist dual prime prices $0 \le z_p \le 1$ ($p \le L$) with $w(b) := \sum_{p \le L} z_p v_p(b)$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $\sum_{a \in A} (w(a) - 2) - \sum_{b \in I} H_1(w(b)) \ge -o(L)$ and $\sum_{p \le L} z_p/p \le 12$.
+  \item Setting $\mathcal{P} := \{p \text{ prime} : L^{1/3} < p \le L^{2/3},\ z_p \ge 0.9\}$ and $R(b) := \#\{p \in \mathcal{P} : p \mid b\}$, all but $o(L)$ elements of $A$ have the unique factorization $a = s p q$ with $p < q \in \mathcal{P}$ and $s < L^{1/3}$ (call this subset $A_*$).
+  \item Furthermore,
+  \begin{equation}\label{eq:multihit}
+    \sum_{p \le L^{1/3}} \frac{z_p}{p} = o(1) \qquad\text{and}\qquad \sum_{b \in I} R(b)\1_{R(b) \ge 2} = o(L).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (LP duality and bounded mass):} Consider the LP minimizing $\sum_{b \in I} x_b$ subject to $0 \le x_b \le 1$ and $\sum_{b \in I} v_p(b) x_b \ge \sum_{a \in A} v_p(a)$ for all $p \le L$. The vector $x \equiv 1$ is feasible since $|I \cap p^i\Z| \ge \lfloor L/p^i \rfloor$. An optimal vertex has at most $\pi(L) = o(L)$ fractional entries, so rounding up fails only if the LP optimum exceeds $2n - o(L)$. By LP duality, there exist $z_p \ge 0$ with $\sum_A(w(a) - 2) - \sum_I H_1(w(b)) \ge -o(L)$. Clamping any $z_p > 1$ down to $1$ decreases the target penalty by at least the source decrease (since $w \ge 1$ on every multiple of $p$), so we may assume $0 \le z_p \le 1$.
+
+Let $\mu = \sum_{p \le \sqrt{L}} z_p/p$ and $W(b) = \sum_{p \le \sqrt{L}} z_p \1_{p \mid b}$. On $[1, L]$, $\E_0(W - \mu)^2 \le \mu + 1$. If $\mu \ge 10$, then $\E_0 H_2(w) \le \E_0 w - 2 + 2(\mu+1)/(\mu-2)^2 \le \E_0 w - 1.6$, whereas the mean target penalty is at least $\E_0 w - 1$, contradicting~(i). By Mertens above $\sqrt{L}$, $\sum_{p \le L} z_p/p \le 12$ for large $L$.
+
+\emph{Step 2 (Small primes and small prices vanish):} Fix $R \ge 2$ and $0 < \epsilon < 1$. Decompose $w$ into the periodic part $h_0(b) = \sum_{p^j \le R} z_p \1_{p^j \mid b}$, the pool $\mathcal{P}_\epsilon = \{p \in (R, L] : z_p > \epsilon\}$ with $u(b) = \sum_{p \in \mathcal{P}_\epsilon} z_p \1_{p \mid b}$, and $m = \sum_{R < p \le \sqrt{L},\, z_p \le \epsilon} z_p/p$; set $h = h_0 + m$ and $E_R = \sum_{p^j > R,\, j \ge 2} p^{-j}$. On both $[1, L]$ and $I$, the neglected sum $W_*$ of small simple prices up to $\sqrt{L}$ satisfies $\E(W_* - m)^2 \le \epsilon m + \epsilon^2 + 2m\epsilon/\sqrt{L}$, hence mean absolute deviation $\le 4\sqrt{\epsilon}$. Thus~(i) gives
+\[
+  \sum_{b \in I} H_1(h + u) - \sum_{a \in A}(h + u - 2) \le (E_R + 9\sqrt{\epsilon} + o(1))L.
+\]
+Define $G(b) = C_{1 - h(b)}(b)$ when $h(b) < 1$ and $G(b) = h(b) + u(b) - 1$ when $h(b) \ge 1$. By Lemma~\ref{lem:halfsample}(iv) (pool mass $\le 12/\epsilon$), $\sum_I G = \sum_{[1,L]} G + o(L)$. On $I$, $G \le H_1(h+u)$; on $[1, L]$, $G \ge 0$, $G - \1_A(h+u-2) \ge \1_A \min(h, 1)$, and everywhere on $[1, L]$, $G - \1_A(h+u-2) \ge \min(1, (h-1)_+)$. If $z_p \ge c > 0$ for some fixed prime $p$, picking $j$ with $jc \ge 2$ and $R \ge p^j$ gives $h \ge 2$ on $\lfloor L/p^j \rfloor$ integers, contradicting the second lower bound as $R \to \infty, \epsilon \downarrow 0$. Thus $z_p \to 0$ for every fixed $p$, all higher prime powers contribute $o(L)$, and the first lower bound (using $\liminf n/L > 0$) gives
+\begin{equation}\label{eq:small-prices}
+  \lim_{\epsilon \downarrow 0} \limsup_{L \to \infty} \sum_{p \le L,\ z_p \le \epsilon} \frac{z_p}{p} = 0.
+\end{equation}
+
+\emph{Step 3 (Two near-maximal prices on almost all of $A$):} For any fixed $\epsilon > 0$, using $C = C_1$ on $\mathcal{P}_\epsilon = \{p \le L : z_p > \epsilon\}$ with $u_\epsilon(b) = \sum_{p \in \mathcal{P}_\epsilon} z_p \1_{p \mid b}$, Lemma~\ref{lem:halfsample} yields
+\begin{equation}\label{eq:master-gap}
+  \sum_{a=1}^L \bigl(C(a) - \1_A(a)(u_\epsilon(a) - 2)\bigr) + \sum_{b \in I}\bigl(H_1(u_\epsilon(b)) - C(b)\bigr)
+  \le L \sum_{z_p \le \epsilon} \frac{z_p}{p} + o_\epsilon(L),
+\end{equation}
+where every summand is nonnegative. For any fixed $0 < \delta \le 0.1$, let $\mathcal{D}_\delta = \{p \le L : z_p \ge 1 - \delta\}$. Suppose at least $\sigma L$ elements of $A$ have fewer than two distinct divisors in $\mathcal{D}_\delta$. Fix $\theta < \delta/2$ small enough by~\eqref{eq:small-prices} that $\sum_{z_p \le \theta} z_p/p < \sigma\delta/8$, so at most $\sigma L/4$ integers in $[1, L]$ have simple price sum $\le \theta$ exceeding $\delta/2$. Fix $K > 48/(\sigma\theta)$, so at most $\sigma L/4$ integers have $> K$ divisors with $z_p > \theta$. On the remaining $\ge \sigma L/2$ originals, for every $\epsilon < \theta$, the fair subsample in~\eqref{eq:hs-lb} avoids all primes with $z_p > \theta$ with probability $\ge 2^{-K}$, giving $T \le \delta/2$ and a source gap $\ge 2^{-K} \delta/2$ in~\eqref{eq:master-gap}. Sending $L \to \infty$ then $\epsilon \downarrow 0$ contradicts~\eqref{eq:small-prices}. Thus all but $o(L)$ elements of $A$ have at least two distinct divisors in $\mathcal{D}_\delta$.
+
+\emph{Step 4 (Third moments kill $\mathcal{D} \cap [2, L^{1/3}]$):} For $\mathcal{D} = \mathcal{D}_{0.1}$,~\eqref{eq:hs-loss},~\eqref{eq:small-prices}, and~\eqref{eq:master-gap} imply $\#\{b \in I : \#\{p \in \mathcal{D} : p \mid b\} \ge 2\} = o(L)$. Let $\mathcal{D}_0 = \mathcal{D} \cap [2, L^{1/3}]$, $s = \sum_{\mathcal{D}_0} 1/p$, and $r(b) = \#\{p \in \mathcal{D}_0 : p \mid b\}$. Because $\pi(L^{1/3})^j / L = o(1)$ for $j = 2, 3$ and $\sum_{\mathcal{D}_0} 1/p^2 = o(1)$,
+\[
+  L^{-1}\sum_{b \in I} \binom{r(b)}{2} = \frac{s^2}{2} + o(1), \qquad
+  L^{-1}\sum_{b \in I} \binom{r(b)}{3} \le \frac{s^3}{6} + o(1).
+\]
+For any fixed $K \ge 3$, places with $2 \le r \le K$ contribute $o_K(1)$ to the first sum, while $r > K$ satisfies $\binom{r}{2} \le \frac{3}{K-1}\binom{r}{3}$. Sending $L \to \infty$ then $K \to \infty$ forces $s = o(1)$, proving~(ii) (since at most two primes $> L^{1/3}$ can divide any $a \le L$, so both lie in $(L^{1/3}, L^{2/3}]$ and the cofactor is $s < L^{1/3}$).
+
+\emph{Step 5 (Proof of~\eqref{eq:multihit}):} Fix $0 < c \le 0.1$, let $F(b)$ count divisors of $b$ in $(L^{1/3}, \sqrt{L}]$ with $z_p \ge 1 - c/2$, and let $G(b)$ count divisors in $[2, L^{1/3}]$ with $z_p \ge c$. Applying Step~3 with $\delta = c/2$ shows that all but $o(L)$ elements of $A$ have two distinct prime divisors $> L^{1/3}$ with price $\ge 1 - c/2$, and the smaller of each pair lies in $(L^{1/3}, \sqrt{L}]$; hence the reciprocal mass of the $F$-pool is bounded away from $0$. Whenever $F(b) G(b) > 0$,~\eqref{eq:hs-ub} gives $H_1(u_\epsilon(b)) - C(b) \ge c/4$ for $\epsilon < c$, so $\Prb_I(FG > 0) = o(1)$ by~\eqref{eq:master-gap}. Both $\E_I F^2$ and $\E_I G^3$ are bounded, since every pair of distinct primes in $(L^{1/3}, \sqrt{L}]$ has product $\le L$ (with reciprocal sum $\le 12/(1-c/2)$), and every triple of distinct primes in $[2, L^{1/3}]$ has product $\le L$ (with reciprocal sum $\le 12/c$). Applying H\"older's inequality with exponents $(2, 3, 6)$ to $F \cdot G \cdot \1_{FG > 0}$ yields $\E_I[FG] = o(1)$. On the other hand, since the product of one prime from each pool is $\le L^{5/6} = o(L)$, $\E_I[FG]$ equals the product of their reciprocal masses plus $o(1)$. Hence the $G$-pool has reciprocal mass $o(1)$, and letting $c \downarrow 0$ via~\eqref{eq:small-prices} proves $\sum_{p \le L^{1/3}} z_p/p = o(1)$.
+
+Consequently, all primes $\le L^{1/3}$ (including higher powers) contribute $o(L)$ to $\sum_A w(a)$, while primes $> L^{1/3}$ contribute at most $2$ per original. Thus $\sum_A(w(a) - 2) \le o(L)$, so~(i) forces $\sum_{b \in I} H_1(w(b)) = o(L)$. Whenever $R(b) \ge 2$, we have $H_1(w(b)) \ge 0.9 R(b) - 1 \ge 0.4 R(b)$, proving the second bound of~\eqref{eq:multihit}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dense}]
+Along any counterexample sequence with $n \ge (J + \delta)L$, Proposition~\ref{prop:multihit}(ii) shows that all but $o(L)$ elements of $A$ have two distinct prime factors $> L^{1/3}$. Counting such integers in $[1, L]$ gives
+\[
+  \frac{n}{L} \le \sum_{L^{1/3} < p \le L^{1/2}} \frac{1}{p} \sum_{p < q \le L/p} \frac{1}{q} + o(1) = J + o(1),
+\]
+by Mertens' theorem and Riemann summation (with rounding error $\sum_p \pi(L/p) = O(L/\log L)$), contradicting $n/L \ge J + \delta$. The rigorous rational series evaluation of $J = \int_0^{1/3} \frac{2\operatorname{artanh}(w)}{1-w}\,dw$ (via $w = (y-1)/(y+1)$, truncating at degree $44$ with tail $\le 4\cdot 3^{-45}$) gives $0.14722067695924 < J < 0.14722067695925$ and $6.79252412537 < 1/J < 6.79252412538$.
+\end{proof}
+
+% =========================================================================
+\section{The Per-Prime List Lemma and Proof of Theorem~\ref{thm:main}}\label{sec:bridge}
+% =========================================================================
+
+\subsection{Half-Demand on a Shifted Prime List}
+
+\begin{lemma}[Per-Prime List Lemma]\label{lem:list}
+Let $N \ge 1$ be an integer, $J$ any interval of $N$ consecutive positive integers, $E \subseteq [1, N] \cap \Z$ with $k = |E|$, and fix $T \ge 1$. Consider prime-power weights $0 \le u_d \le T$ ($d = p^i \le \sqrt{N}$, $i \ge 1$) with $\mu := \sum_{d \le \sqrt{N}} u_d/d \le 1$, and set $W(a) = \sum_{d \le \sqrt{N}} u_d \1_{d \mid a}$. Assume that for every $a \in E$, the product of the distinct primes $p \le \sqrt{N}$ with $p \mid a$ and $u_p > 0$ is at most $\sqrt{N}$. Define
+\[
+  F_k(J, W) := \max_{B \subseteq J,\ |B| \le k} \sum_{b \in B} W(b).
+\]
+Then, uniformly in $(J, E, u)$,
+\begin{equation}\label{eq:list-unif}
+  2 F_k(J, W) - \sum_{a \in E} W(a) \;\ge\; -o_T(N).
+\end{equation}
+Moreover, for every $\sigma > 0$ there exists $c(T, \sigma) > 0$ such that for all sufficiently large $N$, whenever $\sum_{a \in E} W(a) \ge \sigma N$, we have
+\begin{equation}\label{eq:list-strict}
+  2 F_k(J, W) - \sum_{a \in E} W(a) \;\ge\; c(T, \sigma) N.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On both $[1, N]$ and $J$, the second moment of $W$ is at most $C_T := 4 + 8T$ (since distinct bases contribute $\le \mu^2 \le 1$, same-base pairs contribute $2\sum_{p,i}\sum_{j \ge i} u_{p^i} u_{p^j}/p^j \le 4T\mu \le 4T$, and on $J$ every $\lcm(d, d') \le N$ at most doubles the count). Also $\sum_{[1,N]} W \le \mu N$ and $|\sum_J W - \mu N| \le T\sqrt{N}$.
+
+It suffices to prove~\eqref{eq:list-strict}, as violating~\eqref{eq:list-unif} by $\sigma N$ forces $\sum_E W \ge \sigma N$. Suppose along a sequence $N \to \infty$ that $\sum_E W \ge \sigma N$ and $2 F_k(J, W) - \sum_E W \le o(N)$. Then $\mu \ge \sigma$ and $k \ge \sigma^2 N / C_T$ by Cauchy--Schwarz. Let $t$ be the $k$-th largest value of $W$ on $J$ (with multiplicities); then $F_k(J, W) = kt + \sum_J H_t(W)$, and $k t \le \sum_J W \le (\mu + o(1))N \le 2N$ together with $k \ge \sigma^2 N / C_T$ implies $0 \le t \le 2C_T/\sigma^2$ for large $N$.
+
+Fix $R \ge 2$ and $0 < \epsilon < 1$. Set $h_0 = \sum_{d \le R} u_d \1_{d \mid \cdot}$, $m = \sum_{R < p \le \sqrt{N},\, u_p \le \epsilon} u_p/p$, $h = h_0 + m$, and $w = \sum_{R < p \le \sqrt{N},\, u_p > \epsilon} u_p \1_{p \mid \cdot}$. Higher powers $> R$ cost $\le T E_R N$ on $E$, and replacing small simple prices by $m$ costs $\le 2\sqrt{\epsilon} N$ in $L^1$ on each interval. Define $G = C_{t-h}$ (scaling prices and threshold by $S := \max(1, T, 2C_T/\sigma^2)$ and rescaling back) when $h < t$, and $G = h + w - t$ when $h \ge t$. By Lemma~\ref{lem:halfsample}(iv), $\sum_J G = \sum_{[1,N]} G + o(N)$. On $J$, $H_t(h+w) \ge G$; on $[1, N]$, $G \ge 0$. Crucially, for every $a \in E$, the hypothesis ensures that the product of dividing pool primes is $\le \sqrt{N}$ and every pool prime is $\le \sqrt{N}$, so \emph{every} row~\eqref{eq:hs-row} (including the top pair!) is exact on $E$. Thus on $E$,
+\begin{equation}\label{eq:list-D}
+  D(a) := G(a) - (h(a) + w(a) - 2t) =
+  \begin{cases}
+    t, & h(a) \ge t, \\
+    h(a) + 2\,\E[(t - h(a) - Z)_+], & h(a) < t,
+  \end{cases}
+\end{equation}
+where $Z$ is the fair half-sample sum of pool divisors of $a$. Comparing one copy of $\sum_J H_t(W)$ against $\sum_E(W - 2t)$ and retaining the second copy of $\sum_J H_t(W)$ gives
+\begin{equation}\label{eq:list-gap}
+  \sum_{b \in J} H_t(W(b)) + \sum_{a \in E} D(a) \le (T E_R + 4\sqrt{\epsilon} + o(1))N.
+\end{equation}
+In particular $\sum_J H_t(W) = o(N)$, which together with $\sum_J W \ge (\mu - o(1))N \ge (\sigma - o(1))N$ forces $t \ge t_0 := \sigma/2$ for large $N$.
+
+Since $D \ge \min(m, t_0)$ on $E$ and $k/N \ge \sigma^2/C_T$,~\eqref{eq:list-gap} implies
+\[
+  \lim_{\theta \downarrow 0}\limsup_{N \to \infty} \sum_{\substack{p \le \sqrt{N} \\ u_p \le \theta}} \frac{u_p}{p} = 0.
+\]
+Fix $\theta > 0$ so small that at most $k/4$ integers in $[1, N]$ have simple price sum $\le \theta$ exceeding $t_0/4$, and fix $K > 4C_T/(\sigma^2\theta)$ so at most $k/4$ integers have $> K$ divisors with $u_p > \theta$. On the remaining $\ge k/2$ elements of $E$, for every $\epsilon < \theta$ and every $R$, either $h \ge t_0/4$ (giving $D \ge t_0/4$) or the fair subsample avoids all prices $> \theta$ with probability $\ge 2^{-K}$ (giving $Z \le t_0/4$ and $D \ge 2^{-K} t_0$ by~\eqref{eq:list-D}). Sending $N \to \infty$, then $R \to \infty$, then $\epsilon \downarrow 0$ contradicts~\eqref{eq:list-gap}.
+\end{proof}
+
+\subsection{Bridging Positive Density to $o(L)$ and Proof of Theorem~\ref{thm:main}}
+
+We now prove the general transfer theorem which, combined with Theorem~\ref{thm:linear}, immediately yields Theorem~\ref{thm:main}.
+
+\begin{theorem}[Positive-Density-to-Sparse Transfer]\label{thm:transfer}
+Suppose that along every sequence $L \to \infty$, every subset $A_0 \subseteq \{2,\ldots,L\}$ with $|A_0| = o(L)$ and every real shift $x \ge 1$ admit $B_0 \subseteq [x, x+L) \cap \Z$ with $|B_0| \le 2|A_0|$ and $D_{B_0}(l^i) \ge D_{A_0}(l^i)$ for all primes $l$ and all $i \ge 1$. Then Theorem~\ref{thm:main} holds.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that Theorem~\ref{thm:main} fails. Then there exists a counterexample sequence $(L, A, x)$ with $L \to \infty$. Passing to a subsequence, $n/L \to a \in [0, 1]$; by hypothesis $a > 0$ (otherwise $|A| = o(L)$ is already covered). Apply Proposition~\ref{prop:multihit} along this subsequence, obtaining the prime pool $\mathcal{P} \subseteq (L^{1/3}, L^{2/3}]$, the subset $A_* \subseteq A$ of elements $a = spq$ ($p < q \in \mathcal{P}$, $s < L^{1/3}$) with $|A \setminus A_*| = o(L)$, and the multi-hit bound~\eqref{eq:multihit}: $\sum_{b \in I} R(b)\1_{R(b) \ge 2} = o(L)$. Define the pairwise disjoint prime lists
+\[
+  J_p := \{b \in I : p \mid b,\ R(b) = 1\} \qquad (p \in \mathcal{P}).
+\]
+
+\emph{Step 1 (Core smaller partners):} For $p \in \mathcal{P}$, let $m_p = \#\{spq \in A_* : q > p,\ q \in \mathcal{P}\}$. For integers $j \ge 1$, set $P_j = \{p \in \mathcal{P} : p \le \sqrt{L},\ m_p \ge L/(jp)\}$ and $h_j(L) = \sum_{p \in P_j} 1/p$. Passing to a diagonal subsequence, each $h_j(L) \to h_j$, increasing monotonically to some $h \in [a, \log(3/2)]$ (since $A_*$ outside $P_j$ has size $\le (\log(3/2)+o(1))L/j$ and $\sum_{P_j} m_p \le L h_j(L)$). Fix $j_0$ with $h_{j_0} > 0.98 h$ and set $P_c = P_{j_0}$, so $\sum_{p \in P_c} 1/p \ge 0.97 h$ for large $L$. Choose $j(L) \to \infty$ slowly enough that $h_{j(L)}(L) \to h$, and let $X_* \subseteq A_*$ be the subset whose smaller partner lies in $P_{j(L)}$; then $|A \setminus X_*| = o(L)$.
+
+\emph{Step 2 (Problematic small prime powers):} Set $\rho = h/100$ and $F(b) = \#\{p \in \mathcal{P} : p \le \sqrt{L},\ p \mid b\}$. Call a prime power $d = l^i \in [2, L^{1/3}]$ \emph{problematic} if either
+\begin{equation}\label{eq:prob-d}
+  D_{A \setminus X_*}(d) > \rho \frac{L}{d} \qquad\text{or}\qquad
+  \sum_{\substack{b \in I \\ d \mid b}} F(b)\1_{R(b) \ge 2} > \rho \frac{L}{d}.
+\end{equation}
+Let $\mathcal{R}$ be the set of problematic prime powers and $\mathcal{D}$ the remaining prime powers in $[2, L^{1/3}]$. We claim $\sum_{d \in \mathcal{R}} 1/d = o(1)$. Every fixed $d$ eventually fails~\eqref{eq:prob-d} by $|A \setminus X_*| = o(L)$ and~\eqref{eq:multihit}, so higher powers ($i \ge 2$) contribute $o(1)$. If problematic primes had reciprocal mass bounded away from $0$, we could extract a subset of primes of reciprocal mass in $[c_0, 2c_0]$; letting $G$ count their hits, $\E_I G^3 = O(1)$, $\E_{[1,L]} G^2 = O(1)$, and $\E_I F^2 = O(1)$ give $\sum_{A \setminus X_*} G = o(L)$ (Cauchy--Schwarz) and $\sum_I F G \1_{R \ge 2} = o(L)$ (H\"older with exponents $2, 3, 6$ and~\eqref{eq:multihit}), contradicting~\eqref{eq:prob-d}.
+
+Let $A_1 \subseteq X_*$ consist of elements with no divisor in $\mathcal{R}$, and set $A_0 = A \setminus A_1$; then $|A_0| = o(L)$. Set $k_p = D_{A_1}(p)$ for $p \in \mathcal{P}$, so $\sum_{p \in \mathcal{P}} k_p = 2|A_1|$. For every $p \in P_c$, removing multiples of $\mathcal{R}$ deletes $o(L/p)$ elements, giving
+\begin{equation}\label{eq:kp-core}
+  k_p \ge b_0 \frac{L}{p}, \qquad b_0 := \frac{1}{2 j_0}.
+\end{equation}
+Moreover, for every unproblematic $d \in \mathcal{D}$, counting $A \setminus X_*$ via~\eqref{eq:prob-d} and $X_*$ via multiples of $d p q$ ($\sum_{L^{1/3} < q \le L^{2/3}} 1/q = \log 2 + o(1)$) yields
+\begin{equation}\label{eq:unprob-bounds}
+  D_A(d) \le 0.72 h \frac{L}{d} \qquad\text{and}\qquad
+  \sum_{p \in P_c} D_{J_p}(d) \ge 0.94 h \frac{L}{d},
+\end{equation}
+where the second bound subtracts $|P_c| \le \sqrt{L} = o(L/d)$ rounding errors and at most $\rho L/d$ multi-hit losses from~\eqref{eq:prob-d}.
+
+\emph{Step 3 (Uniform positive reserve for the joint LP):} For nonnegative weights $(z_d)_{d \in \mathcal{D}}$, define $W(b) = \sum_{d \in \mathcal{D}} z_d \1_{d \mid b}$, $\|W\| = \sum_{d \in \mathcal{D}} z_d/d$, and $M(W) = \sum_{p \in \mathcal{P}} F_{k_p}(J_p, W)$. We claim there exists $\eta > 0$ along the subsequence such that for all normalized weights $\|W\| = 1$,
+\begin{equation}\label{eq:joint-reserve}
+  M(W) \ge \sum_{a \in A} W(a) + \eta L.
+\end{equation}
+Set $T = 100/b_0$ and split $W = U + V$ at $z_d \le T$ vs.\ $z_d > T$. For every $p \in P_c$, we have $\sum_{d \in \mathcal{D}} z_d \le L^{1/3} \sum_{d \in \mathcal{D}} z_d/d = L^{1/3} \|W\| = L^{1/3} \le L/p$ (since $p \le \sqrt{L} < L^{2/3}$), whence $\sum_{J_p} W \le \sum_{d \in \mathcal{D}} z_d(L/(pd) + 1) \le 2L/p$, so an optimal threshold $t$ in $F_{k_p}(J_p, W) = k_p t + \sum_{J_p} H_t(W)$ satisfies $t \le 2/b_0$ by~\eqref{eq:kp-core}. Whenever $V(b) > 0$, $V(b) > T = 50(2/b_0)$, so $H_t(U+V) \ge H_t(U) + 0.98 V$. Summing over $P_c$ and applying~\eqref{eq:unprob-bounds} (noting $0.98 \cdot 0.94 - 0.72 > 0.19$) gives
+\begin{equation}\label{eq:heavy-split}
+  M(W) - \sum_{a \in A} W(a) \ge M(U) - \sum_{a \in A} U(a) + 0.19 h L \|V\|.
+\end{equation}
+
+For the bounded part $U$, set $N_p = \lfloor L/p \rfloor$, $E_p = \{a/p : a \in A_1,\ p \mid a\} \subseteq [1, N_p]$ ($|E_p| = k_p$), and $U_p(l) = \sum_{d \in \mathcal{D},\, d \le \sqrt{N_p},\, z_d \le T} z_d \1_{d \mid l}$. For any $a = s p q \in A_1$ (symmetrically in $p$ and $q$), $q > L^{1/3} > \sqrt{N_p}$ and $s \le N_p/q < \sqrt{N_p}$, so $U_p(a/p) = U(a)$ and the prime-divisor hypothesis of Lemma~\ref{lem:list} holds on $E_p$. Let $J_p^*$ be the first $N_p$ consecutive multiples of $p$ in $I$ divided by $p$, and let $e_p$ be the number of multiples removed when restricting $J_p^*$ to $J_p$. By~\eqref{eq:multihit}, $\sum_p e_p = o(L)$, so by Cauchy--Schwarz and the second moment bound $C_T$ of Lemma~\ref{lem:list},
+\[
+  \sum_{p \in \mathcal{P}} \sum_{\substack{l \in J_p^* \\ pl \notin J_p}} U_p(l)
+  \le \sum_{p \in \mathcal{P}} \sqrt{C_T e_p N_p}
+  \le \sqrt{C_T \Bigl(\sum_p e_p\Bigr)\Bigl(\sum_p N_p\Bigr)} = o_T(L).
+\]
+Since $\min_{p \in \mathcal{P}} N_p \ge \lfloor L^{1/3}\rfloor \to \infty$ and each $a \in A_1$ appears in exactly two sets $E_p$, Lemma~\ref{lem:list}~\eqref{eq:list-unif} yields
+\begin{equation}\label{eq:bounded-M}
+  M(U) \ge \frac{1}{2}\sum_{p \in \mathcal{P}} \sum_{E_p} U_p - o_T(L) = \sum_{a \in A_1} U(a) - o_T(L) = \sum_{a \in A} U(a) - o_T(L).
+\end{equation}
+
+If~\eqref{eq:joint-reserve} failed along a further subsequence, then $M(W) - \sum_A W \le o(L)$, so~\eqref{eq:heavy-split} and~\eqref{eq:bounded-M} force $\|V\| = o(1)$, $\|U\| \to 1$, and $M(U) - \sum_A U = o(L)$. Selecting a uniform fraction $b_0/2$ on each core list $J_p$ ($p \in P_c$) gives $M(U) \ge (b_0/2)\sum_{p \in P_c}\sum_{J_p} U \ge 0.47 b_0 h L \|U\|$ by~\eqref{eq:kp-core}--\eqref{eq:unprob-bounds}, so $\sum_{A_1} U \ge c_1 L$ for a fixed $c_1 \in (0, 1/4]$. Setting $w_p = \sum_{E_p} U_p \le N_p$, we have $\sum_p w_p \ge 2 c_1 L$ and $\sum_p N_p \le L$ for large $L$, whence $\sum_{p : w_p \ge c_1 N_p} N_p \ge c_1 L$. Applying the strict bound~\eqref{eq:list-strict} of Lemma~\ref{lem:list} to every such $p$ yields an excess $\ge \frac{1}{2} c(T, c_1) c_1 L$ in~\eqref{eq:bounded-M}, contradicting $M(U) - \sum_A U = o(L)$. This establishes~\eqref{eq:joint-reserve}.
+
+\emph{Step 4 (Exact downward rounding on disjoint lists):} By convex separation applied to the polytope $\{x \in [0, 1]^{\bigsqcup J_p} : \sum_{b \in J_p} x_b \le k_p\ \forall p \in \mathcal{P}\}$,~\eqref{eq:joint-reserve} guarantees a fractional vector $x$ satisfying
+\[
+  \sum_{b : d \mid b} x_b \ge D_A(d) + \eta \frac{L}{d} \qquad \forall d \in \mathcal{D}.
+\]
+Take a vertex $x^*$ of this feasible polytope. Let $f$ be the number of strictly fractional coordinates of $x^*$. Because each list budget $k_p$ is an integer and the lists $J_p$ are pairwise disjoint, every tight list constraint touching a fractional coordinate must touch at least two of them, so at most $f/2$ tight list constraints touch fractional coordinates. Hence $f \le f/2 + |\mathcal{D}|$, giving $f \le 2|\mathcal{D}| \le 2L^{1/3}$. Rounding every fractional coordinate \emph{down} to $0$ yields an integer subset $B_1 \subseteq \bigsqcup_{p \in \mathcal{P}} J_p$ with $|B_1 \cap J_p| \le k_p$ (zero additive error!) and
+\[
+  D_{B_1}(d) \ge D_A(d) + \eta \frac{L}{d} - 2L^{1/3} \ge D_A(d) \qquad \forall d \in \mathcal{D}
+\]
+for sufficiently large $L$ (since $L/d \ge L^{2/3}$).
+
+\emph{Step 5 (Overlap-safe union with $B_0$):} Apply the hypothesis (i.e., Theorem~\ref{thm:linear} for large $L$, as $|A_0| = o(L) \le L/C_0$) to $A_0$, obtaining $B_0 \subseteq I$ with $|B_0| \le 2|A_0|$ and $D_{B_0}(l^i) \ge D_{A_0}(l^i)$ for every prime $l$ and every $i \ge 1$. Note that $B_0$ and $B_1$ may overlap arbitrarily! For each $p \in \mathcal{P}$, set $u_p = |(B_1 \setminus B_0) \cap J_p| \le k_p$, so $\sum_{p \in \mathcal{P}} u_p = |B_1 \setminus B_0|$. For each $p \in \mathcal{P}$, select a subset $C_p \subseteq (I \setminus (B_0 \cup B_1)) \cap p\Z$ of size $\min(k_p - u_p,\ |(I \setminus (B_0 \cup B_1)) \cap p\Z|)$, and define
+\[
+  B := B_0 \cup B_1 \cup \bigcup_{p \in \mathcal{P}} C_p \;\subseteq\; I.
+\]
+Then:
+\begin{itemize}
+  \item \textbf{Cardinality:} $|B| \le |B_0| + |B_1 \setminus B_0| + \sum_{p \in \mathcal{P}} |C_p| \le 2|A_0| + \sum_p u_p + \sum_p (k_p - u_p) = 2|A_0| + 2|A_1| = 2|A|$.
+  \item \textbf{Prime-power levels:} For any prime $l \le L^{1/3}$ and $i \ge 1$: if $D_{A_1}(l^i) > 0$, then $l^i$ divides some $s < L^{1/3}$ in $A_1$, so $l^i \in \mathcal{D}$ and $B_1$ alone gives $D_B(l^i) \ge D_{B_1}(l^i) \ge D_A(l^i)$; if $D_{A_1}(l^i) = 0$, then $B_0$ gives $D_B(l^i) \ge D_{B_0}(l^i) \ge D_{A_0}(l^i) = D_A(l^i)$. For any prime $l > L^{1/3}$ with $i \ge 2$ or $l \notin \mathcal{P}$, $D_{A_1}(l^i) = 0$ so $B_0$ again gives $D_B(l^i) \ge D_A(l^i)$. Finally, for $p \in \mathcal{P}$ and $i = 1$, the three sets $B_0 \cap p\Z$, $(B_1 \setminus B_0) \cap J_p$, and $C_p$ are pairwise disjoint subsets of $B \cap p\Z$; hence either $C_p$ exhausts all free multiples (giving $D_B(p) = |I \cap p\Z| \ge \lfloor L/p \rfloor \ge D_A(p)$) or $D_B(p) \ge D_{B_0}(p) + u_p + (k_p - u_p) \ge D_{A_0}(p) + D_{A_1}(p) = D_A(p)$.
+\end{itemize}
+Thus $D_B(l^i) \ge D_A(l^i)$ for every prime power $l^i$, whence $\prod_{a \in A} a \mid \prod_{b \in B} b$ with $|B| \le 2|A|$, contradicting our counterexample assumption. This proves Theorem~\ref{thm:transfer} and hence Theorem~\ref{thm:main}.
+\end{proof}
+
+% =========================================================================
+\section{Computational Sanity Checks and Reproducibility}\label{sec:comp}
+% =========================================================================
+
+All theorems in this paper (Theorems~\ref{thm:main},~\ref{thm:linear}, and~\ref{thm:dense}) are proved purely analytically; no computer-assisted case enumeration is used in any theorem. (The only numerical evaluation is the elementary rational Taylor truncation of $J = \int_1^2 \frac{\log y}{1+y}\,dy$ in Theorem~\ref{thm:dense}.)
+
+To stress-test every combinatorial, sieve, CRT-shift, rounding, and recombination step against adversarial constructions, the accompanying repository\footnote{\url{https://github.com/wtfmanu/erdos-708-asymptotic-solution}} includes a deterministic Python~3 verification suite (\texttt{verify\_all.py}, standard library only, zero external packages) testing:
+\begin{enumerate}[label=(\arabic*)]
+  \item Bonferroni sieve block weights and moduli bounds across $6{,}591$ block configurations and multiple CRT shifts;
+  \item Short-window candidate counts, partner switching ($14{,}892$ cases), weighted Hall on $511$ subsets, Efron--Stein splitting across all $16{,}384$ blocking-set pairs in a finite product model, and exact $s, t$ level accounting;
+  \item Rational certification of $J$ and $1/J$, $14{,}080$ half-sample certificate masks, CRT hub and dispersed tests at ratios $L/n \in \{3, 5, 10, 100\}$, an explicit CRT shift emptying a thin list $J_p$ completely ($17/17$ hits lost), vertex rounding determinants, and $1{,}152$ overlap-safe recombination instances;
+  \item Independent adversarial red-team verification (\texttt{check\_redteam.py}): $260{,}178$ exact rational cross-checks covering half-sample certificates on CRT targets up to $10^{30}$, finite Efron--Stein splitting, exhaustive vertex enumeration of random rounding polytopes, overlap-safe unions, and all explicit numerical constants.
+\end{enumerate}
+
+\section*{Acknowledgments and Methodology Note}
+
+We gratefully acknowledge the open-source Lean~4 formalization of the half-sample divisor certificate by \texttt{begcdn}~\cite{BegcdnLean}, which inspired the quantitative two-remainder reconstruction in Section~\ref{sec:halfsample}, as well as Thomas Bloom's \emph{Erd\H{o}s Problems} database~\cite{BloomEP708} for cataloging and tracking Problem~\#708.
+
+In the spirit of full scientific transparency, this research was conducted using a human-directed, multi-model AI research and adversarial verification workflow: proof components and stress tests were iteratively developed with frontier reasoning models (GPT and Claude) and subjected to independent, line-by-line adversarial auditing across distinct model families (including Gemini and Claude red-team verification). All mathematical claims are presented here in complete, self-contained form for standard human peer review.
+
+\begin{thebibliography}{9}
+
+\bibitem{ErSu59}
+P.~Erd\H{o}s and J.~Sur\'anyi,
+\emph{Bemerkungen zu einer Aufgabe eines mathematischen Wettbewerbs},
+Mat.\ Lapok \textbf{10} (1959), 39--48.
+
+\bibitem{Erdos92}
+P.~Erd\H{o}s,
+\emph{Some of my forgotten problems in number theory},
+Hardy--Ramanujan J.\ \textbf{15} (1992), 34--50.
+
+\bibitem{BloomEP708}
+T.~F.~Bloom,
+\emph{Erd\H{o}s Problem \#708},
+\url{https://www.erdosproblems.com/708}, accessed December 2026.
+
+\bibitem{BegcdnLean}
+\texttt{begcdn},
+\emph{erdos-708: HalfSampleCertificate.lean and supporting Lean~4 files},
+GitHub repository, commit \texttt{bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f},
+\url{https://github.com/begcdn/erdos-708}.
+
+\bibitem{ChKo26}
+K.~Chen and S.~Korsky,
+\emph{Improved bounds for distinct multiples in intervals},
+arXiv:2607.26450v2 (2026).
+
+\end{thebibliography}
+
+\end{document}
