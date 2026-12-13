@@ -1,0 +1,5 @@
+theorem gainD_le_gainS {X : Inst D L} {K : Consts} (hF : ∀ w, ParametersFill X K w)
+    (hcs : ∀ p : ℕ, p.Prime → IsCs D p → p ∈ L.drop) (w : D.what₂.places.Pl) (j : ℕ)
+    (hj : j ∈ SizeData₂.lifts D) : L.gainD j w ≤ gainS X K (D.what₂.places.resChar w) j
+theorem gainLe_of_fills {X : Inst D L} {K : Consts} (hF : ∀ w, ParametersFill X K w)
+    (hcs : ∀ p : ℕ, p.Prime → IsCs D p → p ∈ L.drop) : GainLe X K

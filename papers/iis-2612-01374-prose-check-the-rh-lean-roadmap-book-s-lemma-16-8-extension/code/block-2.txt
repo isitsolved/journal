@@ -1,0 +1,1 @@
+∀ F ∈ NP X Y' K u w hg, Y'.vKge u w hg F ((∑ j ∈ SizeData₂.lifts D, gainP X K (aL L) (bL L) p j) + low)

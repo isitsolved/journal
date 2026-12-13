@@ -1,0 +1,4 @@
+'Erdos289.erdos_289' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveAudit.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveAudit.positive_version' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveAudit.packing' depends on axioms: [propext, Classical.choice, Quot.sound]

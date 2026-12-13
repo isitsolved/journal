@@ -1,0 +1,10 @@
+def CutUp (D : D7) (μ : D.what₂.Tup) : Prop :=                                        -- JS 65–70
+  ∀ x : D.what₂.Amb μ, (∃ c : D.what₂.Amb μ → 𝓞 D.what₂.LL, x = ∑ v ∈ (D.what₂.Mtilde μ).gen, D.what₂.embLL (c v : D.what₂.LL) • v) →
+    x ∈ D.what₂.V0 μ →
+    ∃ (s : Finset (D.what₂.Amb μ)) (c : D.what₂.Amb μ → 𝓞 D.what₂.LL),
+      (s : Set (D.what₂.Amb μ)) ⊆ (D.what₂.Mtilde μ).carrier ∩ (D.what₂.V0 μ : Set (D.what₂.Amb μ)) ∧
+      x = ∑ y ∈ s, D.what₂.embLL (c y : D.what₂.LL) • y
+
+theorem cutUp_of_stable (D : D7) (μ : D.what₂.Tup)                                    -- JC 33–45
+    (h : ∀ (a : 𝓞 D.what₂.LL), ∀ x ∈ (D.what₂.Mtilde μ).carrier, D.what₂.embLL (a : D.what₂.LL) • x ∈ (D.what₂.Mtilde μ).carrier) :
+    CutUp D μ

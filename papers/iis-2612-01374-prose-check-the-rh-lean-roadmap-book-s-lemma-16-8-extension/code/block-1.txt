@@ -1,0 +1,2 @@
+theorem first_in_local_models (W : TwLoc D Y) (hU : unitBoundAtTwistedPlaces D L X Y K Dx W lev Xe ce sp) :
+    TupleLatticeValuation D L X Y K Dx W lev Xe ce sp

@@ -1,0 +1,2 @@
+#check (show Prop from
+  ∀ n : ℕ, 1 < n → (lunarDivisors n).card < lunarSigma n)

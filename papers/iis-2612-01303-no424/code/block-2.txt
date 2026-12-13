@@ -1,0 +1,2 @@
+lean +leanprover/lean4:v4.33.1 -j1 -s65520 -M24576 -E hasSorry -DwarningAsError=false -o Replay424.olean Replay424.lean
+lean +leanprover/lean4:v4.33.1 -j1 -s65520 -M24576 -E hasSorry -DwarningAsError=true -o Check424.olean Check424.lean
