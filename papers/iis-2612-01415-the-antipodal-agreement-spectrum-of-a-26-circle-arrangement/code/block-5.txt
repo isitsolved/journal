@@ -1,0 +1,1 @@
+python3 verify.py --source antipodal_26_verification_v1.zip

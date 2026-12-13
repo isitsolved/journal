@@ -1,0 +1,8 @@
+structure LabelDatum (g : ℕ) [Fact g.Prime] where
+  teich : Fbar g →* ℂ;  teich_inj : …;  gen : ℕ → Fbar g;  gen_order : ∀ d, 0 < d → orderOf (gen d) = g ^ d - 1;  gen_norm : …
+def thetaOf (L : LabelDatum g) (d : ℕ) (x z : Fbar g) : ℂ :=
+  if h : ∃ n : ℕ, z = L.gen d ^ n then L.teich x ^ h.choose else 0
+def IsCuspOf (L : LabelDatum g) (P : (ZMod g)[X]) {d : ℕ} (χ : Gn g d → ℂ) : Prop :=
+  IsPrimeLab d P ∧ IsCusp χ ∧ ∀ x ∈ rootsBar P, ∀ y : Gn g d, Irreducible (y : Mt g d).charpoly →
+    ∀ z ∈ rootsBar (y : Mt g d).charpoly, χ y = (-1) ^ (d - 1) * ∑ i ∈ Finset.range d, thetaOf L d x (z ^ (g ^ i))
+abbrev Fbar (g) := AlgebraicClosure (ZMod g);  def rootsBar f := (f.map (algebraMap (ZMod g) (Fbar g))).roots

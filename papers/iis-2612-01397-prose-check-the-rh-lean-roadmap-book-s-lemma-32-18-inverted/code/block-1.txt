@@ -1,0 +1,8 @@
+theorem ipGL_psi_eq (F) [Field F] [Finite F] (V) [AddCommGroup V] [Module F V] [FiniteDimensional F V] (s : F[X] → ℂ)
+    (hs : IsAdditive s) (φ : Module.End F V → ℂ) (hφ : IsPrimitive φ) :
+    ipGL φ (psi s V) = ipGL φ (fun g => s (LinearMap.charpoly g))
+def ipGL (φ φ' : Module.End F V → ℂ) : ℂ := ∑ᶠ g ∈ {g | IsUnit g}, φ g * star (φ' g)
+def IsAdditive (s : F[X] → ℂ) : Prop := ∀ P Q, P.Monic → Q.Monic → s (P * Q) = s P + s Q
+def nilRad (A : Submodule F V) : Set (Module.End F V) := {h | (∀ x, h x ∈ A) ∧ ∀ x ∈ A, h x = 0}
+def IsPrimitive (φ) : Prop := ∀ A, A ≠ ⊥ → A ≠ ⊤ → ∀ g, (∀ x ∈ A, g x ∈ A) → ∑ᶠ h ∈ nilRad A, φ (g + h) = 0
+psi s V g = s (charpoly g) − ∑ᶠ W : {W // W ≠ ⊤ ∧ ∀ x ∈ W, g x ∈ W}, psi s W (g.restrict …)   -- MR 28–37

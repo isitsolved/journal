@@ -1,0 +1,7 @@
+R[0] = [(1,1,1)]
+for j = 1,...,s:
+    R[j] = both children of each vertex of R[j-1]
+for j = 6,...,s-1:
+    check every marked vertex has peak strictly below the level peak
+for each marked x in R[s]:
+    check some y in R[s] is strictly greater in all three coordinates

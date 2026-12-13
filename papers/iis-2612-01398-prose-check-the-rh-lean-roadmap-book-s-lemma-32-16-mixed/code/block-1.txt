@@ -1,0 +1,5 @@
+theorem ipGL_psi_rootSum (F) [Field F] [Finite F] (V) [AddCommGroup V] [Module F V] [FiniteDimensional F V]
+    (θ : AlgebraicClosure F →* ℂ) (hθ : ∀ x y, x ≠ 0 → y ≠ 0 → θ x = θ y → x = y) (hn : 0 < Module.finrank F V) (k l : ℕ) :
+    ipGL (psi (rootSum θ k) V) (fun g => rootSum θ l (LinearMap.charpoly g)) =
+      glCard F (Module.finrank F V) * (((Finset.range (Module.finrank F V)).filter
+        (fun i => k * Nat.card F ^ i ≡ l [MOD (Nat.card F ^ Module.finrank F V - 1)])).card : ℂ)

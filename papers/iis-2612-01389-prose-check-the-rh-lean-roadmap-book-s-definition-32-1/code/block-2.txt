@@ -1,0 +1,5 @@
+abbrev Gn (g n : ℕ) : Type := GL (Fin n) (ZMod g)                                  -- [Fact g.Prime]
+def IsIrr (χ : G → ℂ) : Prop := ∃ V : FDRep ℂ G, CategoryTheory.Simple V ∧ ∀ x, V.character x = χ x
+def InPar (a : ℕ) (M : Mt g n) : Prop := ∀ i j : Fin n, (j : ℕ) < a → a ≤ (i : ℕ) → M i j = 0
+def res (a b : ℕ) (χ : Gn g n → ℂ) : Gn g a → Gn g b → ℂ := fun h₁ h₂ =>
+  ((g : ℂ) ^ (a * b))⁻¹ * ∑ x : Gn g n, if InPar a x ∧ tl a x = h₁ ∧ br a b x = h₂ then χ x else 0

@@ -1,0 +1,9 @@
+def PeakTraceBound : Prop := ∀ (A …) [CommRing A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A] (ι) [Fintype ι] [Nonempty ι]
+  (H : ι → Type) [Hilbert spaces] (R : ∀ s, A →⋆ₐ[ℂ] (H s →L[ℂ] H s)) (β : ∀ s, H s →L[ℂ] H s) (m : ℕ)
+  (V) [FiniteDimensional ℂ V] (ρ : A →ₐ[ℂ] Module.End ℂ V) (u : Module.End ℂ V) (p : A →⋆ₐ[ℂ] ℂ) (a₀ : A),
+  (∀ s g, Commute (β s) (R s g)) → (∀ g, Commute u (ρ g)) → p a₀ ≠ 0 →
+  (∀ g ∈ Ideal.span {a₀}, ∃ C N j, ∀ᶠ k in atTop, ‖trace ((u * ρ g) ^ k)‖ ≤ C * (1 + k) ^ N * sup_s ‖(β s ^ m * R s g) ^ (k - j)‖) →
+  (∃ v ≠ 0, u v = v ∧ ∀ g, ρ g v = p g • v) →
+  ∃ s (χ : StarAlgebra.adjoin ℂ (range (R s) ∪ {star (β s ^ m) * β s ^ m}) →⋆ₐ[ℂ] ℂ),
+    (∀ x, ‖χ x‖ ≤ ‖x‖) ∧ (∀ g, χ (R s g) = p g) ∧ χ (star (β s ^ m) * β s ^ m) ≠ 0
+theorem peak_trace_bound_holds : PeakTraceBound

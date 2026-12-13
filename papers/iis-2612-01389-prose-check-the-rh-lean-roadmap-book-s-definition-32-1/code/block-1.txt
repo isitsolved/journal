@@ -1,0 +1,2 @@
+def IsCusp {d : ℕ} (χ : Gn g d → ℂ) : Prop :=
+  0 < d ∧ IsIrr χ ∧ ∀ a, 0 < a → a < d → res a (d - a) χ 1 1 = 0

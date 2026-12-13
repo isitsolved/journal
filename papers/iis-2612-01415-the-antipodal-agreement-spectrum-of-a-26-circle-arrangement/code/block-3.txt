@@ -1,0 +1,5 @@
+reversing 25-cycles                         561
+cycle and path choices                     4004
+rejected by the pentagon support           3566
+retained with 0, 2, 3 sites of P in D     90, 35, 313
+retained with endpoints at distance 2       438

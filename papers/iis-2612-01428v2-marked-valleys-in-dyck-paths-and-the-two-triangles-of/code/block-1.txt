@@ -1,0 +1,4 @@
+lake build
+lake env leanchecker --fresh Full
+python audit.py
+python rational.py

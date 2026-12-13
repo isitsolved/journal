@@ -1,0 +1,7 @@
+def sgw (J) (gain F E : κ → ι → ℝ) (w) : ℝ := ∑ j ∈ J, (gain j w + F j w - E j w)
+def Ga (W J) (l) (gain) (tau) : ℝ := 2 * ∑ w ∈ W, l w * ((∑ j ∈ J, gain j w) - tau w)
+def Fo (W J) (l) (F) : ℝ := 2 * ∑ j ∈ J, ∑ w ∈ W, l w * F j w
+def Ee (W J) (l) (E) : ℝ := 2 * ∑ j ∈ J, ∑ w ∈ W, l w * E j w
+def Sg (W) (l s tau : ι → ℝ) : ℝ := ∑ w ∈ W, 2 * l w * (s w - tau w)
+def ClaimSg … : Prop := Sg W l (sgw J gain F E) tau = Ga W J l gain tau + Fo W J l F - Ee W J l E
+theorem weightedSlopeExcess_decomposition (W J l gain F E tau) : ClaimSg W J l gain F E tau

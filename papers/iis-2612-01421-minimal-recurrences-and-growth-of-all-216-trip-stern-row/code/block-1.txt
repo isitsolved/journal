@@ -1,0 +1,4 @@
+lake build
+lake env leanchecker --fresh Spectrum
+python audit216.py
+python maxima.py 100 --row A271486

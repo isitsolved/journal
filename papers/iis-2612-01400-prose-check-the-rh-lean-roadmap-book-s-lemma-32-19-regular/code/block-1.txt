@@ -1,0 +1,4 @@
+theorem isChar_psi_rootSum_of_regular (F) [Field F] [Finite F] (θ : AlgebraicClosure F →* ℂ) (hθ : … injective off zero)
+    (d k : ℕ) (hd : 0 < d) (hk : ∀ i, 0 < i → i < d → ¬ k * Nat.card F ^ i ≡ k [MOD Nat.card F ^ d - 1]) :
+    IsChar ℂ ℂ (fun x : GL (Fin d) F => (-1) ^ (d - 1) * psi (rootSum θ k) (Fin d → F) (Matrix.toLin' x)) ∧
+    ipGL (psi (rootSum θ k) (Fin d → F)) (psi (rootSum θ k) (Fin d → F)) = glCard F d

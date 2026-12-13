@@ -1,0 +1,5 @@
+theorem UpperTheory.V.Loc.spPtL : ∀ {Ω} … {l} [Fact l.Prime] {c : Coef l} (D : Raw Ω c) (hD : D.Good) (r : D.Gp l →* M4 (PadicAlgCl l)),
+    PtOn D D.condL r → ∃ (h : (M4 (PadicAlgCl l))ˣ) (κ : Fin 4 → D.Gp l →* (PadicAlgCl l)ˣ),
+      FlagIn r h κ ∧ (∀ i s, (s : G ℚ Ω) ∈ D.Ip l → κ i s = D.ps i s) ∧ (∀ i g, ‖κ i g − D.ps i g‖ < 1) ∧
+      (∀ g, κ 0 g * κ 3 g = D.th g ∧ κ 1 g * κ 2 g = D.th g) ∧ (∀ i, Continuous fun g => κ i g) ∧
+      ∀ i j, i ≠ j → ∀ U : Subgroup (D.Gp l), IsOpen U → (∃ g ∈ U, (g : G ℚ Ω) = D.sg l) → ∃ g ∈ U, κ i g ≠ κ j g * chiO ℚ Ω l c.O g

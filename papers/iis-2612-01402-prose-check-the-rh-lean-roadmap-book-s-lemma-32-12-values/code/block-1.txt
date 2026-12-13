@@ -1,0 +1,5 @@
+theorem psi_one (F) [Field F] [Finite F] (V) [AddCommGroup V] [Module F V] [FiniteDimensional F V]
+    (s : F[X] → ℂ) (hs : ∀ j : ℕ, s ((X - C 1) ^ j) = j) (h : 0 < Module.finrank F V) :
+    psi s V 1 = ∏ i ∈ Finset.Ico 1 (Module.finrank F V), (1 - (Nat.card F : ℂ) ^ i)                    -- PO 74–76
+theorem psi_of_irreducible_charpoly : ∀ (F) [Field F] [Finite F] (V) … (s : F[X] → ℂ), IsAdditive s →
+    ∀ g : Module.End F V, Irreducible (LinearMap.charpoly g) → psi s V g = s (LinearMap.charpoly g)    -- PI 52

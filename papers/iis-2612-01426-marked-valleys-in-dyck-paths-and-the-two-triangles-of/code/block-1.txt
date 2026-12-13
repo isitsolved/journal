@@ -1,0 +1,3 @@
+lake build
+lake env leanchecker --fresh Dyck
+python audit.py

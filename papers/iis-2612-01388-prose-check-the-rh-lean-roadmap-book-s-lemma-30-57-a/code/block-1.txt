@@ -1,0 +1,9 @@
+theorem UpperTheory.V.Fr.detsec :
+    ∀ (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O] (a b g D : ℕ)
+      (f : Fin b → MvPowerSeries (Fin a ⊕ Fin (g + 1)) O) (M : Matrix (Fin (g + 1)) (Fin (g + 1)) (MvPowerSeries (Fin a ⊕ Fin (g + 1)) O)),
+      a = b + D → (∀ i, constantCoeff (f i) ∈ maximalIdeal O) → (∀ i j, constantCoeff (M i j) ∈ maximalIdeal O) →
+      Chained (Ideal.span (Set.range f ∪ Set.range (M *ᵥ fun j => X (.inr j)) ∪ {M.det})) D
+def Chained (I : Ideal R) (D : ℕ) : Prop :=
+  (∀ P ∈ I.minimalPrimes, ((D + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (R ⧸ P)) ∧
+  ∀ P ∈ I.minimalPrimes, ∀ Q ∈ I.minimalPrimes, Relation.ReflTransGen
+    (fun P Q => P ∈ I.minimalPrimes ∧ Q ∈ I.minimalPrimes ∧ (D : WithBot ℕ∞) ≤ ringKrullDim (R ⧸ (P ⊔ Q))) P Q

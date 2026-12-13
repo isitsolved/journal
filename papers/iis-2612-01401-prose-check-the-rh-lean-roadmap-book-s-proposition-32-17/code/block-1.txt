@@ -1,0 +1,5 @@
+theorem expand_primitive (F) [Field F] [Finite F] (V) [AddCommGroup V] [Module F V] [FiniteDimensional F V]
+    (θ : AlgebraicClosure F →* ℂ) (hθ : … injective off zero) (φ : Module.End F V → ℂ)
+    (hc : IsClassFn φ) (hp : IsPrimitive φ) (hn : 0 < Module.finrank F V) (g : Module.End F V) (hg : IsUnit g) :
+    glCard F (finrank F V) * (finrank F V : ℂ) * φ g =
+      ∑ k ∈ Finset.range (Nat.card F ^ finrank F V - 1), ipGL φ (fun g => rootSum θ k (charpoly g)) * psi (rootSum θ k) V g

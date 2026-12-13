@@ -1,0 +1,10 @@
+theorem UpperTheory.V.Pa.locLemma :
+    ∀ (F R H : Type) [Field F] [Infinite F] [CommRing R] [Algebra F R] [Group H] (n : ℕ) (e : R →ₐ[F] F) (I : Ideal R)
+      (E : Subalgebra F (Matrix (Fin n) (Fin n) R)) (ρ₀ ρ₁ : H →* Matrix (Fin n) (Fin n) R) (ψ₀ ψ₁ : Fin n → H →* R) (w wi : Matrix …),
+    (∀ a, e a = 0 → IsNilpotent a) → I * I = ⊥ → w * wi = 1 → wi * w = 1 →
+    (∀ g, (∀ i j, j < i → (wi * ρ₀ g * w) i j = 0) ∧ ∀ i, (wi * ρ₀ g * w) i i = ψ₀ i g) →
+    (∀ g i j, ρ₁ g i j - ρ₀ g i j ∈ I) → (∀ i g, ψ₁ i g - ψ₀ i g ∈ I) → (∀ i j, i ≠ j → ∃ g, e (ψ₀ i g) ≠ e (ψ₀ j g)) →
+    (∀ g : Fin n → H, (List.ofFn fun i => ρ₁ (g i) - algebraMap R _ (ψ₁ i (g i))).prod = 0) →
+    (∀ g, ρ₀ g ∈ E ∧ ρ₁ g ∈ E) → (∀ i g, algebraMap R _ (ψ₀ i g) ∈ E ∧ algebraMap R _ (ψ₁ i g) ∈ E) →
+    ∃ Y ∈ E, (∀ i j, Y i j ∈ I) ∧ ∀ g, (∀ i j, j < i → (wi * ((ρ₁ g * ρ₀ g⁻¹ - 1) - (ρ₀ g * Y * ρ₀ g⁻¹ - Y)) * w) i j = 0) ∧
+      ∀ i, (wi * ((ρ₁ g * ρ₀ g⁻¹ - 1) - (ρ₀ g * Y * ρ₀ g⁻¹ - Y)) * w) i i * ψ₀ i g = ψ₁ i g - ψ₀ i g

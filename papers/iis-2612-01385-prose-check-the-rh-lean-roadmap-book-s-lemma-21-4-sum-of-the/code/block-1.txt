@@ -1,0 +1,5 @@
+def sz (w) (y : ℝ) : ℝ := 2 * lwP w * ((D.what₂.places.ramIdx w : ℝ) * y)
+def sg (u w) : ℝ := ∑ j ∈ lifts D, (L.gainD j w + L.F j w - L.E u j w)
+def Fo : ℝ := ∑ j ∈ lifts D, ∑ w ∈ L.supp, sz w (L.F j w)
+def Ga : ℝ := ∑ w ∈ L.supp, sz w ((∑ j ∈ lifts D, L.gainD j w) - L.tau w)
+def Ee (u) : ℝ := ∑ j ∈ lifts D, ∑ w ∈ L.supp, sz w (L.E u j w)

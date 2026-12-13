@@ -1,0 +1,10 @@
+possible(U,F):
+    if U is empty: return true
+    if a site in U is forbidden in all colours: return false
+    choose any x in U
+    for each i whose mask has bit x clear:
+        skip i if an earlier mask equals F[i]
+        G = a copy of F
+        G[i] = F[i] OR (F[i] >> x)
+        if possible(U minus {x},G): return true
+    return false

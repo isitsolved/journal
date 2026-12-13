@@ -1,0 +1,1351 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[a4paper,top=29mm,bottom=28mm,left=29mm,right=29mm,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,62,96}
+\usepackage[breaklinks,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Prime-power supercongruences for weighted sums of cubes of central binomial coefficients},
+ pdfsubject={Number theory, p-adic congruences and hypergeometric series},pdfauthor={}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\vp}{v_p}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\zu}{\mathbb Z_p^\times}
+\newcommand{\Ga}{\Gamma_p}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.15em#1}}
+\newcommand{\refurl}[2]{\href{#1}{#2}}
+\newcommand{\Leg}[2]{\left(\frac{#1}{#2}\right)}
+\title[Prime-power supercongruences for central binomial cubes]{Prime-power supercongruences for weighted sums of cubes of central binomial coefficients}
+\date{13 December 2026. Draft for review.}
+\subjclass[2020]{Primary 11A07, 11B65. Secondary 11S80, 11G05, 33C20.}
+\keywords{Supercongruences, truncated hypergeometric series, Legendre polynomials, central binomial coefficients, elliptic curves}
+\begin{document}
+
+\begin{abstract}
+Put \(F_m(X)=\sum_{0\le k\le (m-1)/2}\binom{2k}{k}^{3}X^k\) for positive odd \(m\).
+We prove that if \(p\ge5\) is prime, \(X\in\Z_p\), and \(F_p(X)\) vanishes modulo \(p^2\), then
+\(F_{mp^r}(X)\equiv p^2F_{mp^{r-2}}(X)\pmod {p^{3r-1}}\) for every \(r\ge2\).
+We give stronger moduli depending on \(m\), an analogue for full truncations, and a version with exponent \(3r-2\) at \(p=3\). We also show that one initial computation decides whether these moduli are sharp for every \(m\) and \(r\).
+For \(X=1\) and \(p\equiv3,5,6\pmod7\) this gives \(\vp(F_{p^r}(1))=2\ceil{r/2}\).
+At \(X=1/64\) we also prove a one-step recursion modulo \(p^{3r}\) for \(p\equiv1\pmod4\).
+Together the recursions at this point give both branches of Swisher's conjecture (H.3) for \(p>3\).
+The proof expresses a block discrepancy as an exact difference of boundary terms.
+Weighted Legendre polynomial identities determine the remainder after division by a difference operator.
+\end{abstract}
+
+\maketitle
+
+\section{Statements and context}\label{sec:main}
+
+For an odd prime \(p\), let \(\vp\) denote the valuation with \(\vp(p)=1\) and \(\vp(0)=+\infty\).
+For \(X\in\Z_p\) put
+\[
+ c_k=\binom{2k}{k},\qquad w_k(X)=c_k^3X^k,\qquad z=64X .
+\]
+We use two truncations
+\[
+ F_m(X)=\sum_{k=0}^{(m-1)/2}w_k(X) \quad(m>0\text{ odd}),\qquad
+ S_m(X)=\sum_{k=0}^{m-1}w_k(X) \quad(m>0).
+\]
+The normalization is chosen so that \(w_k(X)=((1/2)_k/k!)^3 z^k\), where
+\((a)_k=\prod_{j=0}^{k-1}(a+j)\). In particular \(X=1\) gives integer binomial cubes, whereas \(X=1/64\) gives the hypergeometric sum at argument one.
+
+\begin{theorem}\label{thm:two}
+Suppose \(F_p(X)\equiv0\pmod {p^2}\). Put
+\[
+ e_p(r)=
+ \begin{cases}
+  3r-1 &\text{if }p\ge5,\\
+  3r-2 &\text{if }p=3.
+ \end{cases}
+\]
+For all integers \(r\ge2\), one has
+\begin{align}
+ F_{mp^r}(X)&\equiv p^2 F_{mp^{r-2}}(X)
+    \pmod {p^{\,e_p(r)+3\vp(m c_{(m-1)/2})}}
+       &&(m>0\text{ odd}), \label{eq:half}\\
+ S_{mp^r}(X)&\equiv p^2 S_{mp^{r-2}}(X)
+    \pmod {p^{\,e_p(r)+3\vp(m c_m)}}
+       &&(m>0). \label{eq:full}
+\end{align}
+If \(64X\not\equiv1\pmod p\), it suffices to assume \(F_p(X)\equiv0\pmod p\).
+If \(64X\equiv1\pmod p\), the hypothesis is equivalent to \(p\equiv3\pmod4\) and \(64X\equiv1\pmod {p^2}\).
+\end{theorem}
+
+\begin{theorem}\label{thm:one}
+Suppose \(p\equiv1\pmod4\), \(X_0=1/64\), and set \(\alpha_p=-\Ga(1/4)^4\), with \(\Ga\) the Morita gamma function. For every \(r\ge1\),
+\begin{align}
+ F_{mp^r}(X_0)&\equiv\alpha_p F_{mp^{r-1}}(X_0)
+    \pmod {p^{\,3r+3\vp(m c_{(m-1)/2})}}
+       &&(m>0\text{ odd}), \label{eq:onehalf}\\
+ S_{mp^r}(X_0)&\equiv\alpha_p S_{mp^{r-1}}(X_0)
+    \pmod {p^{\,3r+3\vp(m c_m)}}
+       &&(m>0). \label{eq:onefull}
+\end{align}
+\end{theorem}
+
+One test at the shortest length determines whether equality in the stated valuation bound holds at all lengths. The next theorem makes this precise.
+Define \((d,\gamma,b)\) by
+\[
+ (d,\gamma,b)=
+ \begin{cases}
+ (p^2,p^2,e_p(2))&\text{under Theorem~\ref{thm:two}},\\
+ (p,\alpha_p,3)&\text{under Theorem~\ref{thm:one}}.
+ \end{cases}
+\]
+Define the normalized differences
+\begin{align}
+ E^+_n&=\frac{S_{dn}(X)-\gamma S_n(X)}{p^b n^3 w_n(X)}
+       &&(n>0),\label{eq:Enplus}\\
+ E^-_n&=\frac{F_{dn}(X)-\gamma F_n(X)}{p^b n^3 w_{(n-1)/2}(X)}
+       &&(n>0\text{ odd}).\label{eq:Enminus}
+\end{align}
+Here \(X=X_0\) in the one-step case. The denominators are nonzero since \(X\) is a unit in both cases.
+
+\begin{theorem}\label{thm:sharp}
+For either sign the values \(E^\pm_n\) extend to a restricted power series in \(n\) over \(\Z_p\), with every nonconstant coefficient in \(p\Z_p\).
+In particular, for all admissible \(n,m\) for the chosen sign,
+\[
+ E^\pm_n-E^\pm_m\in p(n-m)\Z_p .
+\]
+The corresponding modulus in Theorem~\ref{thm:two} or~\ref{thm:one} is sharp for every admissible \(m,r\) if \(E^\pm_1\) is a unit, and is improvable by a factor of \(p\) for every \(m,r\) otherwise.
+\end{theorem}
+
+For instance, at \(p=5,\ X=1/64\), both normalized differences are units. This gives exact valuation \(3r\) in the first branch of (H.3) at this prime for every \(r\ge1\). More examples are given in Section~\ref{sec:app}.
+
+Both recursions also have versions for shifted blocks.
+For \(i,r\ge0\) let
+\[
+ T_r(i)=\sum_{k=ip^r}^{(i+1)p^r-1}w_k(X),\qquad
+ T^-_r(i)=\sum_{k=ip^r}^{ip^r+(p^r-1)/2}w_k(X).
+\]
+Thus \(T_0(i)=T_0^-(i)=w_i(X)\).
+
+\begin{corollary}\label{cor:blocks}
+For either choice \(V=T,T^-\), under the assumptions of Theorem~\ref{thm:two},
+\[
+ V_r(i)\equiv p^2 V_{r-2}(i)\pmod {p^{\,e_p(r)+3\vp(c_i)}}\qquad (r\ge2).
+\]
+Under the assumptions of Theorem~\ref{thm:one},
+\[
+ V_r(i)\equiv\alpha_p V_{r-1}(i)\pmod {p^{\,3r+3\vp(c_i)}}\qquad (r\ge1).
+\]
+\end{corollary}
+
+Swisher \cite[Section 7]{swisher} proposed a family of congruences extending those of Van Hamme.
+For \(p>3\), the two cases of (H.3) in the formulation of Guo \cite[(1.5)]{guo23} are
+\[
+ F_{p^r}(X_0)\equiv
+ \begin{cases}
+ -\Ga(1/4)^4 F_{p^{r-1}}(X_0)\pmod {p^{3r}}
+     &p\equiv1\pmod4,\ r\ge1,\\
+ p^2 F_{p^{r-2}}(X_0)\pmod {p^{3r-1}}
+     &p\equiv3\pmod4,\ r\ge2 .
+ \end{cases}
+\]
+These follow by taking \(m=1\) in \eqref{eq:onehalf} and \eqref{eq:half}.
+The initial congruence \(F_p(X_0)\equiv0\pmod{p^2}\) in the second case follows in Section~\ref{sec:clausen}.
+Guo \cite[(1.9)]{guo23} obtained the first recursion modulo \(p^{r+1}\), and \cite[(1.5)]{guo20} discusses the second at \(r=2\).
+The restriction on \(p\) in that formulation matters. Indeed,
+\[
+ F_9(X_0)-9=-16297605/2097152
+\]
+has 3-adic valuation 4.
+
+For full truncations, \eqref{eq:onefull} implies the cases of Beukers and Delaygue \cite[Conjectures 1.3 and 1.5]{bd} with three upper parameters \(1/2\) and argument \(+1\).
+Indeed \(S_p(X_0)\) is a unit precisely for \(p\equiv1\bmod4\), by the factorization in Section~\ref{sec:clausen}.
+In this case induction from \(S_1=1\) and \eqref{eq:onefull} show that \(S_{p^r}(X_0)\) is a unit for every \(r\), and
+\[
+ \frac{S_{p^r}(X_0)}{S_{p^{r-1}}(X_0)}
+   \equiv\alpha_p\pmod{p^{3r}}.
+\]
+Thus their unit root, defined as the limit of these ratios, is \(\alpha_p\), and the claimed congruences follow at once.
+
+For integer binomial cubes, the following application gives sharp local exponents, including at 3.
+
+\begin{corollary}\label{cor:bala}
+Let \(\PP\) consist of the primes congruent to \(3,5,6\) modulo \(7\). For \(p\in\PP\) and \(a\ge1\),
+\[
+ \vp(F_{p^a}(1))=2\ceil{a/2}.
+\]
+For each positive odd \(n\) one has
+\[
+ \prod_{\substack{p^a\parallel n,\ a\ge1\\p\in\PP}}
+      p^{2\ceil{a/2}}\ \bigm|\ F_n(1).
+\]
+The divisibility holds for \(F_n(X)\) with integer \(X\equiv1\bmod p\) at each displayed prime \(p>3\) and \(X\equiv1\bmod9\) if 3 occurs. For \(p>3\) the valuation formula at \(p^a\) holds for all \(X\equiv1\bmod p\).
+\end{corollary}
+
+The case \(X=1\) with \(n\) a product of distinct primes from \(\PP\) is the fourth conjecture of Peter Bala in \cite{oeis}. The third asks for \(F_{p^2}(1)\equiv p^2\pmod {p^4}\).
+Wiseman \cite{wiseman} has recorded a Lean proof of the third conjecture, and public proof proposals \cite{formal12,formal4} address the other three.
+Our interest here is in the dependence on the weight and the exponent, including repeated prime factors.
+For \(p\ge5\) in \(\PP\), Theorem~\ref{thm:two} gives modulus \(p^5\) at \(r=2\).
+The difference \(F_{25}(1)-25\) has 5-adic valuation 5, and \(F_9(1)-9\) has 3-adic valuation 4.
+
+\subsection*{Method and related work}
+For a sequence of weights one would like to turn a comparison between \(p^2\) consecutive terms and a single term into a boundary formula. We do this on the ring \(\Z_p\langle t\rangle\) of restricted power series.
+The operator that sums a block of length \(p\) and the operator that takes a weighted first difference have especially simple formulas in this ring.
+Division by the latter leaves a polynomial of degree at most two when \(1-z\) is a unit, or at most one at \(z=1\).
+The challenge is to prove that the discrepancy has zero remainder and that the quotient has enough powers of \(p\).
+
+The Legendre square identity and a Jacobi quartic are also used in the work on Bala's third conjecture \cite{wiseman}. We use translation by rational points of order two to constrain the entire multiplication-by-\(p\) map. A first derivative estimate then gives three independent tests for the remainder.
+This part requires no complex multiplication hypothesis. For background on special parameters with complex multiplication see Kibelbek, Long, Moss, Sheller and Yuan \cite{klmsy}.
+At \(z=1\) the two requisite tests can instead be evaluated by factorials alone. We give this argument separately so that both branches of (H.3) can be read without the elliptic curve calculation.
+
+While checking the literature after obtaining the recursions, we found the DataCite abstract of Shvets \cite{shvets}, which states both branches of (H.3) and results for full truncations and arbitrary multipliers at ordinary primes. It also mentions operators on a Tate algebra. The corresponding Zenodo record was marked retracted when consulted. We have not examined that manuscript or used its claims in the argument below. We make no priority claim.
+
+\section{Shifted truncations and their roots}\label{sec:clausen}
+
+We work with upper parameters \(1/2,\beta,1-\beta\) because the shifts and the valuation criterion have the same proof in this generality.
+The unshifted square identity for \(\epsilon=0\) appears in Mao and Pan \cite[Corollary 2.1]{maopan}.
+
+For \(u\in\Z_p\), write \(m(u)\) for the least nonnegative representative of \(-u\bmod p\).
+Fix \(\beta\in\Z_p\) and set \(h=(p-1)/2,\ a_0=\beta/2,\ b_0=(1-\beta)/2\).
+Choose
+\[
+ (a,b,\epsilon)=
+ \begin{cases}
+ (a_0,b_0,0)& m(a_0)+m(b_0)=h,\\
+ (1-a_0,1-b_0,1)& m(a_0)+m(b_0)=h+p.
+ \end{cases}
+\]
+These cases exhaust the possibilities. Since \(m(1-u)=p-1-m(u)\),
+\[
+ m(a)+m(b)=h-\epsilon,\qquad a+b=1/2+\epsilon .
+\]
+For \(s\in p\Z_p\) define
+\[
+ U_s(z)=\sum_{j=0}^{p-1}\frac{(a+s)_j(b+s)_j}{(1+s)_j^2}z^j,\quad
+ H_s(z)=\sum_{j=0}^{p-1}
+ \frac{(1/2+s)_j(\beta+s)_j(1-\beta+s)_j}{(1+s)_j^3}z^j.
+\]
+Let \(\theta=z\,\dd/\dd z\) and \(\partial_s=\theta+s\).
+
+\begin{proposition}\label{prop:shift}
+For every \(s,t\in p\Z_p\) the coefficientwise congruence
+\[
+ H_{s+t}(z)\equiv (1-z)^\epsilon U_s(z)U_t(z)\pmod{p^2}
+\]
+holds in \(\Z_p[z]\).
+\end{proposition}
+
+\begin{proof}
+Work first modulo \((p^2,z^p)\). The operator \(\theta\) preserves this ideal.
+The adjacent coefficients, including the constant term since \(s^2=0\), give
+\(\partial_s^2 U_s=z(\partial_s+a)(\partial_s+b)U_s\).
+Set \(P=(a+b)z/(1-z),\ Q=abz/(1-z)\). Thus
+\(\partial_s^2 U_s=P\partial_s U_s+Q U_s\).
+Put \(w=U_sU_t\) and \(\partial=\partial_{s+t}\). The product rule
+\(\partial(fg)=(\partial_s f)g+f\partial_tg\) gives
+\(\partial^2 w=P\partial w+2Qw+2(\partial_sU_s)(\partial_tU_t)\).
+Differentiating once more and eliminating the last product yields
+\begin{equation}\label{eq:square}
+ \partial^3w=3P\partial^2w+
+ (\theta P-2P^2+4Q)\partial w+(2\theta Q-4PQ)w.
+\end{equation}
+Put \(V=(1-z)^\epsilon w\) and \(\kappa=\beta(1-\beta)\). Since
+\(ab=\kappa/4+\epsilon/2\), substitution gives
+\[
+ (1-z)\partial^3V
+   =z\bigl(\tfrac32\partial^2V+(\tfrac12+\kappa)\partial V+\tfrac\kappa2 V\bigr).
+\]
+Indeed, using \(\partial^j(zw)=z(\partial+1)^j w\), the left side minus the right side is \((1-z)^{1+\epsilon}\) times the corresponding difference in \eqref{eq:square}.
+Equivalently,
+\(\partial^3 V=z(\partial+1/2)(\partial+\beta)(\partial+1-\beta)V\).
+The constant coefficient is 1 and the multipliers \((j+s+t)^3\), \(1\le j<p\), are units. This gives \(V=H_{s+t}\) in the truncated ring.
+
+Let \(l=\min(m(a),m(b))\) and \(u=\max(m(a),m(b))\).
+Coefficients beyond \(l\) in either \(U\) are divisible by \(p\), and those beyond \(u\) by \(p^2\). Thus the product has degree at most \(l+u=h-\epsilon\) modulo \(p^2\). This removes the truncation in \(z\).
+\end{proof}
+
+\begin{corollary}\label{cor:shiftroot}
+If \(z\not\equiv1\bmod p\) and \(H_0(z)\equiv0\bmod p\), then \(H_s(z')\equiv0\bmod p^2\) for every \(s\in p\Z_p\) and \(z'\equiv z\bmod p\). Such a root of \(H_0\bmod p\) has multiplicity exactly two.
+If \(z\equiv1\bmod p\), then \(H_s(z)\equiv0\bmod p^2\) holds precisely when \(\epsilon=1\) and \(z\equiv1\bmod p^2\).
+\end{corollary}
+\begin{proof}
+Use \(H_s\equiv(1-z)^\epsilon U_{s/2}^2\bmod p^2\) and \(U_{s/2}\equiv U_0\bmod p\). At 1, Vandermonde's identity gives
+\(U_0(1)\equiv\binom{h-\epsilon}{m(a)}\ne0\bmod p\).
+For the multiplicity statement, \(U_0\bmod p\) has degree \(l\le h\) and satisfies its second-order equation without truncation. A root \(z_0\ne0,1\) of multiplicity \(j\ge2\) would give a leading term in degree \(j-2\) at \(z_0\) with nonzero factor \((1-z_0)z_0^2 j(j-1)\), which the lower derivatives cannot cancel. Also \(U_0(0)=1\).
+\end{proof}
+
+For \(\beta=1/2\), \(\epsilon=1\) exactly when \(p\equiv3\bmod4\).
+Here and below we use
+\[
+ R_j(s)=\frac{(1/2+s)_j}{(1+s)_j},\qquad
+ H_s(z)=\sum_{j=0}^{p-1}R_j(s)^3 z^j\quad(\beta=1/2).
+\]
+For \(i\ge0\) the adjacent coefficient formula gives
+\begin{equation}\label{eq:digit}
+ w_{pi+j}(X)=w_{pi}(X)R_j(pi)^3 z^j\qquad(0\le j<p).
+\end{equation}
+For \(h<j<p\), the factor \(R_j(pi)\) contains \(p(i+1/2)\), with unit denominator.
+In particular \(H_0(64X)\equiv F_p(X)\pmod {p^3}\).
+This proves the last assertions of Theorem~\ref{thm:two} and the stated initial congruence at \(X_0\). Its hypothesis implies \(X\in\zu\).
+Under that hypothesis \(H_{pi}(64X)\) vanishes modulo \(p^2\) for all \(i\).
+
+\subsection{A discriminant for the next digit}\label{sub:discr}
+Return briefly to arbitrary \(\beta\). The following calculation distinguishes exact valuation two from further lifting.
+
+\begin{proposition}\label{prop:discr}
+Let \(z_0\in\F_p\setminus\{0,1\}\) be a root of \(H_0\bmod p\), and choose any lift \(z_*\in\Z_p\).
+Let \(i\ge0\) be an integer and \(\delta=(\beta+m(\beta))/p\). Then
+\[
+ p^{-2}H_{pi}\bigl(z_*(1+pu)\bigr)\in\Z_p[u]
+\]
+reduces modulo \(p\) to a quadratic with discriminant
+\begin{equation}\label{eq:disc}
+ \Delta_i=\frac{(i+\delta)(i+1-\delta)z_0-i^2}{1-z_0}\ \in\F_p.
+\end{equation}
+In particular, among the \(p\) classes \(u\bmod p\) there are \(1+\Leg{\Delta_i}{p}\) for which \(H_{pi}\) at that lift is divisible by \(p^3\). All others have valuation exactly two.
+\end{proposition}
+\begin{proof}
+Write \(s=pi,\ H=H_s,\ \partial=\partial_s\). Define
+\[
+ I=(1-z)(2H\partial^2 H-(\partial H)^2)-zH\partial H-\kappa zH^2,\qquad
+ \kappa=\beta(1-\beta).
+\]
+Using the product rule gives the exact identity
+\begin{align*}
+ (\theta+2s)I
+ &=2H\{\partial^3-z(\partial+1/2)(\partial+\beta)(\partial+1-\beta)\}H\\
+ &=2H(s^3-C z^p),\qquad
+ C=\frac{(1/2+s)_p(\beta+s)_p(1-\beta+s)_p}{(1+s)_{p-1}^3}.
+\end{align*}
+The second equality follows from cancellation of the intermediate coefficients.
+Both \(s^3\) and \(C\) belong to \(p^3\Z_p\). As \(\deg I\le2p-1\), all coefficients of \(I\) except those of degrees 0 and \(p\) vanish modulo \(p^3\).
+The constant coefficient is \(s^2\), and \((p+2s)[z^p]I=-2C\).
+Cancel the nonzero factor \(s+p/2\) in the exact equality before reducing. The remaining exceptional factors in the numerator are \(p(i+\delta)\) and \(p(i+1-\delta)\).
+Each of the three lists of remaining factors runs through \(\F_p^\times\) modulo \(p\) and cancels a denominator list. Hence
+\[
+ I\equiv p^2\bigl(i^2-(i+\delta)(i+1-\delta)z^p\bigr)\pmod {p^3}.
+\]
+
+By Corollary~\ref{cor:shiftroot}, \(H(z_*)\in p^2\Z_p\), \(\partial H(z_*)\in p\Z_p\), and \(z_*^2H''(z_*)\) is a unit. Expanding the polynomial at \(z_*\) gives the claimed integrality and a quadratic \(Au^2+Bu+C_0\) modulo \(p\), where
+\[
+ A=\tfrac12\partial^2H(z_*),\qquad B=p^{-1}\partial H(z_*),\qquad
+ C_0=p^{-2}H(z_*)\quad\bmod p.
+\]
+In particular \(A\ne0\). The defining expression for \(p^{-2}I(z_*)\) reduces to \((1-z_0)(4AC_0-B^2)\). Comparing the two values proves \eqref{eq:disc}.
+\end{proof}
+
+
+\section{Exact boundary terms}\label{sec:operators}
+
+From now on \(\beta=1/2\), \(X\in\zu\), \(z=64X\), and \(w_k=w_k(X)\).
+Write \(\T=\Z_p\langle t\rangle\) for the ring of series \(\sum_{j\ge0}a_j t^j\) with
+\(a_j\in\Z_p,\ a_j\to0\).
+Its norm is \(\sup_j|a_j|_p\). It is the completion of \(\Z_p[t]\) in this norm.
+In particular, integral translations and substitutions \(t\mapsto pt+j\) act continuously and preserve integrality.
+Membership in \(p^b\T\) always refers to the coefficients.
+
+Let \(\eta_X\in\T\) interpolate
+\[
+ \eta_X(i)=\frac{w_{pi}}{w_i}=\left(\frac{c_{pi}}{c_i}\right)^3 X^{(p-1)i}
+ \qquad (i\ge0).
+\]
+Its construction is given in Section~\ref{sec:estimates}. Define
+\begin{align}
+ \D_z f(t)&=t^3f(t)-z(t+1/2)^3f(t+1),\label{eq:D}\\
+ \LL_X f(t)&=\eta_X(t)\sum_{j=0}^{p-1}R_j(pt)^3 z^j f(pt+j).\label{eq:L}
+\end{align}
+The weights obey \((k+1)^3 w_{k+1}=z(k+1/2)^3 w_k\).
+Hence for integers \(0\le A<B\) and \(i\ge0\) we have
+\begin{align}
+ \sum_{k=A}^{B-1}w_k\D_z f(k)&=A^3w_A f(A)-B^3w_B f(B),\label{eq:tel}\\
+ w_i\LL_X f(i)&=\sum_{j=0}^{p-1}w_{pi+j} f(pi+j).\label{eq:block}
+\end{align}
+
+We will prove the following identities in \(\T\), including a refinement on the nonconstant coefficients. Write \(b_p=e_p(2)\) for every odd prime \(p\).
+\begin{proposition}\label{prop:operator}
+Under the hypotheses of Theorem~\ref{thm:two},
+\begin{equation}\label{eq:op2}
+ \LL_X^2 1-p^2=\D_z f\qquad\text{for some }f\in p^{b_p}\T.
+\end{equation}
+Under the hypotheses of Theorem~\ref{thm:one},
+\begin{equation}\label{eq:op1}
+ \LL_{X_0}1-\alpha_p=\D_1 f\qquad\text{for some }f\in p^3\T.
+\end{equation}
+In either case, with \(b\) as in Section~\ref{sec:main},
+\begin{equation}\label{eq:sharpf}
+ f\in p^b\Z_p+p^{b+1}\T .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Deduction of Theorems~\ref{thm:two}--\ref{thm:sharp} and Corollary~\ref{cor:blocks}]
+Write \((j,\gamma,b)=(2,p^2,b_p)\) for \eqref{eq:op2} and \((1,\alpha_p,3)\) for \eqref{eq:op1}. Put \(d=p^j\).
+The proposition and \eqref{eq:tel}--\eqref{eq:block} give
+\begin{equation}\label{eq:boundary}
+ \sum_{k=dA}^{dB-1}w_k-\gamma\sum_{k=A}^{B-1}w_k
+ =A^3w_Af(A)-B^3w_Bf(B),\qquad f\in p^b\T .
+\end{equation}
+We also need a tail formula
+\begin{equation}\label{eq:tail}
+ \sum_{\ell=(d+1)/2}^{d-1}w_{du+\ell}
+   = p^b(2u+1)^3 w_u\,C(u)\qquad(u\ge0),\qquad
+ C\in\Z_p+p\T .
+\end{equation}
+First, \(\eta_X\equiv1\bmod p\T\) by its construction below.
+For \(h<v<p\), with \(h=(p-1)/2\), we can write
+\[
+ R_v(pt)=p(2t+1) Q_v(t),\qquad Q_v\in\Z_p+p\T,
+\]
+by removing the single factor \(p(t+1/2)\) in the numerator. Each other factor has constant reduction, and the denominators have unit constant coefficients. Thus \eqref{eq:digit} gives \eqref{eq:tail} immediately for \(j=1\).
+
+For \(j=2\) we use
+\[
+ H_{pt}(z)=p^2 B(t),\qquad B\in\T .
+\]
+Indeed the coefficients of degree \(k\) in each \(R_v(pt)^3\) have valuation at least \(k\), and \(H_{pt}(z)\) at \(t=0,1\) vanishes modulo \(p^2\) by Corollary~\ref{cor:shiftroot}. This gives the required constant and linear coefficients.
+Write \(\ell=pv+s\), \(0\le v,s<p\). The ratio \(w_{du+\ell}/w_u\) is
+\[
+ \eta_X(u)R_v(pu)^3 z^v\,\eta_X(pu+v)R_s(p(pu+v))^3 z^s.
+\]
+For \(v=h,\ s>h\), the second \(R\) factor before cubing contains \(p^2(2u+1)/2\). Thus the contribution to \(C\) belongs to \(p\T\), since \(b\le5\).
+For each \(v>h\) sum over \(0\le s<p\). After division by \(p^b(2u+1)^3\) the result is
+\[
+ p^{5-b}\eta_X(u)Q_v(u)^3z^v\,\eta_X(pu+v)B(pu+v),
+\]
+which belongs to \(\Z_p+p\T\) in the variable \(u\). This proves \eqref{eq:tail}.
+
+In particular \eqref{eq:boundary} and \eqref{eq:tail} give, for \(n=2u+1\) in the second formula,
+\[
+ E^+_n=-p^{-b}f(n),\qquad
+ E^-_n=-\frac z8 p^{-b}f((n+1)/2)-C((n-1)/2).
+\]
+Here \((u+1)^3w_{u+1}=z(u+1/2)^3w_u\).
+By \eqref{eq:sharpf} both functions belong to \(\Z_p+p\T\) in \(n\). As \(n^i-m^i\in(n-m)\Z_p\) for all \(i\ge1\), the difference assertion follows.
+
+For the full truncation take \(A=0,\ B=mp^{r-j}\) in \eqref{eq:boundary}. Then \(\vp(c_B)=\vp(c_m)\). For the half truncation put \(u=(mp^{r-j}-1)/2,\ B=u+1\) and subtract \eqref{eq:tail} from the first sum. Use
+\[
+ B c_B=2(2u+1)c_u,\qquad \vp(c_u)=\vp(c_{(m-1)/2}).
+\]
+The latter identity follows by appending \(r-j\) digits equal to \(h\), which cause no carry.
+In both cases \(3(r-j)+b\) is the asserted exponent before the \(m\)-dependent term. The resulting bounds are exact precisely when the corresponding normalized difference at \(n=mp^{r-j}\) is a unit. Its reduction equals that at \(n=1\), proving Theorem~\ref{thm:sharp}.
+For a shifted block set \(A=ip^{r-j}\). Take \(B=(i+1)p^{r-j}\) for a full block and \(B=((2i+1)p^{r-j}+1)/2\) for its initial half. Apply the same boundary and tail estimates, with \((i+1)c_{i+1}=2(2i+1)c_i\) at the upper full-block endpoint. This proves both shifted statements.
+\end{proof}
+
+\subsection{Division with a small remainder}
+The two cases of the following lemma explain the different tests needed later.
+
+\begin{lemma}\label{lem:division}
+If \(1-z\) is a unit, every \(G\in\T\) has a unique representation
+\(G=\D_z f+q\) with \(f\in\T\) and \(q\in\Z_p[t]\) of degree at most two.
+If all coefficients in degrees at least three of \(G\) lie in \(p^b\Z_p\), then \(f\in p^b\T\).
+
+For \(z=1\) put \(s_p(k)=\vp((2k-1)!!)\), where \((2k-1)!!=1\cdot3\cdots(2k-1)\).
+Suppose
+\begin{equation}\label{eq:loss}
+ \vp([t^k]G)\ge b+s_p(k)\quad (k\ge2),\qquad
+ \vp([t^k]G)-s_p(k)\longrightarrow+\infty.
+\end{equation}
+Then \(G=\D_1 f+q\) for some \(f\in p^b\T\) and \(q\in\Z_p[t]\) of degree at most one.
+\end{lemma}
+
+\begin{proof}
+If \(1-z\) is a unit, the leading term of \(\D_z t^l\) is \((1-z)t^{l+3}\).
+Polynomial division from the highest term down uses only unit inverses, so the quotient and remainder maps have norm at most one. Their extensions to the completion are inverse to \((f,q)\mapsto\D_z f+q\) on the indicated spaces. Terms of degree at most two do not affect the quotient.
+
+For \(z=1\), the leading term becomes \(-(2l+3)t^{l+2}/2\).
+To reduce a monomial \(a_k t^k\), eliminate degrees \(k,k-1,\ldots,2\).
+The total valuation loss is at most \(\sum_{l=0}^{k-2}\vp(2l+3)=s_p(k)\).
+Under \eqref{eq:loss} the separate quotients and remainders can therefore be summed in the complete ring, and the quotient has the required divisibility.
+More precisely, the contribution to \([t^l]f\) from \(a_k t^k\) is zero for \(k<l+2\) and otherwise has valuation at least
+\begin{equation}\label{eq:partialloss}
+ \vp(a_k)-s_p(k)+s_p(l+1),
+\end{equation}
+as only the elimination down to degree \(l+2\) is used. Thus the constructed quotient satisfies \([t^l]f\in p^{b+s_p(l+1)}\Z_p\).
+\end{proof}
+
+\section{Interpolation and coefficient estimates}\label{sec:estimates}
+
+\subsection{Factorial ratios}
+Put
+\[
+ B(n)=\prod_{k=0}^{n-1}\prod_{u=1}^{p-1}(1+pk/u),\qquad
+ A_q(n)=\sum_{k=0}^{n-1} k^q\quad(q\ge1).
+\]
+Separating multiples of \(p\) in the factorials gives \(c_{pi}/c_i=B(2i)/B(i)^2\).
+The function \(A_q\) is a rational polynomial. With the Stirling numbers of the second kind we have
+\[
+ A_q(t)=\sum_{l=1}^q
+ \left\{\begin{matrix}q\\l\end{matrix}\right\} l!\binom{t}{l+1}.
+\]
+Its coefficients have valuation at least \(-\floor{\log_p(q+1)}\).
+Write \(B_q^*=\sum_{u=1}^{p-1}u^{-q}\) and
+\[
+ A(t)=\sum_{q\ge1}\frac{(-1)^{q+1}p^q}{q}B_q^* A_q(t).
+\]
+This series converges in the coefficient norm and \(A(n)=\log B(n)\).
+With \(\ell_X=\log(X^{p-1})\), define
+\begin{equation}\label{eq:eta}
+ \eta_X(t)=\exp\big(\ell_X t+3A(2t)-6A(t)\big).
+\end{equation}
+The estimates below imply that the exponent belongs to \(p\T\). Thus \(\eta_X\in\T\), with the prescribed integer values.
+
+\begin{lemma}\label{lem:eta}
+Let \(p\) be odd and \(X\in\zu\). We have
+\begin{equation}\label{eq:eta3}
+ \eta_X(t)\equiv1+\ell_Xt+\ell_X^2t^2/2\pmod {p^3\T}
+\end{equation}
+provided \(p\ge5\) or \(p=3\) and \(X=X_0\).
+In these cases \([t^k]\LL_X f\in p^{\min(k,3)}\Z_p\) for \(f\in\T\).
+For \(p\ge5\) the bound improves to \(p^{\min(k,4)}\Z_p\).
+
+For \(X=X_0\) the following additional estimates hold.
+\begin{enumerate}
+\item For every \(f\in\T\) and \(k\ge3\),
+\[
+ \vp([t^k]\LL_{X_0} f)\ge b_p-2+s_p(k)
+ \quad\text{if }p=3\text{ or }p\ge7,
+\]
+and the difference between the valuation and \(s_p(k)\) tends to infinity. For \(p\ge7\) and \(k\ge5\), we have the stronger bound \(4+s_p(k)\).
+\item For \(p=5\),
+\(\vp([t^k]\LL_{X_0}1)\ge3+s_p(k)\) for \(k\ge3\), and the same limit holds.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We give the estimates in detail because a lost factor at 3 or 5 changes the final exponent.
+The contribution of index \(q\) to \(3A(2t)-6A(t)\) has degree at most \(q+1\) and coefficient valuations at least
+\begin{equation}\label{eq:est}
+ q+\vp(3)-\vp(q)-\floor{\log_p(q+1)}+\vp(B_q^*).
+\end{equation}
+For \(p\ge5\), \(B_2^*\equiv0\bmod p\) by the sum of squares after inversion. Pairing \(u,p-u\) yields \(B_1^*\equiv0\bmod p^2\).
+For \(q\ge3\),
+\(q-\vp(q)-\floor{\log_p(q+1)}\ge3\), by direct inspection up to 5 and the bound \(q-2\log_5(q+1)>3\) thereafter.
+Thus the nonlinear logarithmic correction lies in \(p^3\T\). For \(p\ge5\), \(\vp(p^k/k!)\ge3\) when \(k\ge3\). These observations give \eqref{eq:eta3} in this range.
+
+For the stronger estimates consider the constants
+\[
+ \begin{array}{c|ccc}
+  &p=3&p=5&p\ge7\\ \hline
+  c&3/4&1/2&2/3\\
+  \gamma&1/2&1/4&1/6 .
+ \end{array}
+\]
+We show that the \(q\)-th logarithmic correction has coefficient valuations at least \(\max(3,c(q+1)+\gamma)\).
+\begin{itemize}
+\item For \(p\ge7\) the cases \(q=1,2\) have just been covered. For \(3\le q\le11\), use
+\(\vp(B_q^*)\ge1\) if \(p-1\nmid q\). The successive lower bounds from \eqref{eq:est} are at least
+\(4,5,6,5,6,8,9,9,10\). For \(q\ge12\) use
+\(q-2\log_7(q+1)\ge2(q+1)/3+1/6\).
+\item For \(p=5\) the bounds for \(q=1,\dots,5\) are at least \(3,3,4,3,4\).
+At \(q=4\) the difference of power sums is \(A_4(2t)-2A_4(t)=6t^5-7t^4+2t^3\), improving the bound to 4.
+For \(6\le q\le9\) use \eqref{eq:est} directly, and for \(q\ge10\) use
+\(q-2\log_5(q+1)\ge(q+1)/2+1/4\).
+\item For \(p=3\) we have \(\vp(B_q^*)=\vp(2^q+1)\).
+For \(q\ge32\) use \(q+1-2\log_3(q+1)\ge3(q+1)/4+1/2\).
+Substitution for \(1\le q\le31\) in \eqref{eq:est} leaves the five indices \(2,4,6,8,12\), each short by at most one power of 3.
+In the Stirling expansion of \(A_q(2t)-2A_q(t)\) the possible denominator \(l+1\) occurs with the difference \((2t)^{\underline{l+1}}-2t^{\underline{l+1}}\), where the underline denotes a falling factorial.
+At \(l+1=3\) this difference is \(6t^3-6t^2\).
+For \(q=6\) and \(l+1=6\) the Stirling number is 15.
+Thus the differences of power sums for \(q=2,4,6\) have integral coefficients.
+For \(q=8,12\) it suffices to reduce a denominator 9 to 3. Modulo 3 the polynomial \(t^{\underline9}=(t^3-t)^3\) is odd, so the required difference vanishes.
+The five bounds become at least \(3,5,6,8,11\).
+\end{itemize}
+
+For every \(p\ge5\) the terms with \(q\ge3\) in the logarithmic correction therefore vanish modulo \(p^4\). The remaining correction has degree at most three and coefficients in \(p^3\Z_p\).
+As \(k-\vp(k!)\ge4\) for \(k\ge4\), exponentiating shows that \([t^k]\eta_X\) belongs to \(p^{\min(k,4)}\Z_p\).
+For \(p\ge7\) and \(k=5\) we have valuation at least 5, since only \(q\ge4\) can contribute directly to the fifth degree and their bounds are at least 5.
+
+For \(X=X_0\), \(\ell_X=-6\log(2^{p-1})\) has valuation at least 1, and at least 2 when \(p=3\). In particular \eqref{eq:eta3} also holds at \(p=3\).
+Every coefficient in positive degree \(k\) of \(\log\eta_{X_0}\) has valuation at least \(ck+\gamma\).
+Since \(\vp(m!)\le (m-1)/(p-1)\le(m-1)\gamma\), the exponential preserves this bound. The separate bounds in degrees up to five at \(p\ge7\) continue to hold.
+
+All coefficients of degree \(k\) in \(R_j(pt)^3\) and \(f(pt+j)\) have valuation at least \(k\). Multiplication therefore preserves each of the bounds through degrees three, four or five, as applicable. For \(X=X_0\), multiplication also preserves the lower bound \(ck+\gamma\) in degrees \(k\ge2\), since \(k\ge ck+\gamma\) there.
+To compare with the division loss use
+\begin{equation}\label{eq:doublefactorial}
+ s_p(k)\le k/(p-1)+\tfrac12\floor{\log_p(2k-1)} .
+\end{equation}
+Indeed there are at most \(k/p^j+1/2\) positive odd multiples of \(p^j\) below \(2k\).
+This proves the asserted limits.
+For \(p=3\) the linear bound suffices by \eqref{eq:doublefactorial} for \(k\ge12\). For \(k=3,\ldots,11\) the values of \(s_3(k)\) are \(1,1,3,3,3,4,4,4,5\), and one rounds the valuation bound up.
+For \(p\ge7\) the linear bound gives \(4+s_p(k)\) for \(k\ge10\). For \(5\le k\le9\), \(s_p(k)\le1\). Use the degree-five estimate at \(k=5\) and round up the linear bound for \(6\le k\le9\). The separate estimates in degrees 3 and 4 give \(3+s_p(k)\) there.
+For \(p=5\) the bound suffices for \(k\ge16\), and the values of \(s_5(k)\) for \(k=6,\ldots,15\) are \(1,1,2,2,2,2,2,4,4,4\).
+
+To finish at \(p=5\) we need the input \(f=1\) in degrees 3 through 5. For clarity here is the entire computation modulo 625. Write \(\eta=\eta_{X_0},\ \ell=\ell_{X_0}\).
+All indices \(q\ge3\) in the logarithmic correction vanish modulo 625 by the bounds above. Thus
+\begin{align*}
+ \log\eta(t)&\equiv \ell t+15B_1^*t^2-\tfrac{75}2 B_2^*(2t^3-t^2)
+                \equiv85t+375t^3,\\
+ \eta(t)&\equiv1+85t+175t^2+125t^3,\\
+ \sum_{j=0}^4 R_j(5t)^3&\equiv144+510t+75t^2+125t^3,\\
+ \LL_{X_0}1(t)&\equiv144+250t+500t^2\pmod{625\T}.
+\end{align*}
+The third line is obtained by multiplying consecutive terms by
+\(((5t+j-1/2)/(5t+j))^3\) for \(1\le j\le4\) and summing.
+Since \(s_5(3)=s_5(4)=s_5(5)=1\), this proves the remaining estimates.
+\end{proof}
+
+\subsection{A first consequence}
+If \(p\ge5\) and \(F_p(X)\equiv0\bmod p^2\), the values of \(\LL_X1\) at 0 and 1 lie in \(p^2\Z_p\) by Corollary~\ref{cor:shiftroot}. All coefficients of degree at least two lie there by Lemma~\ref{lem:eta}. Hence
+\begin{equation}\label{eq:L1small}
+ \LL_X1\in p^2\T,\qquad [t^k]\LL_X^2 1\in p^{2+\min(k,4)}\Z_p\quad(k\ge3).
+\end{equation}
+If \(1-z\) is a unit, Lemma~\ref{lem:division} already gives
+\begin{equation}\label{eq:remaindertwo}
+ \LL_X^2 1-p^2=\D_z f+q,\qquad f\in p^5\Z_p+p^6\T,\quad \deg q\le2.
+\end{equation}
+
+
+Indeed the term of degree three affects only the constant term in the quotient.
+
+\section{Weighted Legendre identities}\label{sec:tests}
+
+We use Legendre polynomials \(P_n\) defined by
+\[
+ (1-2xw+w^2)^{-1/2}=\sum_{n\ge0}P_n(x)w^n.
+\]
+Put \(x^2=1-z\), adjoining a square root when necessary. For positive odd \(N\) define
+\[
+ n=\frac{N-1}{2},\quad
+ W_N(k)=\prod_{j=1}^k\left(1-\frac{N^2}{(2j-1)^2}\right),\quad
+ M_N^X(u)=\sum_{k=0}^n w_k(X)W_N(k)u(k).
+\]
+We usually suppress the superscript \(X\). We will take \(N=mp^a\) with \(m\le p\) positive odd. Then \(W_N(k)\) is \(p\)-integral for \(0\le k\le n\), since all odd denominators are strictly less than \(p^{a+1}\). Thus \(\|M_N\|\le1\) on \(\T\).
+
+\begin{lemma}\label{lem:legendre}
+For all positive odd \(N\),
+\begin{equation}\label{eq:leg}
+ M_N^X(1)=P_n(x)^2,\qquad
+ M_N^X(t^j)=\left(X\frac{\dd}{\dd X}\right)^j P_n(x)^2\quad(j\ge0).
+\end{equation}
+At \(X_0=1/64\) the first two values are
+\begin{equation}\label{eq:legzero}
+ M_N^{X_0}(1)=P_n(0)^2,\qquad
+ M_N^{X_0}(t)=n(n+1)P_n(0)^2-P_n'(0)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We recall the argument for the square identity, also found in equivalent binomial form in \cite[Lemma 3.2]{sun}.
+The generating function yields
+\((1-x^2)P_n''-2xP_n'+n(n+1)P_n=0,\ P_n(1)=1\).
+For \(u=P_n(\sqrt{1-z})\) with constant term 1, this becomes
+\[
+ \theta^2u=z(\theta-n/2)(\theta+(n+1)/2)u .
+\]
+The product calculation \eqref{eq:square} in characteristic zero gives
+\(\theta^3(u^2)=z(\theta-n)(\theta+n+1)(\theta+1/2)u^2\).
+The coefficient of \(z^k\) is consequently \((-n)_k(n+1)_k(1/2)_k/(k!)^3\). Factoring
+\(4(j-1-n)(j+n)=(2j-1)^2-N^2\) gives the first identity. As \(P_n(x)^2\) is a polynomial in \(x^2\), this is a polynomial identity in \(X\).
+Differentiation proves the remaining identities. In particular, at \(x=0\) use
+\(X\,\dd/\dd X=(x^2-1)\dd/\dd(x^2)\) and the Legendre equation.
+\end{proof}
+
+The same tests almost annihilate the range of \(\D_z\).
+The next comparison holds for arbitrary unit weights.
+
+\begin{lemma}\label{lem:test}
+Let \(N=mp^a\), \(a\ge1\), \(m\le p\) positive odd, and \(d=p^2\). For \(f\in\T\) we have
+\begin{align}
+ M_N^X(\D_z f)&=-8X N^2 M_N^X\big((2t+1)f(t+1)\big),\label{eq:testD}\\
+ M_N^X(\LL_X^2 1)&\equiv M_{dN}^X(1)\pmod {p^{2a+2}}.\label{eq:testL}
+\end{align}
+\end{lemma}
+\begin{proof}
+For the first identity use \(W_N(n+1)=0\), shift the index in the \(t^3 f(t)\) term of \eqref{eq:D}, and subtract the other term. The factor that remains is \(-N^2/(2k+1)^2\).
+
+For the second identity use \eqref{eq:block} twice to write the left side as a sum of \(w_{di+j} W_N(i)\) over \(0\le i\le n,\ 0\le j<d\). Extend the right side over the same range. Terms past the original end contain a zero factor.
+In \(W_{dN}(di+j)\), each factor for which \(d\nmid 2u-1\) is 1 modulo \(p^{2a+2}\). The factors with \(d\mid 2u-1\) give \(W_N(i)\), with just one extra factor
+\(1-N^2/(2i+1)^2\) when \(j>(d-1)/2\).
+In the latter case, doubling \(di+j\) in base \(p\) gives a carry from the two low digits into the digits of \(i\). By subtracting the factorial valuation formulas, the number of carries equals \(\vp(c_{di+j})\). The higher digits contribute exactly \(\vp(c_i)+\vp(2i+1)\), since
+\[
+ \floor{\frac{2i+1}{p^s}}-\floor{\frac{2i}{p^s}}=\mathbf 1_{p^s\mid 2i+1}\qquad(s\ge1).
+\]
+In particular \(\vp(c_{di+j})\ge1+\vp(2i+1)\).
+Thus after multiplication by \(w_{di+j}\) the error from the extra factor belongs to \(p^{2a+3}\Z_p\). This includes the zero factor on the extended last block. The asserted congruence follows.
+\end{proof}
+
+\section{A Legendre estimate from a quartic curve}\label{sec:curve}
+
+We now give a uniform estimate including one derivative. This section and Section~\ref{sec:unit} are needed for the two-step theorem away from \(z=1\bmod p\).
+For the special value \(X_0\), Section~\ref{sec:factorial} gives a separate verification by factorials.
+
+\begin{lemma}\label{lem:quartic}
+Let \(R\) be the ring of integers in a finite unramified extension of \(\Q_p\), and let \(x\in R\) with \(x^2-1\) a unit. Suppose \(P_{(p-1)/2}(x)\equiv0\bmod pR\).
+Put \(d=p^2\). There exists \(\lambda\in\{1,-1\}\) such that for all positive odd \(M\),
+\begin{equation}\label{eq:deformed}
+ P_{(dM-1)/2}(x+pu)-p\lambda P_{(M-1)/2}(x+pu)
+ \ \in\ Mp^3 R[u].
+\end{equation}
+In particular the function values at \(x\) satisfy this congruence modulo \(Mp^3R\), and the derivatives at \(x\) satisfy it modulo \(Mp^2R\).
+\end{lemma}
+
+\begin{proof}
+We first work at \(x\), and then justify the deformation needed for derivatives.
+
+\smallskip\noindent
+\emph{The rational function induced by multiplication.}
+Consider
+\[
+ Y^2=1-2xZ^2+Z^4,\qquad O=(0,1).
+\]
+Over both the fraction field and the residue field the quartic is separable.
+The chart \((1/Z,Y/Z^2)\) supplies two points at infinity.
+Set \(a=2x,\ b=-2,\ c=2\). The formulas
+\[
+ U=\frac{2(Y+1)}{Z^2},\qquad V=\frac{2(U-a)}{Z},\qquad
+ Z=\frac{2(U-a)}{V},\qquad Y=UZ^2/2-1
+\]
+identify the smooth projective model with \(V^2=(U-a)(U-b)(U-c)\), taking \(O\) to infinity.
+We have \(\dd Z/Y=-\dd U/V\), a nonzero regular differential, and \(Z\) is a local parameter at \(O\).
+We use the usual elliptic curve group law and the facts that \([r]\), for \(r\ne0\), has degree \(r^2\) and acts by \(r\) on the tangent space at the origin, also in positive characteristic \cite{silverman,stacks}.
+
+Translation by \((b,0)\) takes \((U,V)\) to
+\[
+ \left(b+\frac{(b-a)(b-c)}{U-b},
+          -\frac{(b-a)(b-c)V}{(U-b)^2}\right).
+\]
+Thus \(Z\) goes to \(-4/((b-c)Z)=1/Z\).
+Translation by \((a,0)\) sends \(Z\) to \(-Z\), as does taking the group inverse.
+It follows that \(Q\mapsto(a,0)-Q\) is the nonidentity involution of the degree-two map \(Z\), since \([2]\) is nonconstant.
+The odd multiplication map \([p]\) commutes with this involution and with translation by \((b,0)\).
+Passing to the fixed field of the involution gives a rational function \(u_0\) of \(Z\) with
+\[
+ Z([p]Q)=u_0(Z(Q)),\qquad
+ \deg u_0=d,\qquad u_0(0)=0,\qquad u_0(1/Z)=1/u_0(Z).
+\]
+The degree follows by composing maps to the projective line. In particular \(u_0(\infty)=\infty\).
+
+\smallskip\noindent
+\emph{Good reduction of the rational function.}
+The rational addition formulas at the generic point reduce to those on the special fibre.
+Indeed, the doubling denominator \(2V\) is generically nonzero there.
+In forming \([k]Q+Q\) for \(k\ge2\), the denominator \(U([k]Q)-U(Q)\) cannot vanish identically after reduction. Otherwise the generic point would satisfy \([k]Q=\pm Q\), contrary to the nonconstancy of both \([k-1]\) and \([k+1]\).
+The denominator in the conversion back to \(Z\) is also generically nonzero. This proves that the reduction exists at the generic point and is the nonconstant function of degree \(d\) calculated on the special fibre.
+
+Write \(u_0=N/D\) in coprime polynomials over the fraction field, scaled to have coefficients in \(R\) with at least one coefficient a unit.
+The reduced denominator cannot be identically zero. Indeed the addition formulas give a finite generic reduction, so the numerator would then also reduce identically to zero. Equivalently, cross-multiply against those formulas in the function field and reduce at the generic point.
+As the degree remains \(d\), the reduced pair has no common factor or degree drop.
+Consequently \(D(0)\) is a unit. Normalize \(D(0)=1\), so
+\(\deg N=d,\ \deg D<d,\ N(0)=0\).
+For \(f^*(Z)=Z^d f(1/Z)\), reciprocity and coprimality imply
+\[
+ N^*=\lambda D,\qquad D^*=\lambda N,\qquad \lambda^2=1.
+\]
+Indeed \(N^*,D^*\) remain coprime and reversing twice gives the last identity. The leading coefficient of \(N\) is exactly \(\lambda\).
+
+\smallskip\noindent
+\emph{Ramification.}
+The formal integral of \(\dd Z/Y\) at \(O\), choosing \(Y(0)=1\), is
+\[
+ L(Z)=\sum_{\substack{k\ge1\\k\ \mathrm{odd}}}
+  P_{(k-1)/2}(x)\frac{Z^k}{k}.
+\]
+The space of regular differentials has dimension one. The tangent action at \(O\) therefore gives \([p]^*(\dd Z/Y)=p\,\dd Z/Y\), whence
+\begin{equation}\label{eq:log}
+ L(u_0(Z))=p L(Z)
+\end{equation}
+in characteristic zero. The polynomial \(P_j\) has coefficients in \(\Z[1/2]\), as follows from the generating function. Differentiating \eqref{eq:log} and reducing modulo \(p\) shows \(\bar u_0'=0\), because \(L'(u_0)\) is integral with constant term one. Thus the coefficients of \(u_0\) in degrees less than \(p\) belong to \(pR\).
+In degree \(p\), the terms of \(L(u_0)\) from odd \(k\ge3\) lie in \(p^2R\). In fact each contributing index in a product of \(k\) positive-degree terms is less than \(p\), and \(k-\vp(k)\ge2\).
+Comparing coefficients in \eqref{eq:log} gives
+\[
+ [Z^p]u_0\equiv P_{(p-1)/2}(x)\equiv0\bmod pR .
+\]
+
+The ramification index of \([p]\) at \(O\) in the special fibre is thus greater than \(p\), since \(Z\) is a parameter at both source and target.
+Over an algebraic closure, all points over \(O\) have the same ramification index, by translation by elements of the kernel. The sum of the indices equals the degree of the pulled-back point divisor, including in the inseparable case.
+Therefore the index divides \(p^2\), so it is \(d\).
+It follows that \(\bar N=\bar\lambda Z^d\), and by reciprocity \(\bar D=1\).
+
+\smallskip\noindent
+\emph{An integral family.}
+Replace \(x\) by \(x+v\). We claim that the normalized numerator and denominator for the family have coefficients in \(R[[v]]\), after at most a further finite unramified extension.
+Choose \(2d+1\) distinct residue values of \(Z\) avoiding the branch values, poles, and all denominators used in the generic addition formulas above. There are only finitely many excluded points. This choice, together with points above those values, can be made over a finite extension of the residue field.
+Lift the chosen \(Z\)'s to constants, and lift the corresponding \(Y\)'s to series in \(v\) by the square-root equation, whose derivative \(2Y\) is a unit there.
+Evaluation of the group formulas gives \(2d+1\) values of the desired rational function in \(R[[v]]\).
+
+Interpolate using numerator and denominator of degrees at most \(d\), with denominator constant term one.
+The \(2d+1\) linear equations have invertible matrix modulo \((p,v)\).
+Indeed a homogeneous solution would give polynomials \(N_1,D_1\) with \(D_1(0)=0\) and
+\(N_1-\bar\lambda Z^dD_1\) zero at the \(2d+1\) chosen points.
+Its degree is at most \(2d\), so it vanishes identically. The degree bounds and \(D_1(0)=0\) then force both polynomials to be zero.
+Thus the solution is integral. It equals the actual normalized pair in the fraction field, which satisfies the same equations.
+Reciprocity again gives a constant leading sign, necessarily \(\lambda\) by specializing \(v=0\). The denominator has degree less than \(d\), and the numerator has zero constant coefficient.
+
+\smallskip\noindent
+\emph{Extraction at multiples of \(d\).}
+Put \(v=pu\). In \(R[[u]][[Z]]\) the new rational function has the form
+\[
+ U=\frac{\lambda Z^d+pA}{1+pB}=\lambda Z^d+pW,\qquad
+ W=\frac{A-\lambda Z^d B}{1+pB},
+\]
+where \(A,B\) are polynomials in \(Z\) of degrees less than \(d\), both with zero constant coefficient. This follows from the established reduction at \(v=0\).
+Modulo \(p\), the support in \(Z\) of \(W\) is contained in
+\(\{1,\ldots,d-1\}\cup\{d+1,\ldots,2d-1\}\).
+For every \(k\ge1\),
+\[
+ \frac{U^k-(\lambda Z^d)^k}{k}
+ =\sum_{j=1}^k \binom{k-1}{j-1}\frac{p^j}{j}W^j(\lambda Z^d)^{k-j}.
+\]
+For \(j\ge2\), \(j-\vp(j)\ge2\). For \(j=1\), the support statement shows that every coefficient in degree divisible by \(d\) is again a multiple of \(p^2\).
+Use \eqref{eq:log} over the family \(x+pu\) and compare coefficients of \(Z^{Md}\). The result is
+\[
+ \frac{P_{(Md-1)/2}(x+pu)}{pM}-
+ \frac{\lambda^M P_{(M-1)/2}(x+pu)}{M}\in p^2 R[[u]] .
+\]
+This is a statement about the difference, so no assumption on \(\vp(M)\) is necessary.
+Multiplication by \(pM\) proves \eqref{eq:deformed}, since \(M\) is odd.
+The coefficient congruences descend from any unramified extension of \(R\) and the left side is polynomial in \(u\).
+Taking the linear coefficient and dividing by \(p\) proves the derivative assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:iter}
+Under the hypotheses of Lemma~\ref{lem:quartic}, put \(N=mp^{2a}\) with \(m\) positive odd, \(n=(N-1)/2,\ l=(m-1)/2\). For \(a\ge0\) we have integrality and the congruence
+\[
+ p^{-a}(P_n(x),P_n'(x))\equiv \lambda^a(P_l(x),P_l'(x))\pmod {pR^2}.
+\]
+\end{corollary}
+\begin{proof}
+In the step from \(b\) to \(b+1\) use \(M=mp^{2b}\) in Lemma~\ref{lem:quartic}.
+After division by \(p^{b+1}\) the derivative error is in \(p^{b+1}R\), and the error on values is in \(p^{b+2}R\).
+\end{proof}
+
+\section{Eliminating three coefficients when \texorpdfstring{\(1-z\)}{1-z} is a unit}\label{sec:unit}
+
+Assume \(F_p(X)\equiv0\bmod p^2\) and \(1-z\) is a unit.
+The prime \(p\) is at least 5, since \(F_3(X)=1+8X\) and \(F_3(X)\equiv0\bmod3\) forces \(64X\equiv1\bmod3\).
+Take \(x^2=1-z\) in the integers \(R\) of an unramified extension of degree at most two, by lifting a residue-field square root. Then \(x\) and \(x^2-1\) are units.
+For \(N=p\), \eqref{eq:leg} gives \(P_h(x)^2\equiv F_p(X)\bmod p^2\) with \(h=(p-1)/2\), since all denominators in the product are units. Thus Lemma~\ref{lem:quartic} applies.
+
+Choose \(N=mp^{2a}\) with \(a\ge1,\ 1\le m\le p\) odd.
+Put \(d=p^2,\ n=(N-1)/2\). By the lemma and Corollary~\ref{cor:iter},
+\[
+ P_{(dN-1)/2}(x)^2-p^2 P_n(x)^2\in p^{3a+4}R .
+\]
+Indeed the difference of the unsquared terms, with the appropriate sign, has valuation at least \(2a+3\), and the sum at least \(a+1\).
+Combining \eqref{eq:remaindertwo} with Lemma~\ref{lem:test} gives
+\begin{equation}\label{eq:qtest}
+ p^{-2a}M_N^X(q)\in p^{\min(2a,a+4)}R.
+\end{equation}
+
+We show that for three choices of \(m\) the matrix with rows
+\(p^{-2a}(M_N^X(1),M_N^X(t),M_N^X(t^2))\)
+is integral with unit determinant.
+In \eqref{eq:leg} use \(\rho=(x^2-1)/(2x)\), so \(X\,\dd/\dd X=\rho\,\dd/\dd x\).
+Eliminate \(P_n''\) by the Legendre equation.
+The unscaled row is a triangular transform of
+\((P_n^2,P_nP_n',(P_n')^2)\) with diagonal \(1,2\rho,2\rho^2\), and the only dependence of the transform on \(n\) is via \(n(n+1)\).
+Since \(n(n+1)\equiv-1/4\bmod p\), Corollary~\ref{cor:iter} shows that the scaled row is integral and reduces to the \emph{same} invertible transform of
+\[
+ (P_l^2,P_lP_l',(P_l')^2),\qquad l=(m-1)/2 .
+\]
+Here \(\lambda^{2a}=1\). Three pairs \((P_l,P_l')\) which are pairwise nonproportional suffice. Indeed the determinant of the three quadratic rows is, up to sign, the product of the three determinants of pairs.
+
+Take \(m=1,3\), giving \((1,0),(x,1)\).
+If \(3x^2+1\ne0\bmod p\), take \(m=5\), giving \(((3x^2-1)/2,3x)\).
+Otherwise \(p\ne5\), since for \(p=5\) the hypothesis \(P_2(x)\equiv0\) requires \(3x^2\equiv1\).
+We may then use \(m=7\).
+In this case \(P_3=(5x^3-3x)/2\) gives \(P'_3\equiv-4\) and \(xP_3'-P_3=5x^3\), both nonzero modulo \(p\).
+Thus the three choices always satisfy \(m\le p\).
+By \eqref{eq:qtest} all coefficients of the fixed polynomial \(q\) belong to \(p^{\min(2a,a+4)}R\) for every \(a\ge1\).
+Consequently \(q=0\). This proves \eqref{eq:op2} in this case.
+
+
+\section{The parameter \texorpdfstring{\(z\equiv1\pmod p\)}{z congruent to 1 modulo p}}\label{sec:exceptional}
+
+In this residue class we first work at \(z=1\), where the degree of \(\D_1t^l\) is \(l+2\).
+The high-degree estimates in Lemma~\ref{lem:eta} leave a few coefficients for which we need additional cancellation. Summing partial fractions over the whole residue field provides these cancellations.
+
+\subsection{Complete sums of rational functions}
+Write \(\eta=\eta_{X_0}\), \(L_0=\LL_{X_0}\) and
+\[
+ H(s)=\sum_{j=0}^{p-1}R_j(s)^3,\qquad
+ J(s)=\sum_{j=0}^{p-1}(s+j)R_j(s)^3 .
+\]
+Thus \(L_0 1=\eta(t)H(pt)\) and \(L_0 t=\eta(t)J(pt)\).
+All the rational functions of \(s\) here have integral expansions at zero.
+
+\begin{lemma}\label{lem:partial}
+Take \(K=H\) for every odd prime, and also \(K=J\) if \(p\equiv3\bmod4\). Then
+\[
+ [t^k]\eta(t)K(pt)\in p^{k+1}\Z_p
+ \qquad\text{for }k=2,\text{ and also for }k=3,4\text{ if }p\ge7.
+\]
+If \(p\equiv3\bmod4\), we have \(H(s)=0\) as a rational function over \(\F_p\).
+\end{lemma}
+\begin{proof}
+Let \(h=(p-1)/2,\ P(s)=\prod_{v=0}^h(s-v)\). Work first over \(\F_p\). For every \(0\le j<p\),
+\[
+ R_j(s)=P(s)/P(s+j)
+\]
+as rational functions. Indeed \(P(s)/P(s+1)=(s-h)/(s+1)\), giving the formula by telescoping.
+For either
+\[
+ f(v)=\frac{1}{P(v)^3}\quad\text{or}\quad
+ f(v)=\frac{v-h/2}{P(v)^3},
+\]
+write the principal part at \(v=j+s\) as \(A_j/s^3+B_j/s^2+C_j/s\) for \(0\le j\le h\).
+Put \(A=\sum A_j,\ B=\sum B_j\). Comparing the coefficient of \(1/v\) at infinity in the partial fractions gives \(\sum C_j=0\).
+Reflection shows that \(B=0\) if \(f(h-v)=-f(v)\), and \(A=0\) if \(f(h-v)=f(v)\).
+Since
+\[
+ \sum_{j\in\F_p}(s+j)^{-l}=(s-s^p)^{-l}\qquad (l=1,2,3)
+\]
+by logarithmic differentiation of \(s^p-s\) and two further differentiations, the partial fractions give
+\[
+ P(s)^3\sum_{j\in\F_p} f(s+j)
+ =\left(\frac{P(s)}{s-s^p}\right)^3\bigl(A+B(s-s^p)\bigr).
+\]
+The left side is \(H(s)\) or \(J(s)-(h/2)H(s)\), respectively.
+
+When \(h\) is even the first \(f\) is odd under reflection, giving \(B=0\).
+When \(h\) is odd the first \(f\) is even, giving \(A=0\). But \(H(0),H(p)\in p^2\Z_p\) by Corollary~\ref{cor:shiftroot} with \(z=1\). Thus \(H'(0)\equiv0\bmod p\), forcing \(B=0\) as \(P(s)/(s-s^p)\) has nonzero constant term. This proves \(H=0\) over \(\F_p\) in that case.
+For odd \(h\) the second \(f\) is odd under reflection.
+Consequently for all the stated \(K\) we have
+\begin{equation}\label{eq:local}
+ K(s)=K(0)(1-s^{p-1})^{-3}\prod_{v=1}^h(1-s/v)^3
+ \qquad\text{in }\F_p(s).
+\end{equation}
+
+Use \(H_j^*=\sum_{v=1}^h v^{-j}\), with \(B_j^*=\sum_{v=1}^{p-1}v^{-j}\) as in Section~\ref{sec:estimates}.
+The factor \((1-s^{p-1})^{-3}\) in \eqref{eq:local} is 1 through the degrees under consideration, including at \(p=3\) since then it equals \((1-s^6)^{-1}\) in characteristic three.
+We have \(3H_2^*\equiv0\bmod p\), by pairing the inverse squares for \(p>3\) and directly at \(p=3\).
+Moreover
+\[
+ H_1^*\equiv-2\frac{2^{p-1}-1}{p}\bmod p,\qquad
+ \ell_{X_0}/p\equiv3H_1^*\bmod p .
+\]
+For the first relation divide \(2^p-2=\sum_{j=1}^{p-1}\binom pj\) by \(p\), use \(\binom pj/p\equiv(-1)^{j-1}/j\bmod p\), and separate the even terms. The second follows from \(\ell_{X_0}=-6\log(2^{p-1})\).
+
+We compare coefficients after replacing \(t\) by \(s/p\), only up to degree 2 for \(p=3,5\) and degree 4 for \(p\ge7\).
+They are integral by Lemma~\ref{lem:eta} and its proof.
+The logarithm of \(\eta(s/p)\) begins modulo \(p\) with \(3H_1^*s\) and zero quadratic term by \eqref{eq:eta3}. This cancels the logarithm of the product in \eqref{eq:local} through degree two.
+For \(p\ge7\), \(H_4^*\equiv0\bmod p\) by the fourth power sum, and pairing \(v,p-v\) gives \(B_3^*\equiv0\bmod p^2\).
+Thus the contributions with \(q\ge3\) to \(\log\eta(t)\) vanish modulo \(p^5\), using \eqref{eq:est} for \(q\ge4\).
+By the \(q=2\) term, the cubic and quartic coefficients of \(\log\eta(s/p)\) modulo \(p\) are \(-3B_2^*/p\) and 0.
+Pairing the terms in \(B_2^*\) in two ways, first \(v,p-v\) and then \(2v,p-2v\), gives
+\[
+ 2H_2^*+2pH_3^*\equiv B_2^*\equiv
+ \tfrac12H_2^*+\tfrac p4 H_3^* \pmod{p^2}.
+\]
+Hence \(3B_2^*\equiv-p H_3^*\bmod p^2\). The cubic term of the logarithm is therefore \(H_3^*s^3\), which cancels the corresponding term of \(3\sum_v\log(1-s/v)\). The quartic terms both vanish.
+All degrees used in these logarithms and exponentials are less than \(p\).
+It follows that \(\eta(s/p)K(s)\) is constant modulo \(p\) through the indicated degrees, proving the assertions.
+\end{proof}
+
+\subsection{Two divisions with linear remainders}
+First suppose \(p\equiv1\bmod4\) and \(X=X_0\).
+Lemmas~\ref{lem:eta} and~\ref{lem:partial} give precisely \eqref{eq:loss} for \(G=L_0 1\) with \(b=3\), since \(s_p(2)=0\). Lemma~\ref{lem:division} gives
+\begin{equation}\label{eq:onelinear}
+ L_0 1=\D_1 f+q,\qquad f\in p^3\T,\qquad \deg q\le1.
+\end{equation}
+For \(p\ge7\), the estimates on \(L_0 1\) in degrees \(k\ge3\) are in fact at least \(4+s_p(k)\). Use Lemma~\ref{lem:partial} for \(k=3,4\) and Lemma~\ref{lem:eta} for larger \(k\).
+Thus \eqref{eq:partialloss} gives \(f\in p^3\Z_p+p^4\T\).
+At \(p=5\) it gives at once that \(p^{-3}f\bmod p\) has degree at most one, since \(s_5(3)=1\).
+Section~\ref{sec:one} will determine the remainder and finish the refinement at 5.
+
+Now suppose \(p\equiv3\bmod4\) and \(z\equiv1\bmod p^2\).
+These are exactly the remaining parameters in Theorem~\ref{thm:two}. Write
+\(\phi(t)=\exp(t\log z)\), so \(\phi(i)=z^i\) and \(\phi,\phi^{-1}\in\T\).
+We can move the variable weight to the function being summed by
+\begin{equation}\label{eq:gauge}
+ L_0^2\phi=\phi\,\LL_X^2 1,\qquad
+ \D_1 f=\phi\,\D_z(f/\phi).
+\end{equation}
+For the first equality use \eqref{eq:block} on the nonnegative integers, and for the second use \(\phi(t+1)=z\phi(t)\). Equality at nonnegative integers suffices for elements of \(\T\), for example by the identity principle at zero.
+
+Set \(G=L_0^2\phi-p^2\phi\).
+The constant and linear coefficients of \(L_0\phi\) belong to \(p^2\Z_p\), since its values at 0 and 1 do by Corollary~\ref{cor:shiftroot} and its coefficients in degrees at least two do by Lemma~\ref{lem:eta}. Hence \(B=p^{-2}L_0\phi\in\T\) and
+\[
+ G=p^2(L_0 B-\phi).
+\]
+For \(k\ge3\), the estimates \eqref{eq:loss} with \(b=b_p\) follow from Lemma~\ref{lem:eta}, and \(\vp([t^k]\phi)\ge2k-\vp(k!)\).
+For \(k=2\), use \(\phi(pt+j)\equiv1+j(z-1)\bmod p^3\T\), which gives
+\[
+ L_0\phi(t)\equiv\eta(t)\big(H(pt)+(z-1)J(0)\big)\pmod {p^3\T}.
+\]
+Since \(H(s)\equiv0\bmod p\) as a rational function and \(H(0)\in p^2\Z_p\), the reduction of \(B\) modulo \(p\) has degree at most one. In computing \([t^2]L_0B\) modulo \(p^3\), a change of \(B\) by \(p\T\) makes no difference by Lemma~\ref{lem:eta}.
+It suffices to test \(1,t\), and Lemma~\ref{lem:partial} treats both. Thus
+\([t^2]G\in p^5\Z_p\), which is enough even at 3 because \(s_3(2)=1\).
+For \(p\ge7\) we can use the same reduction of \(B\) in degrees 3 and 4. A change by \(p\T\) alters their coefficients in \(L_0B\) by multiples of \(p^4,p^5\), respectively, so Lemma~\ref{lem:partial} gives
+\(\vp([t^k]G)\ge2+(k+1)\) for \(k=3,4\).
+With the strengthened bound for \(k\ge5\) in Lemma~\ref{lem:eta}, this gives
+\(\vp([t^k]G)\ge b_p+1+s_p(k)\) for every \(k\ge3\), since \(2k-\vp(k!)\) also exceeds \(4+s_p(k)\) there.
+For \(p=3\) the factor \(s_3(l+1)\ge1\) for \(l\ge1\) in \eqref{eq:partialloss} is enough.
+Thus in all cases Lemma~\ref{lem:division} gives
+\begin{equation}\label{eq:twolinear}
+ L_0^2\phi-p^2\phi=\D_1 f+q,\qquad
+ f\in p^{b_p}\Z_p+p^{b_p+1}\T,\qquad \deg q\le1.
+\end{equation}
+
+\subsection{Eliminating the linear remainder in the two-step case}
+For \(N=mp^{2a}\), \(m=1,3\), apply \(M_N^{X_0}\) to \eqref{eq:twolinear}.
+The weight change \eqref{eq:gauge} gives, by \eqref{eq:testL},
+\begin{equation}\label{eq:exceptionaltest}
+ M_N^{X_0}(G)\equiv P_{(p^2N-1)/2}(x)^2-p^2P_{(N-1)/2}(x)^2
+ \pmod {p^{4a+2}},
+ \qquad x^2=1-z .
+\end{equation}
+The congruence is between elements of \(\Z_p\). The square root \(x\) may lie in a ramified extension, but \(x/p\) is integral.
+We can apply \eqref{eq:deformed} with base point zero, since \(P_h(0)=0\).
+Its left side is a polynomial in the deformation variable, so substitution of \(x/p\) is valid even in a ramified extension.
+Iteration gives \(\vp(P_{(N-1)/2}(x))\ge a\). As in Section~\ref{sec:unit}, the right side of \eqref{eq:exceptionaltest} has valuation at least \(3a+4\). Together with \eqref{eq:testD} this yields
+\[
+ p^{-2a}M_N^{X_0}(q)\in p^{\min(2a,a+4)}\Z_p.
+\]
+At the base point zero, Corollary~\ref{cor:iter} and \eqref{eq:legzero} show that the two rows
+\(p^{-2a}(M_N^{X_0}(1),M_N^{X_0}(t))\) form an integral matrix reducing to
+\[
+ \begin{pmatrix}1&-1/4\\0&-1\end{pmatrix}\pmod p.
+\]
+Indeed the two initial pairs of Legendre values and derivatives are \((1,0)\) and \((0,1)\).
+The matrix is invertible, whence \(q=0\) by letting \(a\) increase.
+By \eqref{eq:gauge}, division by \(\phi\equiv1\bmod p\T\) proves \eqref{eq:op2} and \eqref{eq:sharpf} for all the remaining parameters.
+
+\section{Determining the remainder at \texorpdfstring{\(X_0\)}{X0} by factorials}\label{sec:one}
+
+We now give the one-step argument. Throughout this section put \(X=X_0=1/64\) and write \(M_N=M_N^{X_0}\). Until Section~\ref{sec:factorial}, assume \(p\equiv1\bmod4\).
+Recall \eqref{eq:onelinear}, with remainder \(q=q_0+q_1 t\).
+We first prove \(q_1=0\).
+The test on odd Legendre polynomials vanishes to a higher order here than in Section~\ref{sec:exceptional}, so a sharper comparison of the weighted sums is needed.
+
+\subsection{The odd test and its limiting error}
+Take \(N=3p^a\). Then \(n=(N-1)/2\) is odd,
+\[
+ M_N(1)=0,\qquad \vp(M_N(t))=2a .
+\]
+Indeed \(k=(n-1)/2=3(p^a-1)/4\) has all \(a\) digits equal to \(3(p-1)/4\). Doubling \(k\) produces a carry in every position, so \(\vp(c_k)=a\). The assertion follows from \eqref{eq:legzero} and \(P'_n(0)=(-1)^k n c_k/4^k\), with \(p\nmid n\).
+
+For every fixed \(u\in\T\),
+\begin{equation}\label{eq:Mvanish}
+ M_{3p^a}(u)\longrightarrow0\qquad(a\to\infty).
+\end{equation}
+For polynomials, divide by \(\D_1\) over \(\Q_p\), leaving a linear remainder. The quotient and remainder are fixed polynomials and their denominators are independent of \(a\). Equation~\eqref{eq:testD} and the two values just calculated prove the assertion. Approximation by polynomials and the uniform norm bound on \(M_N\) give \eqref{eq:Mvanish}. In particular
+\begin{equation}\label{eq:MDlimit}
+ M_N(\D_1 f)/N^2\longrightarrow0
+\end{equation}
+by \eqref{eq:testD}.
+
+\begin{lemma}\label{lem:onedigit}
+For \(N=mp^a,\ m=1,3\) there is a fixed \(u\in\T\), independent of \(a\) and \(m\), such that
+\[
+ \frac{M_{pN}(1)-M_N(L_0 1)}{N^2}\equiv M_N(u)\pmod {N^2\Z_p}.
+\]
+\end{lemma}
+\begin{proof}
+For \(i\ge0,\ 0\le j<p\), define
+\[
+ U_N(i,j)=\prod_{\substack{1\le v\le pi+j\\p\nmid 2v-1}}
+             \left(1-\frac{p^2N^2}{(2v-1)^2}\right),\qquad
+ B(i,j)=\sum_{\substack{1\le v\le pi+j\\p\nmid 2v-1}}(2v-1)^{-2}.
+\]
+Uniformly in \(i,j\), we have \(U_N(i,j)\equiv1-p^2N^2B(i,j)\bmod N^4\Z_p\).
+For fixed \(j\) the values \(B(i,j)\) are interpolated by an element of \(\T\).
+To see this, group the first \(pi\) terms into blocks, expand
+\((2pt+2v-1)^{-2}\) for \(1\le v\le p,\ v\ne h+1\), and sum over \(t=0,\ldots,i-1\).
+The coefficient of degree \(q\) has valuation at least \(q\). Summation of \(t^q\) loses at most \(\floor{\log_p(q+1)}\) powers of \(p\) by Section~\ref{sec:estimates}, with the constant term summed as \(i\). The incomplete last block is an integral series directly.
+
+In the block at \(pi+j\), the weight \(W_{pN}(pi+j)\) is \(W_N(i)U_N(i,j)\), multiplied further by \(1-N^2/(2i+1)^2\) when \(j>h\).
+This identity includes the terms beyond the end of the last half-block since they contain a zero factor. For \(h<j<p\),
+\(R_j(pt)^3/(2t+1)^2\) belongs to \(\T\), since its numerator contains \(p^3(t+1/2)^3\).
+Expand \(U_N(i,j)\) as above and use \eqref{eq:block}. After subtraction and division by \(N^2\), the expression modulo \(N^2\Z_p\) is \(M_N(u)\) with
+\[
+ u(t)=-\eta(t)\left(
+ p^2\sum_{j=0}^{p-1}R_j(pt)^3B(t,j)
+ +\sum_{j=h+1}^{p-1}\frac{R_j(pt)^3}{(2t+1)^2}\right).
+\]
+Every error term is uniform because the displayed quotients are integral.
+\end{proof}
+
+For \(N=3p^a\), \(M_{pN}(1)=0\) as well.
+By Lemma~\ref{lem:onedigit} and \eqref{eq:Mvanish}, \(M_N(L_0 1)/N^2\to0\).
+Together with \eqref{eq:MDlimit} this gives
+\(q_1 M_N(t)/N^2\to0\).
+But \(M_N(t)/N^2\) is always a unit, proving \(q_1=0\).
+
+\subsection{The even test and the gamma factor}
+Take now \(N=p^a\), and write \(k=(N-1)/4,\ k'=(pN-1)/4\).
+Since every digit of \(k\) is \((p-1)/4\), \(M_N(1)=c_k^2/16^k\) is a unit.
+By Lemma~\ref{lem:onedigit} and \eqref{eq:testD},
+\[
+ q_0=\lim_{a\to\infty}\frac{M_{pN}(1)}{M_N(1)}
+     =\lim_{a\to\infty}\left(\frac{c_{k'}}{c_k}\right)^2 16^{\,k-k'}.
+\]
+
+For completeness our gamma convention on positive integers is
+\[
+ \Ga(m)=(-1)^m\prod_{\substack{1\le j<m\\p\nmid j}}j .
+\]
+This extends continuously to \(\Z_p\). Indeed the unit product over any interval of length \(p^a\) is \(-1\bmod p^a\), by pairing inverses and using the two self-inverse units. This cancels the sign change.
+The ratio \(\Ga(v+1)/\Ga(v)\) is \(-v\) for \(v\in\zu\) and \(-1\) otherwise. It follows that
+\begin{equation}\label{eq:reflection}
+ \Ga(v)\Ga(1-v)=(-1)^{s(v)}
+\end{equation}
+where \(s(v)\) is the least positive representative modulo \(p\). One may start at \(v=1\), apply the ratio formula at successive integers, and use continuity.
+
+As \(k'=pk+(p-1)/4\), its low digit doubles without a carry. Separating multiples of \(p\) in the factorials gives
+\[
+ \frac{c_{k'}}{c_k}=-\frac{\Ga(2k'+1)}{\Ga(k'+1)^2}.
+\]
+Since \(16^{k-k'}=2^{-(p-1)p^a}\to1\) and \(k'\to-1/4\), equation~\eqref{eq:reflection} yields
+\[
+ q_0=\frac{\Ga(1/2)^2}{\Ga(3/4)^4}=-\Ga(1/4)^4=\alpha_p .
+\]
+Here \(\Ga(1/2)^2=-1\) because \(p\equiv1\bmod4\).
+This proves \eqref{eq:op1}.
+
+It remains to verify \eqref{eq:sharpf} at \(p=5\).
+Write \(5^{-3}f\equiv A+Bt\bmod 5\T\) as justified after \eqref{eq:onelinear}.
+The degree-two coefficient of \(\D_1 1\) is twice its degree-one coefficient. For \(\D_1t\), the degree-two coefficient minus twice the degree-one coefficient is \(-9/4+7/4=-1/2\).
+By the calculation modulo 625 in Lemma~\ref{lem:eta}, the same combination in \(L_0 1\) is \(500-2\cdot250=0\bmod625\).
+As \(q\) is now constant, \(-B/2=0\bmod5\). This proves \eqref{eq:sharpf} and completes Proposition~\ref{prop:operator}.
+
+\subsection{A factorial proof of the second branch at argument one}\label{sec:factorial}
+For readers interested only in (H.3), we give an alternative to the elliptic curve argument for \eqref{eq:twolinear} at \(X=X_0\). Now \(p\equiv3\bmod4,\ z=1,\ \phi=1\).
+Take \(N=mp^{2a}\), \(m=1,3\).
+By Lemma~\ref{lem:test},
+\begin{equation}\label{eq:facttest}
+ M_N(q)\equiv M_{p^2N}(1)-p^2 M_N(1)\pmod {p^{4a}}.
+\end{equation}
+Put \(p=4u+3,\ v=3u+2\).
+For \(m=3\) both Legendre polynomials on the right have odd degree, so the right side vanishes.
+The number \((n-1)/2=3(p^{2a}-1)/4\) has repeating base-\(p\) digits \(u,v\), listed from low to high. It gives one carry per pair under doubling. Hence \(\vp(M_N(t))=2a\) by \eqref{eq:legzero} and the derivative formula from the generating function. Therefore \(q_1=0\).
+
+For \(m=1\) put \(k=(p^{2a}-1)/4\). The digits now repeat in the order \(v,u\), also giving one carry per pair. Thus \(\vp(M_N(1))=2a\).
+Put \(j=pk+u,\ k'=pj+v=(p^2N-1)/4\).
+Doubling the new digit \(u\) gives no carry and doubling \(v\) gives one, so
+\[
+ \frac{c_j}{c_k}=-\frac{\Ga(2j+1)}{\Ga(j+1)^2},\qquad
+ \frac{c_{k'}}{c_j}=-p(2j+1)\frac{\Ga(2k'+1)}{\Ga(k'+1)^2}.
+\]
+As \(j\to-3/4\) and \(k'\to-1/4\), we obtain
+\[
+ \lim_{a\to\infty}\frac{c_{k'}}{p c_k}
+ =-\frac{\Ga(-1/2)\Ga(1/2)}{2\Ga(1/4)^2\Ga(3/4)^2}
+ =-\Ga(1/2)^2=-1.
+\]
+Also \(16^{k-k'}\to1\). Consequently \(M_{p^2N}(1)/M_N(1)\to p^2\).
+Dividing \eqref{eq:facttest} by \(M_N(1)\) and passing to the limit gives \(q_0=0\). This proves the second identity at argument one without any elliptic curve facts.
+
+
+\section{Applications to the integer sums}\label{sec:app}
+
+\subsection{Exact valuations}
+Let \(p\in\PP\), where \(\PP\) is as in Corollary~\ref{cor:bala}. Sun \cite[Theorem 3.2]{sun} gives \(F_p(1)\equiv0\bmod p^2\).
+Suppose first that \(p>3\), so that \(p\nmid63\). In Proposition~\ref{prop:discr} take
+\(\beta=1/2,\ z_*=64\). We have \(\delta=1/2\) and
+\begin{equation}\label{eq:delta64}
+ \Delta_i=-\frac{(7i+4)(9i+4)}{63},\qquad
+ \Delta_0=-\frac{16}{63}=-7\left(\frac4{21}\right)^2.
+\end{equation}
+By quadratic reciprocity \(\Leg{-7}{p}=\Leg p7=-1\).
+Thus, for every \(X\equiv1\bmod p\),
+\[
+ \vp(F_p(X))=\vp(H_0(64X))=2.
+\]
+For \(p=3\) we have \(F_3(X)=1+8X\), which has valuation 2 at \(X=1\), and valuation at least 2 for \(X\equiv1\bmod9\). There can be strict inequality, as \(X=10\) shows.
+
+\begin{proof}[Proof of Corollary~\ref{cor:bala}]
+Write \(n=mp^a\) with \(m\) odd and \(a\ge1\).
+The sum \(F_{mp}(X)\) consists of \((m-1)/2\) complete blocks and one initial half-block. By \eqref{eq:digit}, Corollary~\ref{cor:shiftroot} and the extra factor \(p^3\) in the discarded terms, every such block is divisible by \(p^2\).
+This gives the base case \(a=1\), and \(F_m(X)\) is integral for \(a=0\).
+When \(a\ge2\), one has \(e_p(a)>2\ceil{a/2}\). Thus \eqref{eq:half} implies
+\(\vp(F_{mp^a}(X))\ge2\ceil{a/2}\) by induction. For \(m=1\) the bound at \(a=0\) is exact, and the calculation above tells us when the bound at \(a=1\) is exact. In both of the claimed cases equality therefore propagates through the recursion.
+Taking the product of the coprime local moduli finishes the proof.
+\end{proof}
+
+For \(p>3\) one can also count all lifts at which the first block at an arbitrary starting index has extra divisibility. Write \(X=1+pu,\ u\in\Z_p\). For \(i\ge0\) and \(b=(p-1)/2\) or \(p-1\), we have
+\[
+ \vp\left(\sum_{j=0}^{b} c_{pi+j}^3 X^j\right)\ge3\vp(c_i)+2.
+\]
+Indeed, factor off \(c_{pi}^3\) using \eqref{eq:digit} and note \(\vp(c_{pi})=\vp(c_i)\).
+The normalized sum agrees with \(H_{pi}(64X)\) modulo \(p^3\). Thus the inequality is strict in exactly \(1+\Leg{\Delta_i}p\) classes \(u\bmod p\).
+
+Over all pairs \((i,u)\bmod p\), the count is \(p-\Leg{-1}p\).
+To see this, the quadratic \eqref{eq:delta64} has leading coefficient \(-1\) and two distinct roots. Completing the square reduces the character sum to
+\(\sum_v\Leg{v^2-b'}p=-1\) for \(b'\ne0\), which follows by counting the \(p-1\) solutions of \((v-w)(v+w)=b'\).
+For complete blocks with \(\Delta_i\) a nonzero square, each of the two simple roots in Proposition~\ref{prop:discr} lifts uniquely by Hensel's lemma. Consequently there are exactly \(2p\) classes \(X\bmod p^e\) with \(X\equiv1\bmod p\) for which the normalized sum vanishes modulo \(p^e\), for each \(e\ge3\). Each root in \(u\bmod p^{e-2}\) gives \(p\) such classes.
+
+\subsection{Testing the sharpness of a whole family}
+The following small cases illustrate Theorem~\ref{thm:sharp}. Each residue in the last two columns determines a valuation bound at \emph{every} length in the corresponding theorem.
+We use \(X_0=1/64\).
+\[
+ \begin{array}{c|c|r|r|r|r|r}
+ p&X&d&b&\gamma\bmod p^{b+1}& E^+_1\bmod p&E^-_1\bmod p\\ \hline
+ 3&1&9&4&9&2&1\\
+ 5&1&25&5&25&3&4\\
+ 5&X_0&5&3&519&1&2\\
+ 7&X_0&49&5&49&5&5\\
+ 11&4&121&5&121&0&9\\
+ 11&9&121&5&121&3&0\\
+ 11&31&121&5&121&0&0\\
+ 13&1&169&5&169&6&3
+ \end{array}
+\]
+Here are details to reproduce the finite calculations.
+Starting with \(c_0=1\), use \(c_{k+1}=(4k+2)c_k/(k+1)\) in integers through \(k=d-1\), and form the two sums modulo \(p^{b+1}\). The entries are obtained by subtracting \(\gamma\), dividing by \(p^b\), and dividing also by \(8X\) in the full case. For \(p=5,\ X=X_0\), the integer \(469\) represents \(1/4\bmod625\), and the signed product defining \(\Gamma_5(469)\) is \(21\bmod625\).
+For the entries at 11, the polynomial \(F_{11}(X)\) reduces modulo 121 to
+\[
+ 1+8X+95X^2+14X^3+86X^4+32X^5.
+\]
+It vanishes at the three indicated arguments.
+In particular both moduli improve at \(X=31\), whereas the improvements at \(X=4,9\) distinguish the two truncations.
+
+\subsection{The other endpoints}
+Put \(A(l)=\sum_{k=0}^{l} c_k^3\), \(d=p^2,\ D=(d-1)/2\). In the notation of \cite{oeis}, the third congruence of Bala is \(A(D)\equiv p^2\bmod p^4\), now immediate from \eqref{eq:half} for \(m=1,\ X=1,\ r=2\).
+For \(D<k<d\) the contribution from \(d\) in Legendre's factorial formula for \(\vp(c_k)\) is 1. Therefore
+\[
+ A(l)\equiv p^2\pmod{p^3}\qquad(D\le l<d).
+\]
+This proves the second congruence by taking \(l=p(p-1)\).
+
+Finally, pairing \(j\) with \(d-j\) gives
+\[
+ \frac{c_d}{2}=\prod_{j=1}^{d-1}(1+d/j)
+ =\prod_{j=1}^{D}\left(1+\frac{2d^2}{j(d-j)}\right)
+ \equiv 1-2p^2\sum_{t=1}^{(p-1)/2}t^{-2}\pmod{p^3},
+\]
+since only \(j=pt\) can contribute. For \(p>3\) the inverse-square sum vanishes modulo \(p\), by pairing \(t,-t\) and summing squares in \(\F_p^\times\).
+At \(p=3\), cubing the congruence modulo 9 suffices. Hence \(c_d^3\equiv8\bmod p^3\) and \(A(d)\equiv8+p^2\bmod p^3\), giving the first congruence.
+
+
+\clearpage
+\appendix
+\section{Shifts with extra divisibility}\label{sec:shifted}
+
+Theorem~\ref{thm:sharp} also determines exactly which blocks of Corollary~\ref{cor:blocks} gain a power of \(p\).
+Fix \(d=p^j,\gamma,b\) as in Section~\ref{sec:main}. Let \(k\ge0\), \(M=p^k\), \(h=(p-1)/2\), and write \(\chi\) for the quadratic character of \(\F_p\).
+For \(V=T\) or \(T^-\), put
+\[
+ G_V(i)=\frac{V_{j+k}(i)-\gamma V_k(i)}
+                 {p^{b+3k}w_i(X)}\qquad(i\ge0).
+\]
+
+\begin{corollary}\label{cor:shifts}
+Each \(G_V\) extends to \(\T\), with coefficientwise reduction
+\begin{equation}\label{eq:shifted}
+ G_V(t)\equiv A(2t+1)^3-Bt^3\pmod {p\T},\qquad B=E_1^+\bmod p,
+\end{equation}
+where \(A=8X E_1^+\bmod p\) for \(T\), and \(A=\chi(-X)^k E_1^-\bmod p\) for \(T^-\).
+Thus for \(AB\ne0\) in \(\F_p\), the shifts affording an extra power are exactly
+\[
+ i\equiv\frac{u}{1-2u}\pmod p,\qquad
+ u^3=A/B,\quad u\ne1/2\quad\text{in }\F_p .
+\]
+For \(p>3\) and \(AB\ne0\), each such class gives precisely one class modulo \(p^e\) with \(G_V(i)\equiv0\bmod p^e\) for every \(e\ge1\).
+\end{corollary}
+
+\begin{proof}
+Define \(t_r=p^r t+(p^r-1)/2\) and
+\[
+ U(t)=\prod_{r=0}^{k-1}\eta_X(p^r t),\qquad
+ W(t)=\prod_{r=0}^{k-1}\eta_X(t_r)R_h(pt_r)^3 z^h .
+\]
+By \eqref{eq:digit}, \(U(i)=w_{Mi}/w_i\) and \(W(i)=w_{Mi+(M-1)/2}/w_i\).
+Modulo \(p\T\), we have \(U=1\) and \(W=\chi(-X)^k\), since
+\(R_h(0)^3 z^h=c_h^3 X^h\) and \(c_h=\binom{p-1}{h}\equiv(-1)^h\bmod p\).
+
+Write \(E^\pm(t)\) for the extensions in Theorem~\ref{thm:sharp}. Expressing each block as the difference of two prefixes gives
+\begin{align*}
+ G_T(t)&=8X(2t+1)^3U(t+1)E^+(M(t+1))-t^3U(t)E^+(Mt),\\
+ G_{T^-}(t)&=(2t+1)^3W(t)E^-(M(2t+1))-t^3U(t)E^+(Mt).
+\end{align*}
+Indeed the upper prefix for \(T_k^-(i)\) is \(F_{M(2i+1)}(X)\), and for \(T_k(i)\) it is \(S_{M(i+1)}(X)\).
+The first formula uses \((i+1)^3w_{i+1}=8X(2i+1)^3w_i\). At \(i=0\) the lower term vanishes.
+Reduction gives \eqref{eq:shifted}.
+For \(AB\ne0\), \(i=-1/2\) is excluded. The substitution \(u=i/(2i+1)\) yields the stated roots.
+At \(p>3\) the roots are simple, since this substitution has nonzero derivative and \(3u^2\ne0\). The assertion follows by Hensel lifting, valid for restricted integral series by Taylor expansion.
+\end{proof}
+
+If \(A=B=0\), every shift gains a power. If only \(A=0\), the only class is \(i=0\). If only \(B=0\), it is \(i=-1/2\), with classes taken modulo \(p\).
+For \(AB\ne0\) the number of classes is
+\[
+ g\,\mathbf 1_{(A/B)^{(p-1)/g}=1}-\mathbf 1_{8A=B},\qquad g=\gcd(3,p-1).
+\]
+For example, at \(p=7,\ X=1/64\), Section~\ref{sec:app} gives \(E^+_1\equiv E^-_1\equiv5\bmod7\). The full blocks gain a power exactly at \(i\equiv4,6\bmod7\). For initial half-blocks the classes are \(4,6\) when \(k\) is even and \(1,2,5\) when \(k\) is odd.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{bd}
+F.~Beukers and E.~Delaygue,
+\emph{Some supercongruences of arbitrary length},
+\arx{1805.02467v2} (2018).
+
+\bibitem{guo20}
+V.~J.~W.~Guo,
+\emph{A family of \(q\)-congruences modulo the square of a cyclotomic polynomial},
+Electron. Res. Arch. \textbf{28} (2020), 1031--1036,
+\arx{2001.08079v1},
+\refurl{https://doi.org/10.3934/era.2020055}{doi:10.3934/era.2020055}.
+
+\bibitem{guo23}
+V.~J.~W.~Guo,
+\emph{Dwork-type \(q\)-congruences through the \(q\)-Lucas theorem},
+Rev. R. Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat. RACSAM \textbf{119} (2025), Art.~97,
+\arx{2310.15207v1},
+\refurl{https://doi.org/10.1007/s13398-025-01762-9}{doi:10.1007/s13398-025-01762-9}.
+
+\bibitem{klmsy}
+J.~Kibelbek, L.~Long, K.~Moss, B.~Sheller and H.~Yuan,
+\emph{Supercongruences and complex multiplication},
+\arx{1210.4489v3} (2012).
+
+\bibitem{maopan}
+G.-S.~Mao and H.~Pan,
+\emph{\(p\)-adic analogues of hypergeometric identities},
+\arx{1703.01215v4} (2018).
+
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\refurl{https://oeis.org/A079727}{A079727} (conjectures of P.~Bala, 2024) and
+\refurl{https://oeis.org/A003625}{A003625}.
+
+\bibitem{shvets}
+A.~Shvets,
+\emph{Supercongruence towers for truncated hypergeometric series at \(1\) and \(-1\)},
+\refurl{https://api.datacite.org/dois/10.5281/zenodo.25078524}{DataCite abstract for 10.5281/zenodo.25078524} (2026).
+The \refurl{https://zenodo.org/api/records/25078524}{Zenodo record} reported removal with reason \textquotedblleft retracted\textquotedblright{} on 11 December 2026. Only the metadata were consulted.
+
+\bibitem{silverman}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves},
+2nd ed., Graduate Texts in Mathematics 106, Springer, 2009.
+
+\bibitem{stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+Tags \refurl{https://stacks.math.columbia.edu/tag/0BFG}{0BFG}
+and \refurl{https://stacks.math.columbia.edu/tag/0BF5}{0BF5}.
+
+\bibitem{sun}
+Z.-H.~Sun,
+\emph{Congruences concerning Legendre polynomials II},
+\arx{1012.3898v2} (2012).
+
+\bibitem{swisher}
+H.~Swisher, \emph{On the supercongruence conjectures of van Hamme},
+Res. Math. Sci. \textbf{2} (2015), Art.~18,
+\arx{1504.01028v1},
+\refurl{https://doi.org/10.1186/s40687-015-0037-6}{doi:10.1186/s40687-015-0037-6}.
+
+\bibitem{formal12}
+wiseguy325, \emph{OEIS/79727, proofs of conjectures 1 and 2},
+\refurl{https://github.com/google-deepmind/formal-conjectures/pull/8761}{Formal Conjectures, pull request 8761}, 30 November 2026. Open when consulted.
+
+\bibitem{formal4}
+wiseguy325, \emph{OEIS/79727, proof of conjecture 4},
+\refurl{https://github.com/google-deepmind/formal-conjectures/pull/8790}{Formal Conjectures, pull request 8790}, 30 November 2026. Open when consulted.
+
+\bibitem{wiseman}
+C.~Wiseman, \emph{OEIS A079727 Peter Bala modulo \(p^4\) supercongruence (conjecture 3)},
+\refurl{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000044&version=1}{Palomar PALOMAR-2026-12-04-000044 v1}, 4 December 2026.
+\refurl{https://github.com/wiseguy325/formal-conjectures/tree/4fa9b7b0003fb1b59ed5737f2bb9f8d4d94cb572/oeis_79727_conj3/Bala79727Conj3}{Lean project at commit 4fa9b7b}.
+
+\end{thebibliography}
+\end{document}
+
