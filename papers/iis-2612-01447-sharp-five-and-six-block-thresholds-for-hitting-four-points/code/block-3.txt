@@ -1,0 +1,1 @@
+X + Y ≤ k,     X + Z ≤ k,     Y + Z ≤ k,     D + zᵢ ≤ k.
