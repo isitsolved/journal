@@ -1,0 +1,4 @@
+lake build
+python -B audit.py
+lake env leanchecker -v --fresh Cho
+python -B matchings.py 9

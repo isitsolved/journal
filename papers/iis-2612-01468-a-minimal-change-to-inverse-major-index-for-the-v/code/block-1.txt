@@ -1,0 +1,5 @@
+lake exe cache get
+lake build
+python -B audit.py
+lake env leanchecker -v Minor Fourier Cases Necklaces Valley Residue
+python -B residue.py 13

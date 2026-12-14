@@ -1,0 +1,6 @@
+lake exe cache get
+lake build
+python -B audit.py
+lake env leanchecker -v Minor Fourier Cases Necklaces Valley
+python -B valley.py 14
+python -B check.py 14
