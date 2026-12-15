@@ -1,0 +1,1 @@
+PYTHONDONTWRITEBYTECODE=1 ./verify_all.sh

@@ -1,0 +1,6 @@
+lake build
+lake env leanchecker --fresh Marks
+python orders.py
+python finite.py
+python law.py
+python law.py 160 900

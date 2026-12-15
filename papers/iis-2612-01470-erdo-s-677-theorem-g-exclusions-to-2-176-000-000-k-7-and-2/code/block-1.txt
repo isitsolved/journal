@@ -1,0 +1,2 @@
+#print axioms EP677.necessary
+'EP677.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

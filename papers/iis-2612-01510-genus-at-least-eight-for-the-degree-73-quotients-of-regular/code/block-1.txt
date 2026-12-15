@@ -1,0 +1,3 @@
+python certificates.py
+python splittings.py
+python real.py

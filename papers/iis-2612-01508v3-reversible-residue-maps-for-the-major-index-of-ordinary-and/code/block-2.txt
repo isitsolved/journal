@@ -1,0 +1,2 @@
+lake build
+lake env leanchecker -v TableauProof

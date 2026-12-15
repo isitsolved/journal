@@ -1,0 +1,3 @@
+python enumerate2233.py
+python hurwitz.py
+python harmonic.py

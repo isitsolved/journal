@@ -1,0 +1,4 @@
+lean -j1 GenusFour.lean
+lean -j1 GraphChecks.lean
+lean -j1 Splitting.lean
+lean -j1 MatrixChecks.lean

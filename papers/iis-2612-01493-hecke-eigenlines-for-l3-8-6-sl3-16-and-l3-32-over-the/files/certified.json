@@ -1,0 +1,556 @@
+{
+ "columns": 8068,
+ "lines": [
+  {
+   "level": 157,
+   "field": 8,
+   "dimension": 54,
+   "test": 3,
+   "f": 11,
+   "chi": 24769797950537728,
+   "pairs": {
+    "3": {
+     "a": 0,
+     "b": 2,
+     "roots": [],
+     "companion_projective": 73,
+     "scalar": 1,
+     "orders": [
+      73
+     ]
+    },
+    "5": {
+     "a": 2,
+     "b": 7,
+     "roots": [],
+     "companion_projective": 73,
+     "scalar": 1,
+     "orders": [
+      73
+     ]
+    },
+    "7": {
+     "a": 5,
+     "b": 0,
+     "roots": [
+      2
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    },
+    "11": {
+     "a": 5,
+     "b": 2,
+     "roots": [
+      5,
+      6
+     ],
+     "companion_projective": 14,
+     "scalar": 1,
+     "orders": [
+      7,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "level": 223,
+   "field": 8,
+   "dimension": 83,
+   "test": 3,
+   "f": 11,
+   "chi": 13298184015760920921767936,
+   "pairs": {
+    "3": {
+     "a": 6,
+     "b": 4,
+     "roots": [
+      4
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    },
+    "5": {
+     "a": 0,
+     "b": 6,
+     "roots": [],
+     "companion_projective": 73,
+     "scalar": 1,
+     "orders": [
+      73
+     ]
+    },
+    "7": {
+     "a": 5,
+     "b": 7,
+     "roots": [
+      3
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    }
+   }
+  },
+  {
+   "level": 271,
+   "field": 8,
+   "dimension": 97,
+   "test": 3,
+   "f": 13,
+   "chi": 257491528171359097179017838592,
+   "pairs": {
+    "3": {
+     "a": 6,
+     "b": 4,
+     "roots": [],
+     "companion_projective": 73,
+     "scalar": 1,
+     "orders": [
+      73
+     ]
+    },
+    "5": {
+     "a": 0,
+     "b": 5,
+     "roots": [],
+     "companion_projective": 73,
+     "scalar": 1,
+     "orders": [
+      73
+     ]
+    },
+    "7": {
+     "a": 4,
+     "b": 2,
+     "roots": [
+      5
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    },
+    "11": {
+     "a": 4,
+     "b": 5,
+     "roots": [],
+     "companion_projective": 73,
+     "scalar": 1,
+     "orders": [
+      73
+     ]
+    }
+   }
+  },
+  {
+   "level": 461,
+   "field": 8,
+   "dimension": 162,
+   "test": 3,
+   "f": 13,
+   "chi": 9499760642650868968323951412655839627763561529344,
+   "pairs": {
+    "3": {
+     "a": 5,
+     "b": 7,
+     "roots": [
+      4,
+      5
+     ],
+     "companion_projective": 14,
+     "scalar": 1,
+     "orders": [
+      7,
+      14
+     ]
+    },
+    "5": {
+     "a": 6,
+     "b": 2,
+     "roots": [
+      6,
+      7
+     ],
+     "companion_projective": 14,
+     "scalar": 1,
+     "orders": [
+      7,
+      14
+     ]
+    },
+    "7": {
+     "a": 5,
+     "b": 0,
+     "roots": [],
+     "companion_projective": 73,
+     "scalar": 1,
+     "orders": [
+      73
+     ]
+    },
+    "17": {
+     "a": 3,
+     "b": 6,
+     "roots": [
+      6
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    }
+   }
+  },
+  {
+   "level": 479,
+   "field": 8,
+   "dimension": 171,
+   "test": 3,
+   "f": 11,
+   "chi": 4045436532131939277587799616958671398407621278957568,
+   "pairs": {
+    "3": {
+     "a": 4,
+     "b": 6,
+     "roots": [
+      7
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    },
+    "5": {
+     "a": 4,
+     "b": 6,
+     "roots": [
+      7
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    },
+    "7": {
+     "a": 3,
+     "b": 3,
+     "roots": [
+      1
+     ],
+     "companion_projective": 9,
+     "scalar": 1,
+     "orders": [
+      9
+     ]
+    },
+    "11": {
+     "a": 0,
+     "b": 0,
+     "roots": [
+      1
+     ],
+     "companion_projective": 3,
+     "scalar": 1,
+     "orders": [
+      3
+     ]
+    },
+    "17": {
+     "a": 5,
+     "b": 6,
+     "roots": [],
+     "companion_projective": 73,
+     "scalar": 1,
+     "orders": [
+      73
+     ]
+    },
+    "23": {
+     "a": 4,
+     "b": 6,
+     "roots": [
+      7
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    }
+   }
+  },
+  {
+   "level": 479,
+   "field": 16,
+   "dimension": 171,
+   "test": 3,
+   "f": 19,
+   "chi": 4045436532131939277587799616958671398407621278957568,
+   "pairs": {
+    "3": {
+     "a": 15,
+     "b": 13,
+     "roots": [
+      12,
+      13,
+      14
+     ],
+     "companion_projective": 15,
+     "scalar": 1,
+     "orders": [
+      15
+     ]
+    },
+    "5": {
+     "a": 6,
+     "b": 0,
+     "roots": [],
+     "companion_projective": 7,
+     "scalar": 6,
+     "orders": [
+      21
+     ]
+    },
+    "7": {
+     "a": 4,
+     "b": 13,
+     "roots": [
+      4,
+      9
+     ],
+     "companion_projective": 10,
+     "scalar": 6,
+     "orders": [
+      15,
+      30
+     ]
+    },
+    "11": {
+     "a": 14,
+     "b": 6,
+     "roots": [],
+     "companion_projective": 91,
+     "scalar": 7,
+     "orders": [
+      273
+     ]
+    },
+    "17": {
+     "a": 9,
+     "b": 11,
+     "roots": [],
+     "companion_projective": 91,
+     "scalar": 6,
+     "orders": [
+      273
+     ]
+    },
+    "23": {
+     "a": 0,
+     "b": 8,
+     "roots": [
+      14
+     ],
+     "companion_projective": 85,
+     "scalar": 6,
+     "orders": [
+      255
+     ]
+    }
+   }
+  },
+  {
+   "level": 523,
+   "field": 32,
+   "dimension": 196,
+   "test": 3,
+   "f": 61,
+   "chi": 191451602929293763296991577407833825691121841056153052643328,
+   "pairs": {
+    "3": {
+     "a": 24,
+     "b": 26,
+     "roots": [
+      29
+     ],
+     "companion_projective": 1023,
+     "scalar": 1,
+     "orders": [
+      1023
+     ]
+    },
+    "5": {
+     "a": 3,
+     "b": 17,
+     "roots": [],
+     "companion_projective": 1057,
+     "scalar": 1,
+     "orders": [
+      1057
+     ]
+    }
+   }
+  },
+  {
+   "level": 593,
+   "field": 8,
+   "dimension": 223,
+   "test": 19,
+   "f": 11,
+   "chi": 20460462793857063644701533132669988954625061865278554174047278596096,
+   "pairs": {
+    "3": {
+     "a": 4,
+     "b": 2,
+     "roots": [
+      2
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    },
+    "5": {
+     "a": 4,
+     "b": 2,
+     "roots": [
+      2
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    },
+    "7": {
+     "a": 3,
+     "b": 5,
+     "roots": [
+      7
+     ],
+     "companion_projective": 63,
+     "scalar": 1,
+     "orders": [
+      63
+     ]
+    },
+    "19": {
+     "a": 2,
+     "b": 5,
+     "roots": [
+      2,
+      3
+     ],
+     "companion_projective": 14,
+     "scalar": 1,
+     "orders": [
+      7,
+      14
+     ]
+    },
+    "31": {
+     "a": 4,
+     "b": 1,
+     "roots": [],
+     "companion_projective": 73,
+     "scalar": 1,
+     "orders": [
+      73
+     ]
+    }
+   }
+  }
+ ],
+ "distinct": [
+  [
+   157,
+   223,
+   3
+  ],
+  [
+   157,
+   271,
+   11
+  ],
+  [
+   157,
+   461,
+   3
+  ],
+  [
+   157,
+   479,
+   3
+  ],
+  [
+   157,
+   593,
+   3
+  ],
+  [
+   223,
+   271,
+   3
+  ],
+  [
+   223,
+   461,
+   3
+  ],
+  [
+   223,
+   479,
+   5
+  ],
+  [
+   223,
+   593,
+   5
+  ],
+  [
+   271,
+   461,
+   3
+  ],
+  [
+   271,
+   479,
+   3
+  ],
+  [
+   271,
+   593,
+   3
+  ],
+  [
+   461,
+   479,
+   3
+  ],
+  [
+   461,
+   593,
+   3
+  ],
+  [
+   479,
+   593,
+   7
+  ]
+ ]
+}

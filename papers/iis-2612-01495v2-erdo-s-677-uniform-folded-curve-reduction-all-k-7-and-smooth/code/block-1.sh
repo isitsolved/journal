@@ -1,0 +1,3 @@
+python3 verify_theorems_ab.py
+lean -DwarningAsError=true Erdos677TheoremsAB.lean
+pdflatex -interaction=nonstopmode Erdos_677_Uniform_Effective_Finiteness.tex

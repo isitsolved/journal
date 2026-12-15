@@ -1,0 +1,7 @@
+lake exe cache get
+lake build
+python -B audit.py
+lake env leanchecker -v Qary
+python -B verify.py 32 50
+python -B qary.py 100
+python -B newton.py 100

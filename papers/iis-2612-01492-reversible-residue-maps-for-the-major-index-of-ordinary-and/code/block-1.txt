@@ -1,0 +1,6 @@
+lake exe cache get
+lake build
+python -B audit.py
+lake env leanchecker -v Super
+python -B examples.py
+python -B verify.py
