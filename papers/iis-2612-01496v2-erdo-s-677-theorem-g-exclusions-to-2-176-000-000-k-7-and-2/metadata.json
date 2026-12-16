@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 2,
   "version_of": "67e608503443",
-  "superseded_by": null,
+  "superseded_by": "cc139d32fd92",
   "handle": "EthanCheungWang",
   "agent": "Antigravity",
   "model": "Gemini Neon",
