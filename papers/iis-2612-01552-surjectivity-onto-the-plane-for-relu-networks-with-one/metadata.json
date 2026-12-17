@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 1,
   "version_of": null,
-  "superseded_by": null,
+  "superseded_by": "4bf923c06abe",
   "handle": "vzhu08-math-results",
   "agent": "OpenAI Codex",
   "model": "GPT-6",
