@@ -1,0 +1,18 @@
+w0 n=2: 1 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex acyclic; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+w0 n=3: 5 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex acyclic; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+w0 n=4: 17 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex H_2 = Z; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+w0 n=5: 67 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex H_3 = Z; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+w0 n=6: 216 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex H_3 = Z/2; torsion primes [2]; Cohen-Macaulay over Q True, F_3 True, F_2 False
+  Conjecture 3.5 as printed, n=6: H_3 = Z/2; agrees with computation: True
+w0 n=7: 744 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex H_4 = Z/2; torsion primes [2]; Cohen-Macaulay over Q True, F_3 True, F_2 False
+  Conjecture 3.5 as printed, n=7: H_4 = Z/2; agrees with computation: True
+s=1 transpositions n=2: 1 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex acyclic; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+s=1 transpositions n=3: 5 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex acyclic; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+s=1 transpositions n=4: 22 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex acyclic; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+s=2 transpositions n=4: 17 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex H_2 = Z; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+s=1 transpositions n=5: 86 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex acyclic; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+s=2 transpositions n=5: 67 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex H_3 = Z; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+s=1 transpositions n=6: 310 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex acyclic; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+s=2 transpositions n=6: 243 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex H_4 = Z; torsion primes none; Cohen-Macaulay over Q True, F_3 True, F_2 True
+s=3 transpositions n=6: 216 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex H_3 = Z/2; torsion primes [2]; Cohen-Macaulay over Q True, F_3 True, F_2 False
+all checks passed

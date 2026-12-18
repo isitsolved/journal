@@ -1,0 +1,227 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\B}{B}
+\newcommand{\real}[1]{\lVert #1\rVert}
+\newcommand{\Dl}{\Delta}
+\newcommand{\wo}{w_0}
+\newcommand{\Sus}{\Sigma}
+
+\title[The Boolean algebra modulo an involution]{The Boolean algebra modulo an involution:\\ homotopy type and Cohen--Macaulayness}
+\author{AE Studio}
+\thanks{Produced with the assistance of AI systems (OpenAI GPT and Anthropic Claude models). The proofs were read by an independent AI referee, which found no gap; they have not been reviewed by a human. All computations reported are exact.}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $\pi$ be an involution in the symmetric group $\mathfrak S_n$ and let $\B_n/\pi$ be the poset of orbits of subsets of $[n]$, with $\mathcal O\le\mathcal O'$ when some member of $\mathcal O$ is contained in some member of $\mathcal O'$. We show that the order complex of any $\pi$-invariant order-convex subposet $Q$ of $\B_n$ satisfies $\Dl(Q/\pi)\simeq\real{\Dl(Q)}/\pi$. For the long element $\wo$ this answers Question~3.8 of Hallam and Machacek in the affirmative for every $n$, and together with their computation of the geometric quotient it proves their Conjecture~3.5 on the integral homology of $\Dl(\overline{\B_n/\wo})$. We then determine the homotopy type of every open interval of $\B_n/\pi$: it is a wedge of one or two spheres of the top dimension, or a suspension of a real projective space. Consequently $\Dl(\overline{\B_n/\pi})$ is Cohen--Macaulay over a field $k$ if and only if $\operatorname{char}k\ne 2$ or $\pi$ has at most two $2$-cycles. This proves their Conjecture~3.7 over fields.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\B_n$ be the Boolean algebra of subsets of $[n]=\{1,\dots,n\}$. A subgroup $G\le\mathfrak S_n$ acts on $\B_n$, and Hallam and Machacek \cite{HM} consider the quotient poset $\B_n/G$ whose elements are the orbits, with an orbit $\mathcal O$ below an orbit $\mathcal O'$ if and only if $X\subseteq X'$ for some $X\in\mathcal O$ and $X'\in\mathcal O'$. For a bounded poset $P$ we write $\overline P$ for its proper part, $\Dl(\cdot)$ for the order complex and $\real{\cdot}$ for geometric realization. For the long element $\wo=[n,n-1,\dots,1]$ they write $P_n=\B_n/\wo$. They compute its M\"obius function, Whitney numbers and characteristic polynomial, show that $\Dl(\overline P_n)$ is shellable for $2\le n\le5$ \cite[Proposition~3.3]{HM}, and pose the following problems.
+
+\medskip\noindent\textbf{Conjecture 3.5 of \cite{HM}.} If $n\ge 6$, then
+\[
+\widetilde H_i(\Dl(\overline P_n);\Z)=\begin{cases}\Z & \text{if } i=n-2 \text{ and } n \bmod 4\in\{0,1\},\\ \Z/2\Z & \text{if } \lceil n/2\rceil\le i<n-2 \text{ and } i\equiv\lceil n/2\rceil \pmod 2,\\ 0&\text{otherwise.}\end{cases}
+\]
+
+\noindent\textbf{Conjecture 3.7 of \cite{HM}.} If $n>0$, then $\Dl(\overline P_n)$ is $\mathbf k$-Cohen--Macaulay whenever $\mathbf k$ is not of characteristic $2$, and thus has a nonnegative $h$-vector.
+
+\noindent\textbf{Question 3.8 of \cite{HM}.} Are $\Dl(\overline P_n)$ and $\Dl(\overline{\B}_n)/\wo$ homotopy equivalent?
+
+\medskip
+They verified Conjecture~3.5 for $6\le n\le 8$ and Conjecture~3.7 over $\mathbb Q$ for $2\le n\le 8$ by computer, and observed that Question~3.8 has a positive answer for $n=4$. In \cite[Section~3.3]{HM} they identify $\Dl(\overline\B_n)/\wo$ with $S^{\lceil n/2\rceil-2}*\RP^{\lfloor n/2\rfloor-1}$ and note that its homology is the one predicted by Conjecture~3.5. They also stress \cite[Remark~1.2]{HM} that taking the quotient and taking the order complex do not commute.
+
+Our first result says that, for an involution, they commute up to homotopy.
+
+\begin{theorem}\label{thm:main}
+Let $\pi\in\mathfrak S_n$ be an involution and let $Q\subseteq\B_n$ be a $\pi$-invariant subposet that is order-convex (if $X\subseteq Y\subseteq Z$ with $X,Z\in Q$, then $Y\in Q$). Then
+\[
+\real{\Dl(Q/\pi)}\simeq\real{\Dl(Q)}/\pi .
+\]
+\end{theorem}
+
+Taking $\pi=\wo$ and $Q=\overline\B_n$ answers Question~3.8 positively for every $n\ge1$. Combined with the computation of the geometric quotient, for which we give a complete proof in Proposition~\ref{prop:geom}, this gives:
+
+\begin{corollary}\label{cor:homology}
+Let $\pi\in\mathfrak S_n$ $(n\ge2)$ be an involution with $s\ge1$ two-cycles. Then $\Dl(\overline{\B_n/\pi})\simeq\Sus^{\,n-s-1}\RP^{s-1}$. In particular $\Dl(\overline P_n)\simeq \Sus^{\lceil n/2\rceil-1}\RP^{\lfloor n/2\rfloor-1}$, and Conjecture~3.5 of \cite{HM} holds for every $n\ge6$. (The same formula holds for $2\le n\le 5$, where it gives $0$, $0$, $\Z$ in degree $2$, and $\Z$ in degree $3$.) If $s=0$, that is $\pi=\mathrm{id}$, then $\B_n/\pi=\B_n$ and $\Dl(\overline{\B}_n)\cong S^{n-2}$.
+\end{corollary}
+
+Here $\Sus$ is unreduced suspension and $\Sus^0X=X$. Our second result describes every open interval.
+
+\begin{theorem}\label{thm:intervals}
+Let $\pi\in\mathfrak S_n$ be an involution, $P=\B_n/\pi$, and let $a<b$ in $P$ with $r=\operatorname{rk}b-\operatorname{rk}a\ge2$.
+\begin{enumerate}
+\item If $a=\{A\}$ and $b=\{B\}$ are both fixed by $\pi$, let $s$ and $f$ be the numbers of $2$-cycles and fixed points of $\pi$ on $B\setminus A$. Then $\Dl((a,b))\simeq S^{r-2}$ if $s=0$, and $\Dl((a,b))\simeq\Sus^{\,s+f-1}\RP^{s-1}$ if $s\ge1$.
+\item Otherwise $\Dl((a,b))$ is homotopy equivalent to a wedge of $N\in\{1,2\}$ spheres of dimension $r-2$. If $a$ is not fixed, $N=\#\{B\in b: A\subseteq B\}$ for any $A\in a$; if $a$ is fixed and $b$ is not, $N=\#\{A\in a: A\subseteq B\}$ for any $B\in b$. In particular $N=2$ can occur only when neither $a$ nor $b$ is fixed.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:CM}
+Let $\pi\in\mathfrak S_n$ be an involution with $s$ two-cycles and let $k$ be a field. Then $\Dl(\overline{\B_n/\pi})$ is Cohen--Macaulay over $k$ if and only if $\operatorname{char}k\ne2$ or $s\le2$. In particular Conjecture~3.7 of \cite{HM} holds over every field of characteristic different from $2$, and $\Dl(\overline P_n)$ has a nonnegative $h$-vector. For $n\ge 6$, $\Dl(\overline P_n)$ is not Cohen--Macaulay over $\Z$ or over any field of characteristic $2$.
+\end{theorem}
+
+The last sentence concerns the literal reading of Conjecture~3.7 for commutative rings, which the definition before it in \cite{HM} allows: over $\Z$, which is not of characteristic $2$, the conclusion fails from $n=6$ on, because of the $2$-torsion of Conjecture~3.5. The text of \cite{HM} speaks of fields, and Theorem~\ref{thm:CM} settles the conjecture in that sense.
+
+\begin{remark}
+The involution hypothesis in Theorem~\ref{thm:main} cannot be dropped. For the cyclic group $C_3=\langle(1\,2\,3)\rangle$ acting on $\B_3$, the poset $\overline{\B_3/C_3}$ has two elements, one above the other, so its order complex is an edge. But $\Dl(\overline\B_3)$ is a hexagon on which $C_3$ acts freely by rotation, so $\real{\Dl(\overline\B_3)}/C_3$ is a circle. The proof below breaks at Lemma~\ref{lem:fiber}: for a group of order three a fiber is a quotient of a union of three cones, which need not be contractible.
+\end{remark}
+
+\noindent\textbf{What is new.} \cite{HM} appeared on arXiv on 17 December 2026. It proves none of the three statements above in general. For Conjecture~3.5 the homology of the geometric quotient $\real{\Dl(\overline\B_n)}/\wo$ was already computed in \cite[Section~3.3]{HM}, an argument the authors describe as brief. The new part there is Theorem~\ref{thm:main}, which shows that the quotient poset has the homotopy type of the geometric quotient, together with a complete proof of that computation (Proposition~\ref{prop:geom}). Theorems~\ref{thm:intervals} and~\ref{thm:CM} are new as far as we know. Hallam and Machacek checked Conjecture~3.5 for $n\le8$ and Conjecture~3.7 over $\mathbb Q$ for $n\le8$ by computer. Babson and Kozlov \cite{BK} give conditions under which the canonical map $\real{\Dl(P)}/G\to\real{\Dl(P/G)}$ is an isomorphism. For $\B_n/\wo$ that map is not an isomorphism \cite[Remark~1.2]{HM}. Theorem~\ref{thm:main} shows that for involutions the two spaces are nevertheless homotopy equivalent. We searched for other work on these questions on 18 December 2026 and found none. The search covered arXiv, GitHub, the Is It Solved registry and hexagonmath.org; Zenodo returned no listing, and aiXiv could not be reached.
+
+\section{Tools}
+
+All posets are finite. A group acting on a poset acts on its order complex, and simplicial maps induced by equivariant poset maps are equivariant.
+
+\begin{lemma}\label{lem:comparable}
+Let $G$ be a finite group acting on posets $P$ and $P'$, and let $f,g:P\to P'$ be $G$-equivariant order-preserving maps with $f(x)\le g(x)$ for all $x$. Then $\real f$ and $\real g$ are $G$-equivariantly homotopic, and hence induce homotopic maps $\real{\Dl(P)}/G\to\real{\Dl(P')}/G$.
+\end{lemma}
+
+\begin{proof}
+For a chain $\sigma$ of $P$, the set $f(\sigma)\cup g(\sigma)$ is a chain of $P'$. Indeed, for $x\le y$ in $\sigma$ we have $f(x)\le f(y)\le g(y)$ and $f(x)\le g(x)\le g(y)$. So $\real f$ and $\real g$ map $\real\sigma$ into the simplex $\real{f(\sigma)\cup g(\sigma)}$, and $H_t=(1-t)\real f+t\real g$ is well defined. On faces it restricts to the same formula, so it is a homotopy. It commutes with $G$ because $\real f$ and $\real g$ do. An equivariant homotopy $\real{\Dl(P)}\times[0,1]\to\real{\Dl(P')}$ induces a continuous map $(\real{\Dl(P)}/G)\times[0,1]\to\real{\Dl(P')}/G$, because $(\real{\Dl(P)}\times[0,1])/G\to(\real{\Dl(P)}/G)\times[0,1]$ is a continuous bijection from a compact space to a Hausdorff space.
+\end{proof}
+
+In particular, if an order-preserving $G$-map $h:P\to P$ satisfies $x\le h(x)\ge t$ for all $x$ and some $G$-fixed $t\in P$, then $\real{\Dl(P)}/G$ is contractible. Apply the lemma to $\mathrm{id}\le h$ and to $c_t\le h$, where $c_t$ is the constant map.
+
+For a subgroup $G\le\mathfrak S_n$ and a $G$-invariant $Q\subseteq\B_n$, the relation on $Q/G$ given by $[X]\le[Y]$ if $X\subseteq gY$ for some $g\in G$ is a partial order. It is transitive because $G$ acts by order automorphisms, and antisymmetric because $X\subseteq gY$ and $Y\subseteq hX$ force $|X|=|Y|$ and $X=gY$. On $\B_n/G$ it is the order of \cite{HM}. Note that $[X]\le[Y]$ holds if and only if some member of $[X]$ is contained in $Y$ itself. Let $F(Q)$ be the poset of nonempty chains of $Q$, ordered by inclusion. It is the face poset of $\Dl(Q)$, so $\Dl(F(Q))$ is the barycentric subdivision of $\Dl(Q)$, and the standard homeomorphism $\real{\Dl(F(Q))}\cong\real{\Dl(Q)}$, which sends the vertex $C$ to the barycenter of $\real C$, is $G$-equivariant.
+
+\begin{lemma}\label{lem:chains}
+For $G\le\mathfrak S_n$ and a $G$-invariant $Q\subseteq\B_n$ there is a homeomorphism $\real{\Dl(Q)}/G\cong\real{\Dl(F(Q)/G)}$.
+\end{lemma}
+
+\begin{proof}
+By the remark above it suffices to show that $\real{\Dl(F)}/G\cong\real{\Dl(F/G)}$ for $F=F(Q)$. The quotient map $\rho:F\to F/G$ is order-preserving and injective on each chain of $F$, since $C\subsetneq C'$ implies $|C|<|C'|$. So it induces a simplicial map $\Dl(F)\to\Dl(F/G)$ that is injective on each simplex, and a continuous map $\real\rho:\real{\Dl(F)}/G\to\real{\Dl(F/G)}$.
+
+The map $\real\rho$ is surjective. Given a chain $[C_1]<\dots<[C_k]$ of $F/G$, choose $D_k=C_k$ and, downwards, $D_j\in[C_j]$ with $D_j\subseteq D_{j+1}$. This is possible by the remark before the lemma. The inclusions are strict because the sizes differ.
+
+The map $\real\rho$ is injective. Two chains of $F$ with the same image are $C_1\subsetneq\dots\subsetneq C_k$ and $C'_1\subsetneq\dots\subsetneq C'_k$ with $C'_i=g_iC_i$. Put $g=g_k$. Then $g^{-1}g_iC_i\subseteq g^{-1}C'_k=C_k$ and $C_i\subseteq C_k$. Both $g^{-1}g_iC_i$ and $C_i$ are sets of subsets of $[n]$ contained in the chain $C_k$ with the same cardinalities, since $G$ preserves cardinality. A chain of $\B_n$ has at most one member of each cardinality, so $g^{-1}g_iC_i=C_i$, that is, $C'_i=gC_i$ for all $i$. Hence two points with the same image lie in simplices that are $G$-translates of each other. The translate preserves the order of the vertices, hence their barycentric coordinates, so the two points are in one $G$-orbit.
+
+A continuous bijection from the compact space $\real{\Dl(F)}/G$ to the Hausdorff space $\real{\Dl(F/G)}$ is a homeomorphism.
+\end{proof}
+
+The subdivision is needed. For $\pi=(1\,2)(3\,4)$ and $Q=\overline\B_4$ there are $8$, $18$ and $12$ orbits of chains of $Q$ with $1$, $2$ and $3$ elements, but $8$, $16$ and $10$ chains of $Q/\pi$. So $\real{\Dl(Q)}/\pi\not\cong\real{\Dl(Q/\pi)}$ as cell complexes, in line with \cite[Remark~1.2]{HM}. After subdivision the counts agree, as Lemma~\ref{lem:chains} predicts.
+
+We use the Quillen fiber lemma in the form of \cite[Theorem~5.2.1]{Wachs}: if $f:P\to P'$ is order-preserving and $\Dl(f^{-1}(P'_{\le y}))$ is contractible for every $y\in P'$, then $\real{\Dl(P)}\simeq\real{\Dl(P')}$.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+For $Z\in Q$ write $D(Z)=\{X\in Q:X\subseteq Z\}$.
+
+\begin{lemma}\label{lem:fiber}
+Let $\pi$, $Q$ be as in Theorem~\ref{thm:main}, $Z\in Q$, and $U=D(Z)\cup D(\pi Z)$. Then $\real{\Dl(U)}/\pi$ is contractible.
+\end{lemma}
+
+\begin{proof}
+The set $U$ is $\pi$-invariant. Suppose first that $D(Z)\cap D(\pi Z)=\varnothing$. Then $Z\ne\pi Z$, and no element of $D(Z)$ is comparable with an element of $D(\pi Z)$: if $X\subseteq Y$ with $Y\subseteq\pi Z$, then $X\in D(\pi Z)$. So $\Dl(U)$ is the disjoint union of $\Dl(D(Z))$ and $\Dl(D(\pi Z))$, which $\pi$ exchanges. The composite $\real{\Dl(D(Z))}\to\real{\Dl(U)}\to\real{\Dl(U)}/\pi$ is a continuous bijection from a compact space to a Hausdorff space, hence a homeomorphism. Since $D(Z)$ has the maximum $Z$, its order complex is a cone.
+
+Otherwise some $X\in Q$ lies in $Z\cap\pi Z=:T$. Since $X\subseteq T\subseteq Z$ and $Q$ is convex, $T\in Q$, hence $T\in U$, and $\pi T=T$. Define $h:U\to U$ by
+\[
+h(X)=\begin{cases}T & X\subseteq T,\\ Z & X\subseteq Z,\ X\not\subseteq\pi Z,\\ \pi Z & X\subseteq\pi Z,\ X\not\subseteq Z.\end{cases}
+\]
+(If $Z=\pi Z$ then $h$ is constant.) The map $h$ commutes with $\pi$, and $X\subseteq h(X)\supseteq T$ for all $X$. It is order-preserving. Let $X\subseteq Y$ in $U$. If $Y\subseteq T$, then $h(X)=h(Y)=T$. If $Y\subseteq Z$ and $Y\not\subseteq\pi Z$, then $X\subseteq Z$, so $h(X)\in\{T,Z\}$ and $h(X)\subseteq Z=h(Y)$. The third case is symmetric. By the consequence of Lemma~\ref{lem:comparable}, $\real{\Dl(U)}/\pi$ is contractible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:chains} it suffices to show $\real{\Dl(F(Q)/\pi)}\simeq\real{\Dl(Q/\pi)}$. Define $\phi:F(Q)/\pi\to Q/\pi$ by $\phi([C])=[\max C]$. It is well defined and order-preserving: if $C\subseteq gC'$, then $\max C\subseteq g\max C'$. For $[Z]\in Q/\pi$ the fiber is
+\[
+\phi^{-1}\bigl((Q/\pi)_{\le[Z]}\bigr)=\{[C]:\max C\subseteq Z\text{ or }\max C\subseteq \pi Z\}=F(U)/\pi,\qquad U=D(Z)\cup D(\pi Z),
+\]
+because a chain lies in $U$ exactly when its maximum does, and the order on the orbits of chains in $U$ is the same in $F(Q)/\pi$ and in $F(U)/\pi$. By Lemma~\ref{lem:chains} applied to $U$, $\real{\Dl(F(U)/\pi)}\cong\real{\Dl(U)}/\pi$, which is contractible by Lemma~\ref{lem:fiber}. The Quillen fiber lemma finishes the proof.
+\end{proof}
+
+\section{The geometric quotient and Corollary~\ref{cor:homology}}
+
+The following is the computation of \cite[Section~3.3]{HM}, which the authors present briefly, for an arbitrary involution. We include a proof because the interval theorem needs the general case.
+
+\begin{proposition}\label{prop:geom}
+Let $S$ be a finite set with $|S|\ge2$ and let $\sigma$ be an involution of $S$ with $s$ two-cycles and $f$ fixed points. Then $\real{\Dl(\overline{\B_S})}/\sigma\cong S^{s+f-2}*\RP^{s-1}$, where $S^{-1}=\RP^{-1}=\varnothing$. Hence it is $S^{|S|-2}$ if $s=0$ and is homotopy equivalent to $\Sus^{\,s+f-1}\RP^{s-1}$ if $s\ge1$.
+\end{proposition}
+
+\begin{proof}
+Identify $S$ with $[N]$. Sending a vertex $X$ of $\Dl(\overline\B_N)$ to the barycenter $b_X=|X|^{-1}\sum_{i\in X}e_i$ and extending linearly over simplices identifies $\real{\Dl(\overline\B_N)}$ with the boundary of the simplex $\{x\in\R^N:x_i\ge0,\ \sum x_i=1\}$. This is its barycentric subdivision \cite[Example~1.1.1]{Wachs}, and the map is $\mathfrak S_N$-equivariant because $b_{\tau X}=\tau b_X$. Radial projection $x\mapsto (x-c)/\lVert x-c\rVert$ from the barycenter $c$ maps this boundary homeomorphically and equivariantly onto the unit sphere $S(V)$ of $V=\{x:\sum x_i=0\}$, since permutations fix $c$ and are isometries. Let $V^\pm$ be the $\pm1$-eigenspaces of $\sigma$ on $V$. The vectors $e_i-e_{\sigma(i)}$, one for each $2$-cycle, form a basis of $V^-$, so $\dim V^-=s$. The fixed space of $\sigma$ on $\R^N$ has dimension $s+f$ and is not contained in $V$, so $\dim V^+=s+f-1$. The map
+\[
+S(V^+)\times S(V^-)\times[0,1]\to S(V),\qquad (u,v,t)\mapsto \cos(\tfrac{\pi t}{2})\,u+\sin(\tfrac{\pi t}{2})\,v
+\]
+is a quotient map onto $S(V)$ that identifies exactly as the join does, so $S(V)\cong S(V^+)*S(V^-)$. Here $\sigma$ acts trivially on the first factor and by $-1$ on the second. Passing to the quotient gives a continuous bijection $S(V^+)*(S(V^-)/\pm1)\to S(V)/\sigma$ from a compact space to a Hausdorff space, hence a homeomorphism, and $S(V^-)/\pm1=\RP^{s-1}$. Finally $S^{k}*Y\cong\Sus^{k+1}Y$ for $k\ge -1$, since $S^0*Y=\Sus Y$ and the join is associative.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:homology}]
+By Theorem~\ref{thm:main} with $Q=\overline\B_n$ and Proposition~\ref{prop:geom} with $f=n-2s$, $\Dl(\overline{\B_n/\pi})\simeq\Sus^{n-s-1}\RP^{s-1}$. For $\wo$, $s=m:=\lfloor n/2\rfloor$ and $n-s-1=c-1$ with $c:=\lceil n/2\rceil$. Write $\widetilde H_j(\RP^{m-1};\Z)$ for $1\le j\le m-1$. It is $\Z/2$ for odd $j<m-1$, it is $\Z$ for $j=m-1$ odd, and it is $0$ otherwise \cite[Example~2.42]{Hatcher}. All of $\widetilde H_*(\RP^0)$ vanishes. Suspension shifts reduced homology by one, so $\widetilde H_i(\Dl(\overline P_n);\Z)=\widetilde H_{i-c+1}(\RP^{m-1};\Z)$. The free part sits in degree $i=m-1+c-1=n-2$ and occurs exactly when $m$ is even, that is, $n\equiv0,1\pmod 4$. The torsion sits in degrees $i=j+c-1$ with $j$ odd and $1\le j<m-1$, that is, $c\le i<n-2$ and $i\equiv c\pmod 2$. This is Conjecture~3.5.
+\end{proof}
+
+\section{Intervals: proof of Theorems~\ref{thm:intervals} and~\ref{thm:CM}}
+
+Fix the involution $\pi$ and $P=\B_n/\pi$. It is graded by $\operatorname{rk}[X]=|X|$, with bottom $[\varnothing]$ and top $[[n]]$. Call an orbit \emph{fixed} if it has one element. For $A\subseteq B$ write $(A,B)$ and $(A,B]$ for the open and half-open intervals of $\B_n$. The order complex of the open interval $(A,B)$ is isomorphic to $\Dl(\overline\B_{B\setminus A})$, a sphere of dimension $|B\setminus A|-2$ \cite[Example~1.1.1]{Wachs}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:intervals}, case (1)]
+Let $a=\{A\}$, $b=\{B\}$, so $\pi A=A$, $\pi B=B$, $A\subsetneq B$. For $Z\subseteq[n]$ we have $a<[Z]$ iff $A\subsetneq Z$ or $A\subsetneq\pi Z$, and the second is equivalent to the first since $\pi A=A$. Likewise $[Z]<b$ iff $Z\subsetneq B$. Hence $(a,b)$ is the quotient poset $Q/\pi$ for $Q=(A,B)$, which is $\pi$-invariant and convex, with the same order. By Theorem~\ref{thm:main}, $\Dl((a,b))\simeq\real{\Dl((A,B))}/\pi$. The map $X\mapsto X\setminus A$ is a $\pi$-equivariant isomorphism from $(A,B)$ onto $\overline\B_{B\setminus A}$, where $\pi$ acts on the invariant set $B\setminus A$ by restriction. Proposition~\ref{prop:geom} gives the claim, since $|B\setminus A|=r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intervals}, case (2)]
+Suppose first that $a$ is not fixed, and choose $A\in a$, so $A\ne\pi A$. Let
+\[
+R=\{X\subseteq[n]: A\subsetneq X,\ [X]<b\},\qquad q:R\to(a,b),\ q(X)=[X].
+\]
+The map $q$ is well defined and order-preserving. Let $z\in(a,b)$. Since $a<z$, some $Z\in z$ contains $A$: if $Z'\in z$ contains $\pi A$, take $Z=\pi Z'$. Then
+\[
+q^{-1}\bigl((a,b)_{\le z}\bigr)=\{X:A\subsetneq X,\ X\subseteq Z\text{ for some }Z\in z\}=\bigcup_{Z\in z,\ A\subseteq Z}(A,Z].
+\]
+This is a union of one or two posets with a maximum. If there are two, $Z\ne\pi Z$ and both contain $A$, hence also $\pi A$, so $T=Z\cap\pi Z\supseteq A\cup\pi A\supsetneq A$ and $T$ lies in both. The map $h$ of the proof of Lemma~\ref{lem:fiber}, with the trivial group, satisfies $X\subseteq h(X)\supseteq T$ on the fiber, so the fiber is contractible by Lemma~\ref{lem:comparable}. By the Quillen fiber lemma, $\real{\Dl((a,b))}\simeq\real{\Dl(R)}$.
+
+Now $[X]<b$ means $X\subsetneq B$ for some $B\in b$, so $R=\bigcup_{B\in b,\ A\subseteq B}(A,B)$. Every chain of $R$ lies in one of these intervals, namely in one containing its maximum. Hence $\Dl(R)$ is the union of the spheres $\Dl((A,B))\cong S^{r-2}$, one for each $B\in b$ containing $A$. There are one or two such $B$, and at least one since $a<b$. If there are two, then $B\ne\pi B$, both contain $A\cup\pi A$, and
+\[
+\Dl((A,B))\cap\Dl((A,\pi B))=\Dl\bigl((A,B\cap\pi B]\bigr),
+\]
+a cone with apex $B\cap\pi B$. Collapsing a contractible subcomplex of a CW complex is a homotopy equivalence \cite[Proposition~0.17]{Hatcher}. Collapsing $K=\Dl((A,B\cap\pi B])$ therefore does not change the homotopy type, and it turns $\Dl(R)$ into $(\Dl((A,B))/K)\vee(\Dl((A,\pi B))/K)$, and each wedge summand is again homotopy equivalent to $S^{r-2}$ by the same proposition. So $\real{\Dl(R)}\simeq S^{r-2}\vee S^{r-2}$. The number of spheres is $\#\{B\in b:A\subseteq B\}$.
+
+If $a$ is fixed and $b$ is not, apply complementation $\kappa(X)=[n]\setminus X$. It commutes with $\pi$, so it induces an order-reversing bijection of $P$ that maps $(a,b)$ onto the dual of $(\kappa b,\kappa a)$, with $\kappa b$ not fixed. A poset and its dual have the same order complex. The count becomes $\#\{\kappa A':A'\in a,\ \kappa B\subseteq\kappa A'\}=\#\{A'\in a:A'\subseteq B\}$ for $B\in b$.
+\end{proof}
+
+We use the following standard facts. For a chain $x_1<\dots<x_k$ of $\overline P$, its link in $\Dl(\overline P)$ is the join $\Dl((\hat0,x_1))*\Dl((x_1,x_2))*\dots*\Dl((x_k,\hat1))$. A face $G$ disjoint from the chain lies in the link exactly when every element of $G$ falls into one of the gaps. A rank-one interval contributes the empty complex, which is the unit for the join. The augmented simplicial chain complex of a join $K*L$ is, after a shift of degree by one, the tensor product of those of $K$ and $L$. So over a field $k$ the Künneth theorem gives $\widetilde H_{m}(K*L;k)\cong\bigoplus_{i+j=m-1}\widetilde H_i(K;k)\otimes\widetilde H_j(L;k)$. Consequently, for the graded poset $P$, $\Dl(\overline P)$ is Cohen--Macaulay over $k$, in the sense of the links \cite[Definition~4.1.1]{Wachs} used in \cite{HM}, if and only if every open interval $(x,y)$ of $P$ has $\widetilde H_i((x,y);k)=0$ for $i<\operatorname{rk}y-\operatorname{rk}x-2$. This is the pure case of the characterization recalled in \cite[Section~4.1]{Wachs}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:CM}]
+By Theorem~\ref{thm:intervals}, every open interval of length $r\ge2$ is homotopy equivalent to a wedge of $(r-2)$-spheres, or to $S^{r-2}$, or to $\Sus^{s'+f'-1}\RP^{s'-1}$ with $s'+f'+s'=r$. The integral homology of the last space is $\Z/2$ in some degrees below $r-2$, possibly $\Z$ in degree $r-2$, and $0$ otherwise. By universal coefficients, if $\operatorname{char}k\ne2$, then all its $k$-homology below $r-2$ vanishes. The same holds in characteristic $2$ when $s'\le2$, because then $\RP^{s'-1}$ is a point or a circle and the space is contractible or $S^{r-2}$. Every fixed pair $A\subseteq B$ has $s'\le s$, where $s'$ counts the $2$-cycles inside $B\setminus A$. So if $\operatorname{char}k\ne2$ or $s\le2$, all intervals satisfy the criterion and $\Dl(\overline{\B_n/\pi})$ is Cohen--Macaulay over $k$.
+
+Conversely, let $s\ge3$ and $\operatorname{char}k=2$. By Corollary~\ref{cor:homology}, $\widetilde H_{n-s}(\Dl(\overline{\B_n/\pi});\Z)\cong\widetilde H_1(\RP^{s-1};\Z)=\Z/2$. So $\widetilde H_{n-s}(\,\cdot\,;k)\ne0$ by universal coefficients, with $n-s<n-2$. For $\wo$ and $n\ge6$ we have $s\ge3$, and the integral group $\widetilde H_{n-s}=\Z/2\ne0$ also shows that the complex is not Cohen--Macaulay over $\Z$. Cohen--Macaulay complexes have nonnegative $h$-vectors, by the theorem of Stanley invoked in \cite[Conjecture~3.7]{HM}.
+\end{proof}
+
+\section{Computations}
+
+The statements were checked by exact integer computation. For every open interval of $P_n$ of rank length at least $2$, with bottom and top included, we computed the reduced integral homology of its order complex. We formed the integral boundary matrices, cancelled pairs of cells joined by an entry $\pm1$, and took the Smith normal form of what remained. We compared the result with Theorem~\ref{thm:intervals}. There were $1$, $5$, $17$, $67$, $216$, $744$, $2365$ and $7607$ such intervals for $n=2,\dots,9$. All $11{,}022$ agree, and the whole complexes reproduce Conjecture~3.5 for $6\le n\le9$:
+
+\begin{center}
+\begin{tabular}{ccc}
+$n$ & nonzero $\widetilde H_*(\Dl(\overline P_n);\Z)$ & Conjecture~3.5\\\hline
+6 & $\widetilde H_3=\Z/2$ & agrees\\
+7 & $\widetilde H_4=\Z/2$ & agrees\\
+8 & $\widetilde H_4=\Z/2$, $\widetilde H_6=\Z$ & agrees\\
+9 & $\widetilde H_5=\Z/2$, $\widetilde H_7=\Z$ & agrees
+\end{tabular}
+\end{center}
+
+\noindent The only torsion that occurs in any interval is $\Z/2$. The same check passes for every involution type with $n\le6$, including the criterion of Theorem~\ref{thm:CM} in characteristic $2$. The verification script and its outputs accompany this note.
+
+\begin{thebibliography}{9}
+\bibitem{BK} E.~Babson and D.~N.~Kozlov, \emph{Group actions on posets}, J. Algebra \textbf{285} (2005), 439--450. arXiv:math/0310055.
+\bibitem{HM} J.~Hallam and J.~Machacek, \emph{The Boolean algebra and its quotient by the long element}, arXiv:2612.27754v1, 17 December 2026.
+\bibitem{Hatcher} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+\bibitem{Wachs} M.~L.~Wachs, \emph{Poset topology: tools and applications}, in: Geometric Combinatorics, IAS/Park City Math. Ser. 13, Amer. Math. Soc., 2007, 497--615; cited from arXiv:math/0602226v2.
+\end{thebibliography}
+
+\end{document}

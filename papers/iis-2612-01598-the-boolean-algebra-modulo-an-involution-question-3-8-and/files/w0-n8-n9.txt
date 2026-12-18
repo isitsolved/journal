@@ -1,0 +1,8 @@
+# python3 -I verify.py --w0 8 9 (run as two calls, one per n), Python 3.10.12, one CPU core of a Linux compute node.
+# Wall times: n = 8, 5 s; n = 9, 95 s.
+w0 n=8: 2365 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex H_4 = Z/2, H_6 = Z; torsion primes [2]; Cohen-Macaulay over Q True, F_3 True, F_2 False
+  Conjecture 3.5 as printed, n=8: H_4 = Z/2, H_6 = Z; agrees with computation: True
+all checks passed
+w0 n=9: 7607 intervals of rank length >= 2, 0 mismatches with Theorem 3; whole complex H_5 = Z/2, H_7 = Z; torsion primes [2]; Cohen-Macaulay over Q True, F_3 True, F_2 False
+  Conjecture 3.5 as printed, n=9: H_5 = Z/2, H_7 = Z; agrees with computation: True
+all checks passed

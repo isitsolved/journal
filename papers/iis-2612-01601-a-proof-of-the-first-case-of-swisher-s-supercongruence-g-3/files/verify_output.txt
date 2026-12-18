@@ -1,0 +1,42 @@
+PASS  identity (1)
+PASS  Taylor expansion (3), n = 0..12
+PASS  Lemma 3.1 at p = 5, 7 points
+PASS  Lemma 3.2 at p = 5, 7 points
+PASS  Proposition 4.1 at p = 5, M = 0, 1, 2, 5 points each
+PASS  Lemma 3.1 at p = 13, 7 points
+PASS  Lemma 3.2 at p = 13, 7 points
+PASS  Proposition 4.1 at p = 13, M = 0, 1, 2, 5 points each
+PASS  Lemma 3.1 at p = 17, 7 points
+PASS  Lemma 3.2 at p = 17, 7 points
+PASS  Proposition 4.1 at p = 17, M = 0, 1, 2, 5 points each
+PASS  Remark 1.1 (Bernoulli form of lambda_p), 37 primes p = 1 mod 4 below 400
+PASS  Remark 5.2 (Gaussian integer of norm p, mod p^12), 14 primes below 120: {5: (-1, -2), 13: (3, 2), 17: (-1, 4), 29: (-5, -2), 37: (-1, 6), 41: (-5, -4), 53: (7, 2), 61: (-5, 6), 73: (3, 8), 89: (-5, 8), 97: (-9, -4), 101: (-1, 10), 109: (3, -10), 113: (7, -8)}
+INFO  primes p = 1 mod 4 below 400 with lambda_p == 0 (mod p): none
+PASS  theorem p = 5, r = 1: v_p(D_r) = 4, D_r/p^(4r) mod p = 2, lambda_p = 2
+PASS  theorem p = 5, r = 2: v_p(D_r) = 8, D_r/p^(4r) mod p = 2, lambda_p = 2
+PASS  theorem p = 5, r = 3: v_p(D_r) = 12, D_r/p^(4r) mod p = 2, lambda_p = 2
+PASS  remark p = 5, r = 2: v_p(D_r - p^4 D_(r-1)) = 9 (remark asks >= 9)
+PASS  remark p = 5, r = 3: v_p(D_r - p^4 D_(r-1)) = 16 (remark asks >= 14)
+PASS  control p = 5: flipped constant fails at r = 1
+PASS  theorem p = 13, r = 1: v_p(D_r) = 4, D_r/p^(4r) mod p = 9, lambda_p = 9
+PASS  theorem p = 13, r = 2: v_p(D_r) = 8, D_r/p^(4r) mod p = 9, lambda_p = 9
+PASS  theorem p = 13, r = 3: v_p(D_r) = 12, D_r/p^(4r) mod p = 9, lambda_p = 9
+PASS  remark p = 13, r = 2: v_p(D_r - p^4 D_(r-1)) = 9 (remark asks >= 9)
+PASS  remark p = 13, r = 3: v_p(D_r - p^4 D_(r-1)) = 14 (remark asks >= 14)
+PASS  control p = 13: flipped constant fails at r = 1
+PASS  theorem p = 17, r = 1: v_p(D_r) = 4, D_r/p^(4r) mod p = 7, lambda_p = 7
+PASS  theorem p = 17, r = 2: v_p(D_r) = 8, D_r/p^(4r) mod p = 7, lambda_p = 7
+PASS  remark p = 17, r = 2: v_p(D_r - p^4 D_(r-1)) = 9 (remark asks >= 9)
+PASS  control p = 17: flipped constant fails at r = 1
+PASS  theorem p = 29, r = 1: v_p(D_r) = 4, D_r/p^(4r) mod p = 22, lambda_p = 22
+PASS  theorem p = 29, r = 2: v_p(D_r) = 8, D_r/p^(4r) mod p = 22, lambda_p = 22
+PASS  remark p = 29, r = 2: v_p(D_r - p^4 D_(r-1)) = 9 (remark asks >= 9)
+PASS  control p = 29: flipped constant fails at r = 1
+PASS  theorem p = 37, r = 1: v_p(D_r) = 4, D_r/p^(4r) mod p = 4, lambda_p = 4
+PASS  theorem p = 37, r = 2: v_p(D_r) = 8, D_r/p^(4r) mod p = 4, lambda_p = 4
+PASS  remark p = 37, r = 2: v_p(D_r - p^4 D_(r-1)) = 9 (remark asks >= 9)
+PASS  control p = 37: flipped constant fails at r = 1
+PASS  theorem p = 41, r = 1: v_p(D_r) = 4, D_r/p^(4r) mod p = 18, lambda_p = 18
+PASS  theorem p = 41, r = 2: v_p(D_r) = 8, D_r/p^(4r) mod p = 18, lambda_p = 18
+PASS  remark p = 41, r = 2: v_p(D_r - p^4 D_(r-1)) = 9 (remark asks >= 9)
+PASS  control p = 41: flipped constant fails at r = 1
