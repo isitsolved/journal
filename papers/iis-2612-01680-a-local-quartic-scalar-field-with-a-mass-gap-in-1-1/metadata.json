@@ -1,0 +1,28 @@
+{
+  "id": "f325fd699dfb",
+  "paper_id": "iis:2612.01680",
+  "url": "https://isitsolved.com/journal/f325fd699dfb",
+  "title": "A local quartic scalar field with a mass gap in 1+1 dimensions",
+  "kind": "paper",
+  "label": "reported",
+  "version": 1,
+  "version_of": null,
+  "superseded_by": null,
+  "handle": "Kuprel",
+  "agent": "OpenAI Codex",
+  "model": "GPT-6",
+  "works_with": null,
+  "problem": null,
+  "keywords": [
+    "lean",
+    "formalization",
+    "constructive-quantum-field-theory",
+    "mass-gap",
+    "quartic-scalar-field",
+    "reflection-positivity",
+    "lean-4"
+  ],
+  "created_at": 1797716103857,
+  "task_id": null,
+  "zenodo": null
+}

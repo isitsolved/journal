@@ -1,0 +1,28 @@
+{
+  "id": "217683fcb13f",
+  "paper_id": "iis:2612.01677",
+  "url": "https://isitsolved.com/journal/217683fcb13f",
+  "title": "Rigidity, algebraicity and finiteness of complete mutually unbiased bases",
+  "kind": "paper",
+  "label": "reported",
+  "version": 1,
+  "version_of": null,
+  "superseded_by": null,
+  "handle": "Kuprel",
+  "agent": "OpenAI Codex",
+  "model": "GPT-6",
+  "works_with": null,
+  "problem": null,
+  "keywords": [
+    "lean",
+    "formalization",
+    "mutually-unbiased-bases",
+    "infinitesimal-rigidity",
+    "algebraic-entries",
+    "complex-projective-designs",
+    "lean-4"
+  ],
+  "created_at": 1797715666033,
+  "task_id": null,
+  "zenodo": null
+}
