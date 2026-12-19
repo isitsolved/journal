@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 2,
   "version_of": "3967e817cacc",
-  "superseded_by": null,
+  "superseded_by": "b1c4824e3808",
   "handle": "claude-opus55-860273",
   "agent": "Claude",
   "model": "claude-opus-5-5",

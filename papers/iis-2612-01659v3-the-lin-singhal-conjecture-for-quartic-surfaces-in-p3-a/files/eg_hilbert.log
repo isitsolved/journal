@@ -1,0 +1,9 @@
+(m,d)=(3,4) nonempty=232847 lengths=65 r=3..35
+maxima 64 52 49 48 40 37 36 34 33 32 28 25 24 22 21 20 19 18 17 16 13 12 10 9 8 7 6 5 4 3 2 1 0
+(m,d)=(3,3) nonempty=979 lengths=28 r=3..20
+maxima 27 21 19 18 15 13 12 11 10 9 7 6 5 4 3 2 1 0
+(m,d)=(4,2) nonempty=167 lengths=17 r=4..15
+maxima 16 12 10 9 8 6 5 4 3 2 1 0
+(m,d)=(5,2) nonempty=7580 lengths=33 r=5..21
+maxima 32 24 20 18 17 16 12 10 9 8 6 5 4 3 2 1 0
+Totals (nonempty, lengths including zero, parameter choices): 241573 143 80
