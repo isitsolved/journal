@@ -1,0 +1,114 @@
+From-scratch build of the Lean project (lin-singhal-lean.zip), Lean 4.24.0 (Lake 5.0.0), 2-core machine, 19 Dec 2026
+(The linter's two-line hint, which uses strikethrough characters, is omitted where it appears; everything else is verbatim.)
+Stage 1: lake build LinSinghal.Cert.Cert42 LinSinghal.Cert.Cert33 LinSinghal.Cert.Cert52
+Stage 2: lake build LinSinghal.Cert.Cert34
+Stage 3: lake build
+
+stage1 exit=0 t=61
+stage2 exit=0 t=1150
+stage3 exit=0 t=1156
+
+=== stage 1 ===
+✔ [2/26] Built LinSinghal.Defs (8.9s)
+⚠ [3/26] Built LinSinghal.Lemmas (442ms)
+warning: LinSinghal/Lemmas.lean:73:19: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [4/26] Built LinSinghal.Box (383ms)
+✔ [5/26] Built LinSinghal.Split (287ms)
+✔ [6/26] Built LinSinghal.Facts (579ms)
+⚠ [7/26] Built LinSinghal.MC (689ms)
+warning: LinSinghal/MC.lean:50:41: This simp argument is unused:
+  List.getElem?_set
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8/26] Built LinSinghal.V (675ms)
+✔ [9/26] Built LinSinghal.Cases (251ms)
+✔ [10/26] Built LinSinghal.Cert.C52_10 (6.9s)
+✔ [11/26] Built LinSinghal.Cert.C52_9 (7.7s)
+✔ [12/26] Built LinSinghal.Cert.C52_8 (5.5s)
+✔ [13/26] Built LinSinghal.Cert.C52_7 (5.1s)
+✔ [14/26] Built LinSinghal.Cert.C52_5 (3.3s)
+✔ [15/26] Built LinSinghal.Cert.C52_6 (6.3s)
+✔ [16/26] Built LinSinghal.Cert.C52_4 (3.1s)
+✔ [17/26] Built LinSinghal.Cert.C52_3 (2.0s)
+✔ [18/26] Built LinSinghal.Cert.C52_2 (3.3s)
+✔ [19/26] Built LinSinghal.Cert.C52_1 (2.2s)
+✔ [20/26] Built LinSinghal.Cert.C52_0 (1.5s)
+✔ [21/26] Built LinSinghal.Cert.C33_1 (18s)
+✔ [22/26] Built LinSinghal.Cert.C33_0 (21s)
+✔ [23/26] Built LinSinghal.Cert.C42_0 (5.9s)
+✔ [24/26] Built LinSinghal.Cert.Cert52 (2.3s)
+✔ [25/26] Built LinSinghal.Cert.Cert42 (356ms)
+✔ [26/26] Built LinSinghal.Cert.Cert33 (787ms)
+Build completed successfully (26 jobs).
+
+=== stage 2 ===
+⚠ [3/36] Replayed LinSinghal.Lemmas
+warning: LinSinghal/Lemmas.lean:73:19: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [6/36] Replayed LinSinghal.MC
+warning: LinSinghal/MC.lean:50:41: This simp argument is unused:
+  List.getElem?_set
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [10/36] Built LinSinghal.Cert.C34_0 (5.4s)
+✔ [11/36] Built LinSinghal.Cert.C34_1 (10s)
+✔ [12/36] Built LinSinghal.Cert.C34_2 (17s)
+✔ [13/36] Built LinSinghal.Cert.C34_3 (15s)
+✔ [14/36] Built LinSinghal.Cert.C34_4 (15s)
+✔ [15/36] Built LinSinghal.Cert.C34_5 (16s)
+✔ [16/36] Built LinSinghal.Cert.C34_6 (17s)
+✔ [17/36] Built LinSinghal.Cert.C34_7 (25s)
+✔ [18/36] Built LinSinghal.Cert.C34_8 (32s)
+✔ [19/36] Built LinSinghal.Cert.C34_9 (33s)
+✔ [20/36] Built LinSinghal.Cert.C34_10 (13s)
+✔ [21/36] Built LinSinghal.Cert.C34_11 (19s)
+✔ [22/36] Built LinSinghal.Cert.C34_12 (24s)
+✔ [23/36] Built LinSinghal.Cert.C34_13 (28s)
+✔ [24/36] Built LinSinghal.Cert.C34_14 (48s)
+✔ [25/36] Built LinSinghal.Cert.C34_15 (28s)
+✔ [26/36] Built LinSinghal.Cert.C34_16 (58s)
+✔ [27/36] Built LinSinghal.Cert.C34_17 (49s)
+✔ [28/36] Built LinSinghal.Cert.C34_18 (44s)
+✔ [29/36] Built LinSinghal.Cert.C34_19 (79s)
+✔ [30/36] Built LinSinghal.Cert.C34_20 (93s)
+✔ [31/36] Built LinSinghal.Cert.C34_21 (36s)
+✔ [32/36] Built LinSinghal.Cert.C34_22 (33s)
+✔ [33/36] Built LinSinghal.Cert.C34_23 (74s)
+✔ [34/36] Built LinSinghal.Cert.C34_24 (152s)
+✔ [35/36] Built LinSinghal.Cert.C34_25 (110s)
+✔ [36/36] Built LinSinghal.Cert.Cert34 (5.2s)
+Build completed successfully (36 jobs).
+
+=== stage 3 ===
+⚠ [3/56] Replayed LinSinghal.Lemmas
+warning: LinSinghal/Lemmas.lean:73:19: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [6/56] Replayed LinSinghal.MC
+warning: LinSinghal/MC.lean:50:41: This simp argument is unused:
+  List.getElem?_set
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [54/56] Built LinSinghal.Main (5.1s)
+ℹ [55/56] Built LinSinghal.Audit (651ms)
+info: LinSinghal/Audit.lean:4:0: 'LS.main34' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinSinghal/Audit.lean:5:0: 'LS.main33' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:6:0: 'LS.main42' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:7:0: 'LS.main52' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:8:0: 'LS.bound34' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinSinghal/Audit.lean:9:0: 'LS.bound33' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:10:0: 'LS.bound42' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:11:0: 'LS.bound52' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:12:0: 'LS.cert34' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:13:0: 'LS.cert33' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:14:0: 'LS.cert42' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:15:0: 'LS.cert52' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:16:0: 'LS.bridge34' does not depend on any axioms
+info: LinSinghal/Audit.lean:17:0: 'LS.V42list_eq' does not depend on any axioms
+info: LinSinghal/Audit.lean:18:0: 'LS.bound_of_cert_mc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LinSinghal/Audit.lean:19:0: 'LS.chk_of_P' depends on axioms: [propext, Quot.sound]
+info: LinSinghal/Audit.lean:20:0: 'LS.extraV_ok' depends on axioms: [propext, Quot.sound]
+Build completed successfully (56 jobs).
