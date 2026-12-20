@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153C58}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},pdftitle={A sharp separability bound for rank-two subtractions on two qutrits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Rank-two subtractions on two qutrits}
+\fancyhead[R]{\small\color{ink}Review draft}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\sep}{\operatorname{Sep}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\hh}[1]{\widehat{#1}}
+\newcommand{\pr}[1]{|#1\rangle\langle #1|}
+\newcommand{\al}{\alpha}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{ink}\textsc{Quantum information theory}\hfill Review draft \quad 19 December 2026}
+\par\medskip\hrule\bigskip
+{\LARGE\bfseries\color{ink} A sharp separability bound for rank-two\\[3pt] subtractions on two qutrits\par}
+\bigskip
+\begin{abstract}
+We prove that $I_9-\gamma Q$ is separable for every rank-two orthogonal
+projection $Q$ on $\C^3\otimes\C^3$ if and only if
+$0\leq\gamma\leq 2(\sqrt2-1)$, among nonnegative $\gamma$.
+This gives absolute separability for the spectrum denoted by $\zeta_7$
+by Song and Chen. A singular member of a matrix pencil produces a local
+rank-one operator with zero compression to the given plane. Its two
+Hermitian components yield four filtered $2\otimes3$ operators.
+A cancellation leaves two positive product operators. The only
+low-dimensional separability criterion needed is the Peres--Horodecki
+theorem in dimension $2\otimes3$.
+\end{abstract}
+\section{Statement and conventions}
+Write $\sep(A:B)$ for the cone of finite sums of $S\otimes T$ with
+$S\succeq0$ on $A$ and $T\succeq0$ on $B$. The zero operator is included.
+No trace normalization is imposed. Local congruences, including rectangular
+ones, preserve this cone by applying them to each summand. We use complex
+Hilbert spaces, inner products linear in the second argument, and
+$P_z=\pr z$ even for nonunit $z$. Let $\Gamma$ transpose the second
+factor in a fixed orthonormal basis. Set
+\[
+ \al=2(\sqrt2-1),\qquad L=\al^{-1}=(1+\sqrt2)/2.
+\]
+\begin{theorem}\label{thm}
+For $\gamma\geq0$, the condition
+\[
+ I_9-\gamma Q\in\sep(\C^3:\C^3)
+ \quad\text{for every } Q=Q^*=Q^2,\quad \operatorname{rank}Q=2
+\]
+holds exactly when $\gamma\leq\al$.
+\end{theorem}
+A density matrix is absolutely separable if every global unitary conjugate
+is separable. As $Q$ varies, $(I_9-\al Q)/(9-2\al)$ runs through precisely
+the unitary orbit of the state in Eq.~(10) of \cite{SC} with spectrum
+\[
+ \zeta_7=\frac{1}{23+14\sqrt2}
+ \big(\underbrace{3+2\sqrt2,\ldots,3+2\sqrt2}_{7},1,1\big).
+\]
+Indeed $1-\al=3-2\sqrt2=(3+2\sqrt2)^{-1}$. Thus Theorem~\ref{thm}
+settles this particular spectrum. The argument does not establish the
+equivalence of absolute PPT and absolute separability for arbitrary spectra.
+
+\newpage
+\section{Compression to two local dimensions}
+\begin{lemma}\label{small}
+If $P$ is a rank-two orthogonal projection on $\C^2\otimes\C^3$,
+then $I_6-\al P$ is separable.
+\end{lemma}
+\begin{proof}
+For a unit vector $z$ with Schmidt coefficients $a\geq b\geq0$,
+the eigenvalues of $P_z^\Gamma$ are $a^2,b^2,ab,-ab,0,0$, as is
+seen in Schmidt coordinates. Thus
+\[
+ \langle z,P^\Gamma z\rangle=\tr(PP_z^\Gamma)
+ \leq a^2+ab\leq L.
+\]
+The first bound follows by summing the two largest eigenvalues.
+The second follows from $a^2+b^2=1$ and the largest eigenvalue of
+$\left(\begin{smallmatrix}1&1/2\\1/2&0\end{smallmatrix}\right)$.
+Both $I_6-\al P$ and its partial transpose are positive semidefinite.
+Apply the $2\otimes3$ sufficiency theorem of \cite{HHH} after dividing
+by its positive trace and then rescale.
+\end{proof}
+For the rest of the proof let $V:\C^2\to\C^3\otimes\C^3$ be an isometry,
+$Q=VV^*$ and $\hh H=H\otimes I_3$ for local operators $H$.
+\begin{lemma}[Complementary filters]\label{filter}
+Suppose $H=H^*$ has largest eigenvalue $a>0$ and smallest eigenvalue
+$-b<0$, and $V^*\hh H V=0$. Then
+\begin{equation}\label{defect}
+ R_H:=I_9-\al Q-\frac{\al}{ab}\hh H Q\hh H\ \in\ \sep(\C^3:\C^3).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Define
+\[
+ D_+=\frac{bI+H}{a+b},\quad D_-=\frac{aI-H}{a+b},\quad
+ c_+=\frac b{a+b},\quad c_-=\frac a{a+b}.
+\]
+Each $D_\pm$ is positive semidefinite with a zero eigenvalue.
+Write $D_\pm=B_\pm^*B_\pm$ with $B_\pm:\C^3\to\C^2$,
+padding with a zero row if necessary. Put $F_\pm=B_\pm\otimes I_3$.
+Since $V^*F_\pm^*F_\pm V=c_\pm I_2$, the maps $F_\pm V/\sqrt{c_\pm}$
+are isometries. Lemma~\ref{small} and a local congruence give
+\[
+ F_\pm^*\left(I_6-\frac{\al}{c_\pm}F_\pm QF_\pm^*\right)F_\pm
+ =\hh D_\pm-\frac{\al}{c_\pm}\hh D_\pm Q\hh D_\pm\ \in\ \sep.
+\]
+Adding the two identities proves \eqref{defect}, since
+$\hh D_++\hh D_-=I_9$ and
+\[
+ \sum_{\pm}c_\pm^{-1}\hh D_\pm Q\hh D_\pm
+ = Q+\frac1{ab}\hh H Q\hh H.
+\]
+In particular the two terms linear in $H$ cancel.
+\end{proof}
+
+\newpage
+\section{A rank-one operator with zero compression}
+\begin{lemma}\label{zero}
+Either $\ran Q\subset U\otimes\C^3$ for a two-dimensional subspace
+$U\subset\C^3$, or there exist linearly independent unit vectors $u,v$
+in $\C^3$ for which $M=\ket v\bra u$ satisfies $V^*\hh M V=0$.
+\end{lemma}
+\begin{proof}
+Identify a vector $\sum_{ij}x_{ij}\ket{ij}$ with its matrix $(x_{ij})$.
+For any basis $X,Y$ of the plane, the homogeneous cubic
+$\det(sX+tY)$ has a nontrivial complex zero. This includes the case
+of an identically zero polynomial. Indeed, if the polynomial at
+$(s,1)$ is constant, then the coefficient of $s^3$ vanishes, and
+$(1,0)$ is a zero. Otherwise use the fundamental theorem of algebra.
+The resulting member is nonzero by linear independence. Normalize it
+to obtain a unit vector $y$ of Schmidt rank at most two. Complete it to
+an orthonormal basis $x,y$ of the plane.
+
+Choose a unit $u$ such that $(\bra u\otimes I)y=0$ and write
+$f=(\bra u\otimes I)x$. If $f=0$, take $U=u^\perp$.
+Otherwise choose a unit $v$ orthogonal to both vectors
+\[
+ (I\otimes\bra f)x,\qquad (I\otimes\bra f)y.
+\]
+Such a vector exists in dimension three. It is not proportional to $u$,
+since $\langle u,(I\otimes\bra f)x\rangle=\|f\|^2>0$.
+Now $\hh M y=0$ and $\hh M x=v\otimes f$ is orthogonal to $x,y$.
+This proves the claim independently of the basis used for $V$.
+\end{proof}
+
+\section{Cancellation and sharpness}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+In the first case of Lemma~\ref{zero}, apply Lemma~\ref{small} in
+$U\otimes\C^3$, embed back by a local isometry, and add
+$P_{U^\perp}\otimes I_3$, where $P_{U^\perp}$ is the orthogonal
+projection onto $U^\perp$. In the second case put
+\[
+ H_1=M+M^*,\qquad H_2=i(M-M^*),\qquad
+ \mu=1-|\langle u,v\rangle|^2>0.
+\]
+Both Hermitian matrices have zero compression as in Lemma~\ref{filter}.
+Write $v=c u+\sqrt\mu\,w$ with $w$ unit and orthogonal to $u$.
+On the ordered basis $u,w$, their matrices are
+\[
+ \begin{pmatrix}2\Re c&\sqrt\mu\\\sqrt\mu&0\end{pmatrix},
+ \qquad
+ \begin{pmatrix}-2\Im c&-i\sqrt\mu\\i\sqrt\mu&0\end{pmatrix}.
+\]
+They vanish on the remaining direction. Both determinants on the
+two-dimensional support equal $-\mu$. In particular $ab=\mu$ in
+Lemma~\ref{filter} for each of the two choices.
+\newpage
+Expanding the two quadratic terms gives
+\[
+ \hh H_1 Q\hh H_1+\hh H_2 Q\hh H_2
+ =2\hh M Q\hh M^*+2\hh M^* Q\hh M .
+\]
+The right side is separable. For example,
+\[
+ \hh M Q\hh M^*=P_v\otimes
+ \big[(\bra u\otimes I)Q(\ket u\otimes I)\big],
+\]
+a product of two positive semidefinite operators. Interchanging
+$u,v$ gives the other term. Consequently the exact identity
+\begin{equation}\label{final}
+ \boxed{\displaystyle I_9-\al Q
+ =\frac{R_{H_1}+R_{H_2}}2+
+ \frac{\al}{\mu}\big(\hh M Q\hh M^*+\hh M^* Q\hh M\big)}
+\end{equation}
+is a sum in the separable cone. Each $R_{H_j}$ is the sum of two
+local congruences from Lemma~\ref{filter}. No positivity assertion
+about the individual terms $\hh H_j Q\hh H_j$ beyond ordinary
+positive semidefiniteness is needed.
+
+For $0\leq\gamma\leq\al$, take a convex combination with $I_9$.
+To see sharpness, let
+\[
+ Q_* =P_{\ket{00}}+P_{(\ket{01}+\ket{10})/\sqrt2}.
+\]
+On $\operatorname{span}\{\ket{00},\ket{11}\}$ the partial transpose
+of $I_9-\gamma Q_*$ has principal submatrix
+\[
+ \begin{pmatrix}1-\gamma&-\gamma/2\\-\gamma/2&1\end{pmatrix}.
+\]
+For $\gamma>\al$ its determinant $1-\gamma-\gamma^2/4$ is negative.
+The PPT necessity criterion \cite{Peres} rules out separability.
+\end{proof}
+
+\paragraph{Review status.}
+This manuscript is a draft for independent mathematical review.
+AI assistance (OpenAI Codex) was used in developing and checking the
+argument and preparing the text. Human verification is pending.
+No claim of priority or peer review is made. The proof above is
+self-contained apart from standard linear algebra and the cited PPT
+criterion. The scope of any accompanying formal verification is
+documented separately.
+
+\begin{thebibliography}{9}\small
+\bibitem{SC} Z. Song and L. Chen, \emph{Extreme points of sets of absolutely
+separable and positive partial transpose states}, Phys. Rev. A
+\textbf{112}, 022409 (2025).
+\href{https://arxiv.org/pdf/2409.14347}{arXiv:2409.14347, Eq.~(10)}.
+\bibitem{Peres} A. Peres, \emph{Separability criterion for density matrices},
+Phys. Rev. Lett. \textbf{77}, 1413--1415 (1996).
+\href{https://doi.org/10.1103/PhysRevLett.77.1413}{doi:10.1103/PhysRevLett.77.1413}.
+\bibitem{HHH} M. Horodecki, P. Horodecki and R. Horodecki,
+\emph{Separability of mixed states: necessary and sufficient conditions},
+Phys. Lett. A \textbf{223}, 1--8 (1996).
+\href{https://arxiv.org/abs/quant-ph/9605038}{arXiv:quant-ph/9605038}.
+\end{thebibliography}
+\end{document}
