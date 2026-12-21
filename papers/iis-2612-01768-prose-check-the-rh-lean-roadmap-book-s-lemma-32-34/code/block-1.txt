@@ -1,0 +1,5 @@
+theorem th_pow (L : LabelDatum g) {d : ℕ} (hd : 0 < d) {x : Fbar g} (hx : x ^ (g ^ d - 1) = 1) (m : ℕ) :
+    th L hd (x ^ m) = th L hd x ^ m                                                            -- SR 137–138
+theorem regular_iff (L : LabelDatum g) {d : ℕ} (hd : 0 < d) {x : Fbar g} (hx : x ^ (g ^ d - 1) = 1) :
+    GlobalTheory.Published.IsRegularChar g d (th L hd x) ↔
+      ∀ i j, i < d → j < d → x ^ g ^ i = x ^ g ^ j → i = j                                      -- SR 207–208

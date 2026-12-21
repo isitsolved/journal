@@ -1,0 +1,6 @@
+def rootOf (P : (ZMod g)[X]) : Fbar g := if h : ∃ x, x ∈ rootsBar P then h.choose else 1           -- SR 187
+theorem rootOf_spec {d : ℕ} {P : (ZMod g)[X]} (hP : IsPrimeLab d P) : aeval (rootOf P) P = 0       -- SR 189
+theorem root_unit {d : ℕ} {P : (ZMod g)[X]} (hP : IsPrimeLab d P) {x : Fbar g} (hx : aeval x P = 0) :
+    x ^ (g ^ d - 1) = 1                                                                        -- SR 197–198
+theorem pow_inj {P : (ZMod g)[X]} (hP : Irreducible P) {x : Fbar g} (hx : aeval x P = 0) {i j : ℕ}
+    (hi : i < P.natDegree) (hj : j < P.natDegree) (h : x ^ g ^ i = x ^ g ^ j) : i = j           -- SR 180–181

@@ -1,0 +1,3 @@
+theorem ip_hcL_cusp : ∀ (g : ℕ) [Fact g.Prime] (L L' : List (Pc g)) (n : ℕ), degL L = n → degL L' = n →
+    (∀ p ∈ L, IsCusp p.2) → (∀ p ∈ L', IsCusp p.2) →
+    (¬ L.Perm L' → ip (hcL L n) (hcL L' n) = 0) ∧ (L.Nodup → ip (hcL L n) (hcL L n) = 1)     -- 259–261

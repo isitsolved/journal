@@ -1,0 +1,5 @@
+def psi (s : F[X] → ℂ) (V : Type) [AddCommGroup V] [Module F V] [FiniteDimensional F V]           -- MR 35–37
+    (g : Module.End F V) : ℂ := invariantSubspaceMobiusInverseRec s (Module.finrank F V + 1) V g
+theorem psi_eq (s : F[X] → ℂ) (V : Type) [AddCommGroup V] [Module F V] [FiniteDimensional F V]        -- MR 55–58
+    (g : Module.End F V) : psi s V g = s (LinearMap.charpoly g) -
+      ∑ᶠ W : {W : Submodule F V // W ≠ ⊤ ∧ ∀ x ∈ W, g x ∈ W}, psi s W.1 (g.restrict W.2.2)

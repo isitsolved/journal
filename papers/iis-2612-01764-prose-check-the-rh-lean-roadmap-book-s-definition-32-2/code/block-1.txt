@@ -1,0 +1,4 @@
+def IsPrimeLab (d : ℕ) (P : (ZMod g)[X]) : Prop :=                                            -- LD 91
+  P.Monic ∧ Irreducible P ∧ P.coeff 0 ≠ 0 ∧ P.natDegree = d
+def IsRegularChar (g d : ℕ) {K : Type} [Field K] (θ : Kˣ →* ℂˣ) : Prop :=                       -- GR 10–11
+  ∀ i j, i < d → j < d → θ ^ g ^ i = θ ^ g ^ j → i = j

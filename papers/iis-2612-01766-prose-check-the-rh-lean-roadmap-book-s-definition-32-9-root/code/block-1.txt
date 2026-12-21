@@ -1,0 +1,5 @@
+def rootSum (θ : AlgebraicClosure F →* ℂ) (k : ℕ) (P : F[X]) : ℂ :=                              -- MR 65–66
+  ((P.map (algebraMap F (AlgebraicClosure F))).roots.map fun α => θ α ^ k).sum
+theorem rootSum_isAdditive_and_pow_X_sub_one :                                                -- RA 9–11
+    ∀ (F : Type) [Field F] (θ : AlgebraicClosure F →* ℂ) (k : ℕ),
+      IsAdditive (rootSum θ k) ∧ ∀ j : ℕ, rootSum θ k ((X - C 1 : F[X]) ^ j) = j

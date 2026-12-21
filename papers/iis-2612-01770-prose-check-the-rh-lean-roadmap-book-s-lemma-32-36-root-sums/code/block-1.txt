@@ -1,0 +1,4 @@
+theorem sum_range_eq_roots {f : (ZMod g)[X]} (hf : Irreducible f) {z : Fbar g} (hz : aeval z f = 0)
+    (F : Fbar g → ℂ) : ∑ i ∈ Finset.range f.natDegree, F (z ^ g ^ i) = ((rootsBar f).map F).sum   -- SR 213–214
+theorem thetaOf_pow (L : LabelDatum g) {d : ℕ} (hd : 0 < d) {x w : Fbar g} (hx : x ^ (g ^ d - 1) = 1)
+    (hw : w ^ (g ^ d - 1) = 1) (m : ℕ) : thetaOf L d (x ^ m) w = thetaOf L d x (w ^ m)            -- SR 218–219

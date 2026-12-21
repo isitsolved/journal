@@ -1,0 +1,4 @@
+theorem pow_eq_self_iff {f : (ZMod g)[X]} (hf : Irreducible f) {z : Fbar g} (hz : aeval z f = 0) (n : ℕ) :
+    z ^ g ^ n = z ↔ f.natDegree ∣ n                                                            -- CE 60–61
+theorem rootsBar_eq {f : (ZMod g)[X]} (hf : Irreducible f) {z : Fbar g} (hz : aeval z f = 0) :
+    rootsBar f = (Finset.range f.natDegree).val.map fun i => z ^ g ^ i                         -- CE 68–69

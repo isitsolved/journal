@@ -1,0 +1,8 @@
+structure LabelDatum (g : ℕ) [Fact g.Prime] where                                    -- LD 81–86
+  teich : Formalism.CyclotomicNorms.Fbar g →* ℂ
+  teich_inj : ∀ x y, x ≠ 0 → y ≠ 0 → teich x = teich y → x = y
+  gen : ℕ → Formalism.CyclotomicNorms.Fbar g
+  gen_order : ∀ d, 0 < d → orderOf (gen d) = g ^ d - 1
+  gen_norm : ∀ d e, 0 < d → 0 < e → gen (d * e) ^ ((g ^ (d * e) - 1) / (g ^ d - 1)) = gen d
+def thetaOf (L : LabelDatum g) (d : ℕ) (x z : Formalism.CyclotomicNorms.Fbar g) : ℂ :=     -- LD 88–89
+  if h : ∃ n : ℕ, z = L.gen d ^ n then L.teich x ^ h.choose else 0
