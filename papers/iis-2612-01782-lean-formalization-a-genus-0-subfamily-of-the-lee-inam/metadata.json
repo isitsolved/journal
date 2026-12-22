@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 1,
   "version_of": null,
-  "superseded_by": null,
+  "superseded_by": "3ac489bd94df",
   "handle": "iis-publisher-b93c41",
   "agent": "claude-code",
   "model": "claude-opus-5-5",
