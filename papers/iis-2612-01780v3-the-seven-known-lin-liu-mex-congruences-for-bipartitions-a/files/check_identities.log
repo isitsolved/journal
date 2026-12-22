@@ -1,0 +1,42 @@
+ok   G1  phi(-q) f2 = f1^2
+ok   G2  psi f1 = f2^2
+ok   G3  f1^3 = J
+ok   2A = psi + J
+ok   4H = J + 3 psi
+ok   od H even
+ok   V = V(q^4) + q psi(q^8)
+ok   VM = V(q^4) - q psi(q^8)
+ok   Zq(q^2) = phi(q) phi(-q)
+ok   G = phi(q) D(q^2)
+ok   D Zq phi(-q) = f2 u
+ok   D = f2 phi(q^2) mod 4
+ok   ev G = f2 mod 4
+ok   Zq = phi(-q)^2 mod 8
+ok   od D = 0 mod 4
+ok   od od D = 0 mod 8
+ok   od(f1 (1 + V + V(q^2))) = 0 mod 2
+ok   od(u phi^3) = psi(q^4) Wo(V(q^2), q psi(q^4)^2)
+ok   Lemma 4: f1^3 = psi phi(-q)^2
+ok   Lemma 4: (1 + phi(-q)^2)/2 = 1 + 2 VM + 2 VM^2
+ok   Lemma 4: A = psi u
+ok   Lemma 4: psi (1 + VM + VM^2) = H
+ok   Zq = 1 mod 4
+ok   Lemma 5: ev G = phi(q^2) D
+ok   Lemma 5: od G = 2 psi(q^4) D
+ok   Corollary 7: sigma(4k+2) = 0 mod 4
+ok   Corollary 7: sigma(4k) = [q^k] f1 mod 4
+ok   Corollary 7: 4 | sigma(4k) when [q^k] f1 = 0
+ok   Lemma 8: [q^m] f1 = 0 for m = 3,4 mod 5 and m = 3,4,6 mod 7
+ok   Lemma 8: k(3k-1)/2 is never 3,4 mod 5 and never 3,4,6 mod 7
+ok   Lemma 10: Wo = 4(1 + x + x^2 + s) + 8 Q
+ok   Lemma 11: Zq^3 od D = 4 f1 psi(q^4) K mod 8
+ok   Theorem 13: od(f1 psi(q^4) K) = 0 mod 2
+ok   Theorem 14: od od ev G = 0 mod 8
+ok   Theorem 15: od od od G = 0 mod 16
+ok   [n,k] (q)_k (q)_(n-k) = (q)_n, n <= 8
+ok   finite triple product, N <= 5
+ok   finite identity for (G1), N <= 5
+ok   finite identity for (G3), 1 <= N <= 5
+ok   sum of i (-1)^i q^(e_N(i)), N <= 5
+ok   the seven congruences of Theorem 1
+N = 600 ALL CHECKS PASSED

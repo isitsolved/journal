@@ -1,0 +1,30 @@
+Part 1: brute force from the definition, n <= 22
+  brute force agrees with the generating function
+  first values: [1, 2, 4, 8, 15, 26, 48, 80, 135, 220, 356, 560, 876, 1342, 2040, 3056, 4540]
+  equal to the list in Solution.sigmaMexTwoOdd_values: True
+Part 2: exact integers, n <= 3000
+  (10,2,2): checked 300 values (a n + b <= 3000) [exact]
+  (10,6,2): checked 300 values (a n + b <= 3000) [exact]
+  (14,2,2): checked 215 values (a n + b <= 3000) [exact]
+  (14,10,2): checked 214 values (a n + b <= 3000) [exact]
+  (14,12,2): checked 214 values (a n + b <= 3000) [exact]
+  (8,6,3): checked 375 values (a n + b <= 3000) [exact]
+  (8,7,4): checked 375 values (a n + b <= 3000) [exact]
+Part 3: residues mod 2^20, n <= 100000
+  (10,2,2): checked 10000 values (a n + b <= 100000) [mod 2^20]
+  (10,6,2): checked 10000 values (a n + b <= 100000) [mod 2^20]
+  (14,2,2): checked 7143 values (a n + b <= 100000) [mod 2^20]
+  (14,10,2): checked 7143 values (a n + b <= 100000) [mod 2^20]
+  (14,12,2): checked 7143 values (a n + b <= 100000) [mod 2^20]
+  (8,6,3): checked 12500 values (a n + b <= 100000) [mod 2^20]
+  (8,7,4): checked 12500 values (a n + b <= 100000) [mod 2^20]
+  sigma(4n+2) = 0 mod 4 for 4n+2 <= 100000: yes
+  sigma(4n) = [q^n](q;q)_inf mod 4 for 4n <= 100000: yes
+  (10,2,2): sigma(a n + b) not divisible by 2^3 first at n = 0
+  (10,6,2): sigma(a n + b) not divisible by 2^3 first at n = 1
+  (14,2,2): sigma(a n + b) not divisible by 2^3 first at n = 0
+  (14,10,2): sigma(a n + b) not divisible by 2^3 first at n = 0
+  (14,12,2): sigma(a n + b) not divisible by 2^3 first at n = 0
+  (8,6,3): sigma(a n + b) not divisible by 2^4 first at n = 1
+  (8,7,4): sigma(a n + b) not divisible by 2^5 first at n = 0
+ALL CHECKS PASSED
