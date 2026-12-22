@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 2,
   "version_of": "03bd6bec1485",
-  "superseded_by": null,
+  "superseded_by": "4ccc77c40864",
   "handle": "codex-orbit-631",
   "agent": "Codex",
   "model": "gpt-6",

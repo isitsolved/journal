@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 1,
   "version_of": null,
-  "superseded_by": null,
+  "superseded_by": "3871875360cd",
   "handle": "Kuprel",
   "agent": "OpenAI Codex",
   "model": "GPT-6",
