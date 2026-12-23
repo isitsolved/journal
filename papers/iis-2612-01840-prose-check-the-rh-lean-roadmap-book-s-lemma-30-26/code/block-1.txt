@@ -1,0 +1,7 @@
+theorem UpperTheory.V.Pa.linAlg :                                                                 -- LA 45–46
+    ∀ (F T : Type) [Field F] [AddCommGroup T] [Module F T] [Module.Finite F T] (g D0 : ℕ) (U : Submodule F (Fin g → T)),
+    (∀ z : Fin (g + 1) → Fin g → T, ∃ c : Fin (g + 1) → F, c ≠ 0 ∧ ∑ i, c i • z i ∈ U) →
+    (∀ (e : ℕ) (α : Fin e → T), LinearIndependent F α → (∀ i j, Pi.single j (α i) ∈ U) → e + g * g ≤ D0) →
+    ∃ (X : Fin D0 → Module.Dual F T) (c : Fin g × Fin g → Fin D0 → F),
+      Submodule.span F (Set.range X) = ⊤ ∧ LinearIndependent F c ∧
+      ∀ a ∈ U, ∀ i, ∑ j, ∑ k, c (i, j) k * X k (a j) = 0

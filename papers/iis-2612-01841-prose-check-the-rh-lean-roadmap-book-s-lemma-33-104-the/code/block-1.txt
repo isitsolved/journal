@@ -1,0 +1,3 @@
+theorem rowsT_small_one {ι : Type*} [Fintype ι] (s : ι → ℝ) (T T' g : ℝ) (hT : 0 < T) (hT' : 0 < T')  -- RT 839–841
+    (hg : 0 < g) (hs : ∀ v, 0 < s v) (h : Real.sqrt (T * T' / g ^ 2) ^ Fintype.card ι ≤ ∏ v, 1 / s v) :
+    ∏ v, min (T' * s v ^ 2) T' ≤ (4 * Real.sqrt (T' / T) * g) ^ Fintype.card ι

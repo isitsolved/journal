@@ -1,0 +1,17 @@
+def NonDegRow : Prop :=                                                                          -- CB 665–671
+  ∀ (k f s : ℕ) (g v NT G₁ G₂ Xi W count A₁ A₂ l₁ l₂ τ : ℝ), 1 ≤ k → 1 ≤ s → 0 < g → 0 < v →
+    0 < NT → 0 < G₁ → 0 < G₂ → 0 ≤ Xi → 0 ≤ W → 0 ≤ A₁ → 0 ≤ A₂ → 0 ≤ τ →
+    count ≤ ((2 / g) ^ ((s - 1) * f) * Real.sqrt (G₁ * G₂) / NT) ^ k * Xi * W →
+    nTot k f v G₁ NT * A₁ ^ 2 ≤ l₁ * τ → nTot k f v G₂ NT * A₂ ^ 2 ≤ l₂ * τ →
+    count * A₁ * A₂ ≤ (2 / g) ^ ((s - 1) * k * f) * (k * v / (Real.exp 1 * Real.pi)) ^ (k * f) *
+      Xi * W * Real.sqrt (l₁ * l₂) * τ
+def DegRow : Prop :=                                                                             -- CB 673–681
+  ∀ (k f s : ℕ) (g v T NT G₁ G₂ K₁ K₂ Xi W count A₁ A₂ lam₁ lam₂ : ℝ), 1 ≤ k → 2 ≤ s → 0 < g →
+    0 < v → 0 < T → 0 < NT → 0 < G₁ → 0 < G₂ → 0 < K₁ → 0 < K₂ → 0 ≤ Xi → 0 ≤ W → 0 ≤ A₁ → 0 ≤ A₂ →
+    count ≤ ((2 / g) ^ ((s - 2) * f) * Real.sqrt (G₁ * G₂) * T⁻¹ ^ f * K₁ * K₂ / NT) ^ k * Xi * W →
+    nTot k f v G₁ NT * A₁ ^ 2 * K₁ ^ (2 * k) * T⁻¹ ^ (k * f) ≤ lam₁ →
+    nTot k f v G₂ NT * A₂ ^ 2 * K₂ ^ (2 * k) * T⁻¹ ^ (k * f) ≤ lam₂ →
+    count * A₁ * A₂ ≤ (2 / g) ^ ((s - 2) * k * f) * (k * v / (Real.exp 1 * Real.pi)) ^ (k * f) *
+      Xi * W * Real.sqrt (lam₁ * lam₂)
+theorem nondegenerateRowBound : NonDegRow                                                        -- LS 914
+theorem degenerateRowBound : DegRow                                                              -- LS 969

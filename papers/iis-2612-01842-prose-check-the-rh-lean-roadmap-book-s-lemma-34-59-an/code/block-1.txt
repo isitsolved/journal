@@ -1,0 +1,12 @@
+theorem exists_exponents (f N d Q : ℕ) (B L : ℝ) (S : Finset ℕ) (dl : ℕ → ℝ) (hf : 1 ≤ f) (hN : 1 ≤ N)  -- CS 48–51
+    (hB : 1 ≤ B) (hL : 1 ≤ L) (hQ : 0 < Q) (h0 : ∀ l, 0 ≤ dl l) (hz : ∀ l, l ∉ S → dl l = 0)
+    (hs : ∑ l ∈ S, dl l * Real.log l ≤ L) (hd : Real.log d ≤ 2 * L) :
+    ∃ S' : Finset ℕ, Exponents S' (fun p => if p.Prime then expo_vp f N d Q B dl p else 0) (intBound 18 f N B L Q)
+noncomputable def expo_vp (f N d Q : ℕ) (B : ℝ) (dl : ℕ → ℝ) (p : ℕ) : ℝ :=                       -- CS 43–46
+  (padicValNat p (8 ^ (4 * f * N) * (8 * f * N).factorial) : ℝ) +
+    4 * f * N * B * (dl p + (if p = d then 1 / 4 else 0) + (padicValNat p Q : ℝ)) + 4 * (N : ℝ) ^ 2 * (padicValNat p Q : ℝ)
+def intBound (C : ℝ) (f N : ℕ) (B L : ℝ) (Q : ℕ) : ℝ :=                                           -- SS 21–23
+  C * f * (2 * (N : ℝ)) * Real.log ((f : ℝ) * (2 * (N : ℝ))) + C * f * (2 * (N : ℝ)) * B * L +
+    C * f * (2 * (N : ℝ)) ^ 2 * B * Real.log Q
+def Exponents (S : Finset ℕ) (del_vp : ℕ → ℝ) (b : ℝ) : Prop :=                                   -- SS 25–26
+  (∀ l ∈ S, l.Prime) ∧ (∀ l, 0 ≤ del_vp l) ∧ (∀ l, l ∉ S → del_vp l = 0) ∧ ∑ l ∈ S, del_vp l * Real.log l ≤ b

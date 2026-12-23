@@ -1,0 +1,6 @@
+def ResidueClassCount : Prop :=                                                                  -- TD 21–25
+  ∀ (r Q be c ρ : ℕ), 2 ≤ r → 2 * be < Q →
+    (Q : ℝ) ^ (r - 1) * (1 - 2 * r * be / Q) ≤
+      (((Fintype.piFinset fun _ : Fin r => Finset.range (Q - 2 * be)).filter
+        fun w => (c + ∑ i, w i) % Q = ρ % Q).card : ℝ)
+theorem residue_class_count : ResidueClassCount                                                  -- DL 10

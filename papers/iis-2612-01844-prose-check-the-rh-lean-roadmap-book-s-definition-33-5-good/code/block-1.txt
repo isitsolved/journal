@@ -1,0 +1,19 @@
+def IsGood (N g : ℕ) [Fact g.Prime] {PP J : Type} (f : PP → (ZMod g)[X])                         -- ST 19–29
+    (χ : PP → J → (ZMod g)ˣ) : Prop :=
+  (∀ v, (f v).Monic ∧ (f v).natDegree = N ∧ (f v).coeff 0 ≠ 0) ∧
+  (∀ v, Squarefree (f v)) ∧
+  (∀ ℓ : ℕ, ℓ.Prime → ℓ ∉ BB N g → ∀ v, ∀ x ∈ rootsBar (f v), ∀ y ∈ rootsBar (f v),
+    primeToPart ℓ x = primeToPart ℓ y → x = y) ∧
+  (∀ ℓ : ℕ, ℓ.Prime → ℓ ≠ g → ∀ v j, ∀ x ∈ rootsBar (f v),
+    primeToPart ℓ x ≠ primeToPart ℓ (algebraMap (ZMod g) (Fbar g) (χ v j : ZMod g))) ∧
+  (∀ a : ℕ, 1 ≤ a → 2 * a ≤ N → ∃ v, ¬ ∃ q : (ZMod g)[X], q ∣ f v ∧ q.natDegree = a) ∧
+  (∃ v, ∃ q : (ZMod g)[X], Irreducible q ∧ q ∣ f v ∧ q.natDegree.Prime ∧
+    N < 2 * q.natDegree ∧ q.natDegree + 3 ≤ N)
+def goodRow (σ : what₂.FT) : Prop :=                                                             -- DN 234–237
+  ∀ k, haveI : Fact (H.g k).Prime := ⟨H.g_prime k⟩
+    Formalism.CyclotomicNorms.IsGood R.r (H.g k) (N.lab k σ) (N.chiT k) ∧
+    Formalism.CyclotomicNorms.IsGood R.r (H.g k) (N.lab k σ) (fun v j => (N.chiT k v j)⁻¹)
+def goodTuple (_X : NTypes A) (f : ∀ k, N.PlG k → (ZMod (H.g k))[X]) : Prop :=                  -- DN 996–999
+  ∀ k, haveI : Fact (H.g k).Prime := ⟨H.g_prime k⟩
+    Formalism.CyclotomicNorms.IsGood R.r (H.g k) (f k) (N.chiT k) ∧
+    Formalism.CyclotomicNorms.IsGood R.r (H.g k) (f k) (fun v j => (N.chiT k v j)⁻¹)

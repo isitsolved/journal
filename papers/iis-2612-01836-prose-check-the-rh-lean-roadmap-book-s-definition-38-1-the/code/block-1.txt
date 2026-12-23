@@ -1,0 +1,3 @@
+def evenCeil (y : ℝ) : ℕ := 2 * ⌈y / 2⌉₊                                                          -- EC 11
+def mAt : ℕ := evenCeil (Real.sqrt (s.x * s.delta1))                                             -- EC 21 (s : Scale)
+def delta1 : ℝ := s.x ^ (-(s.eps / 8))                                                           -- DP 45
