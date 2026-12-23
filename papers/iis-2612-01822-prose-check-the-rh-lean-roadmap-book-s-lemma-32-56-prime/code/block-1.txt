@@ -1,0 +1,11 @@
+def PrimeRecipSum : Prop :=                                                                     -- GI 209–213
+  ∀ N : ℕ, 100 ≤ N →
+    1 / (5 * Real.log N) ≤
+      ∑ p ∈ (Finset.range (N + 1)).filter (fun p => p.Prime ∧ N < 2 * p ∧ p + 3 ≤ N), (1 : ℝ) / p
+theorem prime_reciprocal_sum_bound : PrimeRecipSum                                               -- PR 333
+-- the two halves of the proof:
+noncomputable def S (N : ℕ) : ℝ :=                                                               -- PR 9–10
+  ∑ p ∈ (Finset.range (N + 1)).filter (fun p => p.Prime ∧ N < 2 * p ∧ p + 3 ≤ N), (1 : ℝ) / p
+theorem S_small (N : ℕ) (h1 : 100 ≤ N) (h2 : N < 20000) : (1 : ℝ) / 20 ≤ S N                     -- PR 122
+theorem upper_card (n : ℕ) (hn : 10000 ≤ n) :                                                    -- PR 211–212
+    (2 * (n : ℝ) + 1) ≤ 5 * (((upper n).card : ℝ) - 3) * Real.log (2 * n)

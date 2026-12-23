@@ -1,0 +1,9 @@
+theorem exists_emb_eq {d : ℕ} (hd : 0 < d) {w : Fbar g} (hw : w ^ g ^ d = w) : ∃ k, emb g d k = w   -- SR 32
+theorem exists_unit_gen (L : LabelDatum g) {d : ℕ} (hd : 0 < d) :                                       -- SR 53–54
+    ∃ u : (KK g d)ˣ, emb g d u = L.gen d ∧ ∀ k : (KK g d)ˣ, ∃ n : ℕ, k = u ^ n
+-- inside the proof of FixedMemRange.fixed_mem_range (FM 19–30), with ι = IsAlgClosed.lift and P = X ^ (g ^ d) - X:
+  have hsub : Finset.univ.image ι ⊆ P.roots.toFinset := ...                                          -- FM 19–25
+  have heq := Finset.eq_of_subset_of_card_le hsub hle                                                  -- FM 30
+-- and inside the proof of exists_unit_gen, for a unit k:
+    have h1 : (emb g d k) ^ (g ^ d - 1) = 1 := by                                                       -- SR 63–64
+      rw [← map_pow, ← card_KK hd, FiniteField.pow_card_sub_one_eq_one _ k.ne_zero, map_one]

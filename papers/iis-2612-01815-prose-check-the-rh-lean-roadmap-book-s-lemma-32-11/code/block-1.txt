@@ -1,0 +1,5 @@
+theorem psi_conj (F : Type) [Field F] (s : F[X] → ℂ) (V V' : Type) [AddCommGroup V] [Module F V]   -- LE 43–48
+    [FiniteDimensional F V] [AddCommGroup V'] [Module F V'] [FiniteDimensional F V']
+    (e : V ≃ₗ[F] V') (g : Module.End F V) : psi s V' (e.conj g) = psi s V g
+theorem isPrimitive_psi : ∀ (F : Type) [Field F] [Finite F] (V : Type) [AddCommGroup V] [Module F V]  -- PP 188–189
+    [FiniteDimensional F V] (s : F[X] → ℂ), IsAdditive s → IsPrimitive (psi s V)

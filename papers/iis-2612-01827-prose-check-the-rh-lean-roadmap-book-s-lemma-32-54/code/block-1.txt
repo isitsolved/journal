@@ -1,0 +1,17 @@
+def TypeSetWeight : Prop :=                                                                      -- EB 332–336
+  ∀ (K : Type) [Field K] [Fintype K] (N : ℕ) (A : Multiset ℕ → Prop),
+    ∑ c ∈ (sqSet K N).filter (fun c => A (degType (monicOf c))), sqWeight (monicOf c) ≤
+      (((Finset.univ : Finset (Equiv.Perm (Fin N))).filter
+        (fun σ => A σ.partition.parts)).card : ℝ) / (N.factorial : ℝ)
+theorem type_set_weight_bound : TypeSetWeight                                                    -- LE 1851
+theorem divisor_square_weight_sum_le (hM : SqMassLeOne) (K : Type) [Field K] [Fintype K] (N : ℕ)  -- LE 1908–1911
+    (h : K[X]) (hmon : h.Monic) (hdeg : h.natDegree ≤ N) (S : Finset (Fin N → K))
+    (hS : ∀ c ∈ S, c ∈ sqSet K N ∧ h ∣ monicOf c) :
+    ∑ c ∈ S, sqWeight (monicOf c) ≤ sqWeight h
+def SqMassLeOne : Prop :=                                                                        -- EB 305–306
+  ∀ (K : Type) [Field K] [Fintype K] (M : ℕ), ∑ c ∈ sqSet K M, sqWeight (monicOf c) ≤ 1
+def SqMassLower : Prop :=                                                                        -- EB 308–310
+  ∀ (K : Type) [Field K] [Fintype K] (N : ℕ), 1 ≤ N →
+    1 - 2 / (Fintype.card K : ℝ) ≤ ∑ c ∈ sqSet K N, sqWeight (monicOf c)
+theorem square_mass_lower_bound : SqMassLower                                                    -- LE 1243
+theorem type_weight_exact : TypeWeightExact                                                      -- LE 1282 (statement EB 321–330)

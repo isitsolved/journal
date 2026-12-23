@@ -1,0 +1,16 @@
+def LocalEstimateIV : Prop :=                                                                    -- EB 401–404
+  ∀ (K : Type) [Field K] [Fintype K] (N a : ℕ), 0 < a → a < N →
+    ∑ c ∈ (sqSet K N).filter (fun c => ∃ h : K[X], h ∣ monicOf c ∧ h.natDegree = a),
+      sqWeight (monicOf c) ≤ 7 / 8
+theorem local_estimate_fourth : LocalEstimateIV                                                  -- LE 2451
+-- the two steps of the proof:
+def DivisorDegreeSubSum : Prop :=                                                                -- GI 89–92
+  ∀ (K : Type) [Field K] (f : K[X]) (a : ℕ), f ≠ 0 →
+    ((∃ h : K[X], h ∣ f ∧ h.natDegree = a) ↔
+      IsSubSum ((UniqueFactorizationMonoid.normalizedFactors f).map Polynomial.natDegree) a)
+theorem divisor_degree_subsum : DivisorDegreeSubSum                                             -- DS 14
+def LemmaP : Prop :=                                                                             -- GI 96–100
+  ∀ N a : ℕ, 0 < a → a < N →
+    8 * ((Finset.univ : Finset (Equiv.Perm (Fin N))).filter
+      (fun σ => ∃ A : Finset (Fin N), A.card = a ∧ ∀ x ∈ A, σ x ∈ A)).card ≤ 7 * N.factorial
+theorem prodMaxInvLeSq : LemmaP                                                                  -- LP 133

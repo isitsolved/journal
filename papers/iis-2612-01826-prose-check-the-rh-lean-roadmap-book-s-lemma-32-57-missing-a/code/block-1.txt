@@ -1,0 +1,15 @@
+def LocalEstimateV : Prop :=                                                                     -- EB 408–412
+  ∀ (K : Type) [Field K] [Fintype K] (N : ℕ), 100 ≤ N →
+    ∑ c ∈ (sqSet K N).filter (fun c => ¬ ∃ P : K[X], Irreducible P ∧ P ∣ monicOf c ∧
+        P.natDegree.Prime ∧ N < 2 * P.natDegree ∧ P.natDegree + 3 ≤ N), sqWeight (monicOf c) ≤
+      1 - 1 / (5 * Real.log N)
+theorem local_estimate_fifth : LocalEstimateV                                                    -- LE 2454
+-- the permutation counts used in the proof:
+theorem prime_cycle_perm_count (N p : ℕ) (hp : p.Prime) (hpN : p ≤ N) (hN2 : N < 2 * p)          -- CP 32–34
+    (S : Finset (Perm (Fin N))) (hS : ∀ σ, σ ∈ S ↔ p ∈ σ.cycleType) : p * S.card = N.factorial
+def CycleProbSum : Prop :=                                                                       -- GI 202–207
+  ∀ N : ℕ,
+    (((Finset.univ : Finset (Equiv.Perm (Fin N))).filter
+      (fun σ => ∃ p ∈ σ.cycleType, p.Prime ∧ N < 2 * p ∧ p + 3 ≤ N)).card : ℝ) =
+    ∑ p ∈ (Finset.range (N + 1)).filter (fun p => p.Prime ∧ N < 2 * p ∧ p + 3 ≤ N), (N.factorial : ℝ) / p
+theorem prime_cycle_probability_sum : CycleProbSum                                               -- CS 6

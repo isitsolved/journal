@@ -1,0 +1,6 @@
+theorem th_apply (L : LabelDatum g) {d : ℕ} (hd : 0 < d) {x : Fbar g} (hx : x ^ (g ^ d - 1) = 1)      -- SR 122–123
+    (k : (KK g d)ˣ) : ((th L hd x k : ℂˣ) : ℂ) = thetaOf L d x (emb g d k)
+theorem th_inj (L : LabelDatum g) {d : ℕ} (hd : 0 < d) {x y : Fbar g} (hx : x ^ (g ^ d - 1) = 1)        -- SR 142–143
+    (hy : y ^ (g ^ d - 1) = 1) (h : th L hd x = th L hd y) : x = y
+theorem th_surj (L : LabelDatum g) {d : ℕ} (hd : 0 < d) (θ : (KK g d)ˣ →* ℂˣ) :                        -- SR 148–149
+    ∃ x : Fbar g, x ^ (g ^ d - 1) = 1 ∧ θ = th L hd x

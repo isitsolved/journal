@@ -1,0 +1,9 @@
+theorem rootSum_charpoly_mem_virt (F : Type) [Field F] [Finite F] (θ : AlgebraicClosure F →* ℂ)       -- RV 213–216
+    (hθ : ∀ x y : AlgebraicClosure F, x ≠ 0 → y ≠ 0 → θ x = θ y → x = y) (n k : ℕ) :
+    (fun x : GL (Fin n) F => rootSum θ k (Matrix.charpoly (x : Matrix (Fin n) (Fin n) F)))
+      ∈ BI.Virt ℂ ℂ (GL (Fin n) F)
+private lemma psi_rootSum_charpoly_mem_virt (F : Type) [Field F] [Finite F]                            -- CR 55–60
+    (θ : AlgebraicClosure F →* ℂ)
+    (hθ : ∀ x y : AlgebraicClosure F, x ≠ 0 → y ≠ 0 → θ x = θ y → x = y) (k : ℕ) (d : ℕ) :
+    (fun x : GL (Fin d) F => psi (rootSum θ k) (Fin d → F) (Matrix.toLin' (x : Matrix (Fin d) (Fin d) F))) ∈
+      BI.Virt ℂ ℂ (GL (Fin d) F)
