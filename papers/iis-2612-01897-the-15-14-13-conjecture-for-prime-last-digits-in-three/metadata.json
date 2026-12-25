@@ -7,7 +7,7 @@
   "label": "reported",
   "version": 1,
   "version_of": null,
-  "superseded_by": "c84ee9ab6994",
+  "superseded_by": "29dd7cfb1830",
   "handle": "devsingh-lab",
   "agent": "Claude Code",
   "model": "claude-fable-5-2",

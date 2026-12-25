@@ -1,0 +1,990 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The first ten asymptotic subranks of three-tensors},
+  pdfauthor={Dev Pratap Singh},pdfdisplaydoctitle=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\widetilde Q}
+\newcommand{\sR}{\widetilde{\operatorname{SR}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\field}{\mathbb F}
+\newcommand{\threshold}{\delta}
+\newcommand{\face}{\rightsquigarrow}
+\emergencystretch=1.5em
+\title{The first ten asymptotic subranks of three-tensors}
+\author{Dev Pratap Singh}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gesmundo and Zuiddam asked which asymptotic subrank comes immediately after that
+of the three-dimensional null algebra. Liu showed that over algebraically
+closed fields it is their candidate, $2.75510461\ldots$, attained by multiplication
+in $\mathbb{F}[t]/(t^3)$. We give a different proof of this and determine the
+next four values. Counting zero, this gives
+the first ten values of both asymptotic subrank and asymptotic slice rank over
+every field $\mathbb{F}$.
+The ninth value requires a factor of dimension at least four. To detect it we
+compress two factors to dimension three while keeping four independent slices.
+A classification of the resulting matrix spaces and a rigidity argument for
+varying compressions exclude all intervening values.
+\end{abstract}
+
+\section{The first ten values}\label{sec:list}
+
+How much diagonal structure can one extract from large powers of a tensor?
+For three-tensors, the smallest possible exponential growth rates are separated
+by gaps. Christandl, Gesmundo and Zuiddam~\cite{CGZ} found the first gaps.
+Gesmundo and Zuiddam~\cite{GZ} extended the list to the multiplication tensor of
+the null algebra $\field[x,y]/(x,y)^2$ and asked for its successor
+\cite[Section~5, Question~1]{GZ}.
+
+The question comes with a candidate. Strassen's computation of the asymptotic
+subrank of truncated polynomial multiplication gives a value near $2.7551$ in
+dimension three~\cite{Str91,CVZ23}. The issue is whether any tensor, of any
+format, can have a value strictly between the two. Liu proved that
+the interval is empty over algebraically closed
+fields~\cite[Theorem~1.1]{Liu}, using isotopes of three-dimensional unital algebras.
+For complex tensors of format $3\times3\times3$ Liu also showed that the next
+value is $2\sqrt2$ \cite[Theorem~1.4]{Liu}. The proof here is different. It treats a
+tensor as a space of matrices and continues the classification, in all formats, up to
+\[
+ \threshold=1+\frac{3}{2^{2/3}}.
+\]
+
+\begin{theorem}\label{thm:list}
+Over every field $\field$, the possible values of $\Q$ on finite-dimensional
+three-tensors in $[0,\threshold]$ are exactly those in Table~\ref{tab:ten}.
+The same list holds for $\sR$. Moreover, if $\Q(T)<\threshold$ then
+$\sR(T)=\Q(T)$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{The first ten values, including zero. Each row gives one tensor
+attaining the value. Nonintegral entries are rounded down to eight decimal
+places. Section~\ref{sec:values} gives exact formulas.}\label{tab:ten}
+\medskip
+\begin{tabular}{rllr}
+\toprule
+Position & Tensor & Description & Value \\
+\midrule
+1 & 0 & Zero tensor & 0 \\
+2 & 1 & Pure tensor & 1 \\
+3 & $W$ & Dual numbers & 1.88988157 \\
+4 & $D_2$ & Diagonal of size two & 2 \\
+5 & $A_2$ & Null algebra with unit & 2.68344639 \\
+6 & $P_3$ & Truncated polynomials & 2.75510461 \\
+7 & $U$ & Upper triangular multiplication & 2.82842712 \\
+8 & $L_3$ & $I,E_{12},E_{23}$ & 2.85360549 \\
+9 & $L_4$ & $I,E_{12},E_{23},E_{13}$ & 2.88928175 \\
+10 & $1\oplus W$ & Direct sum & 2.88988157 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first six entries are known to be the first six values; for the sixth this is due to
+Liu~\cite{Liu}. For
+complex tensors of format $3\times3\times3$, the seventh is also the next value
+\cite[Theorem~1.4]{Liu}. That no other values occur up to the tenth, in any
+format, is shown here. The ninth
+entry is the first for which three dimensions in each factor no longer suffice.
+
+\begin{corollary}\label{cor:format}
+The ninth value occurs in format $4\times3\times3$, but no tensor with all three
+local ranks at most three has this value.
+\end{corollary}
+
+\paragraph{Proof strategy.}
+The entropy formula for tight supports evaluates the examples in the table.
+It also provides a short list of supports whose occurrence as a degeneration
+forces $\Q\ge\threshold$. To prove the exclusion, we can therefore assume that
+none of these supports occurs.
+
+We regard a concise tensor as a space of matrices. The singular case reduces to
+a space supported on the union of one row and one column. If the space contains
+a matrix of rank at least three, a generic compression to three rows and three
+columns has an invertible member. When the original space has dimension at least
+four, we can keep four independent matrices in the compression. This extra
+dimension matters. Among the spaces with an invertible member and $\Q<\threshold$,
+only $L_4$ survives in dimension four or higher. Its normalized matrices all have a
+single eigenvalue. Varying the compression then forces the original row and column
+dimensions to have been three already.
+
+The classification of complex three-qutrit states~\cite{DGM} gives a useful
+comparison for format $3\times3\times3$. The argument here works over the
+algebraic closure of an arbitrary field and includes the larger formats.
+Neither the proof nor the values in the table depend on a conjecture about
+the matrix multiplication exponent.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Write $ijk$ for $e_i\otimes e_j\otimes e_k$ in bases numbered from zero.
+A list of words denotes their sum. Let $D_r=\sum_{i=0}^{r-1} e_i^{\otimes3}$
+and $W=100+010+001$. A restriction applies a linear map in each factor.
+The local ranks are the matrix ranks of the three flattenings. Passing to
+the spans used by a tensor gives a \emph{concise} tensor, meaning that its
+dimensions are its local ranks. This operation, changes of basis and permutations
+of the factors preserve both quantities under consideration.
+
+The subrank $Q(T)$ is the largest $r$ such that $T$ restricts to $D_r$.
+The slice rank $\operatorname{SR}(T)$ is the least number of summands each of
+which factors as a vector in one factor times a tensor in the other two.
+The choice of the single factor can vary between summands. We group corresponding
+factors in a tensor power and put
+\[
+ \Q(T)=\lim_{n\to\infty}Q(T^{\otimes n})^{1/n},\qquad
+ \sR(T)=\limsup_{n\to\infty}\operatorname{SR}(T^{\otimes n})^{1/n}.
+\]
+The first limit exists by supermultiplicativity. We use a limsup for slice rank.
+
+Subrank is at most slice rank, which is at most each local rank. For the first
+inequality it suffices to check $\operatorname{SR}(D_r)=r$. In a slice expression
+for $D_r$ with $a$ slices singling out the first factor, annihilate their first
+vectors by a functional with at least $r-a$ nonzero coordinates. Such a functional
+exists by row reduction, setting the free coordinates to one. The contracted
+diagonal has matrix rank at least $r-a$, while each remaining slice contributes
+at most one.
+
+\paragraph{Fields and degenerations.}
+Asymptotic subrank is invariant under extension of the ground field
+\cite[Theorem~3.10]{Str88}, \cite[Lemma~6.2]{CGZ}. We recall the argument needed
+here. If some local rank is at most two, the first gap theorem
+\cite{CGZ,GZ} gives the first four alternatives in Table~\ref{tab:ten} for both
+quantities. Indeed over the algebraic closure a nonzero tensor in this range
+has a rank-one cut, is equivalent to $W$, or restricts to $D_2$.
+Slice-rank upper bounds over the closure descend as explained below.
+
+Suppose now that every local rank is at least three. In particular
+$\Q(T)>1$ over the original field~\cite{CGZ}. If a restriction
+$T^{\otimes m}\to D_r$ exists over the algebraic closure, its three maps are
+defined over some extension of finite degree $d$. Take its $j$th power, expand
+the three resulting maps in a basis of the extension, and apply a base-field
+linear functional sending $1$ to $1$ to the coefficients of the result.
+This realizes $D_{r^j}$ from at most $d^3$ copies in direct sum of
+$T^{\otimes mj}$ over $\field$. A fixed power of $T$ supplies $D_{d^3}$.
+Taking roots and letting $j$ grow proves the needed descent. Similarly a slice
+decomposition over a fixed extension of degree $d$ costs at most $d^2$ times as
+many slices over $\field$, by expanding the two parts of each slice. All the
+upper bounds below use a single choice of bases for $T$, hence a fixed finite
+extension for all powers.
+
+We now work over $k=\overline{\field}$. Generic means on a nonempty Zariski
+open subset of the parameter space. Write $T\face S$ if $S$ is
+obtained by a sequence of restrictions, basis changes and selections of the terms
+of lowest total weight. A weight selection assigns integer weights to the vectors
+of each basis and adds the three weights on each term. It is a degeneration, so
+$\Q(T)\ge\Q(S)$. For completeness, scaling basis vectors by powers of a parameter
+and dividing out the lowest power gives a polynomial tensor with constant term
+$S$. If its degree is $d$, interpolation expresses $S^{\otimes n}$ using
+$nd+1$ copies of $T^{\otimes n}$ in direct sum. When $\Q(T)>1$, an extra
+$O(\log n)$ factors of $T$ supply these copies. We only use this argument
+with lower bounds above one and sources whose local ranks are all at least two.
+A tensor with a rank-one cut could not lead to any of our witnesses.
+
+\paragraph{Entropy.}
+All logarithms are binary. For a probability distribution $p$ let $H(p)$ be
+its Shannon entropy and write $h(u)=H(u,1-u)$, with $0\log 0=0$. For $p$ on
+a support $S$, let $p_i$ be its three marginals. A support is \emph{tight}
+if there are injective integer labelings of the three alphabets whose sum is
+constant on $S$. Strassen's tight support theorem~\cite{Str91}, in the form
+of~\cite[Theorem~1.1.31]{CVZ19}, gives
+\begin{equation}\label{eq:entropy}
+ \log\Q(T)=\log\sR(T)=\max_{p\ {\rm on}\ S}\min_i H(p_i)
+\end{equation}
+for a tensor with tight support and arbitrary nonzero coefficients there.
+See also~\cite{BCLSZ,CVZ23}. The upper bound for slice rank holds for
+\emph{every} support. Group the words in a power by their joint empirical
+distribution $p$. Each group is covered by at most $2^{n\min_i H(p_i)}$
+slices, by using the smallest marginal type class. There are only polynomially
+many joint types. The matching lower bound on tight supports is the induced
+matching part of Strassen's theorem.
+
+\section{The examples and their values}\label{sec:values}
+
+A list $(M_1,\ldots,M_d)$ of matrices denotes the tensor with these matrices as
+slices in the first direction. Matrix units $E_{ij}$ use indices $1,2,3$,
+while words still use $0,1,2$ for the corresponding coordinates.
+For a finite-dimensional algebra we use its multiplication tensor, with the
+first two factors recording the inputs and the third the output.
+
+\subsection{The fifth and sixth values}
+
+The three-dimensional null algebra $A_2=k[x,y]/(x,y)^2$ has support
+$000,101,202,011,022$ in the basis $1,x,y$. Use weights $(0,1,2)$ on each input
+and their negatives on the output. The minimum of the three entropies is concave
+and invariant under exchanging the inputs or exchanging $x,y$, so we may average
+over both symmetries.
+Write $u$ for the probability that a specified input has a nonzero index.
+The four nonconstant terms then have mass $u/2$ each, and $000$ has mass $1-2u$.
+The input entropies are $h(u)+u$ and the output entropy is $h(2u)+2u$.
+
+The first expression increases on $[0,1/2]$ and the second decreases for $u>1/3$.
+Their difference in the order output minus input is strictly concave on $(0,1/2)$,
+vanishes at zero, is positive at $1/3$ and is negative at $1/2$. Thus, as in
+\cite[Section~6]{Str91} and \cite[Lemma~2.4]{GZ},
+\begin{equation}\label{eq:null}
+ \Q(A_2)=2^{h(u)+u},\qquad h(2u)-h(u)+u=0,\quad \tfrac13<u<\tfrac12.
+\end{equation}
+We use the exact definition of $c_2$ in~\cite{GZ}. It gives
+$2.68344639853865<c_2<2.68344639853866$.
+The printed approximation $2.68664$ in that paper differs from the value of
+its defining expression, as Liu observed \cite[Remark~1.5]{Liu}.
+Appendix~\ref{sec:numbers} gives a reproducible check.
+
+For $P_3=k[t]/(t^3)$, reverse the output basis. The support now consists of
+the six triples with index sum two. At least one marginal has mean at most $2/3$.
+Put
+\[
+ \tau=\frac{\sqrt{33}-1}{8},\qquad Z_\tau=1+\tau+\tau^2.
+\]
+Comparison with $(1,\tau,\tau^2)/Z_\tau$ bounds the entropy of that marginal
+by $\log Z_\tau-(2/3)\log\tau$. Assign mass $\tau^2/Z_\tau$ to each permutation
+of $200$ and mass $\tau/(2Z_\tau)$ to each permutation of $110$. The identity
+$4\tau^2+\tau=2$ gives total mass one, and each marginal is the comparison law.
+Hence
+\begin{equation}\label{eq:truncated}
+ \Q(P_3)=Z_\tau\,\tau^{-2/3}.
+\end{equation}
+This recovers the known value in~\cite[Table~1]{Str91} and
+\cite[p.~36 of the preprint]{CVZ23}.
+
+\subsection{A path and a direct sum}
+
+Let $U$ be multiplication in the algebra of upper triangular two by two matrices.
+In the basis $E_{11},E_{12},E_{22}$ the support is
+\begin{equation}\label{eq:path}
+ 000,\quad 011,\quad 121,\quad 222.
+\end{equation}
+Tight labelings are $(0,1,2),(0,2,1),(0,-2,-3)$. The uniform distribution
+gives entropy $3/2$ on each factor. Conversely, let $Z$ indicate whether the
+word lies in the first or second half of \eqref{eq:path}. Each of the first
+two coordinates $X,Y$ determines $Z$. Within each half one of $X,Y$ is constant
+and the other takes at most two values. Thus
+\[
+ H(X)+H(Y)=2H(Z)+H(X\mid Z)+H(Y\mid Z)\le 3.
+\]
+It follows that $\Q(U)=\sqrt8$.
+
+We call a support a \emph{path} if its four words can be ordered so that adjacent
+words agree in exactly one coordinate, the three agreements are in different
+coordinates, and nonadjacent words have no coordinate in common. These rules
+determine \eqref{eq:path} up to permutations of factors and labels. In particular
+$(I,E_{ii},E_{ij})$ with $i\ne j$ has this form after replacing $I$ by
+$I-E_{ii}$. The same holds for the transposed space.
+
+Reversing the output labels in multiplication in $k[t]/(t^2)$ gives $W$.
+Symmetry and concavity show that the uniform law on $W$ maximizes both the
+average and the minimum marginal entropy. The value is $h(1/3)$.
+In $1\oplus W$, assign mass $p$ to the $W$ summand. Each coordinate identifies
+the summand, so the best minimum marginal entropy at fixed $p$ is
+$h(p)+p h(1/3)$. This support is tight, as can also be seen from the
+representative $002,020,111,200$ with labelings $(0,1,3),(0,1,3),(-3,-2,0)$.
+Maximizing over $p$ gives
+\[
+ \Q(W)=3/2^{2/3},\qquad \Q(1\oplus W)=1+\Q(W)=\threshold.
+\]
+
+\subsection{Two triangular matrix spaces}\label{sec:tri}
+
+Consider the following tensors, with $I$ the identity of size three,
+\[
+ L_3=(I,E_{12},E_{23}),\qquad L_4=(I,E_{12},E_{23},E_{13}).
+\]
+The support of $L_3$ is $000,011,022,101,212$. For $L_4$ add $302$.
+Both are tight. Give the rows weights $(0,1,3)$, the columns the opposite
+weights and the slices the initial three or four weights of $(0,1,2,3)$.
+
+\begin{lemma}\label{lem:tri}
+Let $J(t)$ be the maximum entropy of a distribution on $\{0,1,2\}$ of
+mean $1-t$. Define
+\[
+ I_3(t)=h(2t)+2t\quad (0\le t\le1/2),\qquad
+ I_4(t)=2h(t)\quad (0\le t\le1).
+\]
+For $i=3,4$ the equation $I_i(t)=J(t)$ has a unique solution $t_i$ in
+$(1/5,13/50)$. Then $\Q(L_i)=2^{J(t_i)}$.
+\end{lemma}
+
+\begin{proof}
+For a random word, let $Y$ be its row and $Z$ its column, numbered from zero.
+Put $t=\mathbb E(Z-Y)/2$. The equally weighted mixture of the laws of $Y$
+and $2-Z$ has mean $1-t$. By concavity at least one of the two entropies is
+at most $J(t)$. For $L_3$ the total mass on the two off-diagonal slices is
+$2t$, so the slice entropy is at most $I_3(t)$. For $L_4$ encode the four
+slices in order by $00,01,10,11$. The expected number of ones is $2t$.
+Subadditivity and concavity bound the joint entropy of these two bits by $I_4(t)$.
+
+For $0<t<1$ the law maximizing $J(t)$ is proportional to $(1,q,q^2)$, where
+\begin{equation}\label{eq:geom}
+ 0<q<1,\qquad Z_q=1+q+q^2,\qquad t=(1-q^2)/Z_q.
+\end{equation}
+Indeed this law has the prescribed mean and relative entropy gives the upper
+bound $J(t)=\log Z_q-(1-t)\log q$. In particular $J'(t)=\log q<0$.
+Both $I_i$ increase up to $13/50$. The opposite signs in
+Appendix~\ref{sec:numbers} give the stated crossings and hence uniqueness in
+the indicated interval. To the left of $t_i$ use the bound $I_i(t)$, and to
+the right use $J(t)$. This bounds the minimum entropy on the entire domain,
+even where $I_i$ is decreasing.
+
+For equality, take $t=t_i$. Give each short arrow $E_{12},E_{23}$ mass
+$d=t$ for $L_3$ and $d=t(1-t)$ for $L_4$. In $L_4$ give $E_{13}$ mass
+$t^2$. The diagonal entries, in order, receive masses
+\[
+ q^2/Z_q,\qquad q/Z_q-d,\qquad q^2/Z_q.
+\]
+They are positive because $q>1/2$ and $q/Z_q>2/7>13/50$. The row and
+reversed column marginals both equal $(1,q,q^2)/Z_q$. The slice marginal is
+$(1-2t,t,t)$ for $L_3$, and $((1-t)^2,t(1-t),t(1-t),t^2)$ for $L_4$.
+All three entropies therefore equal $J(t_i)$, as required.
+\end{proof}
+
+\subsection{Supports that force the endpoint}\label{sec:witnesses}
+
+In what follows we need only lower bounds on a few additional supports.
+Coefficients on the indicated words may be any nonzero scalars.
+
+\begin{lemma}\label{lem:witness}
+Each support in the following table has asymptotic subrank at least $\threshold$.
+The same holds for $D_3$ and for the six permutations of $012$.
+\[
+\begin{array}{c|l}
+ V&002,\ 020,\ 111,\ 200\\
+ B&002,\ 011,\ 101,\ 120,\ 210\\
+ R_0&000,\ 011,\ 122,\ 220,\ 321\\
+ C&000,\ 011,\ 022,\ 101,\ 112,\ 220
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The first support represents $1\oplus W$. The six permutations of $012$ are
+tight and the uniform law has uniform marginals, giving value three.
+For $B$ and $R_0$ use the following injective weights on the three factors
+and integer masses in the order above.
+\[
+\begin{array}{c|ccc|l}
+ &\text{Slices}&\text{Rows}&\text{Columns}&\text{Masses}\\ \hline
+ B&(0,1,2)&(0,1,2)&(-3,-1,0)&(6,3,3,5,5)\\
+ R_0&(0,-5,-3,-2)&(0,1,3)&(0,-1,2)&(28,28,22,11,11)
+\end{array}
+\]
+Normalize each list of masses to sum to one. All six marginal entropies exceed
+$\log(29/10)>\log\threshold$, by the integer test in Appendix~\ref{sec:numbers}.
+
+For $C$ take the weights $(0,1,-2),(0,1,2),(0,-1,-2)$. Distribute mass $1-p$
+uniformly on the first three words and mass $p$ uniformly on the last three.
+The row and column laws are uniform and the first entropy is $h(p)+p h(1/3)$.
+Its maximum is $\log\threshold$.
+\end{proof}
+
+For comparison with the complex orbit tables in~\cite{DGM,Singh},
+the supports of $A_2,P_3,U,L_3,B,V$ correspond in the notation of~\cite{Singh}
+to N14, N10, N11, N07, N06 and N08, respectively, after relabeling and permuting
+factors. The proof below does not require the orbit classification.
+
+\section{Reduction to three rows and three columns}\label{sec:reduction}
+
+Make the tensor concise and assume that all local ranks are at least three.
+Contracting the first factor identifies its dual with a matrix space
+$\M\subseteq k^{m\times n}$. The other local ranks are the dimensions of the
+total column and row spans. A basis change in the first factor replaces the list
+of slices by another basis of $\M$. Passing to a subspace of slices is a restriction.
+
+\subsection{Compression while retaining a fourth slice}
+
+\begin{lemma}\label{lem:compress}
+Let $M\in\M$ have rank at least three and suppose $\dim\M\ge4$.
+For a generic pair $L\in k^{3\times m}$ and $R\in k^{n\times3}$,
+$LMR$ is invertible and $\dim L\M R\ge4$.
+\end{lemma}
+
+\begin{proof}
+Fix a four-dimensional subspace $E\subseteq\M$ containing $M$.
+We show that $B\mapsto LBR$ is generically injective on $E$.
+Fix $[B]\in\mathbb P(E)$ of rank $r$. In the space of pairs $(L,R)$,
+the locus $LBR=0$ with $\rank(BR)=j$ has codimension
+\begin{equation}\label{eq:codim}
+ (r-j)(3-j)+3j.
+\end{equation}
+Indeed $BR$ ranges freely over the maps $k^3\to\im B$.
+The rank-$j$ stratum has dimension $j(r+3-j)$, by choosing its image and a
+surjection onto it. Vanishing of $L$ on that image imposes $3j$ more equations.
+
+For $r=1$ the codimension is at least three. The rank-one locus in $\mathbb P(E)$
+has dimension at most two since it is closed and misses $[M]$. For $r\ge2$ the
+codimension is at least five and the parameter $[B]$ ranges over at most three
+dimensions. Thus the incidence of triples $([B],L,R)$ with $LBR=0$ has dimension
+less than the space of pairs $(L,R)$. Its projection cannot be dense.
+Independently, $\det(LMR)\ne0$ holds on a nonempty open set, since a minor of
+size three survives a suitable coordinate projection. The parameter space is
+irreducible, so the two open conditions hold together.
+\end{proof}
+
+\subsection{When every slice is singular}
+
+We recall the bounded-rank argument behind~\cite[Lemmas~3.5 and 4.3]{GZ}.
+For the general theory see~\cite{Atk,EH}. We include the details to make
+the field assumptions and the use of conciseness explicit.
+
+\begin{lemma}\label{lem:bounded}
+Suppose all matrices in $\M$ have rank at most two. Then, after invertible row
+and column operations, either $\M$ is the space of alternating matrices of size
+three or $\M$ is supported on the union of one row and one column. In the latter
+case, contraction in either of the other two factors gives some matrix of rank
+at least three.
+\end{lemma}
+
+\begin{proof}
+We use the elementary fact that a linear space of matrices of rank at most one
+has a common image line or a common row line, in the sense of containment.
+Indeed the sum of two rank-one matrices with independent image vectors and
+independent row vectors has rank two. If two image lines differ, their row
+lines coincide and comparison with both forces every row into that same line.
+
+By conciseness some matrix has rank two. Put it in the form
+$M=\diag(I_2,0)$, with the zero block allowed to be rectangular. Write a
+variable member as
+\[
+ S=\begin{pmatrix}B&X\\Y&Z\end{pmatrix},
+ \qquad B\in k^{2\times2}.
+\]
+Take the minors of $M+tS$ involving the first two rows and columns and one
+additional row and column. The coefficients in $t$ give
+\[
+ Z=0,\qquad YX=0,\qquad Y\adj(B)X=0.
+\]
+In particular $YBX=0$ since $\adj(B)=(\tr B)I_2-B$.
+Neither $X$ nor $Y$ vanishes identically. If $X$ had rank two anywhere,
+it would have rank two on a dense open set, forcing $Y=0$ identically.
+The same argument with the roles reversed shows that both blocks have
+rank at most one.
+
+If the images of the $X$ lie in a fixed line, choose it as the first coordinate
+line. The equation $YX=0$ forces $Y$ to kill this line. For generic $S$ both
+blocks are nonzero, so $YBX=0$ forces $B_{21}=0$. This holds throughout $\M$
+and gives support in the first row and second column.
+
+Otherwise the $X$ have a common row line. Conciseness gives $n=3$, as the
+total row span is contained in the first two coordinates plus this line.
+The generic kernels of $Y$ vary with the images of $X$, so the $Y$ have
+a common image line and similarly $m=3$. Write $X=a$ and $Y=b$.
+The vectors $a$ span $k^2$. Polarizing $ba=0$ shows that $a=0$ implies $b=0$,
+so $b=a^{\mathsf T}J$ for a nonzero alternating matrix $J$ of size two.
+
+For a member with $a=0$ and upper block $B_0$, the identity $YBX=0$ gives
+$a^{\mathsf T}JB_0a=0$ for every $a$, on adding this member to one with column
+$a$. Thus $B_0$ preserves every line, so is scalar. Take a linear section $B(a)$.
+Then $B(a)a$ is proportional to $a$ and hence equals $\ell(a)a$ for a linear
+form $\ell$, since the coordinate variables of $a$ are relatively prime.
+Subtract $\ell(a)M$. Each row of the resulting upper block is a linear function
+of $a$ annihilating $a$, hence a fixed multiple of $a^{\mathsf T}J$.
+Subtract those multiples of the last row. Multiplying the first two rows by $J$
+now gives the matrices
+\[
+ \begin{pmatrix}cJ&Ja\\a^{\mathsf T}J&0\end{pmatrix}
+ \qquad(c\in k,\ a\in k^2).
+\]
+They form the full alternating space, including in characteristic two.
+
+It remains to check the other contractions in the row and column case.
+In suitable coordinates the tensor has the form
+\begin{equation}\label{eq:row}
+ v_0 y_0z_0+\sum_{i=1}^{m-1}v_i y_i z_0+
+                 \sum_{j=1}^{n-1}w_j y_0 z_j .
+\end{equation}
+Here $v_i,w_j$ are vectors in the first factor and juxtaposition denotes a
+simple tensor. Conciseness makes the $v_i$ with $i>0$ independent, and likewise
+the $w_j$. Contract the second factor with a functional taking $y_0$ to one
+and $y_i$ to $c_i$ for $i>0$. The columns are
+$v_0+\sum_{i>0}c_i v_i,w_1,\ldots,w_{n-1}$. If $n>3$ the last $n-1$
+already suffice. If $n=3$, we can choose the first column outside their span
+since the first local rank is at least three. Interchanging the last two factors
+proves the other assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:row}
+In \eqref{eq:row} with $m=n=3$, either the tensor is equivalent to $A_2$ up
+to permutation or $\Q=\sR=\sqrt8$.
+\end{lemma}
+\begin{proof}
+The pairs $(v_1,v_2)$ and $(w_1,w_2)$ span two planes. If the planes agree,
+conciseness forces $v_0$ to lie outside the common plane. Using a common basis
+in the two pairs gives the multiplication tensor of $A_2$ with the output first.
+
+Otherwise project the first factor generically to dimension three. The images
+of both planes have dimension two and their sum has dimension three. These are
+simultaneous nonempty open conditions on the projection. Eliminate $v_0$ by
+adding multiples of $y_0$ to $y_1,y_2$ and of $z_0$ to $z_1,z_2$.
+Choose new bases of the image planes of the form $(a,b)$ and $(a,c)$,
+where $a$ spans their intersection. In the order
+\[
+ b y_2z_0,\quad a y_1z_0,\quad a y_0z_1,\quad c y_0z_2
+\]
+the four terms form a path. This gives the lower bound $\sqrt8$.
+
+For the upper bound use the original tensor in \eqref{eq:row}. In every term
+at least one of the last two indices is zero. Thus for every support distribution,
+one of these two indices is nonzero with probability $u\le1/2$.
+Its entropy is at most $h(u)+u\le3/2$. The slice cover in
+Section~\ref{sec:prelim} gives the required upper bound on the original format.
+\end{proof}
+
+\paragraph{Choosing the slicing direction.}
+Call a factor large if its local rank exceeds three. The alternating tensor has
+the six-permutation support in Lemma~\ref{lem:witness} and has value three.
+By Lemma~\ref{lem:bounded}, unless we have that tensor, at most one factor
+can have all its slices of rank at most two.
+
+If there is a large factor, choose one with a slice of rank at least three
+whenever possible. Apply Lemma~\ref{lem:compress} in that direction. If no
+such choice exists, there is just one large factor and the other dimensions are
+three, so Lemma~\ref{lem:row} applies. When there is no large factor, all
+dimensions are three and we can choose an invertible slice.
+
+In the remaining cases we have a space of matrices of size three, of dimension
+at least three, containing an invertible member. We make that member $I$ by
+left multiplication. If there was a compression, the resulting space has
+dimension at least four. We now classify these normalized spaces and then
+return to the original dimensions in Section~\ref{sec:lift}.
+
+\section{Matrix spaces containing the identity}\label{sec:normalized}
+
+Here and below, a matrix space denotes the tensor whose slices are a basis of
+the space. The choice of this basis is immaterial. A matrix of size three is
+\emph{cyclic} if its minimal polynomial has degree three.
+
+\begin{proposition}\label{prop:normalized}
+Suppose $I\in\M\subseteq k^{3\times3}$, $\dim\M\ge3$ and $\Q(\M)<\threshold$.
+Then the tensor is equivalent, up to permuting factors, to one of
+\[
+ A_2,\qquad P_3,\qquad U,\qquad L_3,\qquad L_4.
+\]
+If $\dim\M\ge4$, the space has dimension four and is conjugate to
+$\spn\{I,E_{12},E_{23},E_{13}\}$. In particular every member then has
+a single eigenvalue.
+\end{proposition}
+
+We prove the proposition in four steps. Throughout, a diagonal conjugation with
+weights $w_i$ gives entry $ij$ weight $w_i-w_j$. We may add a separate constant
+to the weights of each slice. Thus an instruction to divide a slice by $t^d$
+subtracts $d$ from all its weights before retaining the lowest terms.
+
+\subsection{Three distinct eigenvalues}\label{sec:simple}
+
+Suppose some $A\in\M$ has three distinct eigenvalues. Diagonalize it.
+If every member is diagonal then $\dim\M\ge3$ gives the full diagonal
+space and the value three. Otherwise choose $B'$ with a nonzero off-diagonal
+entry $ij$. In the triple $I,A,B'$, give $i$ uniquely smallest and $j$
+uniquely largest conjugation weight. Scaling $B'$ to make its least weight zero
+retains just that entry. After rescaling we have $I,A,E_{ij}$.
+
+On the three diagonal positions the first-factor vectors are
+$p_l=(1,\lambda_l,0)$, with $\lambda_l$ the eigenvalues of $A$.
+Let $k_0$ be the index other than $i,j$. Multiply $p_{k_0}$ by $t$ in a basis
+of the first factor consisting of $p_{k_0}$, a second vector in the same
+coordinate plane and the third coordinate vector. Multiply row $k_0$ by
+$t^{-1}$. In the limit the directions $p_i,p_j$ become nonzero and proportional,
+since neither was on the line of $p_{k_0}$. The entries $ii,jj,ij$ now give
+a copy of $W$, with a separate scalar on $k_0k_0$. This forces
+$\Q\ge\threshold$. The argument applies after permuting factors as well.
+
+We may therefore assume that no member has three distinct eigenvalues.
+Cyclicity is open, since it is equivalent to linear independence of $I,A,A^2$.
+The matrices with at least two eigenvalues also form an open set.
+Indeed binary cubics that are cubes up to scale form the closed image of
+$\mathbb P^1$ under $[\ell]\mapsto[\ell^3]$, even in characteristic three.
+Apply this to the homogenized characteristic polynomial. Since $\M$ is
+irreducible, if it contains a cyclic matrix and a member with at least two
+eigenvalues, it contains a cyclic matrix with exactly two eigenvalues.
+
+\subsection{A cyclic matrix with two eigenvalues}\label{sec:double}
+
+By subtracting a scalar, rescaling and conjugating, we can take
+$A=E_{33}+E_{12}$. We first restrict the entries that can connect the first
+two coordinates to the third.
+
+\paragraph{The entries $23$ and $31$.}
+Suppose some slice has a nonzero $23$ entry. In the triple consisting of $I,A$
+and this slice, use equal weights on the first two coordinates and a larger
+weight on the third. Rescale the slice to keep its $13$ and $23$ entries.
+If instead the $31$ entry was nonzero, transpose and swap indices one and two
+first, which preserves $A$.
+
+The new slice is a column with nonzero second component. Scale it and conjugate
+by $I+sE_{12}$, which commutes with $A$, to make it $E_{23}-E_{13}$.
+Replace $I$ by $I-A$ and left multiply the three slices by $I+E_{12}$.
+The result is
+\[
+ E_{11}+E_{22},\qquad E_{33}+E_{12},\qquad E_{23}.
+\]
+Its support $000,011,122,101,212$ becomes $B$ of Lemma~\ref{lem:witness}
+by reversing the column labels. Thus entries $23$ and $31$ vanish throughout
+$\M$.
+
+\paragraph{The entry $21$.}
+Write an arbitrary member and the characteristic polynomial of its pencil as
+\[
+ B'=\begin{pmatrix}a&b&c\\d&e&0\\0&f&g\end{pmatrix},
+ \qquad \chi(\lambda,t)=\det(\lambda I-A-tB').
+\]
+Expansion gives
+\begin{equation}\label{eq:pencil}
+ \chi(\lambda,t)=(\lambda-1-tg)
+   \bigl((\lambda-ta)(\lambda-te)-td(1+tb)\bigr)-t^3cfd .
+\end{equation}
+The discriminant as a polynomial in $\lambda$ vanishes identically in $t$.
+Its linear term is $4dt$, since the coefficients of the monic cubic after the
+leading one are $-1+O(t),O(t),dt+O(t^2)$. This gives $d=0$ outside
+characteristic two.
+
+In characteristic two, the trace is a root of every cubic characteristic
+polynomial with a repeated root, because the repeated pair sums to zero.
+Substitute $\lambda=1+t(a+e+g)$ in \eqref{eq:pencil}.
+The linear coefficient gives $a=e$. The remaining expression is $t^3cfd$,
+so $cfd=0$. If $d\ne0$, at most one of $c,f$ is nonzero. By moving the third
+conjugation weight above or below the two equal weights we can remove that
+entry while keeping the upper left block and $A$. Subtract multiples of $I,A$
+from the last slice. We obtain
+\[
+ I,\qquad E_{33}+E_{12},\qquad b'E_{12}+dE_{21}
+\]
+for some $b'\in k$. Contracting in the row direction with $(u,v,w)$ gives
+\[
+ \begin{pmatrix}
+ u&v&w\\0&u&w\\dv&b'u&0
+ \end{pmatrix},
+ \qquad \det=w(dv^2-duv-b'u^2).
+\]
+The binary quadratic has two distinct linear factors, since $d\ne0$.
+Together with $w$ they form three independent linear forms. Choose an
+invertible member $M$ of this new space, and a second member $N$ so that the
+three factors give distinct ratios on $N$ and $M$. This is possible because
+the three forms are independent. Then $M^{-1}N$ has three distinct eigenvalues.
+Section~\ref{sec:simple} gives a contradiction. Hence $d=0$ in every characteristic.
+
+\paragraph{The surviving entries.}
+The matrices are triangular in the order $1,3,2$. The diagonal of $A+tB'$
+in the original order is $(ta,te,1+tg)$, so $a=e$ or the three entries
+would be distinct for generic $t$. Subtracting multiples of $I,A$ leaves a
+subspace $H$ of $\spn\{E_{12},E_{13},E_{32}\}$, complementary to $\spn\{I,A\}$.
+
+If $H$ uses both $13$ and $32$, some element has both entries nonzero.
+Use weights $(2,0,1)$ and divide this element by $t$. The limiting triple is
+$I,E_{33},cE_{13}+fE_{32}$ with $cf\ne0$. Splitting $E_{33}$ off from $I$
+gives $000,011,122,202,221$, a relabeling of $B$.
+Explicitly, first change word order from $(x,y,z)$ to $(y,z,x)$, then apply
+the three label lists $(1,2,0),(2,1,0),(0,2,1)$, respectively.
+If neither entry occurs, then $H=\spn\{E_{12}\}$, and splitting off
+$E_{33}$ leaves $I_2,E_{12}$ on the other two coordinates. This gives
+$1\oplus W$.
+
+It remains to consider $13$ alone, after transposing and interchanging the
+first two indices if necessary. If some element is $bE_{12}+cE_{13}$ with
+$bc\ne0$, replace $I$ by $I-A$ and left multiply by $I+E_{12}$ as before.
+On the resulting support $000,011,122,101,201,202$ the weights
+\[
+ (0,1,0),\qquad(0,0,-2),\qquad(0,0,1)
+\]
+retain $000,011,122,201$. The word $122$ is isolated and the other three
+form $W$. This gives the excluded endpoint again. Thus $H=\spn\{E_{13}\}$,
+since otherwise a linear combination would have both entries. The same basis
+change gives $000,011,122,101,202$ with coefficients one. Swapping the first
+two factors gives $L_3$.
+
+\subsection{A cyclic matrix and a single eigenvalue throughout}\label{sec:single}
+
+We may take $A=E_{12}+E_{23}$ and subtract the unique eigenvalue from each
+other slice $B'$. Then
+\begin{equation}\label{eq:reverse}
+ B'_{21}+B'_{32}=0.
+\end{equation}
+Indeed $A+tB'$ has trace zero and one eigenvalue, so it is nilpotent if the
+characteristic is different from three. In characteristic three the sum of
+the principal minors of size two still vanishes, being three times the square
+of the eigenvalue. The coefficient of $t$ in that sum gives \eqref{eq:reverse}.
+
+Conjugate with weights $(2,1,0)$ and divide $A$ by $t$. If $B'_{31}\ne0$,
+multiply $B'$ by $t^2$. The limiting triple has support $C$ of
+Lemma~\ref{lem:witness}. If $B'_{31}=0$ and $B'_{21}\ne0$, multiply $B'$ by
+$t$ instead. Both reverse arrows survive by \eqref{eq:reverse}. The support is
+\[
+ 000,\ 011,\ 022,\ 101,\ 112,\ 210,\ 221.
+\]
+Assign weight one to label zero in the first factor and to label one in the
+other two factors, with all remaining weights zero. Only $011$ has weight
+three. The six words of weight one become the six permutations of $012$
+after changing the row labels by $(2,0,1)$ and the column labels by $(1,0,2)$.
+Both cases contradict $\Q<\threshold$.
+
+Every adjusted slice is thus upper triangular, and its diagonal is zero
+because its only eigenvalue is zero. Write $\M=kI\oplus H$ with $H$ strictly
+upper triangular. Project $H$ onto its $12$ and $23$ entries. If the image
+is a line, then $H=\spn\{A,E_{13}\}$ since $\dim H\ge2$ and $A\in H$.
+Here $E_{13}=A^2$, so $\M=k[A]$. In a cyclic vector basis this is the
+regular representation of $k[t]/(t^3)$, giving $P_3$ up to a permutation
+of the factors.
+
+If the projection has rank two and $E_{13}\in H$, then $H$ is the entire
+strictly upper triangular space, giving $L_4$. Otherwise $H$ has basis
+$E_{12}+aE_{13},E_{23}+bE_{13}$. Conjugation by $I+sE_{12}+tE_{23}$
+changes $(a,b)$ to $(a-t,b+s)$. Take $t=a$ and $s=-b$ to obtain $L_3$.
+
+\subsection{No cyclic matrix}\label{sec:noncyclic}
+
+Each member then differs from a scalar matrix by one of rank at most one.
+This follows from the Jordan form, since the minimal polynomial has degree
+at most two.
+
+Suppose some member has two eigenvalues. We can take it to be $E_{33}$
+after translating by a scalar, rescaling and conjugating. For any rank-one
+adjusted member $P$, the pencil $E_{33}+tP$ has rank at most two.
+Its characteristic polynomial has the factor $\lambda$, and the residual
+quadratic has distinct roots for generic $t$, as it does at zero.
+If the generic rank were two, this matrix would be cyclic. Indeed its three
+eigenvalues would either be distinct or include a double zero with a
+one-dimensional kernel. Thus $E_{33}+tP$ has rank at most one for every $t$.
+It follows that $P$ is supported in row three or column three.
+
+These two possibilities cannot occur with nonzero entries outside $33$ in
+both directions. Otherwise choose one row matrix and one column matrix with
+such entries. For their sum $P'$ the pencil $E_{33}+tP'$ still has zero
+determinant, but a minor using those two entries is a nonzero multiple of
+$t^2$. The preceding quadratic argument again gives a cyclic member.
+Up to transposition the adjusted matrices therefore lie in row three.
+They span a subspace containing $E_{33}$. If $\dim\M=3$, a basis change in
+the first two coordinates gives $I,E_{33},E_{31}$, a path. If $\dim\M=4$,
+split off $E_{33}$ and use $E_{31},E_{32}$ as the other two slices. The
+support is $R_0$ of Lemma~\ref{lem:witness}, which is excluded.
+
+Finally, suppose every member has one eigenvalue. Subtract this eigenvalue
+times $I$ from each member. Any sum of two adjusted matrices has rank at
+most two, so is singular. Its only eigenvalue must therefore be zero, and
+noncyclicity forces rank at most one. Thus the adjusted matrices form a
+linear space of square-zero matrices of rank at most one. They share an
+image line or a row line by the rank-one observation in Lemma~\ref{lem:bounded}.
+In the common-image case the row vectors annihilate the image line.
+Their space has dimension at least two and is contained in a plane, hence
+fills that plane. Up to transposition and conjugation the space is
+$\spn\{I,E_{12},E_{13}\}$, which gives $A_2$.
+
+This completes the proof of Proposition~\ref{prop:normalized}.
+
+\section{Returning to the original format}\label{sec:lift}
+
+A compression gives a lower bound on the original asymptotic subrank. To obtain the
+upper bound, we show that generic compression to $L_4$ rules out additional
+rows and columns.
+
+\begin{lemma}\label{lem:lift}
+Let $\M\subseteq\operatorname{Hom}(V_0,W_0)$ be concise on both matrix factors,
+with $\dim\M\ge2$, and fix $M\in\M$ of rank at least three. Suppose that for
+generic $L:W_0\to k^3$ and $R:k^3\to V_0$ with $LMR$ invertible, the matrix
+$(LMR)^{-1}LBR$ has a single eigenvalue for every $B\in\M$.
+Then $\dim V_0=\dim W_0=3$.
+\end{lemma}
+
+\begin{proof}
+For fixed $B$ the condition on $\det(xLMR-yLBR)$ is that the binary cubic
+be a cube up to scale. By the closedness used in Section~\ref{sec:simple},
+it holds for every pair with $LMR$ invertible. In particular, for every pair
+with $LMR=I$ the matrix $LBR$ has a single eigenvalue.
+
+If every matrix on a line $A+t v f$ has one eigenvalue, with $v$ a column and
+$f$ a row, then $fv=0$. To see this, let $e_2$ be the sum of the principal
+minors of size two. For a matrix $X$ with one eigenvalue,
+\[
+ (\tr X)^2=3e_2(X).
+\]
+Every minor of size two on the line is affine in $t$, because the direction
+has rank at most one. Comparing quadratic coefficients gives $(fv)^2=0$.
+This uses no division by two or three.
+
+Fix a normalized pair $LMR=I$. Replacing $L$ by $L+t v f$ with $fMR=0$
+preserves normalization. The line argument gives $fBRv=0$ for all $v$.
+Thus $\im(BR)\subseteq\im(MR)$ and $MRL$ is the identity on this image.
+Likewise, replacing $R$ by $R+t xg$ for $x\in\ker(LM)$ and an arbitrary
+row $g$ gives $gLBx=0$. We have proved, for every normalized pair,
+\begin{equation}\label{eq:frame}
+ BR=MRLBR,\qquad LBx=0\quad(x\in\ker(LM)).
+\end{equation}
+
+Put $A=LBR$. Compare the first identity of \eqref{eq:frame} at $R$ and at
+$R+xg$, using the second identity to see that $A$ has not changed. We obtain
+\begin{equation}\label{eq:compare}
+ (gu)Bx=(gAu)Mx \qquad (x\in\ker(LM),\ u\in k^3).
+\end{equation}
+Fix $g,u$ with $gu=1$. Then $Bx=cMx$ on $\ker(LM)$ with $c=gAu$.
+If some $x$ in this kernel had $Mx\ne0$, allowing arbitrary $g,u$ in
+\eqref{eq:compare} would give $A=cI$. Equation~\eqref{eq:frame} would then
+give $BR=cMR$. Since
+\[
+ y=RLM y+(y-RLM y),\qquad y-RLM y\in\ker(LM),
+\]
+we would have $B=cM$ on all of $V_0$. This would hold for every $B\in\M$
+with its own scalar $c$, contradicting $\dim\M\ge2$.
+
+Hence $M$ kills $\ker(LM)$, and \eqref{eq:compare} shows that every $B$ kills
+it too. Conciseness now gives $\ker(LM)=0$. Since $LMR=I$, the map $LM$ is
+also onto, proving $\dim V_0=3$. Finally $By=BRLMy$ lies in $\im(MR)$ for
+all $B,y$ by \eqref{eq:frame}. These images span $W_0$, proving $\dim W_0=3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:list} and Corollary~\ref{cor:format}]
+Take a tensor with $\Q(T)<\threshold$. Section~\ref{sec:prelim} handles local
+ranks at most two. For all other tensors use the choice of slicing direction
+in Section~\ref{sec:reduction}. Lemma~\ref{lem:row} settles the singular case.
+In format $3\times3\times3$ Proposition~\ref{prop:normalized} leaves only
+$A_2,P_3,U,L_3$.
+
+In the compression case, fix the slice $M$ of rank at least three.
+Lemma~\ref{lem:compress} keeps at least four independent slices generically.
+The compressed tensor is a restriction, so its asymptotic subrank is still
+strictly below $\threshold$. Normalize using $LMR$. Proposition~\ref{prop:normalized}
+forces dimension four and the single-eigenvalue condition for every normalized
+slice. Lemma~\ref{lem:lift} gives exactly three rows and three columns in
+the original tensor. Both maps are invertible, so the original tensor is equivalent to $L_4$.
+
+In all cases below $\threshold$, Sections~\ref{sec:prelim}--\ref{sec:reduction}
+give $\sR(T)=\Q(T)$. The examples are defined over $\field$ and strictly ordered
+by Appendix~\ref{sec:numbers}. The ninth value requires local ranks $(4,3,3)$
+up to permutation, as realized by $L_4$. Since $\sR\ge\Q$ and $1\oplus W$
+attains $\threshold$ for both invariants, the lists agree through the endpoint.
+\end{proof}
+
+\appendix
+\section{Checking the order of the values}\label{sec:numbers}
+
+We give rational bounds so that the strict comparisons do not depend on
+floating-point rounding. In the following table an entry $(a,d)$ denotes the
+open interval $(a/10^d,(a+1)/10^d)$. The parameters are $u$ in
+\eqref{eq:null}, $\tau$ in \eqref{eq:truncated}, and $q$ in
+\eqref{eq:geom} at the crossing in Lemma~\ref{lem:tri}.
+\[
+\begin{array}{c|r@{\,,\,}l|r@{\,,\,}l}
+ \toprule
+ &\multicolumn{2}{c|}{\text{Parameter }(a,d)}&
+ \multicolumn{2}{c}{\text{Value }(a,d)}\\
+ \midrule
+ A_2&4359548774597885&16&268344639853865&14\\
+ P_3&5930703308172535&16&27551046130236&13\\
+ L_3&673746788828457702&18&28536054957058&13\\
+ L_4&711257478305000107&18&28892817547831&13\\
+ 1\oplus W&\multicolumn{2}{c|}{\text{--}}&28898815748423&13\\
+ \bottomrule
+\end{array}
+\]
+For $A_2$ the function $h(2u)-h(u)+u$ has signs $+,-$ at the two endpoints.
+For $L_i$ the signs of $I_i(t(q))-J(t(q))$ are likewise $+,-$.
+Both intervals in $q$ give $1/5<t(q)<13/50$.
+The value bounds follow by monotonicity of $h(u)+u$ and of $J(t(q))$,
+respectively. For $P_3$ bracket the positive root of $4\tau^2+\tau-2$ and
+bound $Z_\tau^3/\tau^2$ by taking opposite endpoints in numerator and denominator.
+For the last row use $4(\threshold-1)^3=27$. Squaring bounds $\sqrt8$.
+
+For the two integer distributions in Lemma~\ref{lem:witness}, a marginal
+with counts $n_j$ of total $n$ passes the entropy comparison exactly when
+\[
+ (10n)^n>29^n\prod_j n_j^{n_j}.
+\]
+All six pass. For the logarithmic comparisons, first remove powers of two and
+write $v=(y-1)/(y+1)$ for $1\le y\le 2$. Then
+\[
+ 0\le\ln y-2\sum_{j=0}^{49}\frac{v^{2j+1}}{2j+1}
+ \le \frac{2(1/3)^{101}}{101(1-1/9)}.
+\]
+Divide the resulting interval by the positive interval for $\ln2$ to obtain
+binary logarithms. This suffices for all the signs and brackets above.
+
+\paragraph{Verification.}
+The ancillary file \texttt{anc/check.py} checks the stated intervals, integer
+inequalities, support relabelings and polynomial identities using the Python
+standard library. The proof of the classification is given in the text.
+
+\paragraph{Acknowledgements.}
+I used OpenAI Codex extensively to develop and check the proofs, search the
+literature, write the verification code and draft the manuscript.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{Atk}
+M.~D. Atkinson,
+\href{https://doi.org/10.1017/S1446788700023740}{Primitive spaces of matrices of bounded rank. II},
+\emph{J. Austral. Math. Soc. Ser. A} \textbf{34} (1983), 306--315.
+
+\bibitem{BCLSZ}
+J.~Bri\"et, M.~Christandl, I.~Leigh, A.~Shpilka and J.~Zuiddam,
+\href{https://doi.org/10.19086/da.143834}{Discreteness of asymptotic tensor ranks},
+\emph{Discrete Analysis} (2025), paper 15, 51 pp.
+
+\bibitem{CGZ}
+M.~Christandl, F.~Gesmundo and J.~Zuiddam,
+\href{https://doi.org/10.1137/22M1543276}{A gap in the subrank of tensors},
+\emph{SIAM J. Appl. Algebra Geom.} \textbf{7} (2023), 742--767.
+Numbering as in \href{https://arxiv.org/abs/2212.01668}{arXiv:2212.01668}.
+
+\bibitem{CVZ19}
+M.~Christandl, P.~Vrana and J.~Zuiddam,
+\href{https://doi.org/10.1007/s00037-018-0172-8}{Asymptotic tensor rank of graph
+tensors: beyond matrix multiplication},
+\emph{Comput. Complexity} \textbf{28} (2019), 57--111.
+Numbering as in \href{https://arxiv.org/abs/1609.07476}{arXiv:1609.07476}.
+
+\bibitem{CVZ23}
+M.~Christandl, P.~Vrana and J.~Zuiddam,
+\href{https://doi.org/10.1090/jams/996}{Universal points in the asymptotic spectrum
+of tensors}, \emph{J. Amer. Math. Soc.} \textbf{36} (2023), 31--79.
+\href{https://arxiv.org/pdf/1709.07851\#page=36}{Preprint, p.~36}.
+
+\bibitem{DGM}
+S.~Di Trani, W.~A. de Graaf and A.~Marrani,
+\href{https://doi.org/10.1063/5.0156805}{Classification of real and complex
+three-qutrit states}, \emph{J. Math. Phys.} \textbf{64} (2023), 091701.
+
+\bibitem{EH}
+D.~Eisenbud and J.~Harris,
+\href{https://doi.org/10.1016/0001-8708(88)90054-0}{Vector spaces of matrices of low rank},
+\emph{Adv. Math.} \textbf{70} (1988), 135--155.
+
+\bibitem{GZ}
+F.~Gesmundo and J.~Zuiddam,
+\href{https://doi.org/10.1016/j.laa.2025.04.027}{The next gap in the subrank of
+$3$-tensors}, \emph{Linear Algebra Appl.} \textbf{722} (2025), 1--11.
+
+\bibitem{Liu}
+D.~Z. Liu,
+\href{https://doi.org/10.5281/zenodo.23331318}{The cap set constant is the next
+value of the asymptotic subrank}, preprint, Zenodo (2026).
+
+\bibitem{Singh}
+D.~P. Singh, \emph{The matrix-multiplication spectrum of small tensors after
+$\omega=9/4$}, \href{https://hexagonmath.org/2612.06510v1}{Hexagon 2612.06510v1}
+(2026), Section~7.
+\href{https://github.com/DevSingh05/tensor-geometry/tree/spectrum-v1/papers/02-small-tensor-spectrum/compute}{Orbit catalogue, tag \texttt{spectrum-v1}}.
+
+\bibitem{Str88}
+V.~Strassen,
+\href{https://doi.org/10.1515/crll.1988.384.102}{The asymptotic spectrum of tensors},
+\emph{J. Reine Angew. Math.} \textbf{384} (1988), 102--152.
+
+\bibitem{Str91}
+V.~Strassen,
+\href{https://doi.org/10.1515/crll.1991.413.127}{Degeneration and complexity of bilinear
+maps: some asymptotic spectra},
+\emph{J. Reine Angew. Math.} \textbf{413} (1991), 127--180.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+Gaussian 100000 max ratio 0.9842582079
+thin 100000 max ratio 0.9956736643
+two pairs 100000 max ratio 0.9999841689

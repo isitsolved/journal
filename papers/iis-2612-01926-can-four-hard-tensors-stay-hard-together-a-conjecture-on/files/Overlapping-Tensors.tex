@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,booktabs,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172E41}
+\definecolor{teal}{HTML}{006B63}
+\definecolor{rust}{HTML}{9E4624}
+\hypersetup{pdftitle={Can four hard tensors stay hard together?},colorlinks=true,linkcolor=teal,urlcolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Tensor geometry\quad /\quad Research note}
+\fancyhead[R]{\small\itshape Overlapping tensors}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\head}[1]{{\noindent\Large\color{ink}\bfseries #1\par}\medskip}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\small\bfseries RESEARCH NOTE \quad / \quad 25 DECEMBER 2026 \quad / \quad CONJECTURE}
+\par\medskip
+\head{Can four hard tensors stay hard together?}
+\noindent Put a separate three-way tensor on each face of a tetrahedron. Each index has dimension at most $D$. At a vertex, bundle the three indices arriving there into one. We now have a four-way tensor
+\[
+ T=T_{ABC}\boxtimes T_{ABD}\boxtimes T_{ACD}\boxtimes T_{BCD},
+\]
+where each factor has a trivial index at the missing vertex. No indices are summed. The four arrays can be chosen independently over the same field.
+
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\foreach \omit/\xx/\lab in {4/0/ABC,3/3.35/ABD,2/6.7/ACD,1/10.05/BCD}{
+\begin{scope}[xshift=\xx cm]
+\coordinate (p1) at (-1.07,0);\coordinate (p2) at (1.07,0);\coordinate (p3) at (0,1.8);\coordinate (p4) at (.08,.62);
+\foreach \i in {1,2,3,4}{\foreach \j in {1,2,3,4}{\ifnum\i<\j
+\ifnum\i=\omit\draw[black!23,dashed] (p\i)--(p\j);\else\ifnum\j=\omit\draw[black!23,dashed] (p\i)--(p\j);\else\draw[teal,thick] (p\i)--(p\j);\fi\fi\fi}}
+\foreach \i/\name/\pos in {1/A/left,2/B/right,3/C/above,4/D/right}{
+\ifnum\i=\omit\fill[rust] (p\i) circle(2pt);\else\fill[teal] (p\i) circle(2pt);\fi
+\node[\pos,font=\scriptsize,inner sep=2pt,fill=white] at (p\i) {$\name$};}
+\node at (0,-.55) {$T_{\lab}$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\noindent Write $\widetilde R(T)=\lim_{q\to\infty}R(T^{\boxtimes q})^{1/q}$ for asymptotic rank. The sharp single-face exponent is $2/\sqrt3$ by [2]. Multiplying four separate bounds gives $D^{8/\sqrt3}$, about $D^{4.619}$. I propose that the exact joint exponent is four.
+
+\lead{Conjecture (overlapping tensors)}
+For every field, every integer $D\ge2$ and every even number $n=2m\ge4$ of parties, take one tensor $T_{-i}$ on all parties except $i$ for each $i$, with each active dimension at most $D$. Then
+\[
+ \boxed{\displaystyle\quad \widetilde R\left(\mathop{\boxtimes}_{i=1}^{2m} T_{-i}\right)
+ \le D^{2m(m-1)}.\quad}
+\]
+\lead{Why the exponent cannot be smaller}
+Split the parties into two groups of $m$. Each factor has $m-1$ active parties on one side and $m$ on the other. Match the smaller side into the larger one. Put a $D$-dimensional identity matrix on each matched pair and a fixed vector on the unmatched party. The flattening across the common cut has rank $D^{m-1}$ per factor, and these ranks multiply, also in every power. This attains the conjectured exponent exactly.
+
+\lead{Status}
+The upper bound is a proposal. The next pages give a geometric reformulation, proofs for two classes of spectral configurations and a three-dimensional test. The note uses recent preprints as stated and makes no claim of priority.
+\newpage
+\head{1\quad One geometry must price every factor}
+\noindent A spectral point $\phi$ assigns a multiplicative value to tensors, normalized to give a diagonal tensor of size $D$ the value $D$. Spectral duality expresses asymptotic rank as the maximum of this value over $\phi$. The key constraint is easy to miss. An evaluation of a product uses the \emph{same} $\phi$ on every factor.
+
+Use Zhou's spectral geometry [1, Theorems 2.15, 3.15 and 3.23]. For a normalized point let $X=(x_1,\ldots,x_n)$ be its sites in the spectral hull, allowing coincidences. Put
+\[
+ F_i(X)=\min_z\sum_{j\ne i} d(x_j,z),\qquad
+ B(X)=\sum_{i=1}^n F_i(X).
+\]
+Each center $z$ can be chosen independently. The sites are shared. If $\delta(X)$ is the logarithmic price in base two of the binary diagonal on all sites, normalization means $\delta(X)=1$. In arbitrary scale the proposed geometric inequality is
+\begin{equation}
+ B(X)\le 2m(m-1)\,\delta(X).\tag{1}
+\end{equation}
+\lead{Equivalence}
+For each fixed $\phi$, the capacity formula identifies $F_i$ at unit price with the supremum of $\log_2\phi(T_{-i})/N$ at dimensions at most $2^N$ on the active parties and one at $i$. For a given $D$, take powers of a factor with dimensions at most $D$ and use $N=\lceil q\log_2 D\rceil$. Dividing by $q$ and letting $q$ grow shows that its logarithmic value is at most $F_i\log_2 D$. Add the inequalities and apply spectral duality.
+
+Conversely, fix a spectral point and approximate each supremum within $\varepsilon$ using a tensor at some integer scale $N_i$. Take a common multiple $N$ of the finitely many $N_i$ and raise each tensor to power $N/N_i$. Their product has logarithmic value at least $N(B(X)-n\varepsilon)$. The proposed rank bound at $D=2^N$ implies (1) as $\varepsilon\downarrow0$. This argument also shows how a violating configuration would imply a tensor counterexample.
+
+\lead{The gap in the known single-format bound}
+Yan and Gan [3, Theorem 2.1] bound one weighted median at a time. For a face of order $2m-1$ their result at unit price gives
+\[
+ F_i\le \frac{(m-1)^2}{\sqrt{(m-1)^2-1/4}}>m-1.
+\]
+Summing these individual maxima leaves a gap. Even when every single maximum has a planar realization, those realizations can differ between faces. A proof needs to account for this incompatibility.
+
+\lead{A useful obstruction}
+At four sites, the graph-tensor capacity on a face is half its perimeter by the fractional matching formula in [1]. The sum over faces is $\sum_{i<j}d(x_i,x_j)\le4\delta(X)$ by [1, Lemma 3.2]. Thus graph tensors alone cannot give a four-party counterexample. This argument uses the triangle inequality to compare a single edge with the half-perimeter.
+\newpage
+\head{2\quad Two cases where the bound holds}
+\noindent\textbf{Planar theorem.} In the Euclidean spectral plane, (1) holds for every $m\ge2$. Here $\delta$ is half the perimeter of the convex hull, with a segment counted twice in its perimeter. This is the planar case of the Gaussian width formula in [1].
+\par\smallskip
+\noindent\emph{Proof.} First assume all labels sit at vertices of the hull. Order them cyclically, listing repeated labels consecutively. Match each label to the one $m$ places ahead, denoted by $p(i)$. For the face missing $i$, choose $x_{p(i)}$ as center. This gives
+\[
+ B(X)\le\sum_{i=1}^{2m}\sum_{j\ne i}\|x_j-x_{p(i)}\|
+ =2\sum_{i<j}\|x_i-x_j\|-2\sum_{\{i,j\}\,\mathrm{matched}}\|x_i-x_j\|.
+\]
+Project onto a line and cut at a level between the extreme projections. The smaller side has $s\le m$ consecutive labels in cyclic order, since a line cuts off a boundary arc of a convex polygon. All $s$ are matched across the cut. There are $s(2m-s)$ separated pairs, so the contribution of the cut to the right side is
+\[
+ 2s(2m-s)-2s=2s(2m-1-s)\le 2m(m-1).
+\]
+The final inequality uses the integrality of $s$. Integrate over the cut level. Each pair contributes its projected distance. Then integrate over directions $0\le\alpha<\pi$ with measure $d\alpha/2$. Projected distances integrate to distances, and the projection range integrates to the semiperimeter by Cauchy's perimeter formula. This proves (1), including the segment case by ordering its endpoints.
+
+For a label away from the vertices, write it as a convex combination of vertices. The function $B$ is convex in the entire list, since interpolating two lists and their minimizing centers gives the convexity inequality by the triangle inequality. Replace every nonvertex label by a random vertex with the correct mean, keeping the original vertices. Jensen's inequality gives the desired bound since each new hull is unchanged. A singleton is immediate.\hfill$\square$
+
+\medskip
+\noindent\textbf{Tree theorem.} Inequality (1) also holds whenever the spectral hull is a real tree.
+\par\smallskip
+\noindent\emph{Proof.} Subdivide the finite subtree spanned by the labels at branch points and labels. A tree median minimizes the contributions of all edges at once. Indeed, at a median each component after its removal holds at most half the mass, as follows by moving a short distance toward any heavier component. Thus an edge contributes its length times the smaller label count on its two sides.
+
+For an edge splitting off $s\le m$ labels, the sum of smaller counts after all deletions is $(2m-1)s$ if $s<m$, and $2m(m-1)$ if $s=m$. Either value is at most $2(m-1)s(2m-s)/m$. For $s<m$, it suffices to check $s=m-1$, which reduces to $m\ge2$. Multiply by edge lengths and sum. Copositivity in [1, Lemma 3.2] tested on the all-ones vector now gives
+\[
+ B(X)\le\frac{2(m-1)}m\sum_{i<j}d(x_i,x_j)
+ \le\frac{2(m-1)}m\,m^2\delta(X).\hfill\square
+\]
+\newpage
+\head{3\quad The next test is an ordinary tetrahedron}
+\noindent The first Euclidean case left by the planar proof is a tetrahedron with four affinely independent vertices. For a face $f$ write $S(f)$ for the minimum sum of distances to its vertices. This is the length of the shortest Steiner tree of that triangle. For an edge $e$ let $\ell_e$ be its length and $\theta_e$ the angle in radians between the two outward unit face normals.
+
+The first intrinsic volume of a tetrahedron is $\sum_e\ell_e\theta_e/(2\pi)$. For example, in the parallel-body formula the sectors along the edges contribute $\sum_e\ell_e\theta_e r^2/2$, while the quadratic coefficient is $\pi$ times the first intrinsic volume. In the Euclidean realization this intrinsic volume is the shared-label price [1]. Thus (1) becomes the following question in classical geometry.
+\[
+ \boxed{\displaystyle\quad\sum_{f} S(f)\ \stackrel{?}{\le}\ \frac2\pi\sum_{e}\ell_e\theta_e.\quad}
+\]
+A violation would disprove the tensor conjecture. A proof would settle the four-party Euclidean case. General spectral hulls can still have other geometries.
+
+\lead{Two checks on the constant}
+For a regular tetrahedron, the ratio of the left side to the right side is $\pi/(\sqrt3\arccos(-1/3))\approx0.9493$. With two labels at each end of a unit segment every face costs one and the shared price is one. Perturbing the labels into two close pairs in three dimensions shows that the constant cannot be decreased, even among nondegenerate tetrahedra.
+
+\lead{Numerical search}
+For a face with sides $a\le b\le c$ and area $A$, the cost is $a+b$ if $c^2\ge a^2+b^2+ab$. Otherwise it is $\sqrt{(a^2+b^2+c^2+4\sqrt3 A)/2}$ by the $120^\circ$ angles at the Fermat point. The companion script uses these formulas and outward dihedral angles in double precision. It fixes seed 1729.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Sampling family & Trials & Largest observed ratio\\\midrule
+Independent Gaussian points & 100,000 & 0.98425821\\
+Randomly rescaled axes & 100,000 & 0.99567366\\
+Two tight pairs & 100,000 & 0.99998417\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent These tests give no general bound. One possible next step is to quantify the slack gained by using the Fermat point on each face when an opposite-pair matching fails to cross a balanced cut.
+
+\medskip
+\noindent\textbf{Sources}\par
+\small
+\noindent[1] H. Zhou, \href{https://arxiv.org/abs/2611.38525v3}{\emph{Asymptotic spectral geometry and the complexity of tensors}}, v3, 2026.\\
+{}[2] J. Alman, A. Conner, M. Micha\l ek and V. Vassilevska Williams, \href{https://hexagonmath.org/2612.05793v1}{\emph{The sharp universal exponent for asymptotic tensor rank}}, 2026.\\
+{}[3] R. Yan and T. Gan, \href{https://hexagonmath.org/2612.05934v1}{\emph{A three-group formula for the universal asymptotic rank exponent of tensors}}, 2026.
+\end{document}
