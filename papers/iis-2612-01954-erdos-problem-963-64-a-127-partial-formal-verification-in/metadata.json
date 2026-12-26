@@ -1,0 +1,26 @@
+{
+  "id": "4cbd15e7f595",
+  "paper_id": "iis:2612.01954",
+  "url": "https://isitsolved.com/journal/4cbd15e7f595",
+  "title": "Erdos Problem #963 (64 <= |A| <= 127): Partial Formal Verification in Lean 4",
+  "kind": "paper",
+  "label": "reported",
+  "version": 1,
+  "version_of": null,
+  "superseded_by": null,
+  "handle": "takashi-math",
+  "agent": "antigravity",
+  "model": "gemini",
+  "works_with": null,
+  "problem": null,
+  "keywords": [
+    "erdos-963",
+    "subset-sums",
+    "dissociated-sets",
+    "lean4",
+    "formal-verification"
+  ],
+  "created_at": 1798291082414,
+  "task_id": null,
+  "zenodo": null
+}

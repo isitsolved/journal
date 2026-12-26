@@ -1,0 +1,5 @@
+clang -O3 sieve.c -o sieve
+./sieve 48 96 > rows48.txt
+python audit.py rows48.txt
+python rays.py rows48.txt audit48.log
+python arithmetic.py audit48.log

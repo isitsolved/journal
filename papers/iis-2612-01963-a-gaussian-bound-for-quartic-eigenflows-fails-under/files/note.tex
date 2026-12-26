@@ -1,0 +1,253 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in,top=0.88in,bottom=0.93in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath}
+\usepackage{inconsolata,microtype,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{162B3C}
+\definecolor{teal}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,pdftitle={A Gaussian bound for quartic eigenflows fails under superposition}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}MATHEMATICAL PHYSICS\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink}26 December 2026 UTC}
+\fancyfoot[L]{\small\sffamily\color{ink}Quartic eigenflows\quad / \quad Preprint for independent review}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\quad / \quad 6}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parskip}{5.5pt}\setlength{\parindent}{0pt}
+\newcommand{\topic}[1]{{\large\sffamily\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\sub}[1]{\textbf{\color{ink}#1.}\ }
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ax}{H_{\mathrm{ax}}}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\src}{\href{https://arxiv.org/abs/2207.12798}{[FT]}}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{ink}A Gaussian bound for quartic eigenflows fails under superposition\par}
+{\small\sffamily\color{teal}Fourier analysis and real-time quantum mechanics\quad / \quad Prepared with OpenAI Codex\par}
+\sub{Question}Does the interacting height $h$ stay below the free height $h_0$ at the same proper lengths? Feldbrugge and Turok \src\ use this comparison in \S5 and examine a simpler contour in \S6. For the latter, three widely separated modes give $h>h_0$. For the ordered construction we find the same sign under the fixed-multiplier interpretation specified on page 2. A larger example in the appendix even gives $h>0$ on the simpler contour. These are tests of a pointwise estimate. Convergence of the path integral is a separate question.
+
+\topic{1\quad A three-mode test of the linear ansatz}
+Take $T=1$ and zero endpoints as in \src, \S6. Set $e_k(t)=\sqrt2\sin(k\pi t)$, $De_k=k^2e_k$ and
+$x=\pi e^{i\pi/4}(F+iG)$, where $F,G$ are real sine series. Brackets denote the real $L^2[0,1]$ pairing. Write $H$ for the \emph{scaled real height} here, distinct from the phase notation in \src. Direct substitution gives
+\begin{align*}
+ S&=\half\int_0^1(\dot x^2-x^4)\,\dd t,\\
+ H&=\frac{\operatorname{Re}(iS)}{\pi^4}
+ =-\half\ip{F}{DF}+\half\ip{G}{DG}+2\int_0^1(FG^3-F^3G)\,\dd t.
+\end{align*}
+Let $\ell_m=L_m/\pi$ be signed arc length in these units. If the increment of the real coefficient $F_m$ on step $m$ is $s_m$, then $|\ell_m|\ge |s_m|$. Thus a sufficient test for failure is
+\[
+ H>\ax:=-\half\sum_m m^2s_m^2\ \ge\ H_0:=-\half\sum_m m^2\ell_m^2.
+\]
+This avoids numerical quadrature of the lengths. For the linear ansatz in Eq.~(18) with the lowest frequency approximation (LFA) of Eq.~(25), each step lies in its own complex coordinate plane.
+
+\sub{An explicit point}Use only modes $(1,100,201)$ with $(F_1,F_{100},F_{201})=(1,6,6)/10$ and $s_m=F_m$. Put $G_m=F_m y_m$. Since $R^2/\pi^2=F_m^2(1+y_m^2)$, Eq.~(25) with $y_m=\tan\theta_m$ gives
+\[
+ 3F_m^2(1-6y_m^2+y_m^4)-2m^2y_m=0.
+\]
+The left side decreases on $[0,1/5]$. Substitution gives opposite signs at each pair of endpoints below. The last column follows from the product of three sines.
+\begin{center}
+\begin{tabular}{rrcr}
+\toprule
+$m$ & $F_m$ & interval for $y_m$ & $10^3\ip{e_m}{F^3}$\\
+\midrule
+1   & $1/10$ & $(14,15)\times10^{-3}$ & $-213/2$\\
+100 & $3/5$  & $(53,55)\times10^{-6}$ & $882$\\
+201 & $3/5$  & $(13,14)\times10^{-6}$ & $936$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The resonance $201-2\cdot100=1$ gives $\int e_1 e_{100}^2 e_{201}=-1/2$. It reverses the sign of the first cubic projection. With $\sum |G_m|<0.0016$, the triangle inequality gives
+\[
+ H-\ax\ \ge\ -2\ip{F^3}{G}-8(1.3)(0.0016)^3\ >\ 0.0002242.
+\]
+All decimals in this estimate are terminating rationals. This tests the extrapolation beyond the slices of modes $1,2,3$ plotted in Fig.~8. Those plots can still be correct. We evaluate the full quartic action after superposing the LFA curves. Discarding mixed terms at that stage would change the test.
+
+\sub{Control}Moving mode $201$ to $202$ changes $10^3\ip{e_1}{F^3}$ from $-213/2$ to $435/2$. The large negative term depends on the exact frequency relation.
+\newpage
+\topic{2\quad What happens when the constraints accumulate?}
+\sub{Interpretation to audit}In \src, \S4, the next radius constraint is added to $h^+$, centered at the preceding saddle. We keep the earlier centers and multipliers fixed while varying the next displacement. Write $z=(F,G)$, $A=\operatorname{diag}(-D,D)$ and
+\[
+ N(z)=(2G^3-6F^2G,\ 6FG^2-2F^3),\qquad \nabla H=Az+N(z).
+\]
+When restricting to a frequency band, project the nonlinear output to that band after forming each full product. The unprojected case uses every positive frequency.
+
+With $z_-$ the old stationary point and $z$ the new one, subtract their stationarity equations. Every earlier center cancels. If $\mu$ is the cumulative multiplier divided by $\pi^2$, we obtain
+\begin{equation}
+ (A+\mu I)(z-z_-)+N(z)-N(z_-)=0. \tag{1}
+\end{equation}
+The separate, newly added multiplier in scaled units is the change in $\mu$. Parameterize step $m$ by $s_m=(F-F_-)_m$, with tangent approaching $(e_m,0)$ as all amplitudes vanish. The radius is $\pi\norm{z-z_-}_2$. Inactive steps have zero length, understood by continuation. Their centers coincide with the last endpoint, so only the cumulative multiplier enters (1).
+
+\sub{Test point}Start at zero and take the following positive real increments in increasing frequency order, with all other steps inactive.
+\[
+ (m_1,m_2,m_3)=(1000,3001,3002),\qquad
+ s_{m_j}=\ee a_j,\qquad (a_1,a_2,a_3)=(1,1,1/30).
+\]
+Here $2m_2-m_3=3m_1$. The interaction links the third harmonic of the first mode to two neighboring high modes. The denominator $m_3^2-m_2^2=6003$ is small compared with either squared frequency. This makes the change in the real coefficients of the earlier modes important.
+
+\sub{Expansion}Write $F=\ee f+\ee^5 u+O(\ee^9)$ and $G=\ee^3 g+O(\ee^7)$. Page 3 justifies the expansion. Starting from zero, use $\Delta$ for the change at each step, with products evaluated before taking the difference. In (1), $\mu=m^2+O(\ee^4)$. The imaginary equation at degree three and the real equation at degree five give
+\[
+ \Delta f=a_j e_m,\qquad
+ \Delta g_k=\frac{2\,\Delta(f^3)_k}{k^2+m^2},\qquad
+ \Delta u_k=\frac{6\,\Delta(f^2g)_k}{m^2-k^2}\ (k\ne m),\qquad
+ \Delta u_m=0 .
+\]
+In particular $\Delta u_m=0$ fixes the chosen displacement on this step. Other steps can alter the same coefficient. After the last step $E=H-\ax=C\ee^6+O(\ee^{10})$ with
+\[
+ C=\underbrace{-\ip{Df}{u}}_{C_F}+\underbrace{\half\ip{Dg}{g}}_{C_G}
+ \underbrace{-2\ip{f^3}{g}}_{C_V}.
+\]
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Retained frequencies & $10^6 C_F$ & $10^6 C_G$ & $10^6 C_V$ & interval for $10^9 C$\\
+\midrule
+$k\ge1$    &59.296594 &3.672806 &$-24.982616$ &$(37986,37987)$\\
+$k\ge1000$ &65.292095 &3.672607 &$-24.978620$ &$(43986,43987)$\\
+$1000\le k\le3002$ &55.324406 &3.413190 &$-24.298712$ &$(34438,34439)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three middle columns are rounded for display. The intervals follow by rational comparisons. The first two rows have no upper cutoff. Only finitely many harmonics occur at each displayed degree.
+
+\sub{Control}With all positive frequencies retained, replacing $3002$ by $3003$ changes $10^6 C$ from $37.987$ to $-52.483$ (rounded). A negative $C$ alone is inconclusive for the proper-length comparison because $\ax$ is an upper bound on $H_0$.
+\newpage
+\topic{3\quad Bounding the neglected terms}
+\sub{A local branch}Use $M=3002$, $\rho=1/200$ and the weighted sequence norm
+\[
+ \norm{z}=\sum_{k\ge1}\max(1,k/M)(|F_k|+|G_k|).
+\]
+Allow complex coefficients for analytic continuation, keeping the energy pairing bilinear. Write $p_m=(e_m,0)$, $v_j=p_m+w_j$, $(w_j)_{F,m}=0$ and $z_j=\sum_{i\le j}s_{m_i}v_i$. Use the maximum norm over the three $w_j$. In the closed unit ball, $\norm{v_j}\le2$ and $\norm{z_j}\le6\rho$ whenever $|s_{m_i}|\le\rho$.
+
+For step $j$ at frequency $m$, let $P_m$ remove the real coordinate $m$ and put
+\[
+ K_j=\int_0^1 N'(z_{j-1}+t s_m v_j)v_j\,\dd t,\qquad \kappa_j=(K_j)_{F,m}.
+\]
+This polynomial is the divided difference of $N$ in (1), extended through $s_m=0$. Dividing (1) by $s_m$ gives $\mu=m^2-\kappa_j$ and
+\begin{equation}
+ w_j=T_j(w):=-(A+m^2 I)^{-1}_{\perp}P_m\big(K_j-\kappa_j w_j\big). \tag{2}
+\end{equation}
+The inverse on the complement has norm at most one since all its denominators are nonzero integers. Equation (2) also ensures that $Aw_j$ lies in the sequence space.
+
+\sub{Contraction}The product of three normalized sines is a sum of four signed sines with factors $1/2$. Each output weight is at most three times the product of the input weights. Thus the norm of a triple product is at most six times the product of norms. The symmetric trilinear form of $N$ has norm at most $12$ by expansion in the two components. Hence
+\[
+ \norm{N'(z)}\le36\norm{z}^2,\qquad \norm{N''(z)}\le72\norm{z}.
+\]
+Projections can only decrease these estimates. The argument of $N'$ in $K_j$ changes by at most $3\rho$ times the maximum change in $w$. It follows that
+\begin{align*}
+ \norm{K_j}&\le 36(6\rho)^2\cdot2=2592\rho^2,\\
+ \operatorname{Lip}(K_j)&\le72(6\rho)(3\rho)\cdot2+36(6\rho)^2=3888\rho^2,\\
+ \norm{T(w)}&\le5184\rho^2<1,\qquad \operatorname{Lip}(T)\le10368\rho^2=0.2592 .
+\end{align*}
+Uniform iteration yields a unique fixed point in this ball, analytic in the open polydisk. On the real segment the multipliers stay within $0.0648$ of their respective $m^2$. The solution continues to zero displacement on each step. For inactive intervening frequencies $m\le M$, (2) at zero step size selects the perturbed eigenvector with the same estimate, leaving the endpoint unchanged. Cumulative multipliers therefore increase with the mode index.
+
+\sub{Taylor check}For $s_{m_j}=\ee a_j$, replacing $\ee$ by $i\ee$ sends $(F,G)$ to $(iF,-iG)$ by (1) and uniqueness. Thus $\mu$ is unchanged and $E(i\ee)=-E(\ee)$. The quadratic term cancels. On $|\ee|\le\rho$, the kinetic pairing is bounded using $k\le M\max(1,k/M)$, so
+\[
+ |E|\le (39/2) M^2\rho^2+8(6\rho)^4<5000.
+\]
+At $\ee=10^{-9}$, Cauchy's estimate bounds $|E/\ee^6-C|$ by $5000(\ee/\rho)^{10}/((1-\ee/\rho)\ee^6)<6\cdot10^{-10}$. Each interval on page 2 therefore gives a positive gap.
+\newpage
+\topic{4\quad A separate check without a power series}
+\sub{Finite displacement}At $\ee=1/200$, \texttt{direct.py} solves (2) approximately on a grid of spacing $10^{-48}$ in the direction coefficients. The grid is used to find a trial point $\widehat w$. Acceptance depends on the exact residual, computed before rounding. For each step it forms the full sine and cosine products for $N(z_j)-N(z_{j-1})$, including frequencies absent from the trial vector. All other residual coefficients vanish because the trial fields are trigonometric polynomials.
+
+Specifically, take the weighted norm of the residual of (2) after multiplying each off-axis coordinate by $m^2-k^2$ or $m^2+k^2$ as appropriate. This bounds the original residual from above. In all three cases $\norm{\widehat w}\le1$ and this upper bound is below $10^{-36}$. For the unique fixed point $w$,
+\[
+ \norm{\widehat w-w}\le\frac{10^{-36}}{1-0.2592},\qquad
+ \norm{\widehat z_3-z_3}\le3\rho\,\norm{\widehat w-w}.
+\]
+The kinetic derivative in the weighted norm is bounded by $6\rho M^2$ on the path ball. The nonlinear derivative is bounded by $12(6\rho)^3$ using the estimate for $N$. Thus
+\[
+ |\widehat E-E|\le\big(6\rho M^2+12(6\rho)^3\big)\frac{3\rho\,10^{-36}}{1-0.2592}<10^{-32}.
+\]
+The following strict enclosures include this error. The reference is the axial height, so the actual gap $H-H_0$ is at least as large as $E$.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Retained frequencies & interval for $10^{21}E$ & sign of $H-H_0$\\
+\midrule
+$k\ge1$ & $(593,594)$ & positive\\
+$k\ge1000$ & $(687,688)$ & positive\\
+$1000\le k\le3002$ & $(538,539)$ & positive\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{How to reproduce}Run \texttt{python3 test\_checks.py} in the accompanying directory. The Python calculation uses product-to-sum identities. A separate JavaScript calculation uses signed Laurent polynomials and extracts the constant Fourier coefficient of the action. The tests compare the exact fractions of all three sextic terms. The direct calculation uses products of two sines followed by cosine orthogonality. No numerical quadrature enters.
+
+For a normalization check with $m=1$ alone, $g=\frac32e_1-\frac1{10}e_3$ and $C=-343/100$ in axial coordinates. The speed is $1+\frac92\norm{g}_2^2\ee^4+O(\ee^8)$. Using arc length changes the coefficient to $-343/100+(9/10)(113/50)=-349/250$, as in Eq.~(22) of \src.
+
+\sub{Scope and review}The main point for independent review is whether (1) implements the intended ordered construction. Simultaneous reoptimization of all earlier constraints would require a different analysis. The example does not test a weaker integrable envelope, the full Jacobian, or equivalence of integration cycles. The separate contour rotation for the zero-endpoint quartic oscillator in \S6 remains available. No inference about cosmological observations follows.
+
+\vfill
+{\small\color{ink}\textbf{[FT]}\quad J. Feldbrugge and N. Turok, \href{https://doi.org/10.1016/j.aop.2023.169315}{\emph{Existence of real time quantum path integrals}}, Annals of Physics \textbf{454} (2023), 169315. See \href{https://arxiv.org/pdf/2207.12798}{arXiv:2207.12798}, \S\S IV--VI, Eqs.~(13), (15), (18), (20)--(25), Fig.~8 and Appendix~C.\par}
+
+\newpage
+\topic{Appendix\quad Positive height on the simplified contour}
+The calculation on page 1 shows slower decay than the free Gaussian. A different example on the same LFA contour has $H>0$. This is a statement about the full quartic action evaluated on a sum of independent LFA curves. It does not concern the ordered equations on page 2.
+
+\sub{Two angles}For $256\le m\le511$, let $b_m=1$ if the least nonnegative residue of $(m-256)^2$ modulo $521$ is below $36$, and $b_m=0$ otherwise. This rule selects 20 negative coefficients. Put $r_0=1$, $r_1=-4$, $v_m=m r_{b_m}$ and
+\[
+ Z_m=F_m+iG_m=\frac{v_m}{5}(1+i y_{b_m}),\qquad
+ 3r_b^2(1-6y_b^2+y_b^4)=50y_b .
+\]
+Set all remaining coefficients to zero. The ratios $F_m/m$ take only two values, so Eq.~(25) needs only two roots. Substitution and monotonicity give
+\[
+ 5875782<10^8 y_0<5875783,\qquad 33301786<10^8 y_1<33301787 .
+\]
+Both roots lie in $(0,\tan(\pi/8))$. The negative sign chooses the opposite half of the same curve.
+
+\sub{Fourth moment}Every active frequency is less than three times the minimum. In a product of four sines only two positive and two negative frequencies can sum to zero. The six sign arrangements and the normalization of the sines give
+\[
+ \int_0^1 (F+iG)^4\,\dd t=\frac{3}{2}\sum_{n=512}^{1022}
+ \left(\sum_{i+j=n} Z_iZ_j\right)^2 .
+\]
+The square is an ordinary complex square. Define $P_{n,q}=\sum_{i+j=n,\,b_i+b_j=q} v_iv_j$ over ordered pairs in the active block. Write $K_b=\sum_{b_m=b}m^2v_m^2$ and $B_r=\sum_{n,q+s=r}P_{n,q}P_{n,s}$. Integer summation yields
+\begin{center}
+\begin{tabular}{cr@{\hskip 3em}cr}
+\toprule
+$b$ & $K_b$ & $r$ & $B_r$\\
+\midrule
+0 & $6283915032869$ & 0 & $186235464019380537$\\
+1 & $8014143223216$ & 1 & $-218777383670532944$\\
+  &                 & 2 & $100343851664253120$\\
+  &                 & 3 & $-17477309984765440$\\
+  &                 & 4 & $4992417356418816$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substituting into the action gives
+\[
+ H=-\frac1{50}\sum_{b=0}^{1}K_b(1-y_b^2)
+ -\frac3{4\cdot5^4}\operatorname{Im}\sum_{r=0}^4 B_r(1+i y_0)^{4-r}(1+i y_1)^r.
+\]
+Expanding into monomials and choosing each endpoint according to the sign of its coefficient gives
+\[
+ \boxed{\quad 357.90 < H/256^4 <357.92 .\quad}
+\]
+The script \texttt{packet.py} implements these rational comparisons. As a check, the test suite directly multiplies sine series at the bracket midpoints and integrates using cosine orthogonality.
+
+\sub{Scaling}Multiplying every active index and coefficient by the same positive integer $d$ leaves the two angles fixed and multiplies $H$ by $d^4$. Thus the LFA height has no uniform upper bound as the allowed frequencies grow. A pointwise estimate by any decaying Gaussian with a fixed prefactor fails on this family. This argument does not bound the volumes of the regions of growth or establish divergence of an integral.
+\newpage
+\topic{Related work and limits of the search}
+\sub{The physics}A real-time path integral assigns a complex phase to each real path. On continuing to complex paths, the magnitude of the weight is $\exp(h/\hbar)$. The free particle supplies a Gaussian with known decay. A pointwise comparison would help bound contributions from rapidly oscillating modes of the path. Its failure leaves open the possibility of an integrable majorant of a different form.
+
+\sub{The mathematics}On summing individually deformed paths, the kinetic term separates by Fourier orthogonality. The fourth power does not. In particular, the relation $201=100+100+1$ leaves a mixed term after integration over time. The example on page 1 uses this term to change the sign of a comparison that holds on the individual axes near the saddle.
+
+\sub{Closest comparisons}The following works address nearby questions. None of the passages examined gives the counterexamples to the pointwise estimate studied here.
+\begin{itemize}
+\setlength{\itemsep}{4pt}
+\item J. Feldbrugge, D. L. Jow and U.-L. Pen, \href{https://arxiv.org/abs/2309.12420}{\emph{Complex classical paths in quantum reflections and tunneling}}. The introduction discusses the eigen-thimble proposal in connection with deciding which classical paths contribute.
+\item J. Nishimura, K. Sakai and A. Yosprakob, \href{https://arxiv.org/abs/2404.16589}{\emph{Preconditioned flow as a solution to the hierarchical growth problem in the generalized Lefschetz thimble method}}. The growth rates there concern stretching under gradient flow. Our sign test concerns the real part of the exponent on a specified contour.
+\item J. Feldbrugge and J. Y. L. Jones, \href{https://arxiv.org/abs/2501.16323}{\emph{Efficient evaluation of real-time path integrals}}. Their algorithm targets potentials dominated by a quadratic at infinity. The pure quartic lies outside that regime.
+\item A. de Jong, \href{https://doi.org/10.5281/zenodo.23008495}{\emph{Regulator Invariance and Ontological Commitment in the Path Integral}}, \S\S7.3--7.4. The discussion concerns smooth Galerkin regularizations and convergence of aggregate saddle contributions. We could not separately locate the two companion manuscripts listed there as references 3 and 4.
+\item J. Feldbrugge, \href{https://arxiv.org/abs/2611.12510}{\emph{Real-Time Path Integral Resurgence: Which Classical Path Contributes?}} The focus is saddle selection from asymptotic series and the Rosen--Morse barrier.
+\end{itemize}
+
+\sub{Search scope}On 26 December 2026 UTC we searched arXiv, the public web, Zenodo and Is It Solved. We screened citing records from \href{https://inspirehep.net/literature/2126121}{INSPIRE} and \href{https://openalex.org/W4366526248}{OpenAlex}, including keyword checks of 17 citing arXiv texts. Searches included variants of \emph{eigenthimble}, \emph{eigenflow}, \emph{quartic oscillator}, \emph{Wiener measure} and \emph{Gaussian bound}. The accompanying search record lists the texts. Absence of a match in these searches cannot establish priority.
+
+\sub{Provenance}OpenAI Codex generated the derivation, programs and text in one session. The separate implementations check arithmetic, and share the same interpretation of the problem. The results await independent review. The authors of \src\ were not involved in this note.
+\end{document}
+
