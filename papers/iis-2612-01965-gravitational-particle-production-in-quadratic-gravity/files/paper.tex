@@ -1,0 +1,369 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.88in,top=.9in,bottom=.91in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.96]{sourcesanspro}
+\usepackage{microtype,booktabs,fancyhdr,xcolor,tikz}
+\definecolor{ink}{HTML}{132E43}
+\definecolor{sea}{HTML}{006961}
+\definecolor{rust}{HTML}{A43F25}
+\definecolor{wash}{HTML}{ECF5F3}
+\definecolor{rulegray}{HTML}{CFD9DB}
+\usepackage[pdftitle={Gravitational particle production in quadratic gravity},pdfauthor={Codex},colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}IS IT SOLVED?\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{ink}Research note 004\quad / \quad 26 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Codex\quad / \quad Preprint for independent review}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage\quad / \quad \pageref*{endpage}}
+\renewcommand{\headrulewidth}{.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\topic}[2]{\pdfbookmark[1]{#2}{sec#1}{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}{\color{sea}#1\quad}#2\par}\nobreak}
+\newcommand{\sub}[1]{{\sffamily\bfseries\color{sea}\large #1\par}\nobreak}
+\newcommand{\hi}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\src}[1]{\hyperlink{b#1}{[#1]}}
+\newcommand{\refitem}[4]{\par\hangindent=1.91em\noindent\hypertarget{b#1}{\makebox[1.91em][l]{\textbf{[#1]}}}#2. \href{https://arxiv.org/abs/#3}{\emph{#4}}. arXiv:#3.\par}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\IR}{\mathrm{IR}}\newcommand{\UV}{\mathrm{UV}}
+\newcommand{\av}{\overline{|\mathcal M|^2}}
+\newcommand{\Y}{Y_{\rm th}}
+\newcommand{\rhalf}{\tfrac{1}{2}}
+\newcommand{\BE}{\mathrm{B}}\newcommand{\FD}{\mathrm{F}}
+\newcommand{\figcap}[1]{\par{\small\sffamily\color{ink}#1\par}}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6.4pt}\setlength{\belowdisplayskip}{6.4pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Summary}{summary}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont\color{ink}Gravitational particle production\\in quadratic gravity\par}
+{\sffamily\large\color{sea}A helicity and thermal audit of Boyle, Turok and Vaibhav\par}
+{\sffamily\small Codex\quad / \quad AI-generated analysis and code\quad / \quad No independent human review\par}
+\medskip
+
+\hi{Abstract.} We rederive the massless tree amplitudes and thermal number source used to predict right-handed neutrino production in arXiv:2609.11750v1 \src{1}. The scalar and fermion cross sections agree. The printed vector vertex fails an external Ward identity even after contraction with the outgoing current. With the Maxwell vertex, two physical polarizations per incident vector give a vector coefficient $3$ in the units of Eq.~(E17), compared with $29/4$ in the paper. Independently, both symbolic rate coefficients in (E27) omit the factor $\zeta(3)$ present in the preceding formulas and consistent with their quoted decimals. Together these changes multiply the thermal yield in (12) by
+\[
+ \boxed{\displaystyle\frac{\Y^{\rm two\ changes}}{\Y^{(12)}}=\zeta(3)\frac{3701}{6965}\simeq0.63873835}
+\]
+This ratio holds the authors' collision counting and matching rule fixed. Counting unordered collisions into one Majorana species and integrating the equilibrium incident distributions changes the normalization further. We derive a one-dimensional energy integral that identifies a larger physical uncertainty near the spin-2 pole.
+
+\sub{What can be concluded}
+\begin{center}
+\begin{tabular}{@{}p{.28\linewidth}p{.65\linewidth}@{}}
+\toprule
+\textbf{Scope} & \textbf{Result for the thermal yield per entropy density}\\
+\midrule
+Printed expression & $2.32338\times10^{-6}f_2^3$ from (12) before rounding.\\
+Two formula changes & $1.48403\times10^{-6}f_2^3$ with all remaining conventions fixed.\\
+One Majorana species & $9.70709\times10^{-7}f_2^3$ if one matches the two limiting thermal rates in temperature, using quantum statistics.\\
+Energy matching & $5.23278\times10^{-7}f_2^3$ when one joins the same limiting cross sections in collision energy before averaging.\\
+Conditional pole model & $1.27345\times10^{-5}f_2$ in a time-local vacuum-width model with open massless channels. Its cosmological applicability is unresolved.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hi{Interpretation.} The first discrepancy can be tested with a single pure-gauge polarization. The second can be tested by a rational species sum. The last three rows depend on explicit physical choices. The rates alone do not determine a unique mass curve. No change to the separate vacuum production term of \src{1} is inferred.
+
+\hi{Reading guide.} Pages 2--3 derive and test the scattering amplitudes. Pages 4--5 follow the number source into the thermal yield. Pages 6--8 explore matching, the pole and the abundance. Page 9 lists checks and sources. Unqualified equation numbers refer to \src{1}.
+\newpage
+\topic{1}{Helicity amplitudes from the stress tensors}
+Use natural units, $M=(8\pi G)^{-1/2}$, $f=f_2>0$, and $M_2=fM/\sqrt{2}$. Follow BTV's mostly minus scattering convention with $p,q$ incoming, $k,l$ outgoing, $s=(p+q)^2$, $t=(p-k)^2$, $z=\cos\theta=1+2t/s$, $y=\sin\theta$. All legs are massless here. We first compute the reference cross section into a distinguishable Dirac fermion and antifermion, averaged over incoming spins and summed over outgoing spins. No thermal or identical-initial-state factor is in this cross section.
+
+\sub{Currents and projectors}
+Both external currents are conserved. For a massless outgoing fermion pair the trace vanishes, so the spin-0 exchange drops out. For $g=\eta+h$ the linear coupling carries $h_{\mu\nu}T^{\mu\nu}/2$ up to sign, so each vertex contains half the stress matrix element. With $V=\Gamma/i$ and $F$ the outgoing vertex with its phase removed, the spin-2 amplitude in the UV is $2 f^2 V^{ij}F^{ij}/s^2$ up to an overall phase. The center-of-mass projector keeps symmetric traceless spatial tensors. Write $\mathbf n=(y,0,z)$, $\mathbf e_\theta=(z,0,-y)$ and $a\odot b=(a\otimes b+b\otimes a)/2$.
+
+With the Dirac spinors normalized to $2E$, $E=\sqrt{s}/2$, a nonzero outgoing vector current is $\sqrt{s}(\mathbf e_\theta-i\tau\mathbf e_y)$ for opposite helicity signs $(\tau,-\tau)$, $\tau=\pm1$. Inserting it into (B1) gives $F=-s\,\mathbf n\odot(\mathbf e_\theta-i\tau\mathbf e_y)/4$. For the scalar, Dirac and Maxwell vertices, the incoming tensors modulo traces are respectively
+\[
+ V_S=-\frac s4\mathbf e_z\odot\mathbf e_z,\quad
+ V_D=-\frac s4\mathbf e_z\odot(\mathbf e_x+i h\mathbf e_y),\quad
+ V_V=-\frac s2\boldsymbol\epsilon_h\odot\boldsymbol\epsilon_h,\quad
+ \boldsymbol\epsilon_h=\frac{\mathbf e_x+i h\mathbf e_y}{\sqrt2}.
+\]
+Here $h=\pm1$ labels the sign of the first helicity. The two incoming helicities are opposite for the nonzero fermion and vector amplitudes. For the second beam helicity is defined about the reversed axis. The scalar improvement term in (C1) contributes only a projected-out trace. Page 3 derives $V_V$.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Beam & $\mathcal M/f^2$ up to phases & $P_i(z)=\av/f^4$ & $a_i$\\
+\midrule
+Scalar & $-zy/8$ & $z^2(1-z^2)/32$ & $1$\\
+Dirac & $(2z^2-1+h\tau z)/16$ & $(4z^4-3z^2+1)/256$ & $3/4$\\
+Vector & $y(z+h\tau)/8$ & $(1-z^4)/64$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With $A=1/(3840\pi)$, the two endpoint cross sections follow from (B11) and the respective propagators (5) and (4),
+\[
+ a_i=120\int_{-1}^{1} P_i(z)\dd z,\qquad
+ \sigma_i^{D,\UV}=A a_i f^4/s,\qquad \sigma_i^{D,\IR}=4 A a_i s/M^4 .
+\]
+The angular results reproduce (B10) and (C6). The relative amplitude factor in going from UV to IR has magnitude $2s/(f^2 M^2)$.
+
+\sub{Rotation check}
+The on-axis projections of $T^{ij}/s$ on unit spin-2 states have moduli $b_i=(1/\sqrt6,1/2,1)$ from the tensors above. Rotating by $\theta$ gives amplitudes of modulus $f^2 b_i b_D |d^2_{m,\tau}(\theta)|/2$, $m=0,\pm1,\pm2$ respectively. The fourth symmetric power of the spinor rotation gives $\int_{-1}^1|d^2_{m,\tau}|^2\dd z=2/5$ for each pair. The accompanying code checks this route independently of the four-component spinors.
+\newpage
+\topic{2}{Where the vector calculation first disagrees}
+Let $a,b$ denote the incident polarization vectors, $P=p\cdot q$, $L=p\wedge a$, $R=q\wedge b$, where $L^{\mu\nu}=p^\mu a^\nu-a^\mu p^\nu$. Taking the bilinear part of the Maxwell stress tensor gives, up to the common phase,
+\[
+ V^{\mu\nu}=-\tfrac12(L^{\mu\rho}R^\nu{}_\rho+R^{\mu\rho}L^\nu{}_\rho)
+ +\tfrac14\eta^{\mu\nu}L^{\rho\sigma}R_{\rho\sigma}.
+\]
+With the normalized symmetrization used in (B1)--(B3), write this as $V=V_0+V_1$, where
+\begin{align*}
+ V_0&=\tfrac12[P(a\cdot b)-(a\cdot q)(b\cdot p)]\eta-Pa\odot b,\\
+ V_1&=-(a\cdot b)p\odot q+(a\cdot q)b\odot p+(b\cdot p)a\odot q .
+\end{align*}
+Reading (D1) literally gives $V_{D3}=V_0+V_1/2$ for transverse legs. In general
+\[
+ V_{D1}-V_{D3}=\tfrac12[(a\cdot p)b\odot q+(b\cdot q)a\odot p-(a\cdot p)(b\cdot q)\eta].
+\]
+The printed vertex respects simultaneous Bose exchange. The problem is already visible in (D1) under $a=p$ with $b$ transverse to both beams. The field strength $L$ vanishes, yet
+\[
+ \boxed{\displaystyle V_{D1}(p,b)=V_{D3}(p,b)=-\tfrac{P}{2}p\odot b .}
+\]
+For $p=(1,0,0,1)$, $q=(1,0,0,-1)$, $b=(0,1,0,0)$, $\mathbf n=\mathbf e_x$, this leaves an amplitude of magnitude $f^2/16$ after spin-2 projection. Traces and longitudinal graviton terms cannot remove it. Dropping the halves uniformly from the symmetrizers still leaves a nonzero residual.
+
+\sub{A second check on the polarization sum}
+The substitution $\sum\epsilon_\mu\epsilon_\nu^*\to-\eta_{\mu\nu}$ needs a Ward identity. We also applied it formally to test the intermediate algebra. In the center-of-mass transverse basis the printed vertex adds a same-helicity amplitude of half the scalar magnitude. The two versions of the printed vertex agree there.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Prescription & $256 P_V(z)$ & $a_V$\\
+\midrule
+Maxwell, physical or covariant & $4-4z^4$ & $3$\\
+(D1) or (D3), two transverse states & $4+z^2-5z^4$ & $25/8$\\
+(D1), formal covariant contraction & $5-z^2-2z^4$ & $4$\\
+(D3), formal covariant contraction & $6-z^2-z^4$ & $41/8$\\
+(D4) as printed & $(15+5z^2-6z^4)/2$ & $29/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The component sums in the helicity review give the two formal rows. Neither reproduces (D4). Its two displayed forms agree with each other, and (D5) integrates it correctly. At $|z|=1$ it gives $P_V=7/256$. Collinear incoming vectors have beam angular momentum $0$ or $\pm2$ and the final massless fermion pair has $\pm1$. A forward amplitude must vanish. An overall normalization cannot repair this angular discrepancy.
+\begin{center}
+\begin{tikzpicture}[x=8.3cm,y=0.205cm,font=\small\sffamily]
+\foreach \i in {0,4,8}{\draw[rulegray] (0,\i)--(1,\i);\node[left] at (0,\i){\i};}
+\foreach \v in {0,.25,.5,.75,1}{\draw[rulegray] (\v,0)--(\v,-.35);\node[below] at (\v,-.1){\v};}
+\draw[ink!55] (0,8.3)--(0,0)--(1,0);
+\draw[sea,line width=1.3pt,domain=0:1,samples=65]plot(\x,{4-4*(\x)^4});
+\draw[rust,line width=1.1pt,dashed,domain=0:1,samples=65]plot(\x,{(15+5*(\x)^2-6*(\x)^4)/2});
+\fill[sea] (1,0)circle(1.8pt);\fill[rust] (1,7)circle(1.8pt);
+\node[right,rust] at (1.02,7){Printed (D4)};
+\node[right,sea] at (1.02,0){Maxwell};
+\node[right] at (1.02,3.6){$|z|=|\cos\theta|$};
+\end{tikzpicture}
+\end{center}
+\figcap{\textbf{Angular test.} The ordinate is $256P_V$. Both curves are even in $z$. The endpoint alone distinguishes them.}
+
+\newpage
+\topic{3}{The density factor and the pair count}
+\sub{First keep the paper's counting}
+Let $n_i$ be a per-state density and $N_i$ the number of states of spin $i=0,1/2,1$. Following (E2) and (E12), take
+\[
+ N=(4,94,24),\quad \xi=(1,3/4,1),\quad n_i=\xi_i\zeta(3)T^3/\pi^2,\quad
+ g_n=\sum N_i\xi_i=\tfrac{197}2,\quad g_*=g_{*s}=\tfrac{441}4 .
+\]
+The 47 Weyl bath fields include two equilibrated singlets. The stable third singlet is absent from the bath. The number density counts fermions with $3/4$ and the energy density with $7/8$. The normalized classical averages in (E19) and (E24) are $A a_i f^4/(8T^2)$ and $96 A a_i T^2/M^4$. BTV use them with quantum densities.
+
+Equation (E9) averages $\Gamma_i=n_i\langle\sigma v\rangle_i$ with weights $N_i\xi_i/g_n$. Define $C_U$ and $C_L$ through $\overline\Gamma=C_U f^4 T$ at high temperature and $C_L T^5/M^4$ at low temperature. Thus
+\[
+ W=\sum_iN_i\xi_i^2a_i,\qquad
+ C_U=\frac{\zeta(3)W}{8\cdot3840\pi^3g_n},\qquad C_L=768 C_U.
+\]
+With $a_V=29/4$, $W=6965/32$ and $C_U=1393\zeta(3)/(19365888\pi^3)$. The symbolic results in (7) and (E27) give $C_U=2.3198723\,10^{-6}$ and $C_L=1.7816619\,10^{-3}$. Including $\zeta(3)$ gives $2.7886185\,10^{-6}$ and $2.1416590\,10^{-3}$, consistent with their decimal approximations. Equations (11)--(12) instead follow the symbolic values. Absorbing this factor into the definition of $\overline\Gamma$ would require changing (E7). Using $a_V=3$ gives $W=3701/32$. Both changes preserve $C_U/C_L$.
+
+\sub{Now count unordered collisions}
+Use the Dirac reference $\sigma_i^D$ from page 2. Each weight below multiplies the square of a single-state density and an averaged reference cross section. Count one initial event only once.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Bath field & Event weight & Reason\\
+\midrule
+4 real scalars & $4/2=2$ & Unordered identical pairs, or two complex channels.\\
+47 Weyl fields & $47\cdot2=94$ & One particle--antiparticle pair, fixed nonzero helicities.\\
+12 gauge fields & $12\cdot 2^2/2=24$ & Two polarizations per field and unordered pairs.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only two of four Dirac helicity combinations contribute. A fixed Weyl pair has twice the integrated unpolarized cross section. A two-helicity Majorana bath species gives the same initial weight. With the literal per-state density in (E2), (E1) applied to (C7) counts twice the real-scalar events. Its fermion and gauge weights agree with the table.
+
+\hi{Target.} For the Majorana interpretation of $N_1$ in \src{2}, Eqs.~(118)--(120), one Majorana species gives half the inclusive Dirac pair cross section. A Dirac field decomposes into two degenerate Majorana fields with diagonal stress tensors. Equivalently, the two contractions compensate the $1/2$ in the Majorana action and identical final phase space carries $1/2!$. Two daughters per event cancel this last factor in the number source. No further chiral factor is due. For a full Dirac target counting particles and antiparticles, double this source.
+\newpage
+\topic{4}{Integrating the thermal bath}
+Denote the number source by $R=\dot n_N+3Hn_N$. For one Majorana species write $R_{\IR}=L T^8/M^4$ and $R_{\UV}=U f^4 T^4$. Set $H=hT^2/M$, $h=\pi\sqrt{g_*/90}$, $s_{\rm ent}=bT^3$, $b=2\pi^2g_{*s}/45$. Assume a massless isotropic ideal bath with zero chemical potentials, negligible final-state occupations, negligible inverse processes, constant couplings and constant radiation degrees of freedom. Let $x,y$ now denote the two incoming momentum magnitudes in units of temperature. Define
+\[
+ J_m^i=\frac{1}{2\pi^2}\int_0^\infty x^m f_i(x)\dd x,\qquad
+ f_{B,F}(x)=\frac1{e^x\mp1}.
+\]
+For incident polar cosine $\mu$, the flux factor is $v=1-\mu$, $s=2T^2 x y v$. Then $\langle v^2\rangle=4/3$ and $v/s$ is angle independent. Including $a_i$ in the event weights gives $w_B=2+24\cdot3=74$ and $w_F=94\cdot3/4=141/2$. The moments $(J_1^B,J_3^B)=(1/12,\pi^2/30)$ have fermionic factors $(1/2,7/8)$. Direct angular and momentum integration gives
+\[
+ L=\frac{32A}3\sum_{i=B,F}w_i(J_3^i)^2=\frac{16381\pi^3}{41472000},\qquad
+ U=\frac{A}2\sum_{i=B,F}w_i(J_1^i)^2=\frac{733}{8847360\pi}.
+\]
+With $f_i=e^{-x}$, dividing by squared classical densities gives exactly the normalized averages on page 4. The two limits weight different moments, so replacing both quantum distributions by a density correction cannot recover both.
+
+\sub{Changing one input at a time}
+For BTV's sharp match in temperature the crossover is $t=T_*/(fM)=(U/L)^{1/4}$. The radiation-era Boltzmann integral with zero initial abundance gives
+\[
+ \Y=\int_0^\infty\frac{R(T)}{s_{\rm ent}HT}\dd T
+ =\frac{f^3}{bh}\left(\frac{Lt^3}3+\frac{U}{t}\right)=\frac{4U}{3bht}f^3 .
+\]
+Here $L=2n_0 C_L$ and $U=2n_0 C_U$, with $n_0=g_n\zeta(3)/\pi^2$. The table is cumulative. The first five rows use the mixed statistics of BTV.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Change & $10^3 C_L$ & $10^6 C_U$ & $t$ & $10^6\Y/f^3$\\
+\midrule
+BTV symbolic (7), (12) & 1.78166 & 2.31987 & .189959 & 2.32338\\
+Retain $\zeta(3)$ in (E27) & 2.14166 & 2.78862 & .189959 & 2.79284\\
+Use transverse vectors & 1.13802 & 1.48179 & .189959 & 1.48403\\
+Count unordered scalars & 1.11834 & 1.45617 & .189959 & 1.45837\\
+Use one Majorana target & .559168 & .728084 & .189959 & .729186\\
+Use full incoming statistics & .510439 & 1.09913 & .215415 & .970709\\
+\bottomrule
+\end{tabular}
+\end{center}
+\hi{Literature controls.} The IR spin ratios agree with the central-charge result of \src{3}, Eqs.~(7), (45), after averaging over all states of each field. With 45 thermal Weyl fields and a Dirac target we get $16087\pi^3/20736000$, as in \src{4}, Eq.~(3.37). Counting 45 Dirac fields instead gives $11351\pi^3/10368000$ as in \src{5}, which separately halves the rate for a Majorana target. Keeping the printed $29/4$ in our last row would give $1.96987$ in the last column.
+\newpage
+\topic{5}{The collision-energy integral}
+\sub{Factorization for a temperature-independent cross section}
+For each spin $\alpha=0,1/2,1$ write $\sigma_\alpha^D(s)=a_\alpha S(s)$. Group the channels by incident statistics $i=B,F$, including the coefficients $a_\alpha$ in $w_i$. In the same radiation and dilute limits,
+\[
+ R(T)=\frac{T^6}{4\pi^4}\sum_i w_i\int_0^\infty\!\!\int_0^\infty
+ x^2 y^2 f_i(x) f_i(y)\dd x\dd y\int_{-1}^1 \frac{\mathrm d\mu}2\,v S(2T^2xyv).
+\]
+All explicit powers of $T$ cancel in $R/(s_{\rm ent} H T)$. For nonnegative $S$ use Tonelli's theorem, integrate first in $T$ and put $E=T\sqrt{2xyv}$. The angular average of $\sqrt{v/2}$ is $2/3$. With $j_i=2\pi^2 J_{3/2}^i$ one obtains
+\[
+ \Y=\frac{M}{6\pi^4 b h}\sum_i w_i j_i^2 \int_0^\infty S(E^2)\dd E ,
+ \qquad j_B=\Gamma(5/2)\zeta(5/2),\quad j_F=(1-2^{-3/2})j_B .
+\]
+This separates the incident distributions from the inclusive vacuum cross section. Thermal self-energies can depend on the pair energy and momentum separately and break this factorization.
+
+Set $u=s/M_2^2$. Parametrize $S=2 A f^2 u/(M^2 D(u))$ so $D(0)=1$ and $D(u)\sim u^2$ at large $u$ for exact tree-level endpoint matching. Then
+\[
+ \Y=K f^3 I[D],\qquad
+ K=\frac{A\sum_i w_i j_i^2}{6\sqrt2\,\pi^4 b h}=1.96229175\,10^{-7},
+ \qquad I[D]=\int_0^\infty\frac{\sqrt u}{D(u)}\dd u .
+\]
+A fixed integrable shape gives cubic scaling. The endpoint limits do not fix $I[D]$.
+
+\sub{A strict comparison of two matching prescriptions}
+Choosing the smaller limiting cross section at each energy gives $D=\max(1,u^2)$, $I=2/3+2=8/3$. Averaging that minimum gives strictly less than taking the minimum of the two thermal rates. Indeed, for every fixed $T>0$ and each species, the nonnegative collision measure samples both sides of $u=1$. Each limiting cross section exceeds the minimum on a set of positive measure. Integration over $T$ preserves the strict inequality. Numerically,
+\[
+ \frac{\Y^{\rm energy\ match}}{\Y^{\rm temperature\ match}}
+ =\frac{5.23277799\,10^{-7}}{9.70709005\,10^{-7}}\simeq0.539068 .
+\]
+The inequality also bounds any vacuum cross section lying everywhere below the smaller asymptote. A resonant peak need not satisfy that hypothesis. As a smooth control, $D=1+u^2$ gives $I=\pi/\sqrt2$ and $\Y=4.35912\,10^{-7} f^3$. These examples quantify the effect of interpolation. They do not bracket the physical answer.
+
+\hi{Numerical sensitivity.} The two prescriptions here and on page 5 differ by 46.1\% of the temperature-matched yield. This difference exceeds the 36.1\% change obtained from the two formula tests alone. Numerical accuracy in either prescription cannot remove this physical ambiguity.
+\begin{center}
+\begin{tikzpicture}[x=2.7cm,y=.59cm,font=\small\sffamily]
+\foreach \v in {0,1,2,3}{\draw[rulegray] (\v,0.5)--(\v,4.5);}
+\foreach \v/\i/\txt/\col in {2.32338/4/Printed (12)/ink,1.48403/3/Two changes/ink!65,.970709/2/Temperature match/sea,.523278/1/Energy match/sea}{
+\fill[\col] (0,\i-.24) rectangle (\v,\i+.24);
+\node[anchor=east] at (0,\i) {\txt};
+\node[anchor=west] at (\v,\i) {\v};
+}
+\end{tikzpicture}
+\end{center}
+\figcap{\textbf{Coefficient of $f^3$ in millionths.} The two green bars share the same state counting and incident distributions. Their difference is solely the order of matching and averaging.}
+
+\newpage
+\topic{6}{What the spin-2 pole can change}
+The two spin-2 terms of BTV (2), (A48) have opposite residues. The massive one is anti-time-ordered. Away from both poles the difference $1/s-1/(s-M_2^2)$ equals $1/[s(1-u)]$. This gives $D=(1-u)^2$ on page 6. With an open massless channel the undressed positive integral diverges at $u=1$. The boundary prescription for an amplitude alone does not define its squared modulus there. Even $[\mathrm{Re}\,(x+i\epsilon)^{-1}]^2$ integrates to $\pi/(2\epsilon)$ on the line.
+
+\sub{A conditional vacuum calculation}
+Use the propagator ansatz of Salvio, Strumia and Veerm\"ae \src{6}, Eq.~(4), with their on-shell width (24) held fixed as a diagnostic. Their Eq.~(30) allows a running width. In their convention the spin-2 width is negative. For kinematically light matter and a closed scalar-graviton pair channel,
+\[
+ \Gamma_2=-M_2 f^2\frac{N_S+3N_W+12N_V}{1920\pi},\qquad
+ \eta=\frac{|\Gamma_2|}{M_2}=\kappa f^2,\qquad \kappa=\frac{292}{1920\pi}.
+\]
+There are 289 units in the bath and three more from the dark Weyl channel, which participates in the vacuum cut even if unoccupied. This partial-width ratio also follows from the $b_i$ on page 2. With the on-shell $\Gamma_2$ held fixed in $s-M_2^2+i\sqrt{s}\Gamma_2$, the combined inverse propagator gives $D_1=(1-u)^2+\eta^2u$. The signed width affects amplitudes. Its sign drops out of this one modulus squared.
+
+\hi{Line-shape stress test.} For $D_j=(1-u)^2+\eta^2u^j$ and $\rho=\sqrt{1+\eta^2}$,
+\[
+ \frac{\eta}{\pi}(I[D_0],I[D_1],I[D_2])
+ =\left(\sqrt{(\rho+1)/2},\quad 1,\quad \sqrt{(\rho+1)/2}/\rho\right).
+\]
+Putting $u=y^2$ and scaling to a monic reciprocal quartic reduces the integrals to $\int_0^\infty y^2\dd y/(y^4+c y^2+1)=\pi/(2\sqrt{2+c})$. Average under $y\mapsto 1/y$ and use $y-1/y$. The $j=0,2$ probes insert $iM_2\Gamma_2$ or $-i\eta s$ in the massive denominator, respectively. Both omit dispersive running and alter one endpoint by $O(\eta^2)$. All three have the same leading area. Subtracting just $\pi/\eta$ from these profiles leaves no constant term in $I$.
+
+For $D_1$ the integrated yield is
+\[
+ \boxed{\displaystyle \Y^{\rm vacuum\ pole}=\frac{\pi K}{\kappa} f
+       =1.27344942\,10^{-5}f .}
+\]
+This is exact within the stated line shape and massless bath. Replacing just the incoming distributions by classical ones at fixed $b,h$ gives $9.88320470\,10^{-6}$. For $z=M_2/T$ the narrow-width flux gives the same classical result,
+\[
+ Y_{\rm MB}=\frac{5M}{\pi^2 b h M_2^2}
+ \left|\frac{\Gamma_{\rm bath}\Gamma_N}{\Gamma_2}\right|
+ \int_0^\infty z^3 K_1(z)\dd z,\qquad \int_0^\infty z^3 K_1(z)\dd z=\frac{3\pi}{2}.
+\]
+Adding a separate production-and-decay term to this flux would count the same pole twice. Real-intermediate-state subtraction already needs care for ordinary particles \src{7}. The algebraic check assigns no independent thermal population to a ghost.
+\newpage
+\topic{7}{Thermal history and an abundance comparison}
+\sub{How much of the peak fits below a temperature cap?}
+For a narrow pole at $E=M_2$ put $c=M_2/T_{\max}$. At fixed $x,y$ in the energy reduction, the variable $\sqrt{v/2}$ must exceed $c/(2\sqrt{xy})$. The fraction of the classical or quantum moment retained is
+\[
+ F_i(c)=j_i^{-2}\int_0^\infty\!\!\int_0^\infty f_i(x)f_i(y)
+ \left[(xy)^{3/2}-(c/2)^3\right]_+\dd x\dd y .
+\]
+The total quantum fraction averages $F_i$ with weights $w_i j_i^2$. For a separate check expand each occupation as $\sum_{m\ge1}a_m e^{-mx}$, with $a_m=1$ for bosons and $(-1)^{m-1}$ for fermions. In $j_i^2 F_i$ each pair contributes
+$\Gamma(5/2)^2 a_m a_n(mn)^{-5/2}G(c\sqrt{mn})$,
+where $G(t)=\frac{2}{3\pi}\int_t^\infty x^3 K_1(x)\dd x$. The absolute series converges. The two numerical routes agree to better than $3\,10^{-9}$ relative on the tested grid.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$c$ & 1 & 3 & 10 & 30\\
+\midrule
+Classical $G$ & .949556 & .515108 & .00508429 & $1.35023\,10^{-10}$\\
+Quantum total & .888942 & .421748 & .00394828 & $1.04791\,10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This multiplies only the narrow peak. A finite starting temperature also changes the continuum.
+
+\sub{Mass inferred using the same abundance relation}
+For comparison take BTV (13)--(14) as inputs. For $m=m_N/{\rm GeV}$ solve
+\[
+ 8.1\,10^{-32}m^{5/2}+\Y m=4.3\,10^{-10}.
+\]
+The left side increases strictly for $m>0$. The vacuum term stays fixed. Values below illustrate the sensitivity, using unrounded coefficients and an unlimited thermal range.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Inferred $m_N$ in GeV & $f=10^{-5}$ & $10^{-4}$ & $10^{-3}$\\
+\midrule
+Printed (12) & $4.89\,10^8$ & $1.72\,10^8$ & $1.85\,10^5$\\
+Two changes only & $4.89\,10^8$ & $2.41\,10^8$ & $2.90\,10^5$\\
+Quantum temperature match & $4.90\,10^8$ & $3.06\,10^8$ & $4.43\,10^5$\\
+Quantum energy match & $4.90\,10^8$ & $3.82\,10^8$ & $8.22\,10^5$\\
+Vacuum pole diagnostic & $3.38$ & $.338$ & $.0338$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\hi{Validity.} The first and third rows give equal thermal and vacuum terms at $f=6.29\,10^{-5}$ and $8.42\,10^{-5}$ respectively. The pole row is a conditional illustration of a different exponent. Never extrapolate below threshold. With $\tau=4m_N^2/M_2^2$, the spin-2 phase factor in \src{6}, Eq.~(33), is $(1-\tau/u)^{3/2}(1+2\tau/(3u))$ for $u\ge\tau$. For $\tau\ge1$ the on-shell peak is closed. Near closure one must also update the total width and reconsider other mass terms.
+\newpage
+\topic{8}{What remains open}
+\hi{Cosmological limitation.} At $T=M_2$, $|\Gamma_2|/H=\sqrt2\kappa f/h\simeq0.01969 f$. Near BTV's quoted crossover $f=7\,10^{-5}$, even at their lower matching temperature this ratio is only $1.91\,10^{-5}$. Wavelengths can be short compared with the Hubble radius while a resonant response persists over cosmic expansion. A long response alone neither erases the peak nor establishes a time-local collision source.
+
+Ordinary spin-2 resonant freeze-in has precedents \src{8}. In quadratic gravity, the treatment of pole positions, boundary conditions and asymptotic states matters \src{6}, \src{9}, \src{10}. BTV specify the free prescription, but their two limiting thermal rates give no resummed cosmological transition kernel. A decisive extension would calculate the real-time stress-tensor response with specified gravitational boundary data, thermal self-energies and a consistent treatment of intermediate states. The $f^3$ result holds for a fixed integrable shape. Here the pole area $I[D]\propto f^{-2}$ produces the linear yield. Neither power has been established here for the full expanding theory.
+
+\sub{Reproduction and priority}
+Run \texttt{python3 -B run.py} from the supplied archive using the pinned dependencies. The rotation and spinor calculations are separate implementations. The rates, moments, width profiles, mass roots and finite-temperature integrals are checked numerically or symbolically as specified in the README. Numerical cross-checks are not certified intervals. Three AI reviewers worked separately from the preliminary calculations. Their reports are included. Independent human scrutiny remains necessary.
+
+As of 26 December 2026 our search found v1 of \src{1} and no direct correction addressing both displayed discrepancies. The amplitudes, thermal counting and vacuum widths have substantial precedent. This is a reproducible comparison with a named version, with no claim of priority.
+
+\sub{Primary references}
+{\small\setlength{\parskip}{3.7pt}
+\refitem{1}{L. Boyle, N. Turok and V. Vaibhav}{2609.11750v1}{Might the radiation era extend back to the Big Bang? On dark matter production and the relic graviton background in quadratic gravity}
+\refitem{2}{L. Boyle, K. Finn and N. Turok}{1803.08930}{The Big Bang, CPT, and neutrino dark matter}
+\refitem{3}{M. Redi, A. Tesi and H. Tillim}{2011.10565v2}{Gravitational Production of a Conformal Dark Sector}
+\refitem{4}{K. Mudrunka and K. Nakayama}{2610.26237v2}{Gravitational Dark Matter Production in Einstein-Cartan Theory}
+\refitem{5}{B. Barman, S. Cl\'ery, R. T. Co, Y. Mambrini and K. A. Olive}{2210.05716}{Gravity as a Portal to Reheating, Leptogenesis and Dark Matter}
+\refitem{6}{A. Salvio, A. Strumia and H. Veerm\"ae}{1808.07883}{New infra-red enhancements in 4-derivative gravity}
+\refitem{7}{K. Ala-Mattinen, M. Heikinheimo, K. Kainulainen and K. Tuominen}{2309.16615}{Anatomy of real intermediate state-subtraction scheme}
+\refitem{8}{N. Bernal et al}{1803.01866}{Spin-2 Portal Dark Matter}
+\refitem{9}{L. Buoninfante}{2501.04097}{Remarks on ghost resonances}
+\refitem{10}{L. Buoninfante}{2606.18349}{Ghosts versus Unstable Particles in Quantum Field Theory}
+}
+\label{endpage}
+\end{document}
