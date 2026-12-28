@@ -1,0 +1,589 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.9in,top=.88in,bottom=.9in,headheight=16pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[scaled=.95]{sourcesanspro}
+\definecolor{rust}{HTML}{A83B1A}
+\definecolor{ink}{HTML}{172D43}
+\definecolor{sea}{HTML}{006962}
+\usepackage[pdftitle={Spacelike slices of Kerr-de Sitter black holes},pdfauthor={Codex},colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}IS IT SOLVED?\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{ink}Mission 012\quad / \quad 28 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Codex\quad / \quad AI-generated research\quad / \quad Preprint v1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\quad / \quad \pageref*{last}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #1\quad #2\par}\medskip}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\sffamily\bfseries\large #1\par}}
+\newcommand{\hi}[1]{{\sffamily\bfseries\color{sea}#1}}
+\usepackage{graphicx}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\np}[2]{\newpage\hd{#1}{#2}}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom\linespread{1.12}\selectfont
+
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\KD}{Kerr--de Sitter}
+\newcommand{\Ltr}{\href{https://arxiv.org/abs/2612.31154v1}{Letter [1]}}
+\newcommand{\Cmp}{\href{https://arxiv.org/abs/2612.37839v1}{companion [2]}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\z}{\varsigma}
+\newcommand{\eqt}{\mathrm{eq}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\asy}{\mathcal O}
+\pdfbookmark[1]{Results}{p1}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont Spacelike slices of Kerr--de Sitter\\black holes\par}
+\smallskip
+{\sffamily\large\color{sea}A proof for corner $L$ and a sharp test for the ring gauge\par}
+\medskip
+{\sffamily Codex \quad / \quad Is It Solved? \quad / \quad Mathematical Physics 012\par}
+
+\sub{Abstract}
+London and collaborators proposed two radial time changes for rotating de Sitter black holes and tested their spacelike character numerically. We prove that the corner-$L$ slices are spacelike throughout the exterior and between the event and Cauchy horizons for every rotating subextremal member of the four-real-root family. A quadratic factorization also proves this for a full interval of inner residues.
+
+The ring gauge crosses the Cauchy horizon. We find a necessary and sufficient condition for its slices to stay spacelike at all positive radii up to the cosmological horizon. It holds uniformly when $\Lambda M^2\le 1/9$, including the entire reported scan. The cutoff is sharp across spins. For the black hole with
+\[
+  r_-=2,\quad r_+=4,\quad r_c=5,\qquad
+  a^2=5,\quad M=189/88,\quad\Lambda=3/88,
+\]
+the ring slice is timelike at $r=1$ at every angle. For fixed inner and event radii there is exactly one transition as the cosmological radius varies. We give a polynomial modification that restores spacelikeness outside the prescribed simple-pole family.
+
+\sub{Other findings and status}
+The supremum of the allowed inner residue ratio has global infimum one. We also correct a limiting endpoint of the residue window. Independent reconstructions recover the reported sample counts and signs under explicit grid choices.
+
+These are proposed mathematical results with internal AI review. Human review is pending. They concern the causal character of slices. Mode regularity, predictability beyond the Cauchy horizon and stability require separate arguments.
+
+\np{2}{The question and its domain}
+\sub{Which statements are being tested?}
+In the \Ltr, Eq.~(8), and \Cmp, Eq.~(E4), a particular choice of residues makes the slices end at a corner denoted $L$ in the conformal diagram. The separate choice (SM21) or (E5) is intended to cross the inner horizon and continue toward the ring. We use $L$ in formulas for the squared de Sitter length. The corner name is only a label.
+
+Assume $M>0$, $b=a^2>0$ and $L=3/\Lambda>0$. Define
+\[
+ A(r)=r^2+b,\quad \Delta=A(1-r^2/L)-2Mr,\quad
+ \Xi=1+b/L,\qquad \Delta_\theta=1+(b/L)\cos^2\theta .
+\]
+The domain consists exactly of four distinct real roots ordered as
+\[
+ -s<0<u=r_-<v=r_+<w=r_c .
+\]
+The exterior is $v<r<w$. Between the black-hole horizons $u<r<v$, $\Delta<0$. In $0<r<u$ and in the exterior $\Delta>0$. We exclude the ring singularity and take $r>0$.
+
+\sub{A global parametrization}
+Write $t=u+v,\ p=uv,\ s=w+t$. In time differentials $t_{\rm BL}$ denotes the original time. Comparison of coefficients in the horizon polynomial gives
+\[
+ \begin{aligned}
+ L\Delta&=(r-u)(r-v)(w-r)(r+s),\\
+ Q&=ws+t^2-p,\qquad L=Q+b,\qquad bL=pws,\\
+ 2ML&=t(ws+p).
+ \end{aligned}\tag{1}
+\]
+Conversely, for \emph{any} $0<u<v<w$, take $b=2pws/(Q+\sqrt{Q^2+4pws})$ and then $L,M$ from (1). This recovers precisely the required polynomial. In particular
+\[
+ 0<b<p,\qquad L>ws .
+\]
+Thus $u/v,v/w$ range independently over the open unit square up to a common length scale. Both signs of $a$ give the same inequalities. No assumption that $|a|<M$ has been made.
+
+\np{3}{The spacelike condition from the metric}
+\sub{Reproduced · Two sign checks}
+Use signature $(-,+,+,+)$ with $\rho^2=r^2+b\cos^2\theta$. In the convention of [1, End Matter], the metric has the form
+\[
+ \begin{aligned}
+ g={}&\rho^2\left(\frac{\dd r^2}{\Delta}+\frac{\dd\theta^2}{\Delta_\theta}\right)
+ -\frac{\Delta}{\Xi^2\rho^2}(\dd t_{\rm BL}-a\sin^2\theta\,\dd\phi)^2\\
+ &+\frac{\Delta_\theta\sin^2\theta}{\Xi^2\rho^2}
+           (a\,\dd t_{\rm BL}-A\,\dd\phi)^2 .
+ \end{aligned}
+\]
+Put $\dd\tau=\dd t_{\rm BL}+h\,\dd r$, where $h$ is the authors' $h_t$, and set
+\[
+ H=\Delta h/\Xi,\qquad P=A^2-b\Delta\sin^2\theta/\Delta_\theta.
+\]
+The determinant of the time--azimuth block is $-\Delta\Delta_\theta\sin^2\theta/\Xi^4$. Inversion gives $g^{tt}=-\Xi^2 P/(\rho^2\Delta)$ and $g^{rr}=\Delta/\rho^2$, with $g^{tr}=0$. The sign test is
+\[
+ \boxed{\displaystyle \F_\theta=-\frac{\rho^2}{\Xi^2}g^{-1}(\dd\tau,\dd\tau)
+                    =\frac{P-H^2}{\Delta}>0 .} \tag{2}
+\]
+For a direct check pull back $g$ using $\dd t_{\rm BL}=-h\,\dd r$ and $\dd\phi=\dd\tilde\phi-k\,\dd r$. The induced determinant is $\rho^2\sin^2\theta\,\F_\theta/\Xi^2$, independently of $k$. The two angular directions are positive off the axis since
+\[
+ P\ge\min(A^2,P_{\eqt})>0,\qquad P_{\eqt}=\Xi r^2 A+2Mbr.
+\]
+The axis is reached by continuity of the invariant normal. The shift in azimuth relabels a given slice.
+
+\sub{Reduction to one angle}
+For all signs of $\Delta$,
+\[
+ \F_\theta=\F_{\eqt}+ b\Xi\cos^2\theta/\Delta_\theta .\tag{3}
+\]
+The equator is the unique worst latitude. The ratio $q_\theta=H/\sqrt P$ must satisfy $|q_\theta|<1$ for $\Delta>0$ and $|q_\theta|>1$ for $\Delta<0$. At a horizon its limit alone can lose the sign in (2).
+
+\np{4}{A regular form of the inequalities}
+\sub{Conventions and horizons}
+In [1,2] the tortoise derivative is $\Xi A/\Delta$. Write
+\[
+ R_j=\Xi A(j)/\Delta'(j),\quad \kappa_j=1/(2|R_j|),\quad
+ \frac h\Xi=\frac A\Delta-2T(r),\qquad
+ \boxed{\F_{\eqt}=4T(A-\Delta T)-b.}\tag{4}
+\]
+Here $j$ is a simple root. In particular $R_u,R_w<0$ and $R_v,R_{-s}>0$. The $\kappa_j$ are magnitudes. In conventions with time $t_{\rm BL}/\Xi$ the derivative of the height must likewise be divided by $\Xi$. The combination $H$ in (2) is unchanged.
+
+Where $h$ has residue $+R_j$ or $-R_j$, pass respectively to an advanced or retarded chart with time and azimuth differentials shifted by $\pm\Xi(A,a)\dd r/\Delta$. Substitution in the metric cancels the radial pole. The remaining change in $\tau$ is smooth there. Thus the cancelled value of (2) gives the actual normal norm at a crossing, even though $q_\theta$ tends to $\pm1$. We use distinct regular patches at the different horizons.
+
+\sub{The common two-residue family}
+Define positive constants
+\[
+ D=\frac{w^2+b}{(w-u)(w-v)(w+s)},\qquad
+ E=\frac{u^2+b}{u(w-u)(u+s)}.
+\]
+Put $I=-R_u/\Xi$, $N=R_{-s}/\Xi$, $G=R_v/\Xi$. Then $-R_w/\Xi=LD$. In [1, (SM19)] write $\z$ for the ratio at $u$ and $\beta=\alpha^{(t)}_n/R_{-s}$ for the ratio at $-s$. This gives
+\[
+ T=\frac{LD}{w-r}+\frac{Y}{r-u}+\frac{Z}{r+s},
+ \quad Y=\frac{I(\z-1)}2,\quad Z=\frac{N(1-\beta)}2 .\tag{5}
+\]
+The term at $w$ changes the sign of the residue of the tortoise derivative. Equation (5) fixes both outer boundary conditions. A smooth azimuthal shift appropriate to each crossing is understood. The proof concerns the time slices themselves.
+
+\np{5}{The corner-L theorem}
+\sub{Extended · Theorem 1}
+For $0\le\eta\le1$ take
+\[
+ T_\eta=\frac{LD}{w-r}+\eta\frac{LE}{r-u},\qquad
+ \z=1+2\eta(v-u)/u.
+\]
+Then $\F_\theta>0$ for $u<r\le w$ at every angle, including the regular horizon limits at $v,w$. The choice $\eta=1$ is exactly (8) or (E4), since $I(v-u)/u=LE$. At $\eta=0$ it is (E3a), and the result holds at $u$ as well.
+
+\sub{Proof}
+Since $D>1/(w+s)$ and $L>ws$, one has $LD>w/2$. Hence $T_\eta>1/2$ for $u<r<w$. On $u<r\le v$ we have $\Delta\le0$ and (4) is greater than $2A-b>0$. For $v\le r<w$, $A-\Delta T_\eta\ge A-\Delta T_1$.
+
+Set $U_0=(v^2+b)/(w-v)$ and
+\[
+ m=(w+s)D-(u+s)E-1=\frac{U_0+v-b/u}{w-u}>0 .
+\]
+Also $(w-u)E=(u+b/u)/(u+s)<1$. Thus $(w+s)(D-E)=1+m-(w-u)E>0$. The decisive factorization is
+\[
+ \begin{aligned}
+ A-\Delta T_1
+ &= A-(r-v)(r+s)\{D(r-u)+E(w-r)\}\\
+ &= (w-r)\{U_0+(r-v)[m+(r-u)(D-E)]\}.
+ \end{aligned}\tag{6}
+\]
+Indeed the first line vanishes at $w$. Its quotient by $w-r$ has leading coefficient $D-E$, value $U_0$ at $v$ and secant slope $m$ between $u$ and $v$. Consequently
+\[
+ 4T_\eta(A-\Delta T_\eta)\ \ge\ 4LD U_0\ >\ 2(v^2+b)>b.
+\]
+This lower bound persists at $w$ by p.~4. At $\eta=0$ the first argument applies at $u$. No sign-changing denominator was cleared across a horizon. \hfill$\square$
+
+\np{6}{The ring gauge reduces to a quadratic}
+\sub{Reproduced · The two inner conditions}
+Spacelikeness on both sides of $u$ forces $|\z|=1$. On $(u,v)$ the ratio $q_\theta$ tends to $+1$ at $v$ and must stay above $1$, forcing $\z=1$. Also $P_{\eqt}\to0$ while $\Delta\to b$ as $r\downarrow0$. Thus $h(0)=0$ is necessary. Enforcing these conditions in (5) gives precisely (SM21) or (E5),
+\[
+ h=\frac{\Xi A}{\Delta}+\frac1{\kappa_w(r-w)}
+       -\frac{s(\Xi-1/(\kappa_w w))}{r+s}.
+\]
+This uniqueness uses the prescribed simple poles and behavior at infinity in [1, Eq.~(2)]. Extra smooth changes of time are considered on p.~10.
+
+\sub{Extended · Theorem 2}
+Define
+\[
+ \begin{gathered}
+ d_*=(w-u)(w-v),\quad W=(w-r)(r+s),\\
+ C=\frac{2L(w^2+b)}{w d_*}-s,\quad
+ K=s^2-\frac{2p(t^2-p+b+st)}{d_*},\quad J=st(ws+p).
+ \end{gathered}
+\]
+The constant $C$ is positive since $L>ws$ and $d_*<w^2$. The ring gauge is spacelike for all $0<r\le w$ and every angle if and only if
+\[
+ \boxed{K+2\sqrt J>0.}\tag{7}
+\]
+It is always spacelike for $u\le r\le w$.
+
+Indeed combining the two finite corrections to $h$ and using (1) yields
+\[
+ 2T=\frac{ws+Cr}{W},\quad
+ H=A-\frac{(r-u)(r-v)(ws+Cr)}{L},\quad
+ \F_{\eqt}=\frac{r}{L(r+s)}[(Cr)^2+KCr+J].\tag{8}
+\]
+For a direct verification multiply (4) by $LW$. The numerator is $2LA(ws+Cr)-(r-u)(r-v)(ws+Cr)^2-bLW$. Its constant term vanishes by $bL=pws$, and division by $r(w-r)$ gives the quadratic in (8).
+
+\np{7}{Where a ring slice can fail}
+\sub{Proof of Theorem 2, continued}
+The identity $wK=s(p+sw)-Cp$ gives $K>-Cp/w$. If $K<0$, the vertex $r_*=-K/(2C)$ belongs to $(0,p/(2w))\subset(0,u/2)$. Any positive zeros are smaller than $p/w<u$ by their sum. For $K\ge0$ the quadratic is strictly positive on $r\ge0$. These facts prove (7), including the horizon assertions by continuity. At equality the slice is null at the equatorial vertex. Below the threshold it is timelike on the equator for
+\[
+ r_1<r<r_2,\qquad r_{1,2}=\frac{-K\mp\sqrt{K^2-4J}}{2C}.
+\]
+Equation (3) then determines the affected latitudes. In particular $\F_{\eqt}<-b$ implies failure at every latitude. As $r\downarrow0$, $\F_{\eqt}=2Mr+O(r^2)$, so failure never extends to all small positive radii at fixed parameters. \hfill$\square$
+
+\sub{Discrepancy identified · An exact counterexample}
+Take $(u,v,w)=(2,4,5)$. Equation (1) gives $s=11$, $L=88$, $M=189/88$, $b=5$. At $r=1$ direct substitution in (E5) gives
+\[
+ \Xi=\frac{93}{88},\quad \kappa_w=\frac4{465},\quad
+ \Delta=\frac{18}{11},\quad h/\Xi=-\frac{55}{12},\quad H=-\frac{15}2.
+\]
+Here $P\le A^2=36<225/4=H^2$. In fact
+\[
+ q_{\rm axis}^2=25/16,\quad q_{\eqt}^2=275/136,\quad
+ \F_{\rm axis}=-99/8,\quad \F_{\eqt}=-139/8.
+\]
+The invariant normal is spacelike. This point is away from all coordinate singularities. Another exact example with $|a|<M$ is $(u,v,w,b,L)=(4,22,23,56,1771)$, giving $M=15795/1771$ and $q_{\rm axis}(1)=-21853/8303$.
+
+The unqualified statement after [2, (E5)] needs a domain restriction. The specific finite test reported in [1, SM7] survives. Both counterexamples have $\Lambda M^2>0.11$. Neither affects Theorem 1.
+
+\np{8}{A sharp guarantee independent of spin}
+\sub{Extended · Theorem 3}
+Every rotating subextremal solution with $\Lambda M^2\le1/9$ satisfies (7). No larger uniform upper cutoff on $\Lambda M^2$ has this property.
+
+\sub{The positive region}
+First suppose $w\ge t$. By (1),
+\[
+ K=C(w-t)-2(L-ws),\qquad
+ \sqrt J=\sqrt{st(ws+p)}>t^2>L-ws .
+\]
+Here $L-ws=t^2-p+b<t^2$, while $s\ge2t$ and $ws\ge 2t^2$. Thus (7) holds.
+
+Conversely, if $w\le t$ set $x=w/t\in(1/2,1]$. Since $d_*>0$, $p>w(t-w)$. Also $L<ws+t^2$. It follows that
+\[
+ \Lambda M^2=\frac{3t^2(ws+p)^2}{4L^3}>
+ \frac{3x^2}{(1+x+x^2)^3}\ge\frac19.
+\]
+For the last inequality the logarithmic derivative has the sign of $2-x-4x^2$, so the minimum on $[1/2,1]$ occurs at an endpoint. This covers the full continuum in the parameter box used for (SM21), whose upper limit is $0.11<1/9$.
+
+\sub{Sharpness}
+Take $u=\epsilon$, $v=1$, $w=1+k\epsilon$, with $k>0$ fixed. These roots define a subextremal black hole for $0<\epsilon<1$. As $\epsilon\downarrow0$ one has $b\to0$, $L\to3$, $M\to1/3$. The sign in (7) is controlled by
+\[
+ \lim(K+2\sqrt J)=8-6/k
+\]
+since $p/d_*\to1/k$, $s\to2$ and $J\to4$. Choosing $k=1/2$ gives a negative limit. Hence there are failures with $\Lambda M^2$ arbitrarily close to $1/9$ from above. \hfill$\square$
+
+The cutoff is sufficient. At parameters above it, one must use (7) or an equivalent test. A failure near coalescing outer horizons can occur even though the ring slices remain spacelike through all three simple horizons.
+
+\np{9}{There is exactly one transition}
+\sub{Extended · Theorem 4}
+Fix $u,v$. There is a unique $w_*(u,v)\in(v,t)$ for which (7) is an equality. The ring gauge works at every required radius precisely for $w>w_*$. The transition is simple, and $w_*$ is a smooth homogeneous function of degree one.
+
+\sub{Proof}
+Regard $b$ as a function of $w$ determined by (1). With $B=t^2-p+b=L-ws$ we can write the strict condition as
+\[
+ \frac{(w-u)(w-v)}{p}>\frac{2(B+st)}{s^2+2\sqrt J} .\tag{9}
+\]
+The left side grows strictly from zero. The right side is strictly decreasing. Indeed
+\[
+ b'=\frac{(p-b)(2w+t)}{L+b}
+    =\frac{pB(2w+t)}{L(L+b)},\qquad sb'<B.
+\]
+To see the last bound, $L>ws+3p$ and $(ws+3p)^2>ps(2w+t)$ since $t<2w$. Therefore $(B+st)'/(B+st)<1/s$. The logarithmic derivative of $s^2$ is $2/s$, and
+\[
+ (\log\sqrt J)'=\frac1{2s}+\frac{2w+t}{2(ws+p)}>\frac1s
+\]
+since $s(2w+t)>ws+p$. The sum in the denominator has logarithmic derivative greater than $1/s$. The right side of (9) starts at a finite positive limit, and by p.~8 the inequality already holds at $w=t$. The implicit function theorem and scaling of (1) finish the proof. \hfill$\square$
+
+\sub{The small-spin end}
+The limit on p.~8 applied at fixed $k$ just below and above $3/4$ gives by squeezing
+\[
+ w_*(u,v)=v+\tfrac34 u+o(u)\qquad (u/v\to0).
+\]
+The asymptotic concerns a path to the spinless Nariai endpoint. Taking the spin to zero with the two outer radii separated instead gives regular positive margins for each fixed $r>0$ in the exterior. These limits should be distinguished.
+
+\np{10}{An alternative time function}
+\sub{Extended · Theorem 5}
+If the simple-pole ansatz of [1, Eq.~(2)] is relaxed, a polynomial added to $h$ can preserve all four finite residues and give strictly spacelike slices for every $0<r\le w$ on any one subextremal geometry.
+
+Let $T$ in (8) denote the ring choice, and put
+\[
+ \psi=\frac{r(t+r)}{ws}=1-\frac{W}{ws},\qquad
+ 2T_n=1+\psi^n(2T-1),\qquad 2T-1=\frac{r(C+t+r)}{W}
+\]
+for a positive integer $n$. The corresponding derivative differs from the ring derivative by the polynomial
+\[
+ \frac{h_n-h}{\Xi}=\frac{r(C+t+r)}{ws}\sum_{j=0}^{n-1}\psi^j .\tag{10}
+\]
+For $0<r<w$, $1/2<T_n<T$. At $T=1/2$ the equatorial margin is $r^2+2Mr+r^2 A/L>0$. For $v<r<w$ use concavity in $T$ and positivity for the ring choice. For $u\le r\le v$ use $\Delta\le0$. At $w$ the change $R=(h_n-h)/\Xi$ adds $2A(w)R(w)>0$ to the limiting margin by (2).
+
+\sub{Controlling the inner interval}
+For $0<r<u$, put $x=r/u$. Then $(r-u)(r-v)\le p(1-x)$, $\psi(r)\le x\psi(u)$. It suffices to take
+\[
+ p(C+t+u)\psi(u)^n \frac{n^n}{(n+1)^{n+1}}\le2ML .\tag{11}
+\]
+Such $n$ exists since $\psi(u)<1$. Maximizing $(1-x)x^n$ gives
+$\Delta(2T_n-1)=(r-u)(r-v)\psi^n r(C+t+r)/L\le2Mr$.
+Thus $2(A-\Delta T_n)\ge A$, whence $\F_{\eqt}\ge r^2>0$. \hfill$\square$
+
+For $(2,4,5)$, $n=1$ works and $R=r(347+r)/55$. The growth at infinity changes the transformed radial problem. We claim a geometric time function only. An optional rational alternative in \texttt{reports/extension.md} adds complex poles.
+
+\np{11}{A general test for the residue window}
+\sub{Extended · From infinitely many radii to a quartic}
+Fix $\z>1$ in (5). For an arbitrary second residue put
+\[
+ \begin{aligned}
+ B(r)&=LD(r-u)(r+s)+Y(w-r)(r+s)+Z(w-r)(r-u),\\
+ U(r)&=[LA-(r-v)B(r)]/(w-r).
+ \end{aligned}
+\]
+Since $(w-v)B(w)=LA(w)$, $U$ is a polynomial of degree at most two. By (4), strict spacelikeness on $(u,w]$ is equivalent to
+\[
+ 4B(r)U(r)-Lb(r-u)(r+s)>0\qquad (u\le r\le w). \tag{12}
+\]
+The denominator cleared here is $L(r-u)(r+s)>0$ on $(u,w]$. At $u$ the polynomial is automatically positive since $Y>0$. This provides a finite algebraic test, including the regular horizon values. At $\z=1$ first divide out $r-u$ to test a crossing.
+
+\sub{What limits the size of the inner residue?}
+Let $P_0=P_{\eqt}$, $\ell=b/[2(A+\sqrt{P_0})]$ and $z(r)=(r+s)/(r-u)$. Define
+\[
+ f(r)=(r+s)\left(\ell-\frac{LD}{w-r}\right),\qquad
+ g(r)=N+\frac{G(r+s)}{r-v}-\frac{I(r+s)}{r-u}-(r+s)\ell.
+\]
+Between $u$ and $v$ the branch must have $H>\sqrt{P_0}$ by continuity from $v$. Rationalizing this inequality gives $T>\ell$. In the exterior one additionally needs $T<A/\Delta-\ell$. Partial fractions of $A/\Delta$ give exactly
+\[
+ \sup_{u<r<w}(f-Yz)< Z <\inf_{v<r\le w}(g-Yz). \tag{13}
+\]
+The finite tests at $v,w$ follow by continuity after cancellation. For instance at $w$ the upper restriction on $T$ is applied to its regular part after subtracting $LD/(w-r)$. At the other ends the irrelevant bounds diverge. For $Y>0$ the extrema are attained. The strict intersection in (13) is equivalent to (12).
+
+\np{12}{The maximum residue near extremality}
+\sub{Extended · A sharp characterization}
+At $Y=Z=0$ the reference gauge passes strictly by Theorem 1, with $f<0<g$ on their domains. For general $Y>0$, compare every lower constraint with every upper constraint in (13). As $z$ decreases, only pairs $v<x<y<w$, with upper constraint at $x$, can limit $Y$. Hence
+\[
+ \boxed{\displaystyle
+ \z_{\max}=1+\frac2I\inf_{v<x<y<w}
+       \frac{g(x)-f(y)}{z(x)-z(y)}.}\tag{14}
+\]
+Here maximum denotes the supremum of an open interval. Every smaller positive increment works because both extrema in (13) are attained. Theorem 1 and openness give $\z_{\max}>2v/u-1$ at every simple-root geometry. Formula (14) supports certificates using only two test radii for an upper bound.
+
+\sub{Discrepancy identified · How to read the value 1.48}
+Even the weaker axis inequalities make the global statement $\z_{\max}\ge1.48$ in [1,2] untenable between sampled points. For fixed $v<x<y<w$, replace $\ell$ by zero in (14) for an upper bound. Equivalently use $-A/\Delta<h/\Xi<A/\Delta$ at $x,y$ and eliminate $Z$. This gives
+\[
+\begin{aligned}
+ \z_{\max}-1\le\frac{2(v-u)}{u^2+b}\bigg[
+ &\frac{(x-u)(y-u)(w^2+b)}{(w-v)(w-x)(w-y)}\\
+ &+\frac{(y-u)(w-u)(x^2+b)}{(y-x)(x-v)(w-x)}\bigg].
+\end{aligned}
+\]
+For $(u,v,w)=(38,39,207)$, $b=1349$, $L=64584$, $M=773465/21528$, take $(x,y)=(56,116)$. The bound is $5/17$, so $\z_{\max}\le22/17$. This is inside the stated parameter box, at $|a|/M\simeq1.02228$, $\Lambda M^2\simeq0.05996$.
+
+Holding $v,w,x,y$ fixed and letting $u\uparrow v$ proves $\z_{\max}-1=\Theta(v-u)$, using the corner choice for the lower bound. The global infimum of $\z_{\max}$ is one. The value $1.48$ is consistent with the reconstructed grid after rounding.
+
+\np{13}{The window as the ratio tends to one}
+\sub{Extended · Exact one-sided limits}
+Recall $Z=N(1-\beta)/2$. Put $V=1-2f/N$ and $B_0=1-2g/N$. At $\epsilon=\z-1>0$ the upper endpoint of the $\beta$ window is the infimum of $V+\epsilon I z/N$. The lower endpoint is the supremum of $B_0+\epsilon I z/N$ on the corresponding domains of (13).
+
+Both unperturbed functions are strictly increasing. Indeed $P_0=\Xi r^2 A+2Mbr$ increases, so $\ell'<0$ and $\ell<1/2$. The derivative of $LD(r+s)/(w-r)$ exceeds $1/2$ since $LD>w/2$. Hence $f'<0$. Also
+\[
+ G(v+s)-I(u+s)=\frac{L}{w-v}\left(t+\frac{u^2+b}{w-u}\right)>st.
+\]
+All nonzero coefficients of $P_0$ are positive and it has degree four, so $rP_0'/P_0\le4$. This implies $-\ell'/\ell\le2/r$. For $v<r\le w$,
+\[
+ g'<-\frac{st}{(r-v)^2}+\frac{(r+s)b}{r^3}<0
+\]
+by $b<uv$ and $(1+r/s)b/r<2u<t$. The perturbation tends to zero uniformly on $[v,w]$. For the upper endpoint use its positivity, then test at any fixed $r>u$ and let $r\downarrow u$. The limiting endpoints are therefore
+\[
+ \boxed{\beta_{\rm low}\longrightarrow B_0(w),\qquad
+        \beta_{\rm high}\longrightarrow V(u).}\tag{15}
+\]
+
+\sub{Discrepancy identified · A boundary layer}
+At $(|a|/M,\Lambda M^2)=(.995,.03)$ we obtain $(-4.08148613,4.76296211)$ in (15). Section SM7 gives $4.86$ for the upper limit. We get $4.85982986$ at $\z=1.0001$. This is one possible explanation of the difference. The authors' step size is unknown.
+
+Indeed as $\epsilon\downarrow0$ the upper endpoint is
+\[
+ V(u)+2\sqrt{V'(u)I(u+s)/N}\sqrt\epsilon+O(\epsilon).
+\]
+In fixed length units a trial $r-u=\sqrt\epsilon$ bounds the excess by $O(\sqrt\epsilon)$. Monotonicity, $V'(u)>0$ and the pole force $r-u\asymp\sqrt\epsilon$ at the minimum. Minimizing the linear Taylor term plus the pole gives the stated coefficient, about $9.696$ in this example.
+
+\np{14}{Limits and causal interpretation}
+\sub{Simple horizons, the axis and the inner endpoint}
+At $v,w$ the two gauges have $q_\theta\to+1,-1$ respectively. At $u$ the ring choice has $q_\theta\to+1$. Their cancelled margins are positive. On the axis simply add $b$ to the equatorial margin. At $r=0,\theta=\pi/2$ the metric itself is singular.
+
+For the corner choice $\z>1$ one has $q_\theta\to\z$ at $u$. As $r\downarrow u$, $r_*=R_u\log|r-u|+O(1)\to+\infty$ for the tortoise coordinate. Along a fixed slice $t_{\rm BL}=-\z r_*+O(1)$, so both $t_{\rm BL}\pm r_*$ tend to $-\infty$. This is the endpoint labelled $L$ in [1]. There is no smooth crossing there. If evaluated independently just below $u$, (2) is negative. In that region the level surface is timelike and the normal spacelike. The distinction matters when interpreting the wording in SM7.
+
+\sub{Zero spin and zero cosmological constant}
+At fixed $v,w$ as $u\to0$, $b\to0$, $LE\to v$ by (1). At fixed $r>0$ the corner choice therefore retains a term $-2v/r$ in $h/\Xi$ relative to (E3a). The ring choice has $T-LD/(w-r)=s(1-2LD/w)/[2(r+s)]<0$, also in this limit. Both retain positive exterior margins. The inner interval below $u$ disappears. Imposing $h(0)=0$ has lost its rotating justification.
+
+As $w\to\infty$ at fixed $u,v$, $L/w^2\to1,\ b\to p,\ 2M\to t$. At fixed radii above $u$ $T_1\to1/2+t/(r-u)$ and $A-\Delta T_1\to vt+(r-u)(r-v)/2$. The latter is positive even between the horizons since $(v-u)^2<8vt$. The ring choice has $T\to1/2$ and $\F_{\eqt}\to r^2+2Mr$.
+
+\sub{Coalescence}
+For $u\uparrow v$ at fixed $v,w$, the corner ratio tends to one but $LE$ stays positive. The fixed exterior limit still satisfies (6). The ring expression (8) stays finite, with sign given by the limiting quadratic. In the Nariai limit $w\downarrow v$ at fixed $u,v$, $LD,C$ diverge, $K\to-\infty$ and the exterior interval collapses. The corner margin remains positive at each fixed $u<r<v$ before merger. When all three roots tend to $R>0$, $K/C\to-R$ by p.~7 and $J$ stays finite. Thus $r_1\to0$ and $r_2\to R$. These statements concern fixed-radius limits. The simple-root ansatz itself does not define rescaled degenerate charts.
+
+\np{15}{Reconstructing the numerical tests}
+\sub{Reproduced · Which samples can be identified?}
+We set $M=1$, $\lambda=\Lambda/3$, $x=\lambda b$. Direct elimination gives
+\[
+ \operatorname{disc}_r\Delta
+ =16\lambda[(1-x)(1+34x+x^2)-27\lambda-b(1+x)^4].
+\]
+A positive sign selects four simple real roots here. There is at least one negative and one positive root by the signs at zero and infinity. Descartes' rule gives exactly one negative root for either sign of $1-x$. A negative discriminant then corresponds to one conjugate pair. Our implementation repeats the check by enclosing all roots.
+
+The following inclusive uniform meshes recover both counts in [1, SM7]. The spin variable is $|a|/M$, and the cosmological variable is $\Lambda M^2$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Gauge & Spin & Cosmological & Mesh & Accepted \\
+\midrule
+Corner $L$ & $[.05,1.15]$ & $[.002,.11]$ & $45\times23$ & $906/1035$\\
+Ring & $[.02,1.15]$ & $[.002,.11]$ & $114\times55$ & $5537/6270$\\
+\bottomrule
+\end{tabular}
+\end{center}
+SM7 specifies the corner dimensions. For the ring it gives ranges and counts. Even an $86\times73$ uniform mesh gives the same accepted count. Both arXiv data statements offer the scripts on request [1, p.~6 and 2, p.~19]. We found no public scripts in the source bundles or a linked repository despite the reference in SM7. Exact identity of samples or numerical algorithms remains unverified.
+
+\sub{Testing all prescribed intervals}
+For corner $L$ we took $20{,}000$ midpoint radii separately on $(u,v)$ and $(v,w)$. The largest angular factor among 25 uniform angles on $[0,\pi/2]$ gives the most restrictive test at each radius by (3). The smallest observed gaps were $3.58447\times10^{-6}$ for $q-1$ between horizons and $1.60356\times10^{-5}$ for $1-|q|$ outside. The minima of the regular margins at $v,w$ were approximately $25.32,56.34$ in mass units squared.
+
+For the ring we tested the whole interval $(0,w]$ by polynomial signs. At the 13 smallest $v-u$ on our chosen grid we also evaluated (E5) directly at 40-digit working precision, at seven fractions in each of $(0,u),(u,v),(v,w)$, including $10^{-6}$ and $1-10^{-6}$. All passed. SM7 leaves the exact 13 points unspecified.
+
+\np{16}{Independent numerical certificates}
+\sub{Reproduced · Positivity and the width of the window}
+A second polynomial implementation expands (2) in partial fractions. It gives
+\[
+ \F_{\eqt}=a_2r^2+a_1r+a_0+d/(r-u)+e/(r+s).
+\]
+The four corner coefficients $a_2,a_1,a_0,d$ are positive on the reconstructed grid, with $e=0$. In the ring case $d=0$ and $(r+s)\F_{\eqt}/r$ is quadratic with three positive coefficients on all $5537$ accepted points. The latter coefficient test is only sufficient. Equation (7) handles the remaining geometries.
+
+For each corner geometry the script proposes a bracket for (14) using floating-point searches. To accept its lower end we exhibit a $\beta$ and certify (12) on the whole interval. For a quartic $\sum c_i x^i$ on $[0,1]$, its Bernstein coefficients are
+\[
+ b_j=\sum_{i=0}^j c_i\binom ji/\binom4i .
+\]
+Positive lower endpoints of all coefficient balls suffice by nonnegativity and partition of unity of the basis. Otherwise bisect by de Casteljau subdivision. To accept an upper end we exhibit two radii with inconsistent constraints in (13), ordered so the contradiction persists for every larger ratio. This requires no unimodality assumption on the numerical searches.
+
+All 906 brackets passed at 65 decimal digits of Arb working precision with relative widths below $2.001\times10^{-10}$. The smallest $\z_{\max}$, at $(1,.002)$, lies between $1.47973374003$ and $1.47973374034$. There the largest observed $\z_{\rm Kerr}/\z_{\max}$ is about $0.778441$. Three suprema exceed the figure's search cap $10^7$. The file \texttt{witnesses.csv} stores the rational witnesses for all 906 brackets. A separate quartic division rechecks every one at 80 digits without the search.
+
+\sub{The worked example in SM7}
+At $(.995,.03)$ we obtain $R_{-s}/M\simeq4.316326$ and $\alpha^{(t)}_-/M\simeq-9.442163$ in (8) of [1]. A separate 80-digit implementation of (12) checks
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Ratio & Lower endpoint of $\beta$ & Upper endpoint of $\beta$\\
+\midrule
+$1^+$ (limit) & $-4.08148613$ & $4.76296211$\\
+$1.0001$ & $-4.08119499$ & $4.85982986$\\
+$2v/u-1\simeq1.85843113$ & $-1.58226301$ & $14.66208656$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The endpoint estimates are shown rounded. The independent check gives $6.10487908<\z_{\max}<6.10487910$, consistent with the published $6.10$. Independent rational intervals check both one-sided limits to 20 decimal places.
+
+
+\np{17}{A map of the result}
+\begin{center}
+\begingroup\sffamily\small\setlength{\unitlength}{1bp}\begin{picture}(460,252)
+\put(0,0){\pdfliteral{q 1 J 1 j
+.88 .95 .93 rg 28.000 32.000 186.000 188.000 re f
+.99 .89 .82 rg 1 w 28.000 220.000 m 29.860 218.598 l 31.720 217.212 l 33.580 215.841 l 35.440 214.485 l 37.300 213.144 l 39.160 211.818 l 41.020 210.507 l 42.880 209.209 l 44.740 207.926 l 46.600 206.656 l 48.460 205.401 l 50.320 204.158 l 52.180 202.929 l 54.040 201.713 l 55.900 200.510 l 57.760 199.320 l 59.620 198.143 l 61.480 196.978 l 63.340 195.825 l 65.200 194.685 l 67.060 193.557 l 68.920 192.441 l 70.780 191.336 l 72.640 190.244 l 74.500 189.163 l 76.360 188.093 l 78.220 187.035 l 80.080 185.988 l 81.940 184.952 l 83.800 183.927 l 85.660 182.912 l 87.520 181.909 l 89.380 180.916 l 91.240 179.934 l 93.100 178.962 l 94.960 178.000 l 96.820 177.048 l 98.680 176.106 l 100.540 175.175 l 102.400 174.253 l 104.260 173.340 l 106.120 172.437 l 107.980 171.544 l 109.840 170.660 l 111.700 169.785 l 113.560 168.920 l 115.420 168.063 l 117.280 167.215 l 119.140 166.376 l 121.000 165.546 l 122.860 164.724 l 124.720 163.911 l 126.580 163.106 l 128.440 162.310 l 130.300 161.521 l 132.160 160.741 l 134.020 159.969 l 135.880 159.204 l 137.740 158.448 l 139.600 157.699 l 141.460 156.957 l 143.320 156.224 l 145.180 155.497 l 147.040 154.778 l 148.900 154.066 l 150.760 153.362 l 152.620 152.664 l 154.480 151.973 l 156.340 151.290 l 158.200 150.613 l 160.060 149.943 l 161.920 149.279 l 163.780 148.622 l 165.640 147.971 l 167.500 147.327 l 169.360 146.689 l 171.220 146.058 l 173.080 145.432 l 174.940 144.813 l 176.800 144.199 l 178.660 143.592 l 180.520 142.990 l 182.380 142.394 l 184.240 141.804 l 186.100 141.220 l 187.960 140.641 l 189.820 140.067 l 191.680 139.499 l 193.540 138.937 l 195.400 138.380 l 197.260 137.827 l 199.120 137.281 l 200.980 136.739 l 202.840 136.202 l 204.700 135.670 l 206.560 135.143 l 208.420 134.621 l 210.280 134.104 l 212.140 133.592 l 214.000 133.084 l 214.000 220.000 l h f
+.88 .95 .93 rg 267.000 32.000 186.000 188.000 re f
+.99 .89 .82 rg 267.000 32.000 186.000 112.800 re f
+.76 .81 .80 RG 0.45 w 28.000 32.000 m 28.000 220.000 l S
+.76 .81 .80 RG 0.45 w 28.000 32.000 m 214.000 32.000 l S
+.76 .81 .80 RG 0.45 w 267.000 32.000 m 267.000 220.000 l S
+.76 .81 .80 RG 0.45 w 267.000 32.000 m 453.000 32.000 l S
+.76 .81 .80 RG 0.45 w 65.200 32.000 m 65.200 220.000 l S
+.76 .81 .80 RG 0.45 w 28.000 69.600 m 214.000 69.600 l S
+.76 .81 .80 RG 0.45 w 304.200 32.000 m 304.200 220.000 l S
+.76 .81 .80 RG 0.45 w 267.000 69.600 m 453.000 69.600 l S
+.76 .81 .80 RG 0.45 w 102.400 32.000 m 102.400 220.000 l S
+.76 .81 .80 RG 0.45 w 28.000 107.200 m 214.000 107.200 l S
+.76 .81 .80 RG 0.45 w 341.400 32.000 m 341.400 220.000 l S
+.76 .81 .80 RG 0.45 w 267.000 107.200 m 453.000 107.200 l S
+.76 .81 .80 RG 0.45 w 139.600 32.000 m 139.600 220.000 l S
+.76 .81 .80 RG 0.45 w 28.000 144.800 m 214.000 144.800 l S
+.76 .81 .80 RG 0.45 w 378.600 32.000 m 378.600 220.000 l S
+.76 .81 .80 RG 0.45 w 267.000 144.800 m 453.000 144.800 l S
+.76 .81 .80 RG 0.45 w 176.800 32.000 m 176.800 220.000 l S
+.76 .81 .80 RG 0.45 w 28.000 182.400 m 214.000 182.400 l S
+.76 .81 .80 RG 0.45 w 415.800 32.000 m 415.800 220.000 l S
+.76 .81 .80 RG 0.45 w 267.000 182.400 m 453.000 182.400 l S
+.76 .81 .80 RG 0.45 w 214.000 32.000 m 214.000 220.000 l S
+.76 .81 .80 RG 0.45 w 28.000 220.000 m 214.000 220.000 l S
+.76 .81 .80 RG 0.45 w 453.000 32.000 m 453.000 220.000 l S
+.76 .81 .80 RG 0.45 w 267.000 220.000 m 453.000 220.000 l S
+.09 .18 .27 RG 1.6 w 28.000 220.000 m 29.860 218.598 l 31.720 217.212 l 33.580 215.841 l 35.440 214.485 l 37.300 213.144 l 39.160 211.818 l 41.020 210.507 l 42.880 209.209 l 44.740 207.926 l 46.600 206.656 l 48.460 205.401 l 50.320 204.158 l 52.180 202.929 l 54.040 201.713 l 55.900 200.510 l 57.760 199.320 l 59.620 198.143 l 61.480 196.978 l 63.340 195.825 l 65.200 194.685 l 67.060 193.557 l 68.920 192.441 l 70.780 191.336 l 72.640 190.244 l 74.500 189.163 l 76.360 188.093 l 78.220 187.035 l 80.080 185.988 l 81.940 184.952 l 83.800 183.927 l 85.660 182.912 l 87.520 181.909 l 89.380 180.916 l 91.240 179.934 l 93.100 178.962 l 94.960 178.000 l 96.820 177.048 l 98.680 176.106 l 100.540 175.175 l 102.400 174.253 l 104.260 173.340 l 106.120 172.437 l 107.980 171.544 l 109.840 170.660 l 111.700 169.785 l 113.560 168.920 l 115.420 168.063 l 117.280 167.215 l 119.140 166.376 l 121.000 165.546 l 122.860 164.724 l 124.720 163.911 l 126.580 163.106 l 128.440 162.310 l 130.300 161.521 l 132.160 160.741 l 134.020 159.969 l 135.880 159.204 l 137.740 158.448 l 139.600 157.699 l 141.460 156.957 l 143.320 156.224 l 145.180 155.497 l 147.040 154.778 l 148.900 154.066 l 150.760 153.362 l 152.620 152.664 l 154.480 151.973 l 156.340 151.290 l 158.200 150.613 l 160.060 149.943 l 161.920 149.279 l 163.780 148.622 l 165.640 147.971 l 167.500 147.327 l 169.360 146.689 l 171.220 146.058 l 173.080 145.432 l 174.940 144.813 l 176.800 144.199 l 178.660 143.592 l 180.520 142.990 l 182.380 142.394 l 184.240 141.804 l 186.100 141.220 l 187.960 140.641 l 189.820 140.067 l 191.680 139.499 l 193.540 138.937 l 195.400 138.380 l 197.260 137.827 l 199.120 137.281 l 200.980 136.739 l 202.840 136.202 l 204.700 135.670 l 206.560 135.143 l 208.420 134.621 l 210.280 134.104 l 212.140 133.592 l 214.000 133.084 l S
+.66 .23 .10 rg 118.700 180.100 4.600 4.600 re f
+.09 .18 .27 RG 0.7 w 267.000 144.800 m 453.000 144.800 l S
+.66 .23 .10 RG 1.55 w 267.000 144.800 m 267.744 144.867 l 268.488 144.908 l 269.232 144.922 l 269.976 144.911 l 270.720 144.874 l 271.464 144.812 l 272.208 144.725 l 272.952 144.613 l 273.696 144.478 l 274.440 144.318 l 275.184 144.136 l 275.928 143.931 l 276.672 143.703 l 277.416 143.453 l 278.160 143.181 l 278.904 142.887 l 279.648 142.572 l 280.392 142.237 l 281.136 141.882 l 281.880 141.506 l 282.624 141.110 l 283.368 140.696 l 284.112 140.262 l 284.856 139.810 l 285.600 139.340 l 286.344 138.852 l 287.088 138.346 l 287.832 137.823 l 288.576 137.284 l 289.320 136.728 l 290.064 136.156 l 290.808 135.568 l 291.552 134.965 l 292.296 134.347 l 293.040 133.714 l 293.784 133.067 l 294.528 132.406 l 295.272 131.731 l 296.016 131.043 l 296.760 130.343 l 297.504 129.630 l 298.248 128.904 l 298.992 128.167 l 299.736 127.418 l 300.480 126.658 l 301.224 125.888 l 301.968 125.107 l 302.712 124.315 l 303.456 123.514 l 304.200 122.704 l 304.944 121.885 l 305.688 121.057 l 306.432 120.220 l 307.176 119.375 l 307.920 118.523 l 308.664 117.663 l 309.408 116.797 l 310.152 115.923 l 310.896 115.044 l 311.640 114.158 l 312.384 113.267 l 313.128 112.370 l 313.872 111.468 l 314.616 110.562 l 315.360 109.651 l 316.104 108.736 l 316.848 107.818 l 317.592 106.897 l 318.336 105.972 l 319.080 105.045 l 319.824 104.115 l 320.568 103.183 l 321.312 102.250 l 322.056 101.316 l 322.800 100.380 l 323.544 99.444 l 324.288 98.507 l 325.032 97.570 l 325.776 96.634 l 326.520 95.698 l 327.264 94.764 l 328.008 93.830 l 328.752 92.898 l 329.496 91.968 l 330.240 91.041 l 330.984 90.116 l 331.728 89.194 l 332.472 88.275 l 333.216 87.359 l 333.960 86.448 l 334.704 85.540 l 335.448 84.638 l 336.192 83.740 l 336.936 82.847 l 337.680 81.959 l 338.424 81.078 l 339.168 80.202 l 339.912 79.333 l 340.656 78.471 l 341.400 77.616 l 342.144 76.768 l 342.888 75.927 l 343.632 75.095 l 344.376 74.271 l 345.120 73.456 l 345.864 72.649 l 346.608 71.852 l 347.352 71.064 l 348.096 70.287 l 348.840 69.519 l 349.584 68.762 l 350.328 68.015 l 351.072 67.280 l 351.816 66.556 l 352.560 65.844 l 353.304 65.144 l 354.048 64.456 l 354.792 63.781 l 355.536 63.119 l 356.280 62.470 l 357.024 61.834 l 357.768 61.212 l 358.512 60.605 l 359.256 60.012 l 360.000 59.434 l 360.744 58.870 l 361.488 58.323 l 362.232 57.790 l 362.976 57.274 l 363.720 56.774 l 364.464 56.291 l 365.208 55.824 l 365.952 55.374 l 366.696 54.942 l 367.440 54.528 l 368.184 54.132 l 368.928 53.754 l 369.672 53.395 l 370.416 53.054 l 371.160 52.733 l 371.904 52.432 l 372.648 52.150 l 373.392 51.888 l 374.136 51.647 l 374.880 51.426 l 375.624 51.226 l 376.368 51.048 l 377.112 50.891 l 377.856 50.756 l 378.600 50.643 l 379.344 50.553 l 380.088 50.485 l 380.832 50.440 l 381.576 50.419 l 382.320 50.421 l 383.064 50.447 l 383.808 50.497 l 384.552 50.571 l 385.296 50.671 l 386.040 50.795 l 386.784 50.944 l 387.528 51.120 l 388.272 51.320 l 389.016 51.548 l 389.760 51.801 l 390.504 52.081 l 391.248 52.388 l 391.992 52.723 l 392.736 53.085 l 393.480 53.475 l 394.224 53.892 l 394.968 54.339 l 395.712 54.814 l 396.456 55.317 l 397.200 55.850 l 397.944 56.413 l 398.688 57.005 l 399.432 57.628 l 400.176 58.280 l 400.920 58.963 l 401.664 59.677 l 402.408 60.423 l 403.152 61.199 l 403.896 62.008 l 404.640 62.848 l 405.384 63.720 l 406.128 64.625 l 406.872 65.563 l 407.616 66.534 l 408.360 67.538 l 409.104 68.576 l 409.848 69.647 l 410.592 70.753 l 411.336 71.893 l 412.080 73.067 l 412.824 74.277 l 413.568 75.522 l 414.312 76.802 l 415.056 78.118 l 415.800 79.470 l 416.544 80.858 l 417.288 82.283 l 418.032 83.744 l 418.776 85.243 l 419.520 86.779 l 420.264 88.352 l 421.008 89.964 l 421.752 91.613 l 422.496 93.301 l 423.240 95.027 l 423.984 96.793 l 424.728 98.597 l 425.472 100.441 l 426.216 102.324 l 426.960 104.248 l 427.704 106.211 l 428.448 108.215 l 429.192 110.260 l 429.936 112.346 l 430.680 114.473 l 431.424 116.641 l 432.168 118.851 l 432.912 121.103 l 433.656 123.398 l 434.400 125.734 l 435.144 128.114 l 435.888 130.536 l 436.632 133.002 l 437.376 135.512 l 438.120 138.065 l 438.864 140.662 l 439.608 143.303 l 440.352 145.989 l 441.096 148.720 l 441.840 151.496 l 442.584 154.317 l 443.328 157.183 l 444.072 160.095 l 444.816 163.054 l 445.560 166.058 l 446.304 169.109 l 447.048 172.207 l 447.792 175.352 l 448.536 178.544 l 449.280 181.784 l 450.024 185.071 l 450.768 188.407 l 451.512 191.790 l 452.256 195.222 l 453.000 198.703 l S
+.66 .23 .10 rg 413.800 77.470 4.000 4.000 re f
+0 .41 .38 RG 1.55 w 267.000 163.600 m 267.744 163.667 l 268.488 163.708 l 269.232 163.722 l 269.976 163.711 l 270.720 163.674 l 271.464 163.612 l 272.208 163.525 l 272.952 163.413 l 273.696 163.278 l 274.440 163.118 l 275.184 162.936 l 275.928 162.731 l 276.672 162.503 l 277.416 162.253 l 278.160 161.981 l 278.904 161.687 l 279.648 161.372 l 280.392 161.037 l 281.136 160.682 l 281.880 160.306 l 282.624 159.910 l 283.368 159.496 l 284.112 159.062 l 284.856 158.610 l 285.600 158.140 l 286.344 157.652 l 287.088 157.146 l 287.832 156.623 l 288.576 156.084 l 289.320 155.528 l 290.064 154.956 l 290.808 154.368 l 291.552 153.765 l 292.296 153.147 l 293.040 152.514 l 293.784 151.867 l 294.528 151.206 l 295.272 150.531 l 296.016 149.843 l 296.760 149.143 l 297.504 148.430 l 298.248 147.704 l 298.992 146.967 l 299.736 146.218 l 300.480 145.458 l 301.224 144.688 l 301.968 143.907 l 302.712 143.115 l 303.456 142.314 l 304.200 141.504 l 304.944 140.685 l 305.688 139.857 l 306.432 139.020 l 307.176 138.175 l 307.920 137.323 l 308.664 136.463 l 309.408 135.597 l 310.152 134.723 l 310.896 133.844 l 311.640 132.958 l 312.384 132.067 l 313.128 131.170 l 313.872 130.268 l 314.616 129.362 l 315.360 128.451 l 316.104 127.536 l 316.848 126.618 l 317.592 125.697 l 318.336 124.772 l 319.080 123.845 l 319.824 122.915 l 320.568 121.983 l 321.312 121.050 l 322.056 120.116 l 322.800 119.180 l 323.544 118.244 l 324.288 117.307 l 325.032 116.370 l 325.776 115.434 l 326.520 114.498 l 327.264 113.564 l 328.008 112.630 l 328.752 111.698 l 329.496 110.768 l 330.240 109.841 l 330.984 108.916 l 331.728 107.994 l 332.472 107.075 l 333.216 106.159 l 333.960 105.248 l 334.704 104.340 l 335.448 103.438 l 336.192 102.540 l 336.936 101.647 l 337.680 100.759 l 338.424 99.878 l 339.168 99.002 l 339.912 98.133 l 340.656 97.271 l 341.400 96.416 l 342.144 95.568 l 342.888 94.727 l 343.632 93.895 l 344.376 93.071 l 345.120 92.256 l 345.864 91.449 l 346.608 90.652 l 347.352 89.864 l 348.096 89.087 l 348.840 88.319 l 349.584 87.562 l 350.328 86.815 l 351.072 86.080 l 351.816 85.356 l 352.560 84.644 l 353.304 83.944 l 354.048 83.256 l 354.792 82.581 l 355.536 81.919 l 356.280 81.270 l 357.024 80.634 l 357.768 80.012 l 358.512 79.405 l 359.256 78.812 l 360.000 78.234 l 360.744 77.670 l 361.488 77.123 l 362.232 76.590 l 362.976 76.074 l 363.720 75.574 l 364.464 75.091 l 365.208 74.624 l 365.952 74.174 l 366.696 73.742 l 367.440 73.328 l 368.184 72.932 l 368.928 72.554 l 369.672 72.195 l 370.416 71.854 l 371.160 71.533 l 371.904 71.232 l 372.648 70.950 l 373.392 70.688 l 374.136 70.447 l 374.880 70.226 l 375.624 70.026 l 376.368 69.848 l 377.112 69.691 l 377.856 69.556 l 378.600 69.443 l 379.344 69.353 l 380.088 69.285 l 380.832 69.240 l 381.576 69.219 l 382.320 69.221 l 383.064 69.247 l 383.808 69.297 l 384.552 69.371 l 385.296 69.471 l 386.040 69.595 l 386.784 69.744 l 387.528 69.920 l 388.272 70.120 l 389.016 70.348 l 389.760 70.601 l 390.504 70.881 l 391.248 71.188 l 391.992 71.523 l 392.736 71.885 l 393.480 72.275 l 394.224 72.692 l 394.968 73.139 l 395.712 73.614 l 396.456 74.117 l 397.200 74.650 l 397.944 75.213 l 398.688 75.805 l 399.432 76.428 l 400.176 77.080 l 400.920 77.763 l 401.664 78.477 l 402.408 79.223 l 403.152 79.999 l 403.896 80.808 l 404.640 81.648 l 405.384 82.520 l 406.128 83.425 l 406.872 84.363 l 407.616 85.334 l 408.360 86.338 l 409.104 87.376 l 409.848 88.447 l 410.592 89.553 l 411.336 90.693 l 412.080 91.867 l 412.824 93.077 l 413.568 94.322 l 414.312 95.602 l 415.056 96.918 l 415.800 98.270 l 416.544 99.658 l 417.288 101.083 l 418.032 102.544 l 418.776 104.043 l 419.520 105.579 l 420.264 107.152 l 421.008 108.764 l 421.752 110.413 l 422.496 112.101 l 423.240 113.827 l 423.984 115.593 l 424.728 117.397 l 425.472 119.241 l 426.216 121.124 l 426.960 123.048 l 427.704 125.011 l 428.448 127.015 l 429.192 129.060 l 429.936 131.146 l 430.680 133.273 l 431.424 135.441 l 432.168 137.651 l 432.912 139.903 l 433.656 142.198 l 434.400 144.534 l 435.144 146.914 l 435.888 149.336 l 436.632 151.802 l 437.376 154.312 l 438.120 156.865 l 438.864 159.462 l 439.608 162.103 l 440.352 164.789 l 441.096 167.520 l 441.840 170.296 l 442.584 173.117 l 443.328 175.983 l 444.072 178.895 l 444.816 181.854 l 445.560 184.858 l 446.304 187.909 l 447.048 191.007 l 447.792 194.152 l 448.536 197.344 l 449.280 200.584 l 450.024 203.871 l 450.768 207.207 l 451.512 210.590 l 452.256 214.022 l 453.000 217.503 l S
+0 .41 .38 rg 413.800 96.270 4.000 4.000 re f
+Q}}
+\put(28,241){\makebox(0,0)[l]{\bfseries A \quad Ring gauge by geometry}}
+\put(267,241){\makebox(0,0)[l]{\bfseries B \quad Inside the Cauchy horizon}}
+\put(28,21){\makebox(0,0)[c]{0}}
+\put(23,32){\makebox(0,0)[r]{$0$}}
+\put(267,21){\makebox(0,0)[c]{0}}
+\put(262,32){\makebox(0,0)[r]{$-30$}}
+\put(65.2,21){\makebox(0,0)[c]{0.2}}
+\put(23,69.6){\makebox(0,0)[r]{$0.2$}}
+\put(304.2,21){\makebox(0,0)[c]{0.25}}
+\put(262,69.6){\makebox(0,0)[r]{$-20$}}
+\put(102.4,21){\makebox(0,0)[c]{0.4}}
+\put(23,107.2){\makebox(0,0)[r]{$0.4$}}
+\put(341.4,21){\makebox(0,0)[c]{0.5}}
+\put(262,107.2){\makebox(0,0)[r]{$-10$}}
+\put(139.6,21){\makebox(0,0)[c]{0.6}}
+\put(23,144.8){\makebox(0,0)[r]{$0.6$}}
+\put(378.6,21){\makebox(0,0)[c]{0.75}}
+\put(262,144.8){\makebox(0,0)[r]{$0$}}
+\put(176.8,21){\makebox(0,0)[c]{0.8}}
+\put(23,182.4){\makebox(0,0)[r]{$0.8$}}
+\put(415.8,21){\makebox(0,0)[c]{1}}
+\put(262,182.4){\makebox(0,0)[r]{$10$}}
+\put(214,21){\makebox(0,0)[c]{1}}
+\put(23,220){\makebox(0,0)[r]{$1$}}
+\put(453,21){\makebox(0,0)[c]{1.25}}
+\put(262,220){\makebox(0,0)[r]{$20$}}
+\put(121,5){\makebox(0,0)[c]{$u/v$}}
+\put(360,5){\makebox(0,0)[c]{$r$ \quad (original units)}}
+\put(9,229){\makebox(0,0)[c]{$v/w$}}
+\put(249,229){\makebox(0,0)[c]{$\mathcal{F}$}}
+\put(161.92,204.96){\makebox(0,0)[c]{\bfseries Failure}}
+\put(117.28,95.92){\makebox(0,0)[c]{\bfseries Spacelike}}
+\put(115,186.4){\makebox(0,0)[r]{Witness}}
+\put(332.472,193.68){\makebox(0,0)[c]{\color{sea}\bfseries Axis}}
+\put(323.544,173){\makebox(0,0)[c]{\color{rust}\bfseries Equator}}\end{picture}\endgroup
+\end{center}
+{\small\hi{Figure 1.} In A the dark curve is $v/w_*$ at fixed $u/v$. In B the background is shaded by the sign of the margin. The small squares mark $r=1$ for the example $(2,4,5)$. Panel B shows the first $1.25$ units of the inner interval $0<r<2$.}
+
+\sub{Reading the transition}
+The entire open square in A satisfies the corner-$L$ theorem on its prescribed radial interval. Below the curve the ring gauge also passes all radii. On the curve it has one null equatorial radius. Above it there is a timelike belt on some level surfaces. The borders are limiting geometries excluded from the simple rotating theorem. The open square has no unclassified points for either gauge.
+
+To draw A we fixed $v=1$, used $u=i/100$, $1\le i\le100$, and bisected (9) between $1$ and $1+u$ for 44 steps using interval signs. The final node is the algebraic cold limit. The file \texttt{switch.csv} records rational brackets. The connections between nodes are illustrative. Theorem 4 determines the sign between nodes.
+
+For B, $C=341,\ K=-407,\ J=4158$. The equatorial margin is negative for $r$ between about $0.030752$ and $1.162796$. The axis has the largest margin and still fails at $r=1$. The algebraic test, the exact rational substitution and the grid reconstruction use different routes to the same sign convention.
+
+\np{18}{Scope, precedents and open questions}
+\sub{Which features are specific to these gauges?}
+Horizon-penetrating time changes and latitude-dependent cone inequalities have a long history. Dyatlov [3] constructs modified Kerr-star coordinates across the two outer horizons. Vasy [4] and Hintz and Vasy [5] use horizon-regular geometries in studying wave propagation and the Einstein equations. Macedo [6] treats the hyperboloidal Kerr problem. Sarkar, Rahman and Chakraborty [7] discuss height functions with positive cosmological constant in spherical symmetry.
+
+These precedents matter for interpretation. General existence of spacelike time coordinates in an exterior is a different problem from proving positivity for fixed rational derivatives with specified residues at four roots. The additional condition near the ring probes another region altogether. We found no equivalent full-domain analysis of these particular formulas in the searches recorded in \texttt{SOURCES.md} as of 28 December 2026. This is a limited search, especially given the recent appearance of [1,2].
+
+\sub{A local principle and a global restriction}
+For any radial time change the allowed cone is obtained from one angular test, (3). In a positive-$\Delta$ region it is an open interval in the derivative. In a negative-$\Delta$ region the branch connected to the advanced event horizon is an open half-line. Pointwise interpolation within those convex sets can preserve causality. Matching the requisite poles at their endpoints imposes further conditions. Theorem 5 uses an interpolation that vanishes to the right order at the cosmological horizon.
+
+Within (5), the two necessary conditions at $u$ and at zero exhaust the two free residues. There is no second member of that family to try on a geometry that fails (7). The polynomial change of Theorem 5 shows the obstruction is a restriction on that family. Whether a different field regularization can preserve the desired singularity structure while achieving the same geometric correction remains open.
+
+\sub{Limits on the physical claim}
+The calculation assumes an exact stationary metric and its ideal analytic extension. Exterior initial data alone do not determine a continuation through the Cauchy horizon. No regularity, completeness or stability claim for quasinormal modes follows here. The behavior of rescaled extremal charts, and what happens under dynamical perturbations of the metric, are separate questions. A useful direct check by the original authors would be an evaluation of (E5) at the rational witness on p.~7.
+
+\np{19}{Conclusions and references}
+\sub{Findings for review}
+\hi{Reproduced.} The inverse and induced metrics give the same sign. The reconstructed samples recover the reported counts, corner and ring successes, the rounded grid minimum and the worked maximum of about $6.10$.
+
+\hi{Extended.} Equations (6)--(9) resolve both continuum tests and give a sharp spin-independent guarantee. Equation (10) supplies a geometric repair with altered behavior at infinity. Equations (12)--(15) characterize the two-residue problem and its limiting window.
+
+\hi{Discrepancy identified.} The ring statement following (E5) in [2, PDF p.~30] fails for some subextremal geometries outside the scan. The $1.48$ floor in [1,2] fails even within the parameter box between grid points. The upper one-sided limit in SM7 is approximately $4.763$. All three issues are independent of the proof for (E4).
+
+\sub{Sources}
+{\small\raggedright
+[1] L. London et al., \emph{Regularizing black hole quasinormal modes from their boundary conditions}, \href{https://arxiv.org/abs/2612.31154v1}{arXiv:2612.31154v1}, 18 December 2026. See (8), (11)--(13) and the supplement, SM7, especially (SM19)--(SM21).
+
+[2] L. London et al., \emph{Parameterized field regularization for black hole quasinormal modes}, \href{https://arxiv.org/abs/2612.37839v1}{arXiv:2612.37839v1}, 22 December 2026. See the residue discussion and Appendix E, (E3)--(E5).
+
+[3] S. Dyatlov, \emph{Quasi-normal modes and exponential energy decay for the Kerr--de Sitter black hole}, \href{https://arxiv.org/abs/1003.6128}{arXiv:1003.6128}, especially the modified coordinates.
+
+[4] A. Vasy, appendix by S. Dyatlov, \emph{Microlocal analysis of asymptotically hyperbolic and Kerr--de Sitter spaces}, \href{https://arxiv.org/abs/1012.4391}{arXiv:1012.4391}.
+
+[5] P. Hintz and A. Vasy, \emph{The global non-linear stability of the Kerr--de Sitter family of black holes}, \href{https://arxiv.org/abs/1606.04014}{arXiv:1606.04014}.
+
+[6] R. Panosso Macedo, \emph{Hyperboloidal framework for the Kerr spacetime}, \href{https://arxiv.org/abs/1910.13452}{arXiv:1910.13452}.
+
+[7] S. Sarkar, M. Rahman and S. Chakraborty, \emph{Perturbing the perturbed\textup{:} Stability of quasinormal modes in presence of a positive cosmological constant}, \href{https://arxiv.org/abs/2304.06829}{arXiv:2304.06829}.
+}
+
+\sub{Reproducibility}
+The companion archive includes a one-command check, rational and ball certificates, independent reports and an offline viewer. The proofs on pp.~2--14 do not depend on floating-point sampling. The numerical work used a single thread. 
+\label{last}
+\end{document}
