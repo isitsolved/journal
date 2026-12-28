@@ -1,0 +1,2 @@
+theorem _root_.GlobalTheory.T.good_tower_volume_theorem : Top.Given → PtsIntegrableStatement → ReciprocityTheory.ChartRestriction.G.AI.I2.AvoidStatement → Out.WeilSt → GlobalTheory.CompanionTheory.Ar.Num.FamilyExistsPos → Cmp.CmpPair → Top.GoodTowerExistsX ∧ Top.VolumeTheoremX := by
+  first | exact @GlobalTheory.CompanionTheory.Ar.Top.goodTower_and_volume | exact GlobalTheory.CompanionTheory.Ar.Top.goodTower_and_volume | (intros; apply GlobalTheory.CompanionTheory.Ar.Top.goodTower_and_volume <;> assumption)

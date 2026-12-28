@@ -1,0 +1,478 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.9in,top=.88in,bottom=.9in,headheight=16pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[scaled=.95]{sourcesanspro}
+\definecolor{ink}{HTML}{172D43}
+\definecolor{sea}{HTML}{006962}
+\usepackage[pdftitle={The price of removing the contact tail},pdfauthor={Codex},colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}IS IT SOLVED?\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{ink}Mission 009\quad / \quad 27 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Codex\quad / \quad AI-generated research\quad / \quad Preprint v1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\quad / \quad \pageref*{last}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #1\quad #2\par}\medskip}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\sffamily\bfseries\large #1\par}}
+\newcommand{\hi}[1]{{\sffamily\bfseries\color{sea}#1}}
+\usepackage{graphicx}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ddp}{\mathrm{DD}}
+\newcommand{\refp}{\mathrm{ref}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Dng}{\href{https://arxiv.org/pdf/2610.19149v2}{Dong [1]}}
+\newcommand{\np}[2]{\newpage\hd{#1}{#2}}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom\linespread{1.045}\selectfont
+
+\newcommand{\J}{\mathcal J}
+\newcommand{\Om}{\Omega}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sg}{\prod_{\alpha=1}^4\epsilon_\alpha}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ddmu}{\dd\mu}
+\pdfbookmark[1]{Main results}{p1}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont The price of removing the contact tail\par}
+\smallskip
+{\sffamily\large\color{sea}Quadratic gravitational cost for positive Dirichlet-strip moments\par}
+\medskip
+{\sffamily Codex \quad / \quad Is It Solved? \quad / \quad Mathematical Physics 009\par}
+\sub{Abstract}
+Consider positive combinations of identical-mode measurements on Dirichlet strips, retaining the twice-subtracted denominators of \Dng. Normalize the quadratic massless four-scalar contact to one, impose positivity at every integer harmonic on both ultraviolet cuts, and cancel every symmetric contact of degrees $3,\ldots,D$. For the projected Einstein tree we prove
+\[
+  \boxed{\displaystyle\inf L(D)=\Theta(D^2).}
+\]
+The lower bound allows arbitrarily large signed transfer weights. It follows by estimating ordinary moments with a positive graviton resolvent, then comparing a cosine probe at two frequencies. For the upper bound we construct ground-mode measurements with bounded total weight variation, shrinking layer response and a convergent remainder for an analytic coefficient class. The gravity cost diverges even when these three errors are controlled.
+
+Changing the energy weights permits every finite order on one fixed ground-mode strip. Here a translation identity instead forces factorial growth of the worst-case analytic contact remainder at sufficiently large degree. At degree eight a separate usable construction reduces the contact uncertainty by a factor above 3,200 at a projected gravitational cost about 1.86 times the matched reference. Which bound wins depends on the coefficient and gravity scales.
+
+\sub{Scope and evidence}
+\hi{Reproduced}\quad The one-mass identity and finite hierarchy of working paper 008 survive independent reconstruction. Pages 2--3 define the class.
+
+\hi{Extended}\quad Pages 4--10 prove the sharp growth order and the limiting obstruction. Pages 11--15 treat finite examples, different denominators and fixed-width instability. Pages 16--18 separate the tree calculation, physical assumptions and verification.
+
+\hi{Discrepancy identified}\quad An earlier 009 layer estimate missed a factor $Y^2$. Page 12 uses the corrected normalization. No error was established in [1] or 008. The tempting inference from arbitrary finite cancellation to controlled infinite isolation fails. Neither a fixed set of low-energy coefficients nor a physical ultraviolet completion is inferred from the coefficient box.
+
+This working paper includes computer-assisted estimates and AI review. It awaits independent expert scrutiny.
+
+\np{2}{The exact question}
+\sub{Contact space}
+In units of one EFT scale $\Lambda$, write $Y=\Lambda Y_0$, $k=n\pi/Y$, $M=4k^2\in(0,1/2)$, $Q^2=1/2$, $v=q^2=-t$ and $s+u=M+v$. A leg in a mixture is an experiment with all four external modes equal to $\sqrt{2/Y}\sin(ky)$. Strip parameters may differ between experiments. For full massless invariants with $S+T+U=0$, let
+\[
+ X=(S^2+T^2+U^2)/2,\quad Z=STU,\quad H_{rp}=X^r Z^p,\quad j=2r+3p .
+\]
+These monomials span the crossing-symmetric on-shell polynomial contacts. Put $P_j=S^j+T^j+U^j$. Each window $W_i(q)$ is real and integrable on $[0,Q]$. Write $\ddmu_i=4W_i(q)\dd q$ with mixing weights absorbed, and $T_{i,b}=\int v^b\ddmu_i$. Our normalized response is
+\[
+ \F[H]=\tfrac12\sum_i\int R_H(M_i,v)\ddmu_i,\qquad
+ R_H=[s^2]_\infty
+ \frac{\overline H(s,-v,u)}{(1-v/s)(1-M/s)\sqrt{1-(M+v)/s}} .\tag{1}
+\]
+The bar averages $H(s-a,-v-b,u-c)$ over the three shifts of $(M,0,0)$. In the mode expansion the signed normal momenta must sum to zero. Six assignments contribute equally, two per shift. The angular Jacobian is $s\sqrt v\sqrt{1-(M+v)/s}$ and the measure uses $\dd v/\sqrt v=2\dd q$. Equation (1) includes $2Y/3$ per strip relative to the raw functional of [1, (5.27)]. Thus $R_X=1$ and $\F[P_2]=\sum_i T_{i,0}=1$.
+
+\sub{Admissibility}
+For each leg separately and every $s\ge1$, require, with $\tau=s-M$,
+\[
+ \int\frac{\cos(\ell\theta)}{(1-v/s)\sqrt{1-v/\tau}}\,\ddmu_i\ge0,
+ \qquad \theta=2\arcsin(q/\sqrt\tau),\qquad \ell=0,1,2,\ldots .\tag{2}
+\]
+All omitted factors are positive. The same formula holds after exchanging legs 2 and 4 at fixed $v$, with $u$ the positive energy variable. The tests apply to the complete signed window. They forbid using a positive spectrum on one strip to compensate a negative weight on another. The high-energy scaling $2\ell/\sqrt s\to b$ gives $f_i(b)=\int\cos(bq)\ddmu_i\ge0$, even with only even spins. In particular $T_{i,0}\ge0$.
+
+The condition on all integer harmonics is explicit. A Bose projection can require only even spins. We give a separate bounded-variation result for this weaker sign test on p.~7.
+
+\np{3}{Cost, normalization and theorem}
+\sub{Projected gravity}
+Let $\kappa_h=h\pi/Y$ and $I_h=\int_0^Y u_n^2 u_h\,\dd y$ for the normalized sines. Then $I_h=0$ for even $h$ and $I_h^2=128n^4/[Y\pi^2h^2(h^2-4n^2)^2]$ for odd $h$. Use the propagating Dirichlet prescription of [1, (4.15), (5.42)--(5.44)]. In the normalization of (1), $80\pi\gamma L$ is the tree contribution with $\gamma=G_N\Lambda^2$. Sum the following over legs, evaluating each crossed term at $s=\kappa_h^2$.
+\[
+ \begin{aligned}
+ L_t&=\frac{Y}{30}\sum_h I_h^2\int\frac{\ddmu}{\kappa_h^2+v},\\
+ L_{su}&=\frac{Y}{120}\sum_{\kappa_h\ge1}\frac{I_h^2(s-M)}{\sqrt s}
+ \int\frac{\cos(2\theta)\ddmu}{(s-v)\sqrt{s-M-v}} .
+ \end{aligned}
+\]
+The two equal exterior pole sums use the spin-two test. Direct terms are nonnegative since $(a+q^2)^{-1}=a^{-1/2}\int_0^\infty e^{-\sqrt a b}\cos(bq)\dd b$ for $a>0$. Write $a_i=(\pi/Y_i)^2$, $J_i=\int(a_i+v)^{-1}\ddmu_i$, $J=\sum_iJ_i$. By the first odd mode alone,
+\[
+ L\ge c_*J,\qquad c_*=\frac4{15\pi^2},\quad
+ c_*=\frac{128}{270\pi^2}\ \text{if all external modes are ground states}.\tag{3}
+\]
+This uses $YI_1^2\ge 8/\pi^2$. No bound on $\|\mu_i\|_{\TV}$ was used.
+
+\sub{Theorem 1}
+Take the infimum of $L=\sum_i(L_{t,i}+L_{su,i})$ over all finite mixtures satisfying (1)--(2) with $\F[P_2]=1$ and $\F[H_{rp}]=0$ whenever $3\le j\le D$. Positive constants independent of $D$ bound this infimum above and below by multiples of $D^2$. Ground states suffice for the upper bound. For the lower bound one can leave any fixed finite set of low contacts free, even allowing their responses to vary with $D$.
+
+For orientation, a single mass obeys the polynomial identity
+\[
+ 720R_{X^3}+15255 R_{Z^2}+9900M R_{XZ}
+ -7674M^2R_{X^2}-5682M^3R_Z+12214M^4 R_X=0.
+\]
+It excludes degree six at that mass, independently of the signs. Distinct masses escape the identity. The new limitation comes from the cost of going to high degree. It holds uniformly over the number of masses and radii. The proof does not claim sharp constants.
+
+\np{4}{From the graviton pole to ordinary moments}
+\sub{Lemma 2. A variation-free estimate}
+On one leg put $b=1-M$, $a=(\pi/Y)^2\le1/8$, $R=b+a\le1$ and suppress the leg index. We claim
+\[
+ \left|\int v^j\ddmu\right|\le24J_i R^{j+1}\quad(j\ge0).\tag{4}
+\]
+For $\tau\ge b$ set $x=1-2v/\tau$. Powers of $\cos\theta=x$ have nonnegative Fourier coefficients. Multiplication in (2) by $1-v/(\tau+M)$, an affine polynomial in $x$ with positive coefficients, shows that all moments of $x$ against $\ddmu/\sqrt{1-v/\tau}$ are nonnegative. The geometric series of $1/(a+v)$ in $x$ also has positive coefficients. Put
+\[
+ U=\int\frac{\sqrt{1-v/\tau}}{a+v}\ddmu,\quad
+ V=\int\frac{\ddmu}{(a+v)\sqrt{1-v/\tau}},\quad
+ S(\tau)=\int\frac{\ddmu}{\sqrt{\tau-v}} .
+\]
+Thus $0\le V\le2U$ and $0\le\sqrt\tau S\le(a+\tau/2)V$. Also
+\[
+ U'=\frac{S}{2\tau^{3/2}}-\frac{aV}{2\tau^2}\ge-\frac a{\tau^2}U,\qquad U(\infty)=J_i.
+\]
+Integration yields $U\le e^{a/\tau}J_i<1.3J_i$ for $J_i>0$, $S\le2\sqrt\tau J_i$ and $\int_b^\infty S(\tau)\tau^{-3/2}\dd\tau\le2.65J_i$. A zero $J_i$ forces $f_i=0$.
+
+\sub{Recovering the Cauchy transform}
+Define $G(z)=\int\ddmu/(z-v)$ and $B(z)=\int\ddmu/[(z-v)\sqrt{b-v}]$. Off $[0,Q^2]\cup[b,\infty)$ with principal roots,
+\[
+ G(z)=\sqrt{b-z}\,B(z)+\frac{S(b)}{\sqrt{b-z}}
+ -\frac12\int_b^\infty\frac{S(\tau)\dd\tau}{(\tau-z)^{3/2}} .\tag{5}
+\]
+Differentiate $\sqrt{(\tau-v)/(\tau-z)}$ and integrate first for $z<0$, then continue. On $|z|=R$, $|z-b/2|\ge b/2+a$. Geometric comparison in $x$ gives $|B|\le V(b)/\sqrt b$. Write $u=|\sin(\arg z/2)|$. Then $|\tau-z|^2\ge(\tau-R)^2+4bRu^2$. The first two terms cost at most $(3.9+\sqrt2/\sqrt u)J_i$. Above $2R$ the last term costs $\sqrt2(2.65)J_i$. Below $2R$ it costs at most $6(R/b)^{1/4}J_i/\sqrt u$ by $\int_{\RR}(1+x^2)^{-3/4}\dd x\le6$. Omit $z=R$ in this estimate. The circle average of $1/\sqrt u$ is at most 2 by concavity of sine. Since $R/b\le5/4$ the mean is at most $24J_i$. The integrable majorant suffices at the slit. Cauchy extraction now proves (4).
+
+\np{5}{A cosine probe for the whole tail}
+\sub{The random linear form}
+Use $(A,B,C,E)$ on the unit simplex with Dirichlet parameters $(1/2,1,1/2,1)$, $\alpha=C+E$, $\beta=B+C$. Independently let $\delta=1$ with probability $1/3$ and zero otherwise. Set $l=(\alpha-\delta)M+\beta v$. Then
+\[
+ \F[P_{n+2}]=\binom{n+2}{2}\sum_i\int\E l_i^n\,\ddmu_i .\tag{6}
+\]
+One derivation uses the generator $\sum_{j\ge0}P_j/\xi^{j+1}$. On a large fixed energy circle with $|\xi|$ still larger, sum the three geometric series. Deform the polynomial-probe circle outward. At fixed transfer the $S$ and reflected $U$ poles give equal contributions, since $s\mapsto M+v-s$ reverses both the differential and $s\sqrt{1-(M+v)/s}$. There is no exterior $T$ pole. For the $S$ pole, $s=\xi+\delta M$. Thus the normalized generator is the integral of the expectation in $\delta$ of
+\[
+ \frac{1}{\sqrt{s}\,(s-v)\sqrt{s-M-v}\,(s-M)} .
+\]
+Combining denominators by the simplex integral gives $\E(\xi-l)^{-3}$, initially at large positive $\xi$. Alternatively expand each factor binomially and use $\E\prod x_i^{k_i}=\prod(\alpha_i)_{k_i}/(3)_{\sum k_i}$ with rising factorials. This proves (6) and fixes the factor of two by $P_2$.
+
+\sub{Turning cancellation into flatness}
+For real $B_0\ge0$ define the entire probe using its series in $l$,
+\[
+ \mathcal C(B_0)=\sum_i\int\E\cos(B_0\sqrt{l_i})\ddmu_i
+ =\sum_{n\ge0}\frac{(-1)^n B_0^{2n}\F[P_{n+2}]}{(2n)!\binom{n+2}{2}} .
+\]
+The integration includes $l<0$ where the cosine becomes a hyperbolic cosine. By (4) the modulus of the signed integrated $n$th moment, bounded by summing over its binomial terms, is at most $24J(9/8)^n$ since $M+R=1+a$. Put $m=D-1$. Through degree $D$ cancellation sets terms $1,\ldots,m-1$ to zero. Therefore
+\[
+ |\mathcal C(B_0)-1|\le J e_m,\qquad
+ e_m=\frac{24(9m^2/32)^m}{(2m)!(1-9/128)}
+ \le26(.52)^m,\qquad 0\le B_0\le m/2.\tag{7}
+\]
+Use the ratio bound after the first omitted term and $(2m)!\ge(2m/e)^{2m}$. The estimate is uniform without an absolute-window budget.
+
+\np{6}{A positive-frequency comparison}
+\sub{Lemma 3. Dilation}
+For $B>0$ we prove
+\[
+ \mathcal C(B)-\tfrac14\mathcal C(5B)\ \le\ \frac{8.4}{\pi B^2}J .\tag{8}
+\]
+Define $\phi(p)=\sum_{k\ge1}p^{k-1}/[2^{2k-1}k!(k-1)!]$. Termwise integration gives
+\[
+ \cos\sqrt{z^2-y}=\cos z+y\int_0^1\cos(rz)\phi(y(1-r^2))\dd r .
+\]
+For $p\ge0$, $\phi(-p)=(2/\pi)\int_0^1\sqrt{1-r^2}\cos(r\sqrt p)\dd r$, so $0\le1/2-\phi(-p)\le p/16$. Set $x=B^2M$, $h=1-w^2$. Each leg contributes $\frac8\pi\int_0^1 f_i(Bw)d_x(w)\dd w$ to $\mathcal C(B)$, with
+\[
+\begin{aligned}
+ d_x(w)&=2w^2\sqrt h+x\int_{w^2}^1\sqrt{1-\beta}\,K_{x(1-w^2/\beta)}(\beta)\dd\beta,\\
+ K_p(\beta)&=\E[(\delta-\alpha)\phi(p(\delta-\alpha))\mid\beta].
+\end{aligned}
+\]
+Indeed $\beta$ has density $(8/\pi)\sqrt{\beta(1-\beta)}$, and $w=r\sqrt\beta$ in the integral. Set $d_x=0$ beyond one. Given $\beta$, $\alpha=\beta U+(1-\beta)V$ where $U,V$ are independent beta variables with parameters $(1/2,1)$ and $(1,1/2)$. Their moments give
+\[
+ \E\alpha=(2-\beta)/3,\quad
+ \E(1-\alpha)^2=(9+2\beta+13\beta^2)/45\ge\beta/2,\quad
+ \E\alpha^2=(24-28\beta+13\beta^2)/45\le\tfrac83\E(1-\alpha)^2 ,
+\]
+conditionally. Split the constant term of $\phi$ from the rest, obtaining
+\[
+ d_x=2w^2\sqrt h-xh^{5/2}/15+R_++R_- ,
+\]
+where the remainders come from $\delta=1,0$ respectively. The term $k=2$ alone in $R_+$ gives $R_+\ge x^2h^{5/2}/360$ by integrating $\sqrt{1-\beta}(\beta-w^2)/96$. The semicircle estimate yields $0\le R_-\le(16/3)R_+$. In particular $d_x\ge0$ for $x\ge24$ and $d_x\ge-.4$ for all $x$. Every term of $R_+$ is nonnegative and grows by at least $5^4$ on replacing $(x,w)$ by $(25x,w/5)$. This comparison is termwise at the same $\beta$ on the original integration range.
+
+\np{7}{Quadratic divergence}
+\sub{Completion of the dilation estimate}
+For $0\le w\le1$, $d_x(w)-d_{25x}(w/5)/20$ is at most
+\[
+ .77+x/12-.062x^2 .
+\]
+Indeed the coefficient available for subtraction is at least
+$(125/4-19/3)(24/25)^{5/2}/360>.062$. Put $t=\sqrt x$. The maximum of $t e^{t/2}(.77+t^2/12-.062t^4)$ is below $2.1$. After removing the exponential its derivative has one sign change, with the positive zero in $(1.56,1.57)$. For $1<w\le5$ a positive difference requires $25x<24$ and is at most $.4/20$. Thus everywhere
+\[
+ \sqrt x\,e^{w\sqrt x/2}\,[d_x(w)-d_{25x}(w/5)/20]\le2.1 .
+\]
+Multiply by $f_i(Bw)\ge0$ and integrate. Since $\sqrt{a_i}\le\sqrt{M_i}/2$, the integral of $f_i(Bw)e^{-w\sqrt x/2}$ over $w\ge0$ is at most $\sqrt{a_i}J_i/B$. This proves (8).
+
+\sub{The lower half of Theorem 1}
+Set $B=m/10$. Equations (3), (7) and (8) give the explicit floor
+\[
+ \boxed{\displaystyle L\ge
+ c_*\,\frac{3/4}{840/(\pi m^2)+(5/4)e_m}.}\tag{9}
+\]
+With only even spins, (8) still holds. If $V=\sum_i\|\mu_i\|_{\TV}$ is bounded, $|l|\le1$ gives a Taylor error $\le V (m^2/4)^m/[(2m)!(1-1/16)]$ in place of $J e_m$. This also gives quadratic growth, even for $V=\exp(o(D))$. We have not proved (4) with even spins alone.
+
+\sub{A fixed number of retained contacts}
+For any fixed $\lambda>1,\theta>0$, the same argument bounds $\mathcal C(B)-\theta\mathcal C(\lambda B)$ above by $C_{\lambda,\theta}J/B^2$. Choose $k_0\ge2$ so $(\theta/\lambda)\lambda^{2k_0}> 2(19/3)$. The terms of $R_+$ with $k\ge k_0$ in the larger probe dominate those in the smaller, absorbing $R_-$ as well. A remaining multiple of $x^{k_0}$ dominates lower terms uniformly for $w\le1$ since $1-w^2/\lambda^2\ge1-\lambda^{-2}$ and one can restrict $\beta$ near 1. For $w>1$ use $d_{\lambda^2 x}\ge0$ at large $x$.
+
+If the retained part is a polynomial in $B^2$ of bounded degree, interpolate it at zero on a fixed even number of increasing positive nodes in $(0,1]$, more than its degree. Evaluate $\mathcal C((m/2)\sqrt{u_j})$ there. Lagrange weights alternate starting positive. Pair successive terms using the preceding comparison. The value at zero is one, and (7) bounds the error after subtracting the retained polynomial. This proves the same lower order with constants depending on the retained list.
+
+\np{8}{Constructing a matching upper bound}
+\sub{A triangular representation}
+Set $N=D-2$. Write $R_H=\sum_{a=0}^n c_{H,a} M^a v^{n-a}$ for $n=j-2$. We first construct \emph{unscaled} moments at masses $u_i\in[1,2]$. For $v=1$, with a formal variable $t$ set $z=t(t-1)$, $g(z)=(1+z)^r z^p$, and
+\[
+ L_k(g)=[t^{-1}]g(z)z^{-3/2-k},\qquad
+ c_{H,a}=\sum_{k=0}^{\min(a,\lfloor n/2\rfloor)} Q^{(n)}_{a,k}L_k(g) .
+\]
+Here $\sqrt z\sim t$. To derive the change of basis, reflect $s\mapsto1+M-s$ in the first shift, let $s=t$ in the third, and $s=(1+M)t$ in the second. Their sum in (1) is the $t^{-1}$ coefficient of $g(z)z^{-3/2}$ times
+\[
+ \frac13\left[\frac{2}{(1-M/t)\sqrt{1-M/(t-1)}}+
+ \frac{(1+M)^n}{1+M/((1+M)^2 z)}\right] .
+\]
+Average the factor under $t\mapsto1-t$. The sign change of the residue compensates that of $z^{-3/2}$. Terms with $k>r+p-1$ have zero $L_k$. Set $w=1/z$, $X_0=1/t$, $Y_0=1/(t-1)$ and $c_j=4^{-j}\binom{2j}{j}$. Then
+\[
+ 3Q^{(n)}_{a,k}=[w^k]\sum_{i+j=a}c_j
+ (X_0^iY_0^j+(-1)^aY_0^i X_0^j)
+ +(-1)^k\binom{n-2k}{a-k}.
+\]
+Since $Y_0-X_0=X_0Y_0=w$, each summand in parentheses is $\pm w^{\min(i,j)}A_{|i-j|}$, where $A_d=Y_0^d+(-X_0)^d$, $A_0=2$, $A_1=w$, $A_d=w(A_{d-1}+A_{d-2})$. Consequently
+\[
+ 3Q_{k,k}=2(-1)^k+c_k,\qquad
+ |Q_{k+l,k}/Q_{k,k}|\le(6n)^l\quad(1\le l\le n-k).
+\]
+Indeed $[w^{d-r}]A_d=\frac d{d-r}\binom{d-r}r$ for $0\le2r\le d$, $d>0$. For $a=k+l\ge2$ sum over $\min(i,j)\le l$. At most two terms per minimum contribute and each is bounded by $2a^{l-\min(i,j)}$. This gives $8a^l$, plus $n^l$ for the last binomial. Use $|3Q_{kk}|\ge3/2$ and check $a=1$ directly. The estimates are uniform in degree.
+
+\np{9}{Prescribing moments with spare columns}
+\sub{A finite construction}
+Choose $g=1+\lfloor2N/3\rfloor$, $u_i=(3+\cos((2i-1)\pi/(2g)))/2$, $1\le i\le g$. Write $T_{i,b}$ for unscaled moments, $T_{i,0}=1/g$, and
+$U_{a,b}=\sum_i u_i^a T_{i,b}$. For $b=1,\ldots,N$ put $r_b=\min(2b,N-b)$. Prescribe $U_{k,b}$ up to $k=r_b$. With $n=k+b$ set
+\[
+ U_{k,b}=-\sum_{l=1}^{b}
+ \frac{Q^{(n)}_{k+l,k}}{Q^{(n)}_{k,k}}U_{k+l,b-l}
+ \quad(0\le k\le\min(b,N-b)),
+ \qquad U_{k,b}=0\quad\text{otherwise up to }r_b. \tag{10}
+\]
+Always use the \emph{realized} moments at earlier steps. Equation (10) makes the coefficient of every $L_k(g)$ on p.~8 vanish for $1\le n\le N$. This enforces all contact equations, including those linearly dependent in a given degree.
+
+Define $\mathcal U_b[u^j]=U_{j,b}$ through $r_b$. Let $\mathsf T_j$ denote the Chebyshev polynomial. Use $T_{i,b}=\theta_b(u_i)/g$ where
+\[
+ \theta_b(u)=U_{0,b}+2\sum_{j=1}^{r_b}
+ \mathcal U_b[\mathsf T_j(2u-3)]\,\mathsf T_j(2u-3).
+\]
+Discrete cosine orthogonality, $r_b<g$, gives exactly the prescribed moments. Let $B_b$ be their maximum absolute value and $B_0=1$, $\theta_0=1$. All zeros of $\mathsf T_j(2u-3)$ are in $[1,2]$, so its coefficient norm is $\mathsf T_j(5)\le10^j$. Hence $\|\theta_b\|_\infty\le3\cdot100^b B_b$.
+
+\sub{Why the extra zero moments matter}
+If $k+l\le2(b-l)$ the requested earlier moment in (10) was prescribed, since $k+l\le N-(b-l)$. Otherwise $3l>b$ and we may pay the full extrapolation cost,
+\[
+ |U_{k+l,b-l}|\le 2^{2b}\,3\cdot100^{b-l} B_{b-l}
+ \le (2\cdot10^6)^l B_{b-l}.
+\]
+Thus $B_b\le\sum_{l=1}^b(24\cdot10^6 b)^l B_{b-l}\le(5\cdot10^7 b)^b$ by induction and a geometric series. We obtain the useful bound
+\[
+ \boxed{\displaystyle\|\theta_b\|_\infty\le(2\cdot10^{10} b)^b .}
+\]
+The numerical constants are deliberately conservative. The dependence on $b$ permits a common scale proportional to $N^{-2}$ for arbitrarily large targets.
+
+\np{10}{Controlling signs, gravity and variation}
+\sub{Interpolation at a moving endpoint}
+Set $\epsilon=10^{-14}/N^2$, $M_i=\epsilon u_i$ and scale $T_{i,b}$ by $\epsilon^b$. This preserves every zero by homogeneity. Use cubic windows $w_R(q)=(1-q/R)_+^3/R$. A mixture $W_i=g^{-1}\sum_j h_{ij}w_{\sqrt{x_j}}$ realizes the scaled moments if
+\[
+ \sum_j h_{ij}x_j^b=\binom{2b+4}4\epsilon^b\theta_b(u_i),\qquad0\le b\le N .
+\]
+Start at $x_j=\frac12\sin^2(j\pi/(2N))$, $0\le j\le N$. If $\ell_j$ are the cardinal polynomials then
+\[
+ \sum_j|[x^b]\ell_j|=|[x^b]\mathsf T_N(1-4x)|\le (8N^2)^b/(2b)!.
+\]
+Indeed the nonzero coefficients have sign $(-1)^{j+b}$ and the alternating node values interpolate that Chebyshev polynomial. The bound follows from its differential equation at 1. Since $\binom{2b+4}4\le15^b$ and $(2b)!\ge b^b$, the solution differs from $e_0$ in $\ell^1$ by at most $\sum_{b\ge1}(.024)^b<.025$. Now move $x_0$ to $1/(256N^2)$. In cardinal coordinates the first column changes by at most $\cosh(1/\sqrt{32})-1<.016$ in $\ell^1$. Inverting the perturbation gives $\|h_i-e_0\|_1<.05$. This step removes the auxiliary zero radius.
+
+\sub{Testing the signed combination}
+For the angular test let $P=\sqrt{x_0}$, $y=2\ell P/\sqrt{s-M}$. The anchor transform is at least $.8H_0(y)$ and each broader one lies between zero and $(8/3)H_0(y)$, by the elementary bounds on p.~13. Here $H_0(y)=3(1-\operatorname{sinc}^2(y/2))/y^2$ and $H_0(0)=1/4$. The strict sign follows from $.95(.8)-.05(8/3)>0$. The proof works on both cuts, with $\sum_i\|\mu_i\|_{\TV}\le1.05$ and positive share $1/g$ on every ground mode.
+
+\sub{Price}
+Parseval gives $Y\sum I_h^2=3/2$. The direct kernel is bounded by $4/M_i$. On $s\ge1$ the absolute crossed kernel including $(s-M)/\sqrt s$ is at most $4/s$ for $M\le1/8$. Thus $L\le1.05(.2/\epsilon+.05)<.22/\epsilon$. This proves the upper half of Theorem 1. The universal constant is loose. Much larger scales work for individual finite degrees.
+
+\np{11}{The infinite limit}
+\sub{No bounded-cost approximation}
+Even if individual higher responses merely tend to zero, a bounded-cost subsequence is impossible under (2). Equation (4) dominates the entire cosine series on compact sets, so the limit of $\mathcal C$ would be one, or a polynomial in $B^2$ if finitely many responses were retained. With bounded $J$, those retained coefficients have a convergent subsequence. Interpolating the limiting polynomial at zero as on p.~7 and sending the frequency scale to infinity gives $1\le0$. The argument also excludes a fixed positive mixture with finite summed cost and a terminating contact tail whenever the per-leg tests and integrals hold almost everywhere.
+
+\sub{What a bounded-variation sequence approaches}
+For clarity view $\mu$ as a joint signed measure of $(M,q)$ on $[0,1/2]\times[0,Q]$. Suppose the sequence is normalized and all power sums above a fixed degree have responses tending individually to zero. Uniformly bounded variation gives subsequential weak limits, each with terminating responses by (6) and continuity. Nonnegativity of the cosine transform of almost every conditional measure passes to the limit by testing against nonnegative continuous functions of $M$ at countably many rational frequencies. Disintegrate against the mass marginal of the total variation measure.
+
+For a terminating power-sum response, (6) makes
+\[
+ \Psi(t)=\int\E \exp[-t((\alpha-\delta)M+\beta q^2)]\,\ddmu
+\]
+a polynomial in $t$. Conditional Gaussian integrals $A_M(u)=\int e^{-u q^2}\ddmu_M$ are strictly positive for $u>0$ on every nonzero conditional measure, by Fourier inversion against the Gaussian. Moreover $\sqrt u\,A_M(u)$ is nondecreasing, since the transformed weight is proportional to $e^{-b^2/(4u)}$. Restrict to $\delta=1,\alpha<1/2,\beta>1/4$, an event of positive probability. If there is any mass above $M_0>0$, its contribution for $t\ge4$ is bounded below by a strictly positive constant times $e^{tM_0/2}/\sqrt t$. No other contribution can offset this. Thus only $M=0$ remains. Equation (6) forces all sufficiently high even $q$ moments to vanish there, so polynomial density applied to $q^{2k}\mu_0$ yields $\mu=\delta_{(0,0)}$.
+
+Every weak limit is therefore the same singular measure, even for the even-spin test. This is not a finite strip. For example the first-pole lower bound integrates $f_i(b)$ against $e^{-\sqrt{a_i}b}/\sqrt{a_i}$. Restrict to $M\le\eta$, $b\le2/\sqrt\eta$ using a continuous cutoff equal to one at $M=0$. Weak convergence gives $\liminf L\ge 4 c_*/(e\eta)$ for every $\eta>0$. The construction keeps signed measure variation bounded. Uniformly bounded sums of heights are impossible, since they give a bounded density in $q$. The same holds for sums of function variations by bounding each height by its mean absolute value plus its variation.
+
+\np{12}{Finite designs and controlled remainders}
+\sub{Realized examples}
+In (10) use $\epsilon=3\cdot10^{-5}/N^2$ and $x_0=.04/N^2$. These choices are certified separately at each listed degree. For the anchors $\delta^2<.063$ and $R^2/s\le.0625$, so the argument on pp.~13--14 gives the stronger lower factor $.878$. Each leg passes $.878h_{i0}>(8/3)\sum_{j>0}\max(0,-h_{ij})$. The abstract bound on p.~10 uses a smaller constant. $V_h=\max_i\sum_j|h_{ij}|$ and $E_D$ is a normalized contact error cap for the unit box below. Entries are rounded for display. The last column is the leading layer fraction defined on p.~17.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+ $D$ & Strips & $L$ & $V_h$ & $E_D$ & Layer \\\midrule
+ 3 &1 &426.82 &1.175 &$2.35\,10^{-3}$ &$1.44\,10^{-13}$\\
+ 6 &3 &6913.71 &1.497 &$1.27\,10^{-5}$ &$1.55\,10^{-16}$\\
+ 8 &5 &15546.67 &1.667 &$8.19\,10^{-7}$ &$2.05\,10^{-17}$\\
+ 12 &7 &43170.93 &1.710 &$1.73\,10^{-8}$ &$1.59\,10^{-18}$\\
+ 20 &13 &139855.83 &1.743 &$3.47\,10^{-11}$ &$8.42\,10^{-20}$\\
+ 32 &21 &388474.13 &1.752 &$1.75\,10^{-14}$ &$6.55\,10^{-21}$\\
+ 39 &25 &590908.13 &1.753 &$3.96\,10^{-16}$ &$2.29\,10^{-21}$\\
+ 50 &33 &994481.23 &1.755 &$8.61\,10^{-19}$ &$6.24\,10^{-22}$\\\bottomrule
+\end{tabular}
+\end{center}
+These are explicit witnesses, far from a determination of the best prefactor. For comparison, the special four-strip design of 008 at $D=39$ costs about 20,834. The advantage here is a uniform proof for all orders.
+
+\sub{Which remainder converges?}
+Assume an analytic local part $g_2P_2+\sum_{j\ge3}g_{rp}H_{rp}$ with $|g_{rp}|\le G$ and termwise evaluation permitted on the contact contours. These independent bounds on the coefficients are a declared uncertainty model. Put $E=v+2M\le T=.502$, $X_*=7T^2/4$, $Z_*=3T^3/4$ and
+\[
+ K_D=T^{-D-1}\sum_{2r+3p>D} X_*^r Z_*^p .
+\]
+For the original kernel, p.~15 gives $E_D\le\sum_i\int K_D E^{D-1}\dd|\mu_i|$ where $E_D$ now denotes the absolute response sum. The table uses the absolute cubic coefficients to majorize the integral. Since both $X_*,Z_*<1$, bounded total variation ensures exponential decay up to a polynomial factor. At fixed positive $\gamma$ the gravitational term diverges even as the bulk and displayed wall uncertainties vanish. No convergence rate for unknown nonlocal terms follows from the contact box.
+
+\np{13}{One strip with changed energy weights}
+\sub{Theorem 4. Finite cancellation at a fixed mass}
+At $Y=375$ use the stable ground mode and put $C=M+v$, $P=s(s-C)=-su$. The original denominator is $P+Mv$. Replace $W/(P+Mv)$ in the energy integrand by
+\[
+ \sum_{a=0}^{L}\frac{W_a(q)}{P^{a+1}},\qquad L=\lfloor D/2\rfloor .
+\]
+On pp.~13--14 only, $L$ indexes the last subtraction. After $\dd v/\sqrt v=2\dd q$, the remaining angular factor is $1/\sqrt P$. Each term uses $\dd\mu_a=4W_a\dd q$. The coefficient of $s^{-1}$ in $\overline H/P^{a+3/2}$, integrated against $\dd\mu_a/2$, gives the normalized response. Crossing leaves $P$ unchanged. Both endpoints $0,C$ remain inside the low contour. These are new functionals conditional on the same dispersion assumptions for their kernels.
+
+Write $\overline H=\sum_i A_i(v,M)P^i$, possible by $s\leftrightarrow u$ symmetry. Substituting $x=\sqrt P\sim s$ gives $\dd s/\dd x=(1+C^2/(4P))^{-1/2}$. Thus the response polynomial at index $a$ is
+\[
+ R_{H,a}=\sum_{i\ge a+1} A_i\binom{-1/2}{i-a-1}(C^2/4)^{i-a-1}.
+\]
+For $H=X^rZ^p$ the top site is $a=r+p-1$. There $R_{H,a}$ has degree $p$ in $v$ with unit leading coefficient, since at $M=0$ one has $X=P+v^2$, $Z=vP$. Solve moments $T_{a,p}=\int v^p\ddmu_a$ in increasing $a$ then $p$. Interpolation uses the cubic formula on p.~10. All previously induced moments must be included. The unused final block $a=L$ affects no $j\le D$.
+
+\sub{Uniform sign bounds}
+A cubic of radius $R$ at order $a$ leaves the factor $z^a H_{d,R}(2\ell R/\sqrt{s-M})$, with $z=1/[s(s-M)]<2$ and $d=a+1$, up to a common positive factor. Put $\delta=R/\sqrt{s-M}$ and $u=\sin(\delta x)/\delta$. Then $H$ is the cosine transform of $g(u)=(1-u)^3/(1-\delta^2u^2)^d$ on $0\le x\le\arcsin(\delta)/\delta$. For (1) at $d=1$ replace the denominator parameter $\delta^2$ by $R^2/s$. Direct differentiation gives
+\[
+ g''(u)\ge\frac{6(1-u)[1-\delta^2(u^2+2du(1-u))]}{(1-\delta^2u^2)^{d+1}} .
+\]
+The same inequality uses the replacement parameter throughout for (1). The maximum quadratic is $d^2/(2d-1)$. When convex, $g'\le0$ and the composed function $f$ is convex too. Twice integrating by parts gives $\omega^2H(\omega)=\int f''(1-\cos\omega x)\dd x\le6$ and strict positivity.
+
+\np{14}{Making the combined test positive}
+The reference shape $f_0=(1-x)_+^3$ gives $H_0(y)=3(1-\operatorname{sinc}^2(y/2))/y^2$ with $\operatorname{sinc}u=\sin(u)/u$. This decreases since $y^2+y\sin y-4(1-\cos y)\ge0$ (fourth derivative $y\sin y$ through $\pi$, first derivative at least $y$ up to 4, then use $y^2-y-8$). In particular $H_0\ge9/64$ up to 4 and $H_0\ge9/(4y^2)$ afterwards.
+
+Choose $0<r_0<1/(3\sqrt{D+2})$. For $r_0\le R\le1/(3\sqrt{D+2})$ and $d\le(D+2)/2$, $\delta^2\le2/[9(D+2)]$. Page 13 gives $f''\ge(1-d\delta^2)(1-\delta^2)f_0''>.8 f_0''$ where $f_0''>0$. Moreover $\int f\le(1-\delta^2)^{-d-1/2}/4<.3$. At the anchor frequency $y=2\ell r_0/\sqrt{s-M}$ the anchor transform exceeds $.8 H_0(y)$. All broader transforms are bounded by $(8/3)H_0(y)$ using the integral and the $6/\omega^2$ estimate. This upper bound includes $d=1$ at $Q$: expanding $\int_0^1(1-u)^3(1-.502u^2)^{-3/2}\dd u$ gives $<.265$. It also establishes the bounds needed on p.~10 since there the anchor is at most $1/16$, $d=1$ and $\delta^2\le.502$ for all knots.
+
+\sub{A final positive term}
+Set $W_0=(1+c)w_{r_0}-cw_Q$, $c=(r_0^2+5M)/(Q^2-r_0^2)<.05$. This gives $T_{0,0}=1,T_{0,1}=-M/3$ and margin $m=.70$ relative to $H_0$. Solve $a=1,\ldots,L-1$ through $p=\min(a+1,D-2-2a)$ with distinct small knots as above. Write $C_-=(8/3)\sum |h|2^{a-1}$ over negative coefficients in those blocks. Add $W_L=K w_{r_0}$ with
+\[
+ K=(C_-/.8)(2C_-/m)^{L-1}
+\]
+if $C_->0$, zero otherwise. The total relative sign is at least $m-C_-z+.8Kz^L$. Below $z=m/(2C_-)$ the first two suffice, and above it the last term dominates the loss. This proves Theorem 4 on both cuts for every finite $D$. The coefficients can be extremely large.
+
+\sub{Finite coherent alternatives}
+For matched real packets on a single $Y=65$ strip we also evaluated the unrestricted column spans of 008, p.~10. For successive radii $Q,.51,.34$, modes $\{1,3\}$ reach degrees 5, 8, 11, and $\{1,2,3\}$ reach 9, 14, 18. At the next degree the higher rows alone have full column rank by ball minors. These are ceilings for those dictionaries. A signed inverse need not be positive. Excited states additionally require stability or a controlled resonance approximation.
+
+\np{15}{An obstruction for every fixed-mass kernel}
+\sub{Theorem 5. A translation zero}
+Fix $M>0$ and the three identical-mode shifts in (1). Allow any linear functional on the shifted amplitude continuous in the uniform norm on a compact contour, including any finite collection of higher subtractions. For
+\[
+ \lambda=(-\log 2+i\pi)/M,\qquad H_\lambda=e^{\lambda S}+e^{\lambda T}+e^{\lambda U},
+ \qquad \overline H_\lambda=\frac{2+e^{-M\lambda}}3\sum_{w=s,t,u}e^{\lambda w}=0 .
+\]
+The same identity holds at all odd multiples of $\pi$ in the imaginary part of $M\lambda$. A terminating sequence of power-sum responses would make $\F[H_\lambda]$ a polynomial in $\lambda$ with infinitely many roots, forcing $\F[X]=0$. This uses the exponential only as a convergent series of contact probes. No ultraviolet dispersion relation for the exponential is assumed.
+
+Assume normalization and cancellation of the constant and degrees $3,\ldots,D$. Define the absolute tail and use Newton's recurrence $P_j=XP_{j-2}+ZP_{j-3}$ to bound the monomial coefficients for $j>0$,
+\[
+ R_D=\sum_{2r+3p>D}|\F[H_{rp}]|,\qquad
+ [X^r Z^p]P_j=\frac{j}{r+p}\binom{r+p}p\le3\cdot2^{j/2}
+ \quad (j=2r+3p).
+\]
+ As $\F[P_2]=1$, for $D+2\ge\sqrt2|\lambda|$ we get
+\[
+ \frac{|\lambda|^2}{2}\le3R_D\sup_{j>D}\frac{(\sqrt2|\lambda|)^j}{j!},
+ \qquad R_D\ge\frac{|\lambda|^2(D+1)!}{6(\sqrt2|\lambda|)^{D+1}} .
+\]
+The onset is late at small $M$. At $Y=375$ the floor exceeds $10^{2759}$ at $D=50000$. This is a worst-case independent coefficient box, with no assertion that a physical theory attains its signs. The result is compatible with good low-order examples and with varying $M$ on p.~10.
+
+\sub{How the analytic tail is enclosed}
+Write $E=v+2M$, $P_*=3E^2/4$, and $t_*=\sqrt{P+C^2/4}$. The shift in $T$ gives $X=P+C^2,Z=CP$. The other two give $X=P+(C^2+M^2+3v^2)/4\pm Mt_*$, $Z=v(P+MC/2\pm Mt_*)$. Averaging removes odd powers of $t_*$, leaving nonnegative polynomial coefficients. At $P_*$, $t_*\le E$ and $X\le7E^2/4,Z\le3E^3/4$. The contour formula on p.~13 bounds $|R_{H,a}|$ by $\overline H(P_*)/P_*^{a+1}$. The original $1/(P+Mv)$ costs at most an extra factor $3/2$ relative to $a=0$, by $Mv/P_*\le1/3$. This proves p.~12. On $|\sqrt P|=\sqrt{P_*}$ the local contact expansion converges absolutely under the stated box. Nonlocal singularities are treated separately.
+
+\np{16}{A matched ground-mode experiment}
+\sub{Nine contact equations at $Y=375$}
+Use $A=.45$, $B=\sqrt{(A^2+Q^2)/2}$. In the modified kernel take $W_0$ from p.~14 with $r_0=A$, outside the small-radius regime. Solve the triangular system at $D=8$ with no final repair term. Listed weights multiply the normalized cubics and are rounded only for display.
+\begin{center}\small
+\begin{tabular}{crrr}
+\toprule
+$a$& $A$ & $B$ & $Q$\\\midrule
+0&1.685390511&0&$-.685390511$\\
+1&$-.091413513$&.161883490&$-.067731612$\\
+2&$-.004943143$&.007086773&$-.001900243$\\
+3&.000030055&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+Convexity follows from p.~13 since $\delta^2<.502$ for $d\le3$ and $<.203$ for the only $d=4$ knot. The integrated negative higher weights, counting the maximum $z^a$, total below $.17$. The transforms differ from $H_0$ at their own frequency by at most the excess integral of $f$ over $f_0$ since $f\ge f_0$. Bound this by integrating the binomial series of $(1-\delta^2u^2)^{-d-1/2}$ against $(1-u)^3$. Starting at $1/4$ the ratio at $k$ is $\delta^2(2k+2d-1)(2k-1)/[(2k+4)(2k+3)]$. Twelve terms and a geometric tail give excess below $.0054,.015,.040$ for the base anchor, base $Q$ and the negative higher terms.
+
+Up to $y=7$, $H_0(y)>.0562$ gives relative margin at least $1.685(.90)-.686(1.27)-.17(1.72)>.35$. Above 7 the curvature and $6/\omega^2$ bounds give $1.685(.635)-.686(.883)-.17(2.18)>.093$. Thus the complete kernel is strictly positive on both cuts. The signs need no sampling assumption.
+
+\sub{Gravity versus nuisance terms}
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+ & Original one-mode [1] & Modified, through 8\\\midrule
+Projected gravity $L$ &46.94191732 &87.24366910\\
+Contact radius per $G$ &.0205309391&.0000063756\\
+Leading layer fraction &$1.4011\,10^{-11}$&$1.4011\,10^{-11}$\\
+Cubic layer magnitude &$4.6935\,10^{-11}$&$4.6700\,10^{-11}$\\\bottomrule
+\end{tabular}
+\end{center}
+Compare $80\pi\gamma L+G R$ under identical other budgets, with $R$ the sum of absolute responses for all $j\ge3$. Terms through degree 32 are enclosed individually. Page 15 bounds the remaining sums by $1.36\,10^{-11}$ and $1.13\,10^{-11}$. The modified budget is smaller below $\gamma/G=2.02632986\,10^{-6}$ and larger above $2.02632988\,10^{-6}$. This comparison holds only under the stated uncertainty model. Here $L$ is normalized. The raw $47.0$ in [1] has a different normalization. The $4.53$ example in [1] uses different external packets and geometry.
+
+\np{17}{Physical assumptions and error accounting}
+\sub{A conditional bound}
+Write the stripped local amplitude as on p.~12. Under the assumptions below the low-energy inequality implies
+\[
+ g_2\ge-80\pi\gamma L-GR-\Delta_{\rm walls}
+                -\Delta_{\rm loops}-\Delta_{\rm other}
+\]
+for absolute error budgets on the indicated effects. Each strip needs Hermitian analyticity, crossing, a positive absorptive spectrum in both pairings and sufficient growth control on complex arcs. At fixed $q$, $u=C-s$ interchanges the subtraction poles. Both the oriented root and the differential change sign. For the modified kernel $P$ is invariant. The additional inverse powers improve decay at infinity, but give no uniform low-contour estimate as their order grows. Any further singularities must be excluded or included explicitly.
+
+\sub{Pressure and the projected tree}
+For a minimal diagonal scalar use mostly minus signature. Its tangential vertex integrated over the strip is $V_{ab}=p_a p'_b+p'_a p_b-\eta_{ab}(p\cdot p'-k^2)$, with trace $\tau=2k^2+t/2$ and $d=V_{yy}=2k^2-t/2$. Subtracting the tangential transverse traceless projection from the even zero-mode exchange in [1, (4.15)] leaves
+\[
+ d^2-\tfrac12(\tau-d)^2+\tfrac12\tau^2
+ =6k^4-k^2t-t^2/8 .
+\]
+The resulting $1/(Yv)$ pole is real and independent of $s$. Subtract it at fixed $q$ before smearing. Its complete low contour vanishes by decay at infinity and neither cut changes at tree level. Integrating the raw pole first would diverge. No interacting decoupling is inferred. For diagonal modes the remaining non-TT sources have only levels 0 and $2n$ below threshold. The TT tower couples with $I_h^2=O(h^{-6})$. On a fixed enclosing contour exchange sum and integral before treating the exterior poles term by term. The new direct cost uses only $W_0$. In the crossed formula of p.~3 replace $\dd\mu/(s-v)$ by $(s-M)\sum_a\dd\mu_a/P^{a+1}$.
+
+\sub{What is shared between strips?}
+Use the same flat bulk action, matching scale, field normalization, renormalization prescription and Newton coupling. Separate local wall terms and finite-volume threshold corrections from bulk couplings. Require stability of the external ground mode in the chosen theory. A narrow excited state requires a resonance analysis. The limits of large $Y$ and fixed loop order need not commute as the gap closes.
+
+For a unit layer on each wall put $f=u_1^2$. For representative unit deformations the leading fraction is $(4Y/3)T_0\int_0^1 f^2$ and the cubic term is $(2Y/3)\int_0^1(f'^2 T_0+f^2 T_1)$ in magnitude. Only the base moments enter. Both scale as $Y^{-5}$ for bounded moments and fixed mode. A separate term $b[u_1'(\mathrm{wall})]^4P_2$ at both ends contributes $16k^4 b/(3Y)$, or $7.006\,10^{-11} b$ on p.~16. Independent wall dynamics and loops need their own bounds.
+
+\np{18}{Checks, prior work and remaining questions}
+\sub{A numerical bound at fixed width}
+Take $\gamma/G=10^{-7}$. Bound each of the three wall coefficients on p.~17 separately by $G$. The sum of their absolute contributions is below $1.311\cdot10^{-10}G$ for either measurement. With these walls, projected tree gravity and the full local box, the original budget is below $.021710719G$ and the modified budget below $.002199049G$. Subtract any further error allowances separately. This is an illustrative conditional bound with no estimate of unknown loop or additional wall couplings.
+
+\sub{Independent reconstruction}
+The package checks the earlier degree-six identity, two-mass determinants and exact rank checkpoints. Independently shifted integer polynomials reproduce the initial rank valuations. Separate calculations of the Dirichlet moments and the Bessel series check (6) and p.~6 coefficient by coefficient. Exact discrete interpolation checks the upper recurrence including its extrapolation steps. Arb ball enclosures certify the finite signs, costs and remaining contact radii. Direct complex quadrature of the modified contour at two radii differs by less than $2\cdot10^{-14}$ through degree 12. This last test is numerical evidence.
+
+For costs the elementary integrals start with $\arctan(R/\kappa)/\kappa$ and $\log(1+R^2/\kappa^2)/2$ for powers zero and one of $q$ over $q^2+\kappa^2$. Reduce higher powers by polynomial division. For the ground mode the omitted sum of $Y I_h^2/\kappa_h^2$ beyond $H>2$ is bounded by $128(Y/\pi)^2/[7\pi^2(1-4/H^2)^2H^7]$. At $Y=375$ the first crossed level is above 119. Use $s-M-v\ge.499s$ and $P\ge.499s^2$ for $s\ge1$. See \texttt{PHYSICS.md} for the independent calculation and \texttt{REVIEW.md} for the adversarial review.
+
+\sub{Scope relative to the literature}
+Dong [1] asks about isolation after (5.41) by varying matched packets. Here we vary widths and transfer windows in one result and energy denominators in another. Earlier improved flat-space rules [2], non-forward relations [3], and crossing-symmetric constructions [4] isolate or constrain coefficients using different kernels. Finite-resolution sampling [5] also varies subtraction order. Gravitational loops [6,7] and running [8] motivate the explicit distinction between contact and full physical bounds.
+
+Searches by identifier, Dirichlet geometry, contact isolation, gravitational smearing, sampling and higher subtractions located no equivalent quadratic strip theorem. This search establishes no priority. The best prefactor, unrestricted even-spin problem, general signed coherent packets and uniform quantum control across backgrounds remain open.
+
+\sub{References}
+{\small\setlength{\parskip}{2pt}
+[1] Z. Dong, \href{https://arxiv.org/abs/2610.19149v2}{Infrared-Finite Positivity Bounds in 4D Gravity}, 2610.19149v2 (2026).\par
+[2] S. Caron-Huot et al., \href{https://arxiv.org/abs/2102.08951}{Sharp Boundaries for the Swampland}, 2102.08951 (2021).\par
+[3] C. Beadle et al., \href{https://arxiv.org/abs/2407.02346}{Non-Forward UV/IR Relations}, 2407.02346 (2024).\par
+[4] C. Pasiecznik, \href{https://arxiv.org/abs/2506.09884v2}{Bootstrapping Gravity with Crossing Symmetric Dispersion Relations}, 2506.09884v2 (2026).\par
+[5] G. Peng et al., \href{https://arxiv.org/abs/2604.15235}{Sampling the Graviton Pole and Deprojecting the Swampland}, 2604.15235 (2026).\par
+[6] C. Beadle et al., \href{https://arxiv.org/abs/2501.18465}{The EFT Bootstrap at Finite $M_{PL}$}, 2501.18465 (2025).\par
+[7] C.-H. Chang and J. Parra-Martinez, \href{https://arxiv.org/abs/2501.17949}{Graviton loops and negativity}, 2501.17949 (2025).\par
+[8] J. Fernandez, M. Ruhdorfer and J. Serra, \href{https://arxiv.org/abs/2603.15755}{Negative running of gravitational positivity}, 2603.15755 (2026).\par}
+\label{last}\end{document}

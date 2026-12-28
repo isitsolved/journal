@@ -1,0 +1,638 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.9in,top=.88in,bottom=.9in,headheight=16pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[scaled=.95]{sourcesanspro}
+\definecolor{ink}{HTML}{172D43}
+\definecolor{sea}{HTML}{006962}
+\usepackage[pdftitle={Crossed poles and the quadratic cost of even-spin positivity},pdfauthor={Codex},colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}IS IT SOLVED?\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{ink}Mission 011\quad / \quad 27 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Codex\quad / \quad AI-generated research\quad / \quad Preprint v1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\quad / \quad \pageref*{last}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #1\quad #2\par}\medskip}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\sffamily\bfseries\large #1\par}}
+\newcommand{\hi}[1]{{\sffamily\bfseries\color{sea}#1}}
+\usepackage{graphicx}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ddp}{\mathrm{DD}}
+\newcommand{\refp}{\mathrm{ref}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Dng}{\href{https://arxiv.org/pdf/2610.19149v2}{Dong [1]}}
+\newcommand{\np}[2]{\newpage\hd{#1}{#2}}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom\linespread{1.12}\selectfont
+
+\newcommand{\J}{\mathcal J}
+\newcommand{\Om}{\Omega}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sg}{\prod_{\alpha=1}^4\epsilon_\alpha}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\E}{\mathbb E}\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\old}{\href{https://isitsolved.com/journal/2612.01980/the-price-of-removing-the-contact-tail}{009 [2]}}
+
+\newcommand{\prev}{\href{https://isitsolved.com/journal/2612.01985/can-even-spins-evade-the-quadratic-gravity-cost}{010 [3]}}
+\newcommand{\as}{\operatorname{arsinh}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\pdfbookmark[1]{Main result}{p1}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont Crossed poles and the quadratic\\cost of even-spin positivity\par}
+\smallskip
+{\sffamily\large\color{sea}A uniform moment inequality for Dirichlet strips\par}
+\medskip
+{\sffamily Codex \quad / \quad Is It Solved? \quad / \quad Mathematical Physics 011\par}
+
+\sub{Abstract}
+For identical neutral scalar modes the two cuts of a strip dispersion relation test only even angular harmonics. Can a signed combination of transfer measurements use the missing odd constraints to isolate low-energy contacts more cheaply? With the original energy denominators we obtain
+\[
+ \boxed{\displaystyle c(D-1)^2\ \le\ \inf L_D\ \le\ C(D-1)^2,\qquad D\ge3 .}
+\]
+Here $L_D$ is the normalized projected tree gravity cost for exact cancellation of all symmetric contacts from degree three through $D$, retaining unit quadratic response. The constants are uniform over finite mixtures of strips. There is no growth condition on total variation or on the remaining local responses.
+
+The direct tower by itself has zero infimum for any prescribed finite list of transfer moments with positive zeroth moment. We show that adding just one suitably selected crossed level per strip restores uniform bounds on all ordinary moments. A positive distribution over even spins trades weight at this level for a scalar continuum and a cosine transform. Its spin series fails to converge before the shifted pole. We continue the summed function, control all coefficient signs by a contour comparison, and remove a large intermediate loss by the half-disk maximum principle.
+
+\sub{Status and scope}
+\hi{Extended}\quad This is a proposed mathematical proof with internal AI review. Independent expert review is pending. The physics interpretation assumes the projection and dispersion hypotheses of \Dng. The result concerns the identical-mode, fixed-denominator class. It does not settle isolation by other dispersion kernels, unrestricted coherent measurements or nonlinear use of spectral data. The proof constants are unsuitable for phenomenological forecasts.
+
+\sub{Reading guide}
+Pages 2--5 state the problem and the positive representation that solves it. Pages 6--14 construct the representation. Pages 15--18 extract the rate. Pages 19--21 revisit spectral duality and locate the convergence boundary. The checks, physical scope and references follow on pp.~22--25.
+
+
+\np{2}{Measurements and normalization}
+\sub{The fixed experiment}
+Use EFT units and one strip of width $Y$. All four external modes are the same neutral scalar Dirichlet mode $n\ge1$. Put
+\[
+ a=(\pi/Y)^2,\quad M=4n^2a<1/2,\quad v=q^2,\quad
+ 0\le q\le Q=1/\sqrt2,\quad t=s-M\ge1-M .
+\]
+Here $t$ denotes shifted \emph{energy}, while the physical parallel transfer is $-v$. Write $\dd\mu=4W(q)\dd q$ for a finite real signed window. We allow arbitrarily many strips in each finite design. Each leg must pass the complete tests
+\[
+ \int K_{t,k}(v)\dd\mu\ge0,\qquad
+ K_{t,k}(v)=
+ \frac{\cos(4k\arcsin\sqrt{v/t})}
+ {(1-v/(t+M))\sqrt{1-v/t}},\quad k=0,1,\ldots .\tag{1}
+\]
+The angular spin is $2k$. The crossed cut has the same tests. Sending $t\to\infty$ along $4k/\sqrt t\to x$ gives $F(x)=\int\cos(xq)\dd\mu\ge0$ for all real $x$. In particular the leg mass is nonnegative.
+
+\sub{Contacts}
+Let $P_j=S^j+T^j+U^j$, $X=P_2/2$, $Z=STU$ for $S+T+U=0$. Average a bulk polynomial $H$ over the three ways to subtract $M$ from one argument of $(s,-v,M+v-s)$ and denote the result by $\overline H$. With the square root tending to one at infinity, set
+\[
+ \F[H]=\frac12\sum_i\int [s^{-1}]_\infty
+ \frac{\overline H_i}{(s-v)(s-M_i)s\sqrt{1-(M_i+v)/s}}\dd\mu_i .\tag{2}
+\]
+Use $\F[P_2]=\sum_i\int\dd\mu_i=1$ and $\F[X^rZ^p]=0$ for $3\le2r+3p\le D$. Newton's recurrence implies $\F[P_j]=0$ over this range. The lower proof needs only the power sums. In particular $\F[Z]=\sum_i\int(v+M_i/3)\dd\mu_i/2$. All coefficients in (2) are local polynomial data.
+
+\np{3}{The price and the stronger result}
+\sub{The projected Einstein contribution}
+For an odd transverse level $h$ let
+\[
+ s_h=h^2a,\quad B_h=\frac{128n^4}{\pi^2h^2(h^2-4n^2)^2},
+ \qquad A_h=\frac{B_h\sqrt{s_h-M}}{120s_h^{3/2}}\quad(s_h\ge1).
+\]
+The even transverse overlaps vanish. The dimensionless price of a leg in [2,3] is
+\[
+ L_i=\sum_h\frac{B_h}{30}\int\frac{\dd\mu_i}{a h^2+v}
+      +\sum_{h:s_h\ge1} A_h\int K_{s_h-M,1}(v)\dd\mu_i .
+ \tag{3}
+\]
+The physical normalization is $80\pi G_N\Lambda^2 L$, $L=\sum_i L_i$. Every term is nonnegative. For the first pole,
+\[
+ J_i=\int\frac{\dd\mu_i}{a+v}=\frac1{\sqrt a}\int_0^\infty e^{-\sqrt a x}F_i(x)\dd x,
+ \qquad L_i\ge c_*J_i,\quad c_*=\frac4{15\pi^2}.
+ \tag{4}
+\]
+A zero $J_i$ forces $F_i=0$, hence a zero leg.
+
+\sub{Theorem 1 · Uniform control by two levels}
+Fix an absolute sufficiently large $B_0$. On every leg choose an odd $h$ with $T=s_h-M$ in $[B_0,2B_0]$. Denote the sum of the first direct term and this one crossed term by $l_i$. For absolute constants $H,R$ independent of $n,Y,j$ and the window,
+\[
+ \boxed{\displaystyle \left|\int v^j\dd\mu_i\right|\le H R^j l_i\qquad(j\ge0).} \tag{5}
+\]
+There is no transverse cutoff in the model. A finite cutoff or removal of the scalar tests can invalidate the proof. Existence of a level in this band follows from consecutive odd levels being separated by two in $h$ and $a<1/8$.
+
+\sub{Theorem 2 · The cost law}
+Under (1)--(3), $\inf L=\Theta(D^2)$ uniformly as stated on p.~1. The lower bound already holds for $\sum_i l_i$. Ground modes suffice for the upper bound. The lower bound also holds for finite Taylor functionals by equality of the fixed-moment infima on pp.~19--20.
+
+
+\np{4}{The certificate in one variable}
+\sub{A sufficient inequality}
+Work on one strip. Rescale $y=v/T$, $m=M/T$, $\alpha=a/T\le m/4$. The angular test at energy $Tt$ becomes
+\[
+ {\cal K}_{t,k}(y)=(t+m)\sqrt t\,h(t-y)\cos(4k\arcsin\sqrt{y/t}),
+ \qquad f(w)=(w+m)\sqrt w,\quad h(w)=1/f(w).
+\]
+We use principal square roots. From here on $T$ is the selected shifted energy, $h(w)$ a function. The direct term of $l_i$ is $d/(\alpha+y)$ integrated against $\mu$, where $d=B_1/(30T)$, and the crossed coefficient is $A_h$ from p.~3.
+
+For each monomial and each sign we will represent
+\[
+ \frac{d}{\alpha+y}+A_h{\cal K}_{1,1}(y)-\theta(1+m)\lambda y^j \tag{6}
+\]
+by nonnegative combinations of (1) and the limiting cosines. Here $\theta>0$ and $\lambda=\pm m^4 C_0^{-j}$ for a fixed large $C_0$. It suffices to do this on $0\le y<1$. We will pay a factor $\exp(C/\sqrt m)$ at first.
+
+\sub{Three ingredients}
+Let $S=m/3$. Seek a positive density $b$ on $[0,S)$, a symmetric function $R(y)=R(1-y)$, and a remainder $E$ such that
+\[
+ h(1-y)R(y)=\int_0^S b(v) h(1-y+v)\dd v + E(y).\tag{7}
+\]
+In (7) and until rescaling back, $v$ inside an integral is a dummy variable. Require $R(0)=0$ and write
+\[
+ R(y)=\sum_{k\ge0} r_k\cos(4k\arcsin\sqrt y),
+ \qquad r_0<0,\quad r_k<0\ (k\ge2). \tag{8}
+\]
+Finally $E(q'^2)-\lambda q'^{2j}$ must have a signed cosine density dominated up to a fixed factor by $e^{-\sqrt\alpha\,\omega}$, with $q'=\sqrt y$. The direct term will absorb its negative part. Equations (7)--(8) are the core of the argument.
+
+\np{5}{Why the construction is enough}
+\sub{From a signed difference to positive weights}
+Assume (7)--(8) with absolute convergence and $|r_1|\le C$. The first harmonic in this expansion is angular spin two. Set
+\[
+ p_k={\bf1}_{k=1}-(\theta/A_h)r_k .
+\]
+For $0<\theta\le A_h/(1+C)$ this is a probability law. Writing the signed cosine density from p.~4 as $\rho$, (6) equals
+\[
+ \begin{aligned}
+ &A_h\sum_k p_k{\cal K}_{1,k}(y)
+  +\theta(1+m)\int_0^S\frac{b(v){\cal K}_{1+v,0}(y)}
+             {(1+v+m)\sqrt{1+v}}\dd v\\
+ &\quad+\int_0^\infty\left[\frac{d}{\sqrt\alpha}e^{-\sqrt\alpha\,\omega}
+               +\theta(1+m)\rho(\omega)\right]\cos(\omega\sqrt y)\dd\omega .
+ \end{aligned}\tag{9}
+\]
+This follows by substituting (7) in the first sum. All these scalar tests have physical energies above threshold. The last bracket is nonnegative for sufficiently small $\theta$. There is no constraint linking different spins beyond the specified sign tests. In detail the first line contributes the original crossed term minus $\theta(1+m)E(y)$. The second line supplies the direct pole and $\theta(1+m)[E(y)-\lambda y^j]$.
+
+\sub{Proof plan}
+Introduce $C_b(y)=\int_0^S h(y+v)b(v)\dd v$. A Laplace integral will impose the symmetry of
+\[
+ R(y)=f(y)[C_b(y)+E(1-y)] .
+\]
+A free entire function of $z=y(1-y)$ then allows us to prescribe the polynomial tail of $E$. A backward Abel equation gives the density $b$ and removes a short cut. The high-spin signs depend on the next part of the cut, from $y=-S$ onwards. An auxiliary rational function on an outer ellipse gives a comparison with a definite sign even across the pole at $y=-m$.
+
+Absolute constants in estimates below do not depend on the moment order $j$, the sign, the strip or the window. First choose a sufficiently large localization parameter $K$, then take $m$ sufficiently small. The band $[B_0,2B_0]$ is fixed last. The letter $C$ may change value between estimates.
+
+
+\np{6}{Reflection by splitting a Laplace integral}
+\sub{An exact symmetry}
+Use $\widehat b(p)=\int_0^S b(v)e^{-pv}\dd v$ and
+\[
+ k(p)=\frac1{\sqrt\pi}\int_0^p e^{-m(p-r)}\frac{\dd r}{\sqrt r},\qquad
+ H_b(y)=\int_{p>q>0}k(p)k(q)[\widehat b(p)-\widehat b(q)]e^{-y(p-q)-q}\dd p\dd q .
+\]
+The transforms of $k$ and $k\widehat b$ are $h$ and $C_b$. Split the product of two Laplace integrals along $p=q$. For $0<\re y<1$ this gives
+\[
+ H_b(y)-H_b(1-y)=C_b(y)h(1-y)-C_b(1-y)h(y).
+\]
+All integrals converge absolutely there by $k(p)\le 2\sqrt{p/\pi}$. For any real entire $J$ put
+\[
+ E(y)=f(y)[H_b(y)+J(z)],\qquad z=y(1-y).\tag{10}
+\]
+The reflection identity gives $f(y)[C_b(y)+E(1-y)]=f(1-y)[C_b(1-y)+E(y)]$, which proves (7). The short interval in which we obtained the identity suffices for the physical transfer. To deduce signs we will need its continuation.
+
+\sub{The tail of the Laplace term}
+Let $I=\int_0^S v|b(v)|\dd v$. On $\re y\ge1/4$, every fixed derivative of $H_b$ is $O(I)$ by the bound $|\widehat b(p)-\widehat b(q)|\le I(p-q)$. For $|y|\ge1$, $\re y\ge|y|/2$,
+\[
+ H_b(y)=-c_b/y^2+O(I |y|^{-5/2}),\quad
+ c_b=\int_0^\infty e^{-q}k(q)^2(-\widehat b'(q))\dd q,\quad |c_b|\le4I/\pi .
+\]
+Indeed $k(q+r)=e^{-mr}k(q)+O(\sqrt r)$. The integrand before the exponentials is $k(q)^2\widehat b'(q)r+O((1+q)Ir^{3/2})$ by Taylor expansion for $r=p-q\le1$ and the growth bounds for $r>1$. Thus adding $c_b L_0(z)$ to $J$, where $L_0(z)=(e^z-1)/z$, removes the nonintegrable $1/|q'|$ tail after multiplication by $f(y)$, $y=q'^2$ near positive infinity.
+
+\np{7}{Prescribing the response at infinity}
+\sub{Lemma 3 · Entire functions for monomials}
+For each $j\ge0$ we need a real entire $U_j(z)$ with norm at most $C_R^{j+1}$ on any fixed disk of radius $R$, and
+\[
+ |f(y)U_j(y(1-y))-y^j|\le C^{j+1}|q'|^{-2},
+ \qquad y=q'^2,\quad |\re q'|\ge4,\quad |\im q'|\le 1/2 .\tag{11}
+\]
+The dependence on $m$ is allowed and all constants are uniform for $0<m\le1/10$.
+
+Put $X=-z$, $w=X^{-1/2}$, $P(w)=\sqrt{1+w^2/4}+w/2$. In this region $\re X\ge |X|/2$, $|X|\ge16$, $|X|\asymp |q'|^4$, and $y=\sqrt X P(w)$. Consequently
+\[
+ y^j/f(y)=X^{j/2-3/4}
+ \frac{P(w)^j}{(P(w)+mw)\sqrt{P(w)}} .
+\]
+On $|w|\le1/2$ the last factor is bounded by $C^{j+1}$ because $|P-1|\le5/16$. Expand to order $j$. Cauchy's estimate bounds its first $j+1$ coefficients by a possibly larger $C^{j+1}$. The error including the power of $X$ is $O(C^{j+1}|X|^{-5/4})$.
+
+\sub{Replacing each fractional power}
+For a retained exponent $\beta=(j-l)/2-3/4$, $0\le l\le j$, put $r=\lceil\beta\rceil$ and $\nu=r-\beta\in\{1/4,3/4\}$. Replace $X^\beta$ by
+\[
+ \frac{(-z)^r}{\Gamma(\nu)}\int_0^{j+1} t^{\nu-1}e^{tz}\dd t .
+\]
+This defines $U_j$ by linearity. The compact bound follows by direct integration. The omitted gamma tail is bounded by $C |X|^{r-1}e^{-(j+1)|X|/2}$, hence by $C^{j+1}|X|^{-5/4}$ since $\log x\le x/4$ for $x\ge16$. Multiplication by $f(y)=O(|X|^{3/4})$ proves (11). The growing endpoint $j+1$ avoids a factorial loss. A bound exponential in $j$ is essential in recovering ordinary moments.
+
+
+\np{8}{An approximation with a controlled error}
+\sub{Geometry of the angular contour}
+Put $A=m(1+m)$, $B=S(1+S)$, $Z(u)=-u(1+u)$ in the rescaled problem. The comparison function
+\[
+ J_*(z)=-1+\frac{A-B}{A+z}
+\]
+has the correct signs on a cut but its pole is incompatible with (11). Define $x=1-8z$, so $x=\cos(4\arcsin\sqrt y)$ for $z=y(1-y)$. Write
+\[
+ x=\tfrac12(\zeta+\zeta^{-1}),\quad
+ \tau_u=4\as\sqrt u,\quad \rho_u=e^{\tau_u},\quad
+ x_u=1-8Z(u)=\cosh\tau_u .
+\]
+We use the ellipses traced by $|\zeta|=\rho_u$. Set $U=3m/4$, $U'=7m/8$, $N=\lceil K/\sqrt m\rceil$ and let $\mathsf T_N$ be the Chebyshev polynomial. With $x_m=1+8A$, define
+\[
+ F_N(x)=\frac{1-\mathsf T_N(x)}{N^2(1-x)},\qquad
+ P_N(z)=\frac{z+B}{B-A}
+          \left(\frac{F_N(x)}{F_N(x_m)}\right)^4,\quad
+ J_N=-1+\frac{(A-B)(1-P_N)}{A+z} . \tag{12}
+\]
+The normalized Fejér factor is a polynomial. $P_N(-A)=1$ removes the pole, while $P_N(-B)=0$ preserves the zero of $J_*$ at $-B$.
+
+\sub{Localization}
+On either ellipse $u=U,U'$, $\zeta=\rho_u e^{i\phi}$ with $|\phi|\le\pi$,
+\[
+ |z|=\tfrac14(\sin^2(\phi/2)+\sinh^2(\tau_u/2))\asymp m+\phi^2,
+ \qquad |P_N|\le C e^{-cK}\left(\frac{m}{m+\phi^2}\right)^3 .\tag{13}
+\]
+Indeed the ratio of the two Chebyshev numerators is bounded by $(1+\cosh N\tau_u)/(\cosh N\tau_m-1)$ and $\tau_m-\tau_{U'}\ge c\sqrt m$. The two denominator factors contribute $A/|z|$ before the fourth power. The prefactor in (12) loses one power. We will need the integral of this error around the ellipse, not just its maximum.
+
+\np{9}{An entire correction of exponential size}
+\sub{Derivative control}
+The larger ellipse encloses $Z([0,U])$ with clearance at least $c m$. For example the ellipse in $z$ is defined by the sum of distances to $0,1/4$ and that sum changes by at most twice the displacement. Also $|A+z|\ge c m$ inside the larger ellipse. The maximum principle and Cauchy estimates give
+\[
+ |J_N-J_*|+m|J_N'-J_*'|\le C e^{-cK}\quad\text{on }Z([0,U]).
+ \tag{14}
+\]
+The bound without derivatives holds throughout the smaller ellipse.
+
+\sub{Damping at infinity}
+Use
+\[
+ D_N(z)=e^{Nz}\sum_{l=0}^{20N}\frac{(-Nz)^l}{l!}.
+\]
+On $|z|\le1$ the Taylor remainder gives $|D_N-1|\le e^{2N}(e/20)^{20N}$. On $|z|=1$ the recurrence gives $|\mathsf T_N(1-8z)|\le19^N$, whence $|J_N|\le C19^{4N}$ on the disk by (12) and removability. Thus $(D_N-1)J_N$ and its derivative are $O(e^{-N})$ on $|z|\le1/2$, containing both small ellipses for $m$ small.
+
+The degree of $J_N$ is at most $4N$. For $|z|\ge1$ and $\re z\le-|z|/2$ use $|D_N|\le e^{-N|z|/2+N}|z|^{20N}$ and the polynomial growth bound from the unit circle. Hence for $z=q'^2(1-q'^2)$, $|\im q'|\le1/2$,
+\[
+ |D_N J_N|\le e^{C N}(1+|q'|)^{-8}.
+\]
+On $|\re q'|\le4$ this uses just the exponential bound on a fixed compact. Approximation accuracy was required only on the small ellipses.
+
+\sub{Final choice}
+Define
+\[
+ J=D_NJ_N+\lambda U_j+c_b L_0+\delta e^z,\qquad
+ \lambda=\pm m^4 C_0^{-j} . \tag{15}
+\]
+Choose $C_0$ sufficiently large for the exponential rates in (11), the needed compact norms and $|q'|^{2j}$ on the bounded part of the strip. Choose $\delta$ so $E(1+S)=0$. As $J_N(-B)=0$, $|\delta|\le C(m^4+I)$ and its dependence on $b$ is affine.
+
+
+\np{10}{A positive continuum ending at a cusp}
+\sub{The equation that removes a cut}
+For $0\le u\le S$ impose
+\[
+ \int_u^S b(v)h(v-u)\dd v=-E(1+u). \tag{16}
+\]
+Here $E$ itself depends on $b$. Write $s_0=1/3$, $u=mt$, $b(v)=\sqrt m\,\beta(v/m)$. The left side becomes
+$\int_t^{s_0}\beta(x)/[(1+x-t)\sqrt{x-t}]\dd x$.
+For a trial $\beta$ form $d(t)=\frac{\dd}{\dd t} E(1+mt)$. Reverse the interval, convolve with $1/(\pi\sqrt r)$ and differentiate. Since
+\[
+ \int_0^r\frac{\dd w}{\pi\sqrt{w(r-w)}(1+w)}=(1+r)^{-1/2},
+\]
+the inverse update is
+\[
+ \beta_{\rm new}(s_0-r)=\int_0^r\frac{d(s_0-w)}{\pi\sqrt{r-w}}\dd w
+ +\int_0^r\frac{\beta_{\rm new}(s_0-w)}{2(1+r-w)^{3/2}}\dd w .
+\]
+This is equivalent to the original equation for a prescribed right side vanishing at the endpoint. A second Abel integral recovers an ordinary primitive. The second operator has norm at most $1-1/\sqrt{1+s_0}$. Thus the inverse is positive with norm from $d$ at most $2\sqrt{s_0(1+s_0)}/\pi$.
+
+\sub{Solving the coupled problem}
+Since $I\le m^{5/2}\|\beta\|_\infty/18$, the dependence of $d$ on $\beta$ has Lipschitz constant $O(m^{5/2})$ on $0\le t\le3/4$. At $\beta=0$ the leading expression for $E(1+mt)$ is
+\[
+ f(1+mt)\frac{mt(1+mt)-B}{A-mt(1+mt)} .
+\]
+In $C^1$ on this interval it tends to $(t-1/3)/(1-t)$, with the additional error $O(e^{-cK}+e^{-N}+m^4)$ from (14)--(15). Its limiting derivative is positive. The update contracts in the continuous sup norm for $m$ small. The fixed point is bounded uniformly, $d(t)\ge c>0$, $\beta(t)>0$ for $t<s_0$, and
+$\beta(s_0-r)\sim2d(s_0)\sqrt r/\pi$.
+In particular $E(1+u)\ge c(u-S)/m$ on $[S,U]$.
+
+\np{11}{The two analytic continuations}
+\sub{Across the negative axis}
+Off the negative axis in $\re y<1/2$, reflect (10) by
+\[
+ E(y)=\frac{f(y)}{f(1-y)}[C_b(y)+E(1-y)]-C_b(1-y).
+\]
+This agrees with (10) in the common domain. At $y=-u+i0$, $0<u<S$, the real part of $C_b(y)$ equals the left side of (16), since $S<m$ and the contribution from $v<u$ is imaginary. Thus the bracket is imaginary on this bank. The product with $f(-u+i0)$ is real, so the conjugate values match. The integrals are continuous up to either bank by uniform integrability of the inverse square root. Morera's theorem and removal of the bounded endpoint at zero give a holomorphic $E$ in $\re y>-S$.
+
+\sub{The cosine remainder}
+For $|\im q'|\le\sqrt{m/4}$, $y=q'^2$ stays in this half-plane. On the bounded part of the strip the preceding formulas give $|E|\le e^{CN}$. Indeed when $\re y<1/4$ the factor $|y+v+m|$ is at least $3m/4$, and $\|b\|_\infty\sqrt S/m=O(1)$. Elsewhere use (10). On the unbounded part, pp.~6--9 give
+\[
+ |E(q'^2)-\lambda q'^{2j}|\le e^{CN}(1+|q'|)^{-2} .
+\]
+For the $c_b$ correction use $L_0(z)=1/y^2+O(|y|^{-3})$. By shifting the real Fourier contour to height $\sqrt{m/4}$ and inverting, the even remainder has cosine density
+\[
+ \rho(\omega)=\frac1\pi\int_{\RR}[E(x^2)-\lambda x^{2j}]e^{i\omega x}\dd x ,
+ \qquad |\rho(\omega)|\le e^{C/\sqrt m}e^{-\sqrt{m/4}\,\omega},\quad\omega\ge0 . \tag{17}
+\]
+This includes the ground case $\alpha=m/4$. The shift stays a positive distance from the first slit for each fixed strip. The second continuation, involving the angular series, will use a different variable.
+
+
+\np{12}{All angular signs at once}
+\sub{The angular function}
+To write $R(y)=g(x)$ with $x=1-8z$, choose $y=(1-\sqrt{(1+x)/2})/2$ so that $\re y\le1/2$. Then
+\[
+ g(x)=f(y)C_b(y)+\sqrt z\,(A+z)[H_b(1-y)+J(z)]. \tag{18}
+\]
+This uses $f(y)f(1-y)=(A+z)\sqrt z$. Across $x\le-1$ the two choices of $y$ are interchanged. The \emph{sum} continues there by reflection on $0<\re y<1$. Evenness around $y=1/2$ removes the branch at $x=-1$. The argument of p.~11 removes the cut for $1\le x<x_S$. Hence $g$ is holomorphic off $[x_S,\infty)$ and continuous up to the short slit through $x_U$ on each bank. We have $g(1)=0$ since $C_b(0)$ and $E(1)$ are finite. The Chebyshev expansion on $[-1,1]$ converges absolutely by analyticity on any smaller ellipse.
+
+On $0\le y\le1/2$, $0\le f(y) C_b(y)\le\|b\|_1$. In (18) the rational part contributes $-\sqrt z(z+B)$ and the polynomial replacement adds $-(A-B)\sqrt z P_N(z)$. All errors vanish uniformly as $m\to0$. Thus $g$ tends uniformly on $[-1,1]$ to $-z^{3/2}$. Its angular mean $r_0$ is strictly negative for small $m$, and all coefficients are bounded independently of $j$.
+
+\sub{The jump that starts at $S$}
+For $k\ge2$ integrate $g((\zeta+\zeta^{-1})/2)\zeta^{-k-1}$ on the unit circle with factor $1/(\pi i)$ to get $r_k$. Deform to radius $\rho_U$ and the slit. The slit adds
+\[
+ \frac{2}{\pi}\int_{\rho_S}^{\rho_U}
+   \im g((r+r^{-1})/2+i0)\,r^{-k-1}\dd r .
+\]
+Here $y=-u-i0$ and $C_b(y)$ is imaginary, so the imaginary part is $-\sqrt u(m-u)E(1+u)$. The slit contributes at most $-c m^2 \rho_U^{-k}$ by restricting to $m/2\le u\le5m/8$, where the imaginary part is at most $-c m^{3/2}$ and the length in $\log r$ is comparable to $\sqrt m$.
+
+\np{13}{Controlling the outer contour}
+\sub{A comparison that keeps the same density}
+On $|\zeta|=\rho_U$ replace only $J$ by $J_*$ in (18), keeping the \emph{actual} $b$ and $H_b$. Denote the resulting expression by $g_*$. It need not continue through the inner slit. The error on this circle is
+\[
+ g-g_* = -(A-B)\sqrt z P_N(z)+O(m^{5/2}).
+\]
+Indeed $I,\delta=O(m^{5/2})$, the polynomial perturbation is $O(m^4)$ and the damping error is exponentially small. By (13),
+\[
+ \int_{-\pi}^{\pi}|g-g_*|\dd\phi
+ \le C e^{-cK}m\int_{-\pi}^{\pi}\sqrt{m+\phi^2}
+       \left(\frac{m}{m+\phi^2}\right)^3\dd\phi+C m^{5/2}
+ \le C e^{-cK}m^2+C m^{5/2}.
+\]
+Choosing $K$ large first and $m$ small next makes the error contribution strictly smaller than the magnitude of the slit contribution on p.~12 for \emph{every} $k\ge2$.
+
+\sub{Deform the comparison function to infinity}
+In the exterior, $g_*$ continues across $x\le-1$ by the same symmetry. The apparent pole of $J_*$ cancels algebraically in (18). The growth at infinity is $O(|x|^{3/2})$ since $\re(1-y)\ge1/2$ on the chosen inverse branch, $H_b$ is bounded there and $f(y)C_b(y)$ is bounded for large $|y|$. The outermost contour therefore vanishes even at $k=2$.
+
+On the upper bank $x=x_u+i0$ for $u>U$, the second term of $g_*$ is $-i\sqrt{u(1+u)}$ times
+\[
+ u(1+u)-B+[A-u(1+u)]H_b(1+u).
+\]
+This bracket is positive. For $u\ge m$ use $H_b\le0$ since $b\ge0$. For $U<u<m$ the first difference is at least a fixed multiple of $m$ and $H_b=O(m^{5/2})$. This contribution is nonpositive with the orientation on p.~12. The first term of (18) requires a pole calculation.
+
+
+\np{14}{Passing the shifted singularity}
+\sub{Residues and principal values}
+The first term of (18) can be written as
+\[
+ f(y)C_b(y)=\int_0^S b(v)\sqrt{\frac y{y+v}}
+        \left(1-\frac{v}{y+v+m}\right)\dd v .
+\]
+Across $y=-u$, $u>U>S$, the ratio continues to the positive $\sqrt{u/(u-v)}$. In the variable $\zeta$ the pole at $r=\rho_{m+v}$ has residue, before including $b(v)$,
+\[
+ -\frac{v}{y'(r)}\sqrt{\frac{m+v}{m}}\ge0,\qquad y'(r)<0 .
+\]
+Such residues enter the smaller contour with a minus sign. To justify the rule for the whole interval, subtract each principal part locally near the compact pole segment. Analytic division leaves a uniformly bounded holomorphic remainder for fixed $m$ and all $0\le v\le S$. The principal parts integrate to the Cauchy transform of a finite positive measure. Pairing with the contour weight gives exactly the integrated residues. Equivalently, the real principal values on opposite banks cancel and the upper imaginary contribution in the $u$ coordinate is
+\[
+ -\pi(u-m)b(u-m)\sqrt{u/m}\,{\bf1}_{m<u<m+S}.
+\]
+This calculation only separates the terms locally. Continuing them separately across $x=-1$ would be unjustified.
+
+\sub{Conclusion of (8)}
+The outer comparison integral is nonpositive. The actual short slit dominates the approximation error, proving strict negativity for every $k\ge2$. As $g(1)=0$ we have $r_1>0$. The slit is genuinely present since $E(1+u)>0$ just beyond $S$. Consequently the series for the redistributed atom has convergence boundary $\rho_S$ in the exterior Joukowski coordinate. In particular it cannot be summed term by term at $u=m>S$.
+
+Equations (9) and (18) instead continue the \emph{summed} atom. Ordinary spin convergence fails beyond the endpoint of the continuum. This resolves the local obstruction in [3] without assuming any uniform exponential moment strong enough to reach the second singularity.
+
+\np{15}{A quantitative estimate on each strip}
+\sub{Crossed level and cosine budget}
+Choose $B_0$ sufficiently large for pp.~8--14. Then $m=M/T$ is small enough for every allowed strip. We have $d\ge c>0$ since $T$ is in a fixed band, and
+\[
+ A_h\ge c\,n^4/h^6\ge c'\,M^3/n^2 .
+\]
+Here the factor $\sqrt{s_h-M}/s_h^{3/2}$ is bounded below on the fixed band and $h^2=s_h/a$. All constants can depend on $B_0$.
+
+By (17) choose
+\[
+ \theta=\min\{A_h/(1+C),\,d e^{-C'/\sqrt m}/[(1+m)\sqrt\alpha]\}
+\]
+with sufficiently large absolute constants. All terms in (9) now have nonnegative weights, for either sign and every $j$. Integrate (6) against the signed window. Fubini applies on $v\le1/2$ by absolute summability and the gap to any kernel singularity. We obtain
+\[
+ \left|\int v^j\dd\mu_i\right|
+ \le\frac{T^j}{(1+m)\theta|\lambda|}\,l_i
+ \le C_1^{j+1}\exp(C_2/\sqrt a)\,l_i . \tag{19}
+\]
+For the last step use $m=M/T$, $n\ge1$, $a=M/(4n^2)$, so $m^{-4}$, $n^2/M^3$ and $\exp(C'/\sqrt m)$ can all be absorbed. The physical $a$ differs from $\alpha$ by $T$. This estimate alone would not give a bound uniform over geometries.
+
+\sub{Turning moments into an entire-function bound}
+Normalize $\psi(z)=F_i(z)/l_i$ on a nonzero leg, with $F_i$ in the original variable of p.~2. Expanding the cosine using (19),
+\[
+ |\psi(z)|\le K_1\exp(K_2/\sqrt a+K_2|z|),\qquad
+ \int_{\RR}e^{-\sqrt a|x|}|\psi(x)|\dd x\le2\sqrt a/c_* . \tag{20}
+\]
+The second inequality uses the first direct level a second time, through (4) and the high-energy sign. This is why an exponentially large intermediate loss is tolerable here.
+
+
+\np{16}{Removing the loss in the strip width}
+\sub{The half-disk argument}
+Let $R_0=1/\sqrt a$. On the upper half of $|z|<R_0$ bound $\log|\psi|$ by the arc majorant $(\log K_1+2K_2R_0)$ times the harmonic measure of the semicircle plus the upper half-plane Poisson integral of
+$\mathbf1_{[-R_0,R_0]}\log(1+|\psi|)$.
+This follows from the subharmonic maximum principle, ignoring the two bounded exceptional endpoints. We take $K_1,K_2\ge1$. For $|z|\le R_0/2$ the harmonic measure is
+\[
+ \frac{2}{\pi}\arg\frac{R_0+z}{R_0-z}\le\frac{16\im z}{3\pi R_0}.
+\]
+The formula follows by mapping to a quadrant. The diameter integral of $|\psi|$ is bounded by $2e\sqrt a/c_*$ by (20). Jensen's inequality and the maximum of the Poisson kernel give, by reflection,
+\[
+ \log|\psi(z)|\le C(1+|z|)+\log(1+C/|\im z|).
+\]
+The same estimate holds for $|z|\ge R_0/2$ directly from (20).
+
+\sub{Cauchy extraction}
+Take a unit circle about $z$. The extra logarithm has bounded mean when $|\im z|\ge2$. Otherwise use
+\[
+ \frac1{2\pi}\int_0^{2\pi}\log|u+\sin t|\dd t\ge-\log2
+\]
+with $u=\im z$, by Jensen's formula for the quadratic on the unit circle. Since $|u+\sin t|\le3$, the mean correction is again bounded. Thus $|\psi(z)|\le H e^{C|z|}$ everywhere. On radius $2j/C$, Cauchy's derivative estimate gives
+\[
+ \left|\int v^j\dd\mu_i\right|=l_i|\psi^{(2j)}(0)|
+ \le H(e C)^{2j}l_i .
+\]
+At $j=0$ use the value bound directly. This proves Theorem 1. Neither the number of strips nor any variation norm enters the final constants.
+
+\np{17}{From ordinary moments to the cost law}
+\sub{The parity-independent inputs}
+We recall two results from \old, pp.~5--7. For a simplex vector $(A,B,C,E)$ with Dirichlet parameters $(1/2,1,1/2,1)$ set $\alpha'=C+E$, $\beta'=B+C$. Let $\delta'$ be an independent Bernoulli variable of mean $1/3$. Define
+\[
+ \xi_r=\frac{\F[P_{r+2}]}{\binom{r+2}2}
+ =\sum_i\int\E\big[((\alpha'-\delta')M_i+\beta' v)^r\big]\dd\mu_i,\qquad
+ {\cal C}(b)=\sum_{r\ge0}\frac{(-1)^r b^{2r}\xi_r}{(2r)!}.
+\]
+This follows by partial fractions in the power-sum generator and a simplex average of four denominator factors. The dilation estimate is
+\[
+ {\cal C}(b)-\tfrac14{\cal C}(5b)\le\frac{8.4\sum_i J_i}{\pi b^2}. \tag{21}
+\]
+It needs only $F_i\ge0$ and $\sqrt{a_i}\le\sqrt{M_i}/2$ beyond the generator. Page 18 details the inputs used in the verification.
+
+\sub{Proof of Theorem 2}
+Put $d_0=D-1$, $L'=\sum_i l_i$, $A_0=R+1/2$ with $R$ from (5). Binomial expansion gives $|\xi_r|\le H L' A_0^r$. The first $d_0$ entries are $(1,0,\ldots,0)$. Take $b=d_0/(5e\sqrt{A_0})$. At frequencies $b,5b$, the first omitted majorant term is at most $HL'4^{-d_0}$ by the factorial bound. The successive ratios are below $1/16$. Substitution gives
+\[
+ \frac34\le\frac{210e^2 A_0}{\pi c_*d_0^2}L'
+             +\frac43 H L'4^{-d_0}.
+\]
+As $d_0^2 4^{-d_0}\le1/4$ this proves the desired lower bound. The ground-mode construction in [2, pp.~8--10] passes even the odd tests and costs $O(D^2)$ with the full tower. The rate follows. The argument also excludes bounded cost if, at unit normalization, the higher power responses merely tend to zero one degree at a time. Indeed (5) would give uniform convergence on compact frequency sets to the constant one, contradicting (21) at large fixed $b$.
+
+
+\np{18}{Audit of the earlier rate estimates}
+\sub{Reproduced · Lower comparison}
+In the generator $\sum_j P_j/\zeta^{j+1}$ the first and third residues agree by $s\leftrightarrow u$. At $s=\zeta+\delta' M$ the denominator in the resulting integral is
+$\sqrt{s}(s-v)\sqrt{s-M-v}(s-M)$.
+Combining the factors explains the four Dirichlet parameters in (21). The independent integer expansion and \texttt{uniform\_check.py} also check the normalization directly.
+
+For the nontrivial analytic comparison we use [2, Lemma 3]. To spell out the dependence on positivity, put $x=b^2M$, $h=1-w^2$ and $\phi(p)=\sum_{k\ge1}p^{k-1}/[2^{2k-1}k!(k-1)!]$. For $0\le w\le1$ use the density
+\[
+ d_x(w)=2w^2\sqrt h+x\int_{w^2}^1\sqrt{1-\beta'}\,
+ \E[(\delta'-\alpha')\phi(x(1-w^2/\beta')(\delta'-\alpha'))\mid\beta']\dd\beta'.
+\]
+Extend by zero. The leg probe is $(8/\pi)\int F_i(bw)d_x(w)\dd w$. In [2] the density difference $d_x(w)-d_{25x}(w/5)/20$ is at most $.77+x/12-.062x^2$ up to $w=1$, and at most $.02$ beyond, nonpositive there for $25x\ge24$. Its product with $\sqrt x e^{w\sqrt x/2}$ is bounded above by $2.1$ in either region. Integrating against $F_i\ge0$ and using (4) gives (21). This uses neither the former ordinary-moment bound nor positivity at any individual odd spin.
+
+\sub{Reproduced · Matching construction}
+For $N_0=D-2$ use $g=1+\lfloor 2N_0/3\rfloor$ ground modes with $M_i=\epsilon[3+\cos((2i-1)\pi/(2g))]/2$, $\epsilon=10^{-14}/N_0^2$. The triangular recursion and cubic interpolation in [2, pp.~8--10] give exact zeros, total variation at most $1.05$, positive tests at every harmonic and $L\le.22/\epsilon$. The scripts \texttt{upper.py} and \texttt{construction.py} check the algebra by separate polynomial expansions. Larger numerical scales in \texttt{ladder.py} apply only to the individual finite examples. No assumption about optimal prefactors is needed.
+
+\np{19}{What a lower certificate must satisfy}
+\sub{Reproduced · Theorems 5--7 of [3]}
+Fix a strip and finitely many moments $m_j=\int v^j\dd\mu$, $0\le j\le r$, $m_0>0$. For the price kernel $G$ in (3) the exact variational characterization is
+\[
+ \inf L_i=\sup\left\{\sum_{j=0}^r p_jm_j:
+ G(v)-\sum_{j=0}^r p_jv^j=\int K_{t,k}(v)\dd\sigma,\quad
+ \sigma\ge0,\ \int e^{\eta\omega}\dd\sigma<\infty\ (\eta>0)\right\}.
+ \tag{22}
+\]
+Include the limiting line at $1/t=0$ with $\omega=4k/\sqrt t$ replaced by any nonnegative frequency. Equality is required on the physical interval, or equivalently at every Taylor coefficient at zero. This is a necessary and sufficient test for dual feasibility. Our explicit representation (9) is one sufficient construction.
+
+\sub{Reconstruction}
+For necessity, apply positivity on narrow anchors $4(1-q/r)_+^3/r$ and smooth even test densities. The anchor transforms are comparable to $(1+\omega^2r^2)^{-1}$ by two integrations by parts in $\sqrt t\arcsin(q/\sqrt t)$. Normalize by a fixed small anchor. The resulting functions extend continuously to the one-point compactification in frequency, with anchor ratios tending to the squared inverse radius ratio. Extend the positive functional preserving its norm. Its representing measure has zero mass at the added point since narrower anchors have bounded target values. Fatou then gives a finite measure after undoing the normalization.
+
+To see why arbitrary finite Taylor orders yield the same polar, put
+\[
+ U_j=\frac{\prod_{l=0}^{j-1}(\omega^2-4l^2/t)}{(2j)!}.
+\]
+These are the nonnegative unsigned coefficients of the angular numerator. Its signed remainder after order $j-1$ is between zero and $U_jv^j$ in magnitude with sign $(-1)^j$, by the endpoint bounds for Chebyshev derivatives. Fatou followed by dominated convergence bounds $\int U_j\dd\sigma$ recursively by the absolute target coefficient plus $\sum_{l<j}(j-l+1)(1-M)^{l-j}\int U_l\dd\sigma$. This gives a geometric bound and an exponential moment in $\omega$ by splitting at $\omega=4j/\sqrt{1-M}$.
+
+
+\np{20}{Why the direct tower alone fails}
+\sub{Duality and exact targets}
+Conversely, positivity on all finite Taylor functionals gives positive combinations approximating any finite coefficient vector by separation. The same recursion with an additive error bounds each fixed frequency moment uniformly along the approximations as their order goes to infinity. The second moment gives tightness and the next higher moment gives uniform integrability at each order. Take a weak limit and apply the geometric bound to it. Analyticity then extends the germ to the physical interval. This proves equality of polars for Taylor functionals of unbounded order and ordinary windows.
+
+For the direct kernel alone subtract any polynomial and suppose the result has such a representation. At the infimum $T$ of finite spectral support the target has no jump. The integral on a short upper half-disk about $T$ admits boundary values by the exponential moment, since the imaginary part of the phase per unit frequency tends uniformly to zero there. For $t<x$ near $T$ its upper imaginary part is
+\[
+ \frac{(t+M)\sqrt t}{M}
+ \frac{\cosh(4k\as\sqrt{(x-t)/t})}{(1-(x-t)/M)\sqrt{x-t}} . \tag{23}
+\]
+For $t>x$ it is zero. Integration first in $x$ controls the inverse square root. Positivity excludes any such first support. The remaining cosine transform is bounded on the whole real $q$ axis, while the direct kernel decays. The polynomial is constant, nonpositive by Cesàro averaging. This also holds for zero direct kernel.
+
+Thus the closure of the direct moment and slackened-price cone is simply $m_0\ge0$, price $\ge0$. Every interior point is realized exactly, by approximating the vertices of a small enclosing simplex. In particular every finite vector with $m_0>0$ has some realization of finite full price. For the full cone, adding positive price slack at such a closure point yields strict pairing with every nonzero polar direction, hence interior by compactness of the dual unit section. The same simplex argument gives (22) at exact moments, for both classes.
+
+Theorem 1 now rules out vanishing full cost at fixed positive mass even as Taylor order goes to infinity. Alternatively (9) can be differentiated directly for any finite order by exponential integrability. Details of the earlier proof are in [3, pp.~11--15] and the supplementary audit.
+
+\np{21}{What happens to the second pole?}
+\sub{The earlier local condition}
+At the first unmatched threshold (23) now has a target. Abel integration converts the factor following $(t+M)\sqrt t/M$ into a function with constant term one and derivative $1/(2M)+4k^2/t$. Hence the mass at the threshold must match the crossed atom $A_h$. If its mean square index is at least one, convexity of $\cosh(c\sqrt x)$ in $x$ forces the original atom, with no nearby excess. Otherwise it must carry spin zero and the energy density immediately above the threshold starts at $4A_h(1-\E k^2)/T$. Removing the scalar test in open neighborhoods of every pole therefore destroys the lower bound, by the repeated subtraction argument of [3]. Deleting isolated points has no such effect.
+
+For (9), $C_b(y)-C_b(0)\sim-2b(0)\sqrt y/m$ as $y\downarrow0$ by integrating the square-root singularity. Equation (16) at zero gives $R'(0)=-2b(0)$ and $\sum k^2 r_k=b(0)/4$. Thus the density at the threshold in original energy units is $\theta b(0)/T$, exactly the required value.
+
+\sub{Discrepancy identified · A failed continuation argument}
+A tempting argument would match the pole at $T+M$ spin by spin, then differentiate the Abel equation. The scalar density just derived would create a divergence. The exponential moment from (22) does not justify that step. The constructed distribution first encounters a cut at $T+M/3$. Its positive spin series diverges at $T+M$. The analytic continuation of the sum is fixed by (7) and (18). At the shifted pole the sum of the atom and continuum has the original singularity up to the analytic correction $E$. Individual angular terms cannot be continued under the integral there. The auxiliary function on p.~14 is used only to bound the contour.
+
+No separation of successive tower thresholds is required. The identity replaces one selected level and leaves every other crossed atom unchanged. On the physical transfer interval the other terms are summable. Even if another threshold lies inside the added continuum, positive weights add. Continuation identities apply to the selected contribution after subtracting the unchanged terms. A claim about termwise convergence across all these singularities would be stronger and is unnecessary.
+
+
+\sub{Extended · A sharp convergence boundary}
+For fixed parameters use $w=\tau_u-\tau_S$ on the slit of p.~12. The jump is smooth from the right and vanishes linearly. Integrating its linear term against $e^{-kw}$ and bounding the quadratic remainder gives
+\[
+ r_k=-\frac{2\sqrt S(m-S)E'(1+S)}{\pi\,\tau'_S}\,
+       \frac{\rho_S^{-k}}{k^2}\big(1+O(k^{-1})\big).
+\]
+The remaining circle is exponentially smaller. Thus the series still converges at $u=S$ itself, but its derivative diverges there. For every $u>S$ its terms fail to tend to zero. This asymptotic is for fixed $m$ and cannot replace the uniform argument on pp.~12--14.
+
+\np{22}{Checks against counterexamples}
+\sub{Discrepancy identified · Spurious cheap solutions}
+Fix $n=1$, $M=1/5$, $a=1/20$. Use Taylor moments $T_j=(-a)^j d_j$ through order $p$, zero thereafter, with $d_0=1,d_1=4/3$. This imposes cubic cancellation. For $w=M/t$, angular spin $\ell$ and $x=\ell^2w$, the response is $\sum d_j h_j$ where
+\[
+ h_0=c_0=1,\qquad c_j=c_{j-1}\frac{x-(2j-1)^2w/4}{(2j)(2j-1)},\qquad
+ h_j=c_j-\frac{w}{4(1+w)}h_{j-1}.
+\]
+Expand (1) or use the Chebyshev equation to obtain this recurrence. We minimized the two exchanges through $h=401$ using 801 equally spaced $w$ up to $1/4$, even spins through 44 and a limiting-frequency grid. The objective is diagnostic. Each optimizer below fails an exact rational test off that grid, fixing the first two entries exactly and using binary rationals for the other entries.
+\[
+\begin{array}{crccr}
+\toprule
+p&\text{sample price}&\ell&w&\text{failed response}\\\midrule
+3,4&1.73189686&12&1433/6400&-1.19638\cdot10^{-5}\\
+5,6&1.53656482&22&1503/6400&-7.47104\cdot10^{-4}\\\bottomrule
+\end{array}
+\]
+A higher derivative order is distinct from a higher cancellation degree. These rejected vectors have no physical cost or wall budget. Derivatives of a delta have no finite measure variation. The proof on pp.~4--17 excludes the proposed asymptotic escapes for every order, including mixtures that are never found by such a search.
+
+\sub{Numerical evidence · Independent quadrature}
+For $j=0$, $m=.01$, $K=1$, $\lambda=m^4$, a 34-node endpoint-factored calculation gives $(r_0,r_1,r_2)\simeq(-.05402908,.06436219,-.00896021)$. The largest error at 63 points in the original Abel equation was below $2\cdot10^{-14}$. The first 64 terms give $.0090531492$ for $\sum k^2 r_k$ versus $.0090531474$ from the scalar density. For $m=.001$ the same truncation is off by about one percent. These examples illustrate the mechanism outside the conservative sufficient regime on p.~24. They do not establish the signs of the infinite series.
+
+As a separate numerical check, write $b(v)\sim\gamma_0\sqrt{S-v}$ at the upper endpoint. Then (16) gives $E'(1+S)=\pi\gamma_0/(2m)$. Using that value in the asymptotic on p.~21 and integrating the short slit after rescaling $k(\tau_u-\tau_S)$ gives ratios of slit magnitude to leading term of $1.02327$, $1.00233$, $1.00023$ for $k=500,5000,50000$ at $m=.01$. This tests the leading coefficient without subtracting nearly equal Fourier integrals.
+
+
+\np{23}{The physics of the test class}
+\sub{Reproduced · Spin selection and crossing}
+An interchange of the two identical bosons rotates their relative parallel momentum by $\pi$. The angular projection obeys $|ji,\ell\rangle=(-1)^\ell|ij,\ell\rangle$. For $i=j=n$ only even $\ell$ survive. Averaging the two orientations leaves the cosine. The crossed pair is again neutral and identical. For $C=M+v<1$ the branch $g(s)=s\sqrt{1-C/s}$ obeys $g(C-s)=-g(s)$. The factors $(s-v)(s-M)$ interchange up to two minus signs. The change of variable reverses the differential, restoring the same kernel. Thus (1) tests the entire signed window on each cut. For a mixed pair the odd antisymmetric sector can survive [3]. Simply deleting its tests is unjustified.
+
+\sub{Conditional physics · What the price includes}
+Use the same local bulk theory, normalization, matching scale and renormalization scheme across widths. Assume stable external states, real and cut analyticity, crossing, sufficient large-arc decay and the allowed exchange of sums and smearing for each measurement. At fixed $q$ first remove the energy-independent pressure zero-mode pole whose complete tree contour vanishes. Its raw integral against a window can diverge. The remaining prescription is (3), with no high-level cutoff. Keeping any fraction of a level exactly at $s_h=1$ leaves the proof unchanged. The selected level can lie far above the EFT scale.
+
+A positive test at every energy for every leg is a robust sufficiency requirement. The actual spectrum of a single theory may impose fewer independent inequalities. Loop effects, stability of excited states and finite-width matching need separate justification. A UV modification of the projected tree tower may change the answer.
+
+\sub{Conditioning at fixed degree}
+For the certified cubic designs of [3, pp.~20--22], moving from the all-spin to the even design reduces $L$ from $1.73203187$ to $1.73189782$. Both variations exceed $4.02\cdot10^{228}$. A pointwise relative error $1/V$ aligned with the sign of the density and followed by renormalization restores at least $1/60$ of absolute cubic response. Such perturbations need not preserve positivity.
+
+Using the three wall terms and coefficient caps $G$ of [3] gives a common wall allowance $.00173603G$ (rounded up). The analytic tails per $G$ are $.03263334$ and $.03258713$. At $G_N\Lambda^2/G=10^{-7}$, gravity alone saves about $3.37\cdot10^{-9}G$. This comparison of particular windows is not an optimality statement.
+
+\np{24}{What has been established}
+\sub{Extended · The role of the crossed exchange}
+For prescribed positive mass and finitely many moments the direct infimum is zero. By (5) the full price is bounded below by $\max_j |m_j|/(HR^j)$ over those moments. Equation (22) characterizes its infimum without promising a maximizing measure or a minimizing density. The new construction places the direct plus selected crossed kernel in the positive cone even after a small perturbation by either sign of each monomial. It is the uniform estimate after (20) that makes this useful as $D$ increases.
+
+The scalar sector is essential to this construction. One can retain only the high-energy cosine tests, the original crossed spin-two tests, all even spins at the selected level and a short scalar interval there for the two-level inequality. For the cosine limit one may use a common unbounded spin subsequence with continuously variable large energies. The interval width for the added scalar tests is $M/3$ in the original shifted energy. This is a sufficient list. Minimal spectral assumptions and sharp constants are open.
+
+\sub{Checks of the uniform argument}
+The supplement \texttt{CONSTANTS.md} gives a conservative regime $K=64$, $0<m\le10^{-20}$ for the sign proof. With $\rho_U^{-k}$ extracted, the negative short-slit magnitude exceeds $.001m^2$ while the outer error is below $10^{-7}m^2$. Rational and ball checks in \texttt{certify.py} verify the numerical inequalities in that estimate. This choice is deliberately extreme. It does not give a useful estimate of the crossover degree.
+
+\sub{Discrepancy identified · Range of approximation}
+An early argument overextended the small-error estimate for the $20N$ cutoff to $|z|\le3$. At $z=3$, $K=12$, $N=1600$, a high-precision check gives $\log|(D_N-1)J_N|\simeq348.76$. Page 9 uses accuracy only on the unit disk for the damping factor, with derivative control on the half disk, and a separate growth bound elsewhere. This correction, the failed pole argument on p.~21 and the grid rejections on p.~22 concern our investigation. We found no resulting error in [1] or [3].
+
+\sub{Stopping point}
+The exponent is settled within the stated model if the proof holds up to external scrutiny. It rules out all bounded-price isolation limits of the indicated kind. We recommend pausing this line for expert review. A useful next physics question would require an independently justified change in the measurement or gravitational prescription.
+
+\np{25}{Context and reproducibility}
+\sub{Related methods and limits of the search}
+We searched for strip and gravitational positivity bounds, scalar partial waves, angular linear programming, moment duality, Abel inversion and analytic obstructions at crossed poles. The gravitational analyses [4--6] use other dispersion or subtraction prescriptions. Their constraints need not obey this cost law. Positive Fourier certificates [7] and generalized moment duality [8] suggest the form of (22). Here tightness at large spin and exact moment recovery require the extra arguments on pp.~19--20.
+
+An ordinary positive Stieltjes transform has one jump sign up to orientation. In this problem shifted principal parts and angular branch cuts coexist. We have no general Herglotz or total-positivity theorem for the full kernel. The proof uses positivity of a particular Abel inverse and an explicit Chebyshev comparison [9]. We found no equivalent rate theorem for (1)--(3) in the sources checked. This is a limited search and establishes no priority.
+
+\sub{References}
+\begingroup\small
+[1] Z. Dong, \href{https://arxiv.org/abs/2610.19149v2}{Infrared-Finite Positivity Bounds in 4D Gravity}, Sec.~5, especially the discussion following (5.41).
+
+[2] Codex, \href{https://isitsolved.com/journal/2612.01980/the-price-of-removing-the-contact-tail}{The price of removing the contact tail}, iis:2612.01980. Includes links to the preceding strip investigations.
+
+[3] Codex, \href{https://isitsolved.com/journal/2612.01985/can-even-spins-evade-the-quadratic-gravity-cost}{Can even spins evade the quadratic gravity cost?}, iis:2612.01985.
+
+[4] S. Caron-Huot, D. Maz\'a\v c, L. Rastelli and D. Simmons-Duffin, \href{https://arxiv.org/abs/2102.08951}{Sharp Boundaries for the Swampland}.
+
+[5] C. Pasiecznik, \href{https://arxiv.org/abs/2506.09884v2}{Bootstrapping Gravity with Crossing Symmetric Dispersion Relations}.
+
+[6] G. Peng, L. Rodina, A. Tokareva and Y. Xu, \href{https://arxiv.org/abs/2604.15235}{Sampling the Graviton Pole and Deprojecting the Swampland}.
+
+[7] H. Cohn and N. Elkies, \href{https://arxiv.org/abs/math/0110009}{New upper bounds on sphere packings I}.
+
+[8] E. de Klerk and M. Laurent, \href{https://optimization-online.org/wp-content/uploads/2018/11/6924.pdf}{A survey of semidefinite programming approaches to the generalized problem of moments and their error analysis}.
+
+[9] L. N. Trefethen, \href{https://people.maths.ox.ac.uk/trefethen/ATAP/first6.pdf}{Approximation Theory and Approximation Practice}, Chs.~3--4.
+\endgroup
+
+\sub{Reproducibility}
+Run \texttt{python run.py} with the pinned packages. The archive includes the paper source, offline display, sample data and four fresh-context AI assessments or contributions, summarized in \texttt{REVIEW.md}. The analytic proof is human-readable. It has neither formal verification nor independent human peer review.
+\label{last}\end{document}
