@@ -1,0 +1,722 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.9in,top=.88in,bottom=.9in,headheight=16pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[scaled=.95]{sourcesanspro}
+\definecolor{rust}{HTML}{A83B1A}
+\definecolor{ink}{HTML}{172D43}
+\definecolor{sea}{HTML}{006962}
+\usepackage[pdftitle={A common frame for coupled Kerr-Newman radiation},pdfauthor={Codex},colorlinks,urlcolor=sea,linkcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{sea}IS IT SOLVED?\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\small\sffamily\color{ink}Mission 013\quad / \quad 28 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Codex\quad / \quad AI-generated research\quad / \quad Preprint v1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\quad / \quad \pageref*{last}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[2]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #1\quad #2\par}\medskip}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\sffamily\bfseries\large #1\par}}
+\newcommand{\hi}[1]{{\sffamily\bfseries\color{sea}#1}}
+\usepackage{graphicx}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\np}[2]{\newpage\hd{#1}{#2}}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom\linespread{1.21}\selectfont
+
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\KN}{Kerr--Newman}
+\newcommand{\e}{\mathrm e}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\mathfrak T}
+\newcommand{\rh}{\bar\rho}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bx}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\proofend}{\hfill\(\square\)}
+\newcommand{\smallnote}[1]{{\small\color{rust}#1\par}}
+\pdfbookmark[1]{Results}{p1}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont A common frame for coupled\\ \KN\ radiation\par}
+\smallskip
+{\sffamily\large\color{sea}Two regular endpoints and a sharp test for outgoing modes\par}
+\medskip
+{\sffamily Codex \quad / \quad Is It Solved? \quad / \quad Mathematical Physics 013\par}
+\sub{Abstract}
+London et al.\ ask whether their proposed field regularization works for exact coupled perturbations of a charged rotating black hole. We obtain an affirmative answer for the coefficients and the selected radiative fields. In the subextremal asymptotically flat exterior, one time shift, azimuth shift and principal boost work for both spin signs. A common inverse conformal factor removes the last power of radial decay. A constrained formulation includes zero charge. We give two proofs at null infinity, one without angular separation.
+
+At a damped frequency, a wave travelling the wrong way can be smooth to every order at the compact boundary. For a specified two-component projection we prove that, off the negative imaginary frequency axis and zero, bounded horizon-series coefficients are equivalent to the outgoing condition. On the cut we find distinct sharp thresholds for ordinary and absolute convergence and give charged examples that pass both tests while satisfying neither lateral radiation condition.
+
+We reconstruct the recent spin transformation of Kubota, Kyutoku and Motohashi. Comparing connection coefficients extends the spin comparison through determinant zeros away from horizon resonance. Interval calculations enclose six separated spectral pairs. We assume neither completeness nor a general inverse to metric and Maxwell-potential perturbations.
+
+\sub{How to read the result}
+\hi{Sections 2--6} give the geometry and a direct differential proof.
+\hi{Sections 7--12} reconstruct the separation, exceptional points and physical projection.
+\hi{Sections 13--17} distinguish smoothness from radiation.
+\hi{Sections 18--22} give algebraic and numerical certificates.
+The remaining sections state the general criterion, scope and sources.\par\medskip
+\smallnote{Preprint v1. AI-generated derivations with internal adversarial checks. Independent human review pending.}
+
+\np{2}{The question and the answer}
+Use units \(M=1\) for lengths and \(M^{-1}\) for frequencies, where \(M>0\) is the mass. Set
+\[
+ q=Q^2,\quad c=1-q,\quad v=1+\sqrt{c-a^2},\quad
+ u=2-v,\quad d=v-u,\quad R=r-u.
+\]
+Take real \(a,Q\) with \(a^2<c\), \(r\ge v\), and put
+\[
+ \Delta=R(R-d),\quad A=a\sin\theta,\quad B=a\cos\theta,\quad
+ \rho=r+iB,\quad \rh=r-iB,\quad \Sigma=\rho\rh.
+\]
+Use signature \((-+++)\), modes \(\e^{-i\omega t+im\phi}\), \(m\in\mathbb Z\), and
+\(K=(r^2+a^2)\omega-am,\ z=i\omega\). We use the numerical Newman--Penrose (NP) conventions of Motohashi [3, App.~A]. Hintz [1] and Destounis, Cardoso and Hintz [2] use the opposite metric signature and opposite sign for \(K\). Our \(\rh\) is the coordinate factor denoted by \(z\) in the accompanying field notes.
+
+\sub{Theorem 1 \quad Common regularization}
+Use Eq.~(48) of [5] with the principal boost \(\Delta\) and normalize the field of boost weight \(j\) by
+\[
+ \Tr_j U= R\,\mathcal P\Delta^j U,\qquad
+ \mathcal P=\exp(i\omega H_t-imH_\phi).
+\]
+The sections below define the shifts and fields. For each sign \(\sigma=\pm1\) the exact radiative equations admit smooth coefficients on \(0\le 1/R\le 1/d\) in spin patches. For \(Q\ne0\) these equations are equivalent in the open exterior to the published first-order system. A charge-regular extension reduces to the two Kerr equations at \(Q=0\). The slices are spacelike everywhere in the physical exterior.
+
+At \(v\) an analytic ingoing separated column reconstructs smooth fields. At infinity a nonzero-frequency solution with polynomial conormal bounds after rephasing reconstructs smooth normalized fields. This includes the outgoing columns specified in \S13. Integer resonances require a local test. No scalar elimination or solution normalization is implicit in this statement.
+
+\hi{Scope.} We start at [1, Eq.~(1)] and its signed partner. We derive the separation and verify the inverse on radiative variables. Derivation of the NP system itself from the nonlinear equations and reconstruction of all metric perturbations lie outside this theorem.
+
+\np{3}{A spacelike time and a single boost}
+Choose the integrated shifts by setting
+\[
+ r_*=r+\frac{v^2+a^2}{d}\log(r-v)
+        -\frac{u^2+a^2}{d}\log R,\qquad
+ H_t=r_*-2r-4\log R,\quad H_\phi=\frac a d\log\frac{r-v}{R}.
+\]
+Use \(\tilde t=t+H_t\), \(\tilde\phi=\phi+H_\phi\). Differentiating gives
+\[
+ h_t=-1+\frac{2(2v-r)-q}{\Delta},\quad h_\phi=\frac a\Delta,\qquad
+ K+\Delta(\omega h_t-mh_\phi)=2K(v).
+\]
+The opposite combination is \(2\omega(r-v)(r+v)\). Thus the chart agrees with advanced coordinates up to smooth functions at \(v\) and with retarded time up to a smooth function of \(1/R\) at infinity. Indeed \(H_t+r_*=2(v^2+a^2)H_\phi/a\), interpreted by continuity at \(a=0\).
+
+\sub{Direct metric check}
+Write \(\Omega=1/R\). On the covector with components \((T,Z,X,F)\) in \((\tilde t,\Omega,\theta,\tilde\phi)\), put
+\[
+ \begin{aligned}
+ U_0&=-\Omega^2\Delta Z+2(v^2+a^2)T+2aF,\\
+ V_0&=-\Omega^2 Z-2(r+v)T/R,\qquad W_0=AT+F\csc\theta .
+ \end{aligned}
+\]
+Substitution into the inverse Boyer--Lindquist metric gives
+\(\Sigma g^{-1}(\xi,\xi)=U_0V_0+X^2+W_0^2\). In particular
+\[
+ -\Sigma g^{-1}(\dd\tilde t,\dd\tilde t)
+   =4(v^2+a^2)(1+2/R)-a^2\sin^2\theta>0.
+\]
+The inverse conformal determinant is \(-(\Omega^2\Sigma\sin\theta)^{-2}\) off the axes. The boost sends the principal legs to
+\[
+ \tilde\ell=\Delta\partial_r+2(v^2+a^2)\partial_{\tilde t}+2a\partial_{\tilde\phi},
+ \qquad \tilde n=\frac{2(r+v)\partial_{\tilde t}/R-\partial_r}{2\Sigma}.
+\]
+These extend at \(v\). The transverse leg is unchanged as a vector. For the conformal metric use \((\tilde\ell,\Omega^{-2}\tilde n,\Omega^{-1}\tilde m)\). The physical tetrad alone degenerates at infinity. The phase, boost and final \(R\) play different roles.
+
+\np{4}{Which fields carry the weights?}
+The two combinations from [3] are
+\[
+ G_+=\delta\Psi_0,\qquad G_-=\rh^4\delta\Psi_4,\qquad
+ E_\sigma=\rh^{1-\sigma}
+ \left[(1-q/\rho)\delta\Phi_{1-\sigma}
+      +\frac{Q\rh}{3}\delta\Psi_{2-\sigma}\right].
+\]
+A first-order null rotation with parameter \(b_0\) shifts the two relevant NP entries by \(2b_0\Phi_1^{(0)}\) and \(3b_0\Psi_2^{(0)}\). The background values \(Q/(2\rh^2)\) and \(-(1-q/\rho)/\rh^3\) cancel these shifts in \(E_\sigma\). By contracting each NP tensor with the legs under a boost \(l\mapsto\lambda_0 l,\ n\mapsto\lambda_0^{-1}n\), the weights of \(G_\sigma,E_\sigma\) are \(2\sigma,\sigma\). The factors \(\rho,\rh\) are fixed.
+
+For \(Q\ne0\) use the phantom gauge of [1] in which the extreme Maxwell perturbations vanish. Define signed entries
+\[
+ (G,D,k_s,s_s)=
+ \begin{cases}
+ (\psi_2,\psi_1,k,\mathfrak s),&\sigma=+,\\
+ (\psi_{-2},-\psi_{-1},-\mathfrak n,\ell),&\sigma=-,
+ \end{cases}\qquad
+ E_\sigma=c_\sigma QD,\quad
+ (c_+,c_-)=\left(\tfrac1{3\sqrt2},-\tfrac{\sqrt2}3\right).
+\]
+Here \(D\) is a field. The perturbed connection entries \(k_s,s_s\) have boost weights \(2\sigma,\sigma\). Derivatives of the boost in these connection components multiply orthogonal leg contractions.
+
+\sub{A separated column mixes weights}
+Let \(h_1=(G,-2Qk_s)^t,\ l_1=(D,-2Qs_s)^t\), and define
+\[
+ y_\pm=\Delta^{\sigma+1/4}\sqrt{\sin\theta}
+          (h_1\pm i\Delta^{-\sigma/2}l_1).
+\]
+Holding the explicit prefactors fixed, the boost on \((y_+,y_-)\) has diagonal blocks \(\tfrac12(\lambda_0^{2\sigma}+\lambda_0^\sigma)I\) and off-diagonal blocks \(\tfrac12(\lambda_0^{2\sigma}-\lambda_0^\sigma)I\). On the integrated variables one must conjugate this matrix by the transformation of \S7. In general its entries then depend on both \(r\) and \(\theta\). A single scalar power assigned by the separation label misses this mixing.
+
+\np{5}{The exact differential equations}
+Write \(J=\rho/\rh^2,\ F_\pm=3(1-q/\rho)\pm q\rh/\rho^2,\ \widehat Q=m\csc\theta-\omega A\). Put
+\[
+ H=\partial_\theta+\sigma\widehat Q+2\cot\theta-3iA/\rh,\qquad
+ L=\partial_\theta-\sigma\widehat Q-\cot\theta+3iA/\rh .
+\]
+Use \(D_j=\partial_r-iK/\Delta+j\Delta'/\Delta\), with \(D_j^\dagger\) reversing the sign of \(iK\) without conjugating \(\omega\). Before transformation the radial factors are
+\[
+ (U,V)=
+ \begin{cases}
+ (D_0+3/\rh,\ \Delta(D_2^\dagger-3/\rh)),&\sigma=+,\\
+ (\Delta(D_{-1}^\dagger+3/\rh),\ D_0-3/\rh),&\sigma=- .
+ \end{cases}
+\]
+With the preceding signs the four equations of [1] become
+\[
+ \begin{array}{ll}
+ HG-UD=-2F_+ k_s,&VG+LD=2F_-s_s,\\
+ Us_s-Lk_s=JG,&Vk_s+Hs_s=2JD .
+ \end{array}\tag{1}
+\]
+Apply \(\Tr_{2\sigma}\) to the left column and \(\Tr_\sigma\) to the right. Angular factors are unchanged. For \(N_\pm=\partial_r-1/R\pm3/\rh\) and \(W_c=2i\omega(r+v)/R\), direct conjugation gives
+\[
+ \begin{array}{c|cc}
+ \sigma &\Tr_{2\sigma}U\Tr_\sigma^{-1}&\Tr_\sigma V\Tr_{2\sigma}^{-1}\\ \hline
+ +&\Delta N_+-\Delta'-2iK(v)&N_-+W_c\\
+ -&N_++W_c&\Delta N_-+2\Delta'-2iK(v)
+ \end{array}\tag{2}
+\]
+Since \(\Delta\partial_r=-(1-d\Omega)\partial_\Omega\), all derivative coefficients extend. The possible linear growth in the multipliers cancels by \(-1+3-2=0\) and \(-1-3+4=0\). The remaining rational functions have no poles on the interval. At the axes use the usual north and south spin phases to absorb the cotangent and cosecant singularities. Regular angular sections are required.
+
+The dependence on \(-i\omega,im\) is polynomial. Substitution of \(\partial_{\tilde t},\partial_{\tilde\phi}\) gives the spacetime equations. Direct expansion of the four-field principal determinant in row order gives \(-[U_0V_0+X^2+W_0^2]^2\). Both radial endpoints are characteristic. This also checks the absence of any new charge-dependent propagation speed.
+
+\np{6}{A formulation including zero charge}
+Use (1) or its conjugate throughout. With \(E=E_\sigma\), set
+\[
+ d_\pm=(-3/\rho\pm\rh/\rho^2)/3,\quad
+ \alpha_\pm=1+qd_\pm,\quad k_*=6k_s-UD,\quad s_*=6s_s-LD .
+\]
+The following equations avoid both \(Q^{-1}\) and \(F_\pm^{-1}\).
+\[
+ \begin{aligned}
+ p&=UE,\qquad l_E=LE,\\
+ HG+(Q/c_\sigma)d_+p&=-\alpha_+k_*,\qquad
+ VG-(Q/c_\sigma)d_-l_E=\alpha_-s_*,\\
+ Us_*-Lk_*&=6JG,\\
+ V(p+c_\sigma Qk_*)+H(l_E+c_\sigma Qs_*)&=12JE .
+ \end{aligned}\tag{3}
+\]
+Indeed \([U,L]=[V,H]=0\) by differentiation. Substitute the definitions, use the first commutator in row three and multiply the last equation of (1) by \(6c_\sigma Q\). For \(Q\ne0\) invert via \(D=E/(c_\sigma Q)\). Two derivative definitions and two equations involving derivatives of \(G\) leave principal rank at most four. This constrained system provides no six-component evolution theorem.
+
+\sub{What the uncoupled approximation drops}
+Put \(B_k=k_*+HG,\ B_s=s_*-VG\). Before conjugation let
+\[
+\begin{aligned}
+ T_j={}&\Delta\partial_r^2+(j+1)\Delta'\partial_r+
+ (K^2-ij\Delta'K)/\Delta+4ij\omega r\\
+ &+\partial_\theta^2+\cot\theta\,\partial_\theta
+ -(m+j\cos\theta)^2\csc^2\theta+j\\
+ &-2ja\omega\cos\theta-a^2\omega^2\sin^2\theta+2am\omega.
+\end{aligned}
+\]
+Multiplication using \(K+A\widehat Q=\omega\Sigma\) yields
+\[
+ \begin{aligned}
+ (UV+LH-6J)G&=(T_{2\sigma}-6q/\rh^2)G=LB_k-UB_s,\\
+ (VU+HL-12J)E&=(T_\sigma-12q/\rh^2)E=-c_\sigma Q(VB_k+HB_s).
+ \end{aligned}
+\]
+At zero charge (3) forces \(B_k=B_s=0\) and recovers exactly the two Kerr Teukolsky equations with determined auxiliaries. At finite charge the displayed potentials and couplings distinguish (3) from Dudley--Finley. Eliminating \(s_*\) by division would fail even at \(Q=71/73,\ a=12/73,\ \theta=\pi/2,\ r=4q/3>v=85/73\).
+
+\np{7}{Reconstructing the separation}
+Take \(Q\ne0\) and temporarily set \(t_0=\sqrt\Delta,\ h=3/(2Q)\). In the chiral variables of \S4 put
+\[
+ X_0=\bx{Q(t_0+A)/\rho&-i(1-q/\rho)\\
+ i(1-q/\rh)&Q(t_0-A)/\rh},\qquad
+ Z_+=\operatorname{adj}(X_0)y_+,\quad Z_-=X_0^\dagger y_- .
+\]
+Here \(\det X_0=-c\). Conjugation acts only on the real-background matrix. For residuals \(e_j\) of (1) in row order, form
+\((t_0^{-\sigma}e_2-i\epsilon e_1,-2Q(t_0^{-\sigma}e_4+i\epsilon e_3))^t\), \(\epsilon=\pm1\).
+After removing the common power, these combinations give [1, Eq.~(4)]. Differentiating \(X_0\) and using \(\Delta-A^2=\Sigma-2r+q\) splits the coefficient of [1, Eq.~(7)] into
+\[
+ \bx{R_0&R_1\\-R_1&R_0}+i\bx{t_Q&u_Q\\u_Q&-t_Q},
+\quad
+ \begin{aligned}
+ R_0&=(3\Delta'/4+i\sigma K_Q)/t_0,\\
+ R_1&=ih-2\sigma\omega Q(r-q)/c,
+ \end{aligned}
+\]
+\[
+ K_Q=K+\xi\Delta,\quad \xi=2\omega q/c,\quad
+ t_Q=\tfrac32\cot\theta+\sigma(m\csc\theta-\omega A(1+q)/c),\quad
+ u_Q=-h-2\sigma Q\omega B/c .
+\]
+On the \(\mathcal S=i\) sector in [1], write the angular vector as \((if_1,f_1,-if_2,f_2)^t\) and set \((p_a,n_a)=(f_1+f_2,f_1-f_2)/\sqrt2\). The eigenproblem is
+\[
+ \bx{u_Q&i(\partial_\theta+t_Q)\\ i(\partial_\theta-t_Q)&-u_Q}
+ \binom{p_a}{n_a}=\lambda\binom{p_a}{n_a}.\tag{4}
+\]
+Reflection \(\theta\mapsto\pi-\theta\) with one relative sign change identifies the two angular problems at the same complex \((\omega,\lambda)\). It preserves pole regularity. No complex conjugation of the frequency is involved. The inverse ansatz in \S11 and the first-jet checks in \texttt{reports/check\_sep.py} give direct substitution tests, independent of self-adjoint spectral theory at complex frequency.
+
+\np{8}{The pair behind the scalar equations}
+Set \(H_Q=\exp(-i\omega r_*+imH_\phi-i\xi r)\). Removing \(H_Q\) and the powers in \S11 from the radial factors gives
+\[
+ w'=(R_1+i\sigma\lambda)w_\sharp,\quad
+ \Delta w_\sharp'=(R_1-i\sigma\lambda)w+D_\sigma w_\sharp,\quad
+ D_\sigma=\tfrac{3\sigma-1}2\Delta'+2iK_Q .
+\]
+For example, elimination with \(P_0=R_1+i\sigma\lambda\) yields [1,2]
+\[
+ \Delta w''-(D_\sigma+\Delta P_0'/P_0)w'-(R_1^2+\lambda^2)w=0.
+\]
+To retain a finite coordinate at Kerr choose \(b=\pm1\) and set
+\[
+ \eta=3(b\lambda-h)/Q,\quad \mu=\lambda^2-h^2=\eta(1+q\eta/9),
+ \quad \tau=\sigma b,\quad s=\sigma(3+b)/2 .
+\]
+The branch label describes the Kerr continuation when \(\eta\) stays finite. At fixed \(Q\ne0\) either chart works. In [3] the signed square root is \(1+2q\eta/9\). Define
+\[
+ F=1+q\eta/9+2\sigma zq(r-q)/(3c),\qquad
+ G_r=\eta-6\sigma z(r-q)/c .
+\]
+Let \((P,N)=(F,G_r)\) for \(\tau=+\) and \((G_r,F)\) otherwise. With \(w_\flat=(2ih)^\tau w_\sharp\), the normalized pair satisfies
+\[
+ Y=\binom{w}{w_\flat},\qquad \Delta Y'=M_\sigma Y,\quad
+ M_\sigma=\bx{0&\Delta P\\ N&D_\sigma} .\tag{5}
+\]
+The angular pair \((\chi,\zeta)=(n_a,-2ihp_a)\) for \(b=+\), \((p_a,2ihn_a)\) otherwise, obeys
+\[
+ \begin{aligned}
+ (\partial_\theta+bt_Q)\chi&=\beta\zeta,&
+ \beta&=1+q\eta/9+2\sigma q\omega B/(3c),\\
+ (\partial_\theta-bt_Q)\zeta&=\gamma_a\chi,&
+ \gamma_a&=6\sigma\omega B/c-\eta .
+ \end{aligned}
+\]
+These polynomial coordinates remove a square-root choice and give the limiting pairs directly at \(Q=0\). A removable chart singularity of an eliminated equation need not be a singularity of (5).
+
+\np{9}{Regular singularities and logarithms}
+At each \(r_j=v,u\) set \(d_j=\Delta'(r_j)\) and \(\nu_j=(3\sigma-1)/2+2iK(r_j)/d_j\). The residue of (5) is
+\[
+ L_j=\bx{0&0\\ N(r_j)/d_j&\nu_j}.
+\]
+If \(L_j=0\) the point is ordinary. Otherwise the exponents are \(0,\nu_j\). At noninteger difference the analytic horizon line has seed \((1,-N(r_j)/(d_j\nu_j))^t\). In particular \(k=2iK(v)/d\in\mathbb Z\) is precisely the outer resonance locus, equally for both spin signs.
+
+\sub{A finite test for every resonance}
+For \(s_0=r-r_j\) expand \(s_0 M_\sigma/\Delta=L_j+\sum_{l\ge1}L_{jl}s_0^l\). The Frobenius coefficients of exponent \(\alpha\) satisfy
+\[
+ ((\alpha+n)I-L_j)Y_n=\sum_{l=1}^n L_{jl}Y_{n-l}.
+\]
+For unequal integer-spaced exponents start with the smaller one. At the positive difference \(n_*\), pair the right side with a left eigenvector of the larger exponent normalized to one against its seed. The result is the coefficient of the larger solution times \(\log s_0\), since differentiating the logarithm adds its seed to the left side. Zero gives a free homogeneous coefficient. For a double zero with nonzero residue use \(I+L_j\log s_0\) after analytic reduction, possible since \(nI-\operatorname{ad} L_j\) is invertible for \(n>0\). The recursions converge locally by regular singular theory.
+
+For a concrete failure of unit normalization take \(\sigma=b=+\), \(K(v)=0\), so \(\nu_v=1\). If \(w(v)=1\), differentiating row two requires
+\[
+ 0=G_r'(v)+[F G_r+D_\sigma'](v)\,w_\flat(v),\qquad
+ w_\flat(v)=-G_r(v)/d .
+\]
+At \(a=\omega=0,\ 0<q<1,\ \ell\ge2\) the right side is \(-(\mu+2)G_r(v)/d\ne0\) since \(\mu=(\ell-1)(\ell+2)\). The obstruction persists under small rotation along the simple angular branch with \(\omega=ma/(v^2+a^2)\). It concerns the prescribed local seed, without a global mode assertion.
+
+\np{10}{Where scalar elimination fails}
+For \(\tau=+\) retain \(W=w\), otherwise \(W=w_\flat\). With \(\delta=(1-\tau)/2,\ f=F'/F\), elimination gives
+\[
+ \Delta W''+(-D_\sigma+\delta\Delta'-\Delta f)W'
+       +[\delta(-D_\sigma'+D_\sigma f)-FG_r]W=0.
+\]
+The field of [3] is \(R_s=H_Q\Delta^{-s}W\). For \(j\) a horizon and \(n=\operatorname{ord}_{r_j}F\) its exponents are
+\[
+ -s-iK(r_j)/d_j+\delta n,\qquad iK(r_j)/d_j+(1-\delta)n .
+\]
+For the original \(w\) they are \(0,1+\nu_j+\operatorname{ord}_{r_j}P_0\). The shifts follow by inserting the lowest powers in each equation. An identically zero eliminator invalidates the scalar chart.
+
+Away from a genuine singularity, write \(U'=a_0U+c_0V\) as the first equation of any analytic pair. Multiply by \(\exp(-\int a_0)\). Independent solutions with initial values \((1,0),(0,1)\) project to orders \(0,1+\operatorname{ord}c_0\). Thus every isolated zero is apparent, with no logarithm, but the scalar first jet loses rank. At a simple \(P_0\) zero require \(w'=0\) and recover \(w_\sharp=w''/P_0'\). For \(\tau=-\) at \(F=0\) the actual condition is \(\Delta W'-D_\sigma W=0\).
+
+\sub{A pole even away from the frequency cut}
+Use \(Q=1/2,\ a=0,\ \lambda=-\sqrt{13},\ \sigma=b=-\). At \(m=1\), \(x_0=\cos\theta\), an eigenvector of (4) is
+\[
+ \sqrt{\sin\theta}(1+x_0)
+ \binom{x_0-1/2}{i\sin\theta/(3+\sqrt{13})}.
+\]
+Its eigenvalue is simple at fixed \(m\) by the one regular polar line and self-adjointness. Bounded analytic perturbation in \(a\omega\) gives
+\(\lambda'(0)=-1/9+19\sqrt{13}/117>0\) by the expectation of (4)'s derivative. At \(r=3\), \(P_0=i[3-\lambda(a\omega)]+11\omega/3\). Hence it vanishes along an analytic curve starting at \(-i\gamma_0,\ \gamma_0=3(3+\sqrt{13})/11\), with \(\omega'(0)=3\gamma_0\lambda'(0)/11>0\). This is a regular angular trial at small positive rotation. It need not satisfy radial matching.
+
+\np{11}{Inverting the separation at both ends}
+To check the reconstruction independently, insert \(w_\sharp=(2ih)^{-\tau}w_\flat\) and put
+\[
+ (z_1,z_2)=H_Q
+ \begin{cases}
+ (\Delta^{-1/4}w_\sharp,\Delta^{-3/4}w),&\sigma=+,\\
+ (\Delta^{3/4}w,\Delta^{5/4}w_\sharp),&\sigma=- .
+ \end{cases}
+\]
+Set \(Z_\pm=\sqrt2(iz_1 n_a\pm z_2p_a,\ z_1p_a\mp iz_2n_a)^t\). Invert \S7 and \S4. The overall factors for \((\sigma,b)=(++,+-,-+,--)\) in [3, App.~B] are \(1/\sqrt2,1/i,Q/(3i\sqrt2),-3/(2Q)\). Define \(C\) by
+\[
+ \bx{\Delta^{2\sigma}G\\ \Delta^\sigma E\\
+ -2Q\Delta^{2\sigma}k_s\\-2Q\Delta^\sigma s_s}
+ =\frac{H_Q}{c\sqrt{\sin\theta}}\, C(r,\theta)\binom{w}{R w_\flat}.
+\]
+This algorithm specifies every entry. Relative to the table in \texttt{reports/field.md} the second column includes \(r/R\). All fractional powers and inverse charges cancel. Entries are smooth in \(\Omega\) up to both ends in the open angular patch. Since
+\[
+ \mathcal P H_Q=\e^{-2zr/c}R^{-4z},
+\]
+an analytic horizon column gives regular transformed fields directly.
+
+\sub{The cancellation at infinity}
+Let \(E_{\sigma b}=\left(\begin{smallmatrix}1&\alpha\\ \beta_0&1\end{smallmatrix}\right)\), with \((\alpha,\beta_0)=(\sigma q/3,3\sigma)\) for \(\tau=+\) and \((-3\sigma,-\sigma q/3)\) for \(\tau=-\). In each case \(\det E_{\sigma b}=c\). On input \((l,h_0)^t\), \(C_\infty\) gives the following row of values multiplied by \(l-\alpha h_0\).
+\[
+\begin{array}{c|cccc}
+ &G&E&-2Qk_s&-2Qs_s\\\hline
+ ++&\chi&0&Q\zeta/3&0\\
+ +-&-\sqrt2Q\zeta/3&0&-\sqrt2\chi&0\\
+ -+&0&-\sqrt2Q^3\zeta/27&0&-Q\chi/3\\
+ --&0&\chi&0&\zeta/\sqrt2
+\end{array}
+\]
+Consequently \(C_\infty E_{\sigma b}e_2=0\) in all four rows, including the scaled connections. This exact cancellation supplies the extra power needed for the normalization by \(R\).
+
+\np{12}{A compact system with no movable pole}
+Use \(J_R=\diag(1,R)\), \(E_0=E_{\sigma b},\ t=R/d\) and set
+\(W=\mathcal P H_Q E_0^{-1}J_R Y\), now a column. Direct partial fractions in (5) give
+\[
+ W_t=\left(D_0+\frac{\mathcal A}{t}+\frac{\mathcal B}{t-1}\right)W,\qquad
+ D_0=\diag(-2zd,0),
+\]
+\[
+ \begin{aligned}
+ \mathcal B&=E_0^{-1}\bx{0&0\\N(v)&\nu_v}E_0,\\
+ S=\mathcal A+\mathcal B
+ &=E_0^{-1}\bx{-4z&P(u)\\N(v)&3\sigma}E_0
+   =\bx{H_0&p_0\\j_0&0},\quad H_0=3\sigma-4z .
+ \end{aligned}\tag{6}
+\]
+The inner residue has eigenvalues \(-4z,1+\nu_u-4z\) due to the radial rescaling. At nonzero frequency infinity is irregular of rank one. The formal columns in \(W\) are \(e_2+O(R^{-1})\) and \(\e^{-2zR}R^{H_0}(e_1+O(R^{-1}))\). Before rephasing these correspond in \(J_RY\) to \(\e^{i(2\omega+\xi)r}R^{4z}\) and \(\e^{i\xi r}R^{3\sigma}\) times the two eigenvectors in reverse order.
+
+Put \(x=d/R,\ y=1-x,\ X=(U_1,W_2)^t=(W_1/x,W_2)^t\). With primes in \(x\), adding \(\alpha\) times the second frame row cancels the pole in the first. One obtains
+\[
+ \begin{aligned}
+ x^2U_1'+\alpha xW_2'+[-2zd+(1+H_0+\alpha j_0)x]U_1+p_0W_2&=0,\\
+ (1-x)W_2'+[j_0(1-x)+\mathcal B_{21}x]U_1+\mathcal B_{22}W_2&=0 .
+ \end{aligned}\tag{7}
+\]
+This pencil is affine in \(\omega,\eta\). In the unscaled charged pair use \(\alpha=i\sigma Q,\ \beta_0=-i\sigma Q\) and the original \(P_0,N_0=R_1-i\sigma\lambda\). The pencil is then affine in \(\omega,\lambda\). For a unit outgoing column \(X(0)=(p_0/(2zd),1)^t\). By \S11 the entire matrix \(R C E_0\diag(x,1)\) is smooth. Thus \(X\) gives the radiation amplitudes without numerical subtraction of two constant terms.
+
+\np{13}{Selecting a wave by continuation}
+Let \(\Lambda=-2z\ne0\), \(\mathcal D=\diag(\Lambda,0)\). In \(R\), (6) has matrix
+\(\mathcal D+S/R+d\mathcal B/[R(R-d)]\).
+The shear \(W=(I+L_0/R)Z\) with zero diagonal and \((L_{0,12},L_{0,21})=(-p_0,j_0)/\Lambda\) gives
+\[
+ Z'=(\mathcal D+\diag(H_0,0)/R+C_2(R))Z,\qquad C_2=O(R^{-2}).
+\]
+Fix \(|v_0|=1,\ \Re(\Lambda v_0)>0\). On the domain
+\(\rho_0(R)=\inf_{l\ge0}|R+lv_0|>L\), choose a logarithm cut along \(-v_0[0,\infty)\). Solve, with \(T=R+lv_0\),
+\[
+ Z(R)=e_2-\int_0^\infty
+ \diag\big(\e^{\Lambda(R-T)}(R/T)^{H_0},1\big) C_2(T)Z(T)v_0\,\dd l .
+\]
+Forward translation preserves this domain. A bound on the first kernel entry is
+\(\e^{2\pi|\Im H_0|-\Re(\Lambda v_0)l}(1+l/L)^{|\Re H_0|}\).
+Since \(\int_0^\infty|T|^{-2}\dd l\le\pi/\rho_0(R)\), the map contracts bounded holomorphic functions for large \(L\). Splitting at a finite \(l\) verifies the differential equation. The resulting slow solution tends to \(e_2\) with a uniform inverse-power expansion on closed sectors avoiding \(-v_0\).
+
+\sub{Uniqueness and choice of sheet}
+For independent solutions the trace equation gives
+\[
+ \det(W_a,W_b)=C_*\e^{\Lambda R}R^{H_0}(1+O(R^{-1})),\qquad C_*\ne0 .
+\]
+An independent solution must therefore grow exponentially up to powers along the chosen ray. Off \(\omega\in-i[0,\infty)\) choose \(v_0\) in the open right half-plane. All such choices give the same solution on right-half-plane continuation, by uniqueness on a common growing ray. The construction is locally holomorphic in the parameters and agrees with ordinary real-axis selection for \(\Im\omega>0\). It includes vertical translates for \(\Re\omega\ne0\) with the appropriate sign. On the cut use the two distinct continuations in \S16. After removing the fast factor, interchanging the legs gives the fast solution in its own sectors.
+
+\np{14}{Smoothness without separation}
+Here \(G,E\) already include \(\Tr_j\), and every radial factor is from (2). Let \(D_c=\Omega\partial_\Omega\). Say \(f=(G,E)=O_{\rm con}(\Omega^{-N})\) if the same bound holds after every finite product of \(D_c\) and local smooth angular derivatives. Constants may depend on the product.
+
+\sub{Direct proof at null infinity}
+Only in an infinity collar divide by \(\alpha_\pm\), which approach one. In (3) this gives
+\[
+ B_k=\frac{d_+}{\alpha_+}(qHG-(Q/c_\sigma)UE),\qquad
+ B_s=-\frac{d_-}{\alpha_-}(qVG+(Q/c_\sigma)LE).
+\]
+Both prefactors are \(\Omega\) times smooth functions. The pair \(U,V\), in either order, has the forms
+\[
+ A_1=-(1-d\Omega)\partial_\Omega+a_0,\qquad
+ A_2=2z+\Omega b_0-\Omega D_c
+\]
+with smooth multipliers. For smooth \(g\), \(A_1\Omega g A_2\) and \(A_2\Omega g A_1\) use only \(D_c\) with smooth coefficients. This remains true with an angular derivative in place of one factor. In \(A_1 A_2,A_2 A_1\) the sole exceptional term is \(-2z\partial_\Omega\), since \(\Omega^2\partial_\Omega^2=D_c^2-D_c\). Hence \S6 gives
+\[
+ -2z\partial_\Omega f=\mathcal R(\Omega,\theta,D_c,\partial_{\rm ang}) f .
+\]
+Choose a positive noninteger \(N\) above the growth exponent. Integration improves the bound by one power while \(N>1\), also for angular derivatives. For derivatives containing \(D_c\) use \(D_c f=\Omega\partial_\Omega f\). Once \(0<N<1\), integration to zero gives \(f=f_0+O_{\rm con}(\Omega^{1-N})\) with smooth \(f_0\). Reinsert and integrate to gain one Taylor coefficient and one power in the conormal remainder at each step. The identity \(\partial_\Omega^j=\Omega^{-j}\prod_{l=0}^{j-1}(D_c-l)\) proves smoothness. The auxiliary rows follow directly.
+
+The slow columns of \S13 satisfy these bounds by Cauchy estimates on sectors and the rational inverse of \S11. For \(\Im\omega<0\) every separated column does. Along rays in a narrow sector about the real axis, (6) gives \((\|W\|^2)'\le C\|W\|^2/|R|\) in radial distance. Cauchy estimates preserve this polynomial bound. This finishes Theorem 1. \proofend
+
+\np{15}{A series criterion off the cut}
+\hi{Theorem 2.} Fix \(\omega\notin-i[0,\infty)\) and a horizon-analytic germ of (7). Write \(X(y)=\sum a_n y^n\), \(y=1-d/R\). The following are equivalent.
+\begin{enumerate}
+\item The germ belongs to the outgoing line of \S13.
+\item \(X\) extends smoothly to the closed disk.
+\item \(\|a_n\|\le C\exp(-c_1\sqrt n)\) for some \(c_1>0\).
+\item The coefficients are bounded.
+\end{enumerate}
+Thus convergence at \(y=1\), ordinary or absolute, is also equivalent. For every independent germ
+\[
+ \limsup_{n\to\infty}\frac{\log\|a_n\|}{\sqrt n}
+       =2\Re\sqrt{\Lambda d}>0
+\]
+with the principal square root. The selected components in (7) matter.
+
+\sub{Proof}
+The disk maps to \(\Re R>d/2\). The analytic germ removes the only possible interior singularity and extends past all boundary arcs missing 1. For the outgoing solution \S13 covers a slightly enlarged right semicircle. To see the quantitative estimate, expand \(C_2=\sum_{j\ge2}C_j R^{-j}\). Matching \(Z\sim\sum z_m R^{-m}\), \(z_0=e_2\), gives
+\[
+\begin{aligned}
+ \Lambda (z_m)_1&=-(m-1+H_0)(z_{m-1})_1-\sum_{j=2}^m(C_j z_{m-j})_1,\\
+ m(z_m)_2&=-\sum_{j=2}^{m+1}(C_j z_{m+1-j})_2.
+\end{aligned}
+\]
+Since \(\|C_j\|\le CB^j\), induction gives \(\|z_m\|\le K^m m!\) for large \(K\). Truncation through \(N\) leaves a differential residual bounded by \(K_1^{N+1}N!|R|^{-N-1}\), by summing the geometric tails. Apply the contraction estimate on the entire forward ray, where \(\rho_0\) never decreases. Integration costs one power. Thus the remainder through \(N-1\) is at most \(C K_2^N N!|R|^{-N}\) on this sector. The shear and the division by \(x\) preserve the estimate after increasing constants. Cauchy differentiation on circles of radius proportional to \(|1-y|\) after subtracting the first \(j\) terms bounds the \(j\)-th derivative by \(C K_3^j(j!)^2\). The same holds in the boundary angle. Integrate by parts \(j\asymp\sqrt n\) times with a small constant of proportionality.
+
+\np{16}{Growth and the two lateral conditions}
+For an independent germ, the determinant in \S13 gives exponential growth in a direction strictly inside the right half-plane. Bounded coefficients would only allow \(O((1-|y|)^{-1})\), proving the converse. For the sharp rate, on each ray in the right half-plane the Hermitian part of (6) bounds the norm of \(X\) by a polynomial times \(\exp(\max(0,\Re(\Lambda R)))\). The circle \(|y|=r_0\) has image with center \(d/(1-r_0^2)\) and radius \(dr_0/(1-r_0^2)\). For \(\delta=-\log r_0\) we obtain
+\[
+ \log\max\|X\|\le L/\delta+O(\log(1/\delta)),\quad
+ L=d(\Re\Lambda+|\Lambda|)/2.
+\]
+Cauchy's estimate with \(\delta=\sqrt{L/n}\) gives \(2\sqrt L\). On \(R=t\e^{-i\arg(\Lambda)/2}\) we have \(\liminf\delta\log\|X\|\ge L\) by the determinant. A coefficient bound \(C\e^{b\sqrt n}\), \(0<b<2\sqrt L\), would instead give at most \(b^2/(4(1-\epsilon))\) by maximizing \(b\sqrt n-(1-\epsilon)n\delta\) and summing the remaining geometric series. Take \(\epsilon>0\) small. \proofend
+
+\sub{Theorem 3 \quad On the negative imaginary axis}
+Let \(\omega=-i\gamma,\ \gamma>0,\ \kappa=3\sigma+1-4\gamma\). For a nonterminating horizon series of \(X\) the criteria are
+\[
+\begin{array}{l|c}
+\text{Property}&\text{Necessary and sufficient}\\\hline
+\text{bounded in the disk}&\kappa\le0\\
+\text{continuous on its closure}&\kappa<0\\
+\text{ordinary convergence at }1&\kappa<1/2\\
+\text{absolute convergence at }1&\kappa<-1/2 .
+\end{array}
+\]
+Both lateral conditions hold together exactly for a polynomial \(X\). Indeed choose \(v_s=\e^{is3\pi/4}\), \(s=\pm1\), in \S13. These slow columns \(S_s\) cover slightly enlarged upper and lower semicircles respectively, giving the limits from \(s\Re\omega>0\) by common-ray uniqueness. In each half of the right sector write
+\(W=b_0 S_s+c_s F_{\rm in}\), with a common incoming column normalized by \(\e^{-2\gamma R}R^{H_0}e_1\) at leading order. The common \(b_0\) follows from the real limit. On the disk boundary \(R=d/2+(id/2)\cot(t/2)\), so any nonzero incoming first component in \(X\) has oscillatory size comparable to \(|t|^{-\kappa}\) near its side of zero.
+
+\np{17}{Termination and sharp thresholds}
+If both \(c_s=0\) for a nonzero solution, the slow columns agree on the positive overlap. They also agree on the negative overlap by uniqueness on the growing negative ray. Hence \(W\) is bounded in a full annulus near infinity and extends through \(y=1\) with \(W_1(1)=0\). Loops about 0 and 1 fix the germ, so \(W\) is entire in \(y\). At \(R=0\) regular singular growth is polynomial. Liouville's theorem makes \(W\), hence \(X\), polynomial. Conversely a polynomial is bounded at radial infinity on both semicircles, forcing both cancellations.
+
+For \(l=0,1\) consider \(X\) and \((X-X(1))/(1-y)\), using the real limit. Write \(j=\kappa+l,\ A_0=2\gamma d\). The first component coefficient in each case is
+\[
+ \frac{d^{\kappa-1}\e^{-\gamma d}A_0^{1/4-j/2}}{2\sqrt\pi}
+ n^{j/2-3/4}\!\sum_{s=\pm1} c_s
+ \e^{is(\pi j/2-\pi/4-2\sqrt{A_0 n})}+O(n^{j/2-5/4}).
+\]
+The second is \(O(n^{j/2-7/4})\). Here are details relevant when boundary values are nonintegrable. Use \(y=\e^{-1/n+it}\), \(w=1/n-it\). Slow expansions agree to every order, so their localized coefficients are rapidly decreasing by parts. The fast first component has factor
+\(c_s d^{\kappa-1}\e^{-\gamma d} w^{-j}\e^{-A_0/w}(1+O(w))\).
+Scale \(t=s\sqrt{A_0/n}\,v_1,\ \epsilon=1/\sqrt{A_0 n}\). The exponent with the Fourier factor is
+\[
+ -1/(v_1^2+\epsilon^2)-is(v_1+1/v_1)/\epsilon+
+ is\epsilon/[v_1(v_1^2+\epsilon^2)].
+\]
+At \(v_1=1\) the phase curvature has magnitude two. Stationary phase gives the displayed coefficient since \(\e^{-1}\) cancels the Cauchy factor. Below \(\epsilon\) the integral is exponentially small. Up to \(1/2\), powers of \(1/v_1\) are controlled by \(\e^{-1/(2v_1^2)}\). Above 2, amplitude derivatives of order \(m\) are \(O(v_1^{-j-m})\), allowing arbitrary integrations by parts. The second component gains two powers of \(w\). Full estimates are in \texttt{review/leaver/leaver.md}.
+
+A nonzero two-wave sum is bounded below in modulus on a positive fraction of each large dyadic block, since the phase increments are comparable to \(n^{-1/2}\). For \(l=0\) require \(j/2-3/4<-1\) for absolute summability. For \(l=1\) the coefficients are partial sums minus the real limit, forcing \(j/2-3/4<0\) by Abel's theorem. This includes both strict endpoint failures. \proofend
+
+\np{18}{Charged counterexamples on the cut}
+A polynomial \(W\) of degree \(N_0\) in \(y\) has leading order \(R^{-N_0}\) at the inner horizon. By (6), a necessary condition on the cut is
+\[
+ -N_0\in\operatorname{spec}\mathcal A
+ =\{-4\gamma,\ (3\sigma+1)/2-2\gamma(v^2+a^2)/d+2iam/d\}.
+\]
+Take \(Q=1/2,\ a=0,\ m=0,\ b=-,\ \ell=2,\ \lambda=-\sqrt{13}\). Then \(\eta=6(\sqrt{13}-3)\), \(\mu=4\). Directly in (4) a regular angular pair is
+\[
+ p_a=\sin^{3/2}\theta\cos\theta,\qquad
+ n_a=i\sin^{5/2}\theta/(3+\sqrt{13}).
+\]
+For rational \(\gamma>0\), \(v^2/d=1+7/(4\sqrt3)\) gives noninteger \(k\). The analytic horizon line has a real representative in (5). If \(4\gamma\) is nonintegral neither inner exponent permits a polynomial. The two lateral constructions are conjugate. Thus both incoming coefficients are nonzero. These examples have a true regular angular mode and an analytic radial horizon germ.
+\[
+ \begin{array}{cccl}
+ \sigma&\gamma&\kappa&\text{Series at }1\\\hline
+ -&1/8&-5/2&\text{absolutely convergent}\\
+ +&19/16&-3/4&\text{absolutely convergent}\\
+ +&9/8&-1/2&\text{conditionally convergent}\\
+ +&7/8&1/2&\text{divergent}
+ \end{array}
+\]
+
+\sub{Rotation preserves the examples}
+For \(m=0\) on this axis the angular operator (4) commutes with reflection followed by conjugation. The fixed-\(m\) eigenvalue at zero rotation is isolated and simple. The perturbation is bounded and analytic in \(a\). A small conjugation-invariant disk therefore retains just one eigenvalue counting multiplicity, which remains real. The radial coefficients remain real and both noninteger tests persist for sufficiently small real \(|a|\). The very same outcomes hold there.
+
+Cook and Zalutskiy already stressed the polynomial issue for Kerr. The supplement of [6] uses conjugate tails and termination on the nonresonant Reissner--Nordstr\"om axis. Here the specific projection in (7) permits absolute summability even when there is no termination. We distinguish one-sided and two-sided tests in the absence of reality.
+
+These counterexamples concern a proposed unrestricted convergence test for (7). They do not contradict a computation that imposes a separate radiation condition. In particular, smoothness on the real interval alone at any strictly damped frequency is even weaker, since \(\e^{-2zR}\) is then flat in \(1/R\).
+
+\np{19}{An exact polynomial spin transformation}
+Kubota, Kyutoku and Motohashi [6] give the gravitational Teukolsky--Starobinsky (TS) identity, polynomial ansatz and generic spin comparison. Here is a reproducible construction. In this section subscripts \(+,-\) index \(\sigma\) at fixed \(b\). Start in the \(b=+\) chart with \(\ell_0=3(\lambda-h)/Q\), \(g=2zd/c,\ G_0=gc^2\). In (6) form a degree-six polynomial \(\mathsf P(t)\) satisfying
+\[
+ \begin{aligned}
+ t(t-1)\mathsf P'&=t(t-1)[D_0,\mathsf P]+t\mathcal T(\mathsf P)-\mathcal L(\mathsf P),\\
+ \mathcal T(X)&=S_-X-XS_++6X,\quad
+ \mathcal L(X)=\mathcal A_-X-X\mathcal A_++3X .
+ \end{aligned}
+\]
+Write \(\mathsf P=\sum_{j=0}^6G_0^j P_jt^j,\ P_7=0,\ P_6=e_2e_2^t\). Descend from \(j=6\) through 0 with
+\[
+ R_j=c[jP_j-\mathcal T(P_j)+[D_0,P_j]+G_0(\mathcal L-(j+1)I)P_{j+1}].
+\]
+Cancel the diagonal by solving the scalar equations with coefficients \(jc,(j-6)c\), using the given \(P_6\) and \((P_0)_{11}=3(P_0)_{12}\). Set the next lower off-diagonal to \((-(R_j)_{12},(R_j)_{21})\). The two final conditions \(R_0=0,\ \mathcal L(P_0)=0\) and the entire identity are checked over \(\mathbb Q[q,z,g,k,\ell_0]\) in \texttt{spin\_map.py}. Thus \(W_-\) is obtained from \(W_+\) by \(\mathsf P/[t(t-1)]^3\) up to a constant.
+
+For the physical normalization set
+\[
+ N_+=\frac{d^3}{g^3c^9}J_R^{-1} E_{-,+}\mathsf P E_{+,+}^{-1}J_R .
+\]
+The subscript on \(N_b\) here labels the chart. For \(N_-\) substitute \(\ell_0=-9/q-\eta\) in \(N_+\), then multiply entries in row order by \(q^2/81,-q/9,-q/9,1\). These are the two diagonal changes of \(w_\flat\) and an overall scale. The second checker divides polynomials exactly and eliminates even powers of \(d\). Both matrices are polynomial in \(r,q,a^2,iam,z/c,\eta\) with radial degrees \(6,7,5,6\), including \(q=0\).
+
+\np{20}{Comparison through determinant zeros}
+For (5), the direct polynomial checks in \texttt{review/spin/check.py} give
+\[
+ \begin{aligned}
+ \Delta N_b'-3\Delta' N_b&=M_-N_b-N_b M_+,\qquad
+ \det N_b=-\Delta^3\mathcal C_b,\\
+ (N_b)_{11},(N_b)_{12}&\equiv0,\quad
+ (N_b)_{22}\equiv 2iK_Q[(2iK_Q)^2-(\Delta')^2]\pmod\Delta,\\
+ \lim_{r\to\infty} J_R (N_b/\Delta^3) J_R^{-1}
+ &=8z^3 E_{-,b}\,e_2 e_2^t E_{+,b}^{-1}.
+ \end{aligned}
+\]
+Here \(\mathcal C_+\) is the product denoted by \(\mathcal C\bar{\mathcal C}\) in [6], using their \(q^2=q\), signed \(\hat\lambda=\ell_0\) and our \(\mu=\ell_0(1+q\ell_0/9)\). It is an analytic polynomial, without complex conjugation of \(\omega\). The second chart gives
+\(\mathcal C_- = q^2\mathcal C_+(-9/q-\eta)/81\), with value \((\eta+2)^2-4(a^2\omega^2-ma\omega)\) at zero charge. Both programs encode the complete formula in different variables.
+
+\sub{Theorem 4 \quad Spin signs of the separated problem}
+Assume \(k\notin\mathbb Z,\ \omega\ne0\). Fix the same continuation paths and one outgoing prescription of \S13, taking a specified side on the cut. For each sign write the outgoing column normalized there as
+\[
+ O_\sigma=A_\sigma I_\sigma+B_\sigma H_\sigma,\qquad
+ H_\sigma=(r-v)^{\nu_v}(e_2+O(r-v))
+\]
+in the original pair (5), with \(I_\sigma\) the analytic germ. Then
+\[
+ \boxed{\,8z^3 B_-= k(k^2-1)B_+\,}.
+\]
+Indeed the meromorphic map \(N_b/\Delta^3\) sends an analytic germ into the analytic line or zero by nonresonance. Monodromy separates the other line, whose multiplier is \(k(k^2-1)\) by the horizon congruence. The infinity limit and ray uniqueness give multiplier \(8z^3\) on \(O_+\). Comparing coefficients proves the identity. If \(\mathcal C_b=0\), the map has rank one, yet both multipliers are nonzero. Thus \(O_-\) and \(H_-\) are proportional, excluding an analytic match for either sign. \proofend
+
+The simultaneous Matsubara and algebraically special encounters studied in [6] are outside this argument. Indeed \(k=i(\omega-m\Omega_H)/\varkappa_+\) with \(\Omega_H=a/(v^2+a^2)\) and \(\varkappa_+=d/[2(v^2+a^2)]\), so those encounters are resonant.
+
+Angular reflection now gives the same joint zeros, with the same local orders where the matching functions are holomorphic. No parity statement or interpretation of zero normalized seeds at resonance follows.
+
+\np{21}{Six certified frequency pairs}
+\hi{Theorem 5.} At each center in \texttt{numerical/centers.json}, each spin system has a unique simple joint zero in the closed complex bidisk of radius \(10^{-47}\) in \((\omega,\eta)\). Both signs give exactly the same pair by Theorem 4. These are local results for (4)--(5) with upper vertical ray selection. The following decimals are rounded.
+\begin{center}\small
+\begin{tabular}{crrl@{\quad}l}
+\toprule
+\((a,Q)\)&\(m\)&\(b\)&\(\omega\)&\(\lambda\)\\\midrule
+\((.2,.4)\)&2&+&\(0.409918268-0.088613263i\)&\(4.167148221+0.017880575i\)\\
+&2&$-$&\(0.515048591-0.095571407i\)&\(-4.179676202-0.012800451i\)\\
+\((.6,.4)\)&2&+&\(0.518279123-0.082542761i\)&\(3.937063467+0.049552657i\)\\
+&2&$-$&\(0.626759837-0.087885771i\)&\(-4.005996984-0.031588861i\)\\
+\((.1,.99)\)&3&+&\(0.752901915-0.079281366i\)&\(-3.984883079+0.788852525i\)\\
+&3&$-$&\(1.009614197-0.082857416i\)&\(-7.018566494+0.772188111i\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The greatest absolute differences from [2, Table V] are below \(3.841\,10^{-10}\) in \(\omega\) and \(4.796\,10^{-10}\) in \(\lambda\). The local proof does not track the overtone or branch globally. In particular both last entries have \(\Re\lambda<0\). The label \(b\) records the chosen coordinate and published labeling.
+
+\sub{Enclosing the infinite part}
+For \(r=v+iy\) retain the factor \(R^{4z}\) in the rephased column. In its infinity frame the matrix is \(\diag(2\omega,0)+W(y)\), with \(W=A_*/y+B_* /(y-id)\) for outer and inner rotated residues before the \(-4zI\) shift. The slow ratio \(p=U_1/U_2\) in this frame solves
+\[
+ p(y)=-\int_y^\infty \e^{2\omega(y-t)}
+ [W_{12}+(W_{11}-W_{22})p-W_{21}p^2](t)\,\dd t .
+\]
+For \(y\ge T=210\), use \(L_*=\|A_*+B_*\|/T+d\|B_*\|/T^2\) in row norm. On parameter bidisks of radius \(10^{-11}\) the map sends the ball \(\|p\|\le b_*=1/4\) inside itself and contracts. The two bounds are \(L_*(1+b_*)^2/(2\Re\omega)\) and \(2L_*(1+b_*)/(2\Re\omega)\). The second is below 0.281. Uniform iteration gives a holomorphic tail, with no assumption \(p(T)=0\).
+
+\np{22}{A local existence certificate}
+Match the analytic polar columns at \((1-\cos\theta)/2=1/2\), and horizon and ray columns at \(r=v+3id/8\). Denote the angular determinant by \(a_*\), the horizon vector by \(H_*\) and transfer from the two infinity-frame seeds at \(T\) by \(P_T\). The joint map is
+\[
+ f=F+p(T)G,\quad F=(a_*,\det(H_*,P_T e_2)),\quad
+ G=(0,\det(H_*,P_T e_1)).
+\]
+All integrations use \(X'=(C+A/t+B/(t+D))X\). Expanding after multiplication by \(t(t+D)\) gives a two-step regular-singular recursion and a three-step ordinary one. At each truncation the norm gain on the previous \(j\) terms is bounded by \(g<1\), so if their maximum is \(V\), the omitted sum is at most \(jgV/(1-g)\). The full seeds, recursions and inequalities are given in \texttt{numerical/NUMERICS.md}. The verifier uses complex balls at 200 decimal working digits and order 430 for the germs.
+
+Let \(M_*\) bound both finite maps on the bidisk of radius \(R_*=10^{-11}\) about the center \(w_*\). With step \(h=10^{-50}\), form forward differences \(J,K_*\) for \(F,G\). Cauchy's estimate and the \(n+1\) monomials of degree \(n\) bound either derivative error on the \(r_0=10^{-47}\) bidisk by
+\[
+ \epsilon=\frac{2M_*h}{R_*^2(1-h/R_*)}+
+ \frac{M_*}{R_*}\left[\frac2{(1-r_0/R_*)^3}-2\right].
+\]
+For \(P=J^{-1}\), a bound on \(\|I-Df P\|\) is
+\[
+ \begin{aligned}
+ c_*={}&\epsilon\|P\|+b_*(\|K_*P\|+\epsilon\|P\|)\\
+ &+[\|G(w_*)\|+r_0(\|K_*\|+\epsilon)]\,2b_*\|P\|/(R_*-r_0).
+ \end{aligned}
+\]
+In all twelve runs \(c_*+\|P\|(\|F(w_*)\|+b_*\|G(w_*)\|)/r_0<0.019\).
+Thus \(u\mapsto u-f(w_*+Pu)\) contracts the ball of radius \(r_0/\|P\|\) into itself. The same derivative bound along line segments gives uniqueness on the full convex preimage of the bidisk and nonsingularity of \(Df\). The angular derivative in \(\eta\) has modulus above 1.86, allowing local angular elimination. Both codes exclude integer \(k\) there. This proves Theorem 5. \proofend
+
+\np{23}{A matrix criterion for a fixed ansatz}
+A counting theorem needs a gauge class. Here is one for analytic endpoints, with a separate test for irregular asymptotics. At each endpoint choose a local defining coordinate \(x\), and write the system in normal order
+\[
+ L_{ij}=\sum_{\ell,\alpha}a_{ij\ell\alpha}(x)(x\partial_x)^\ell\partial_y^\alpha .
+\]
+Coefficients are meromorphic in \(x\), with smooth tangential dependence. Work after Fourier transformation of any variables entering the shifts. Fix a physical frame, row normalizations and a common finite-dimensional family of time, angle and boost functions. Let the input and output multipliers be
+\[
+ D_j=\e^{p(x)}x^{b_j}u_j(x),\qquad
+ D'_i=\e^{p(x)}x^{b'_i}v_i(x)
+\]
+where \(p\) is a common finite principal part, \(u_j,v_i\) analytic radial units and the powers include logarithmic phase and boost weights. All data are prescribed functions of the same real gauge parameters at every mode.
+
+\sub{Proposition 6 \quad An exact coefficient test}
+For each entry substitute
+\[
+ x\partial_x\ \longmapsto\
+ x\partial_x-xp'-b_j-xu_j'/u_j .
+\]
+Expand with the product rule in ordinary derivatives \(\partial_x^k\partial_y^\alpha\). For every nonzero collected coefficient \(c_{ijk\alpha}\) require
+\[
+ \operatorname{ord}_0 c_{ijk\alpha}+b'_i-b_j\in\mathbb Z_{\ge0}.
+\]
+These conditions are necessary and sufficient for smooth coefficients at the tested endpoints. Indeed conjugation gives precisely those coefficients times \(x^{b'_i-b_j}v_i/u_j\). Arbitrary finite jets distinguish ordinary derivatives independently. A nonintegral or negative leading power cannot extend smoothly. Test orders as functions on each angular patch.
+
+At a regular singular point combine equal powers and logarithms of the projected Frobenius columns. Every surviving power \(\alpha\) in row \(j\) must have \(\alpha+b_j\in\mathbb Z_{\ge0}\) and zero logarithmic degree after the exponential is canceled. This is necessary and sufficient in the convergent Frobenius class. A nonzero trace requires leading exponent zero. For an irregular endpoint the same test applies to an algebraic series after cancellation of the selected exponential if differentiated asymptotics hold to all orders. Flat terms remain invisible.
+
+\np{24}{What residue counts can decide}
+For prescribed leading orders and phases affine in the independent mode labels, collect the required shifts across endpoints as a vector \(r_0\). Let \(A_0\) be the linear map from gauge parameters to shifts. Then \(A_0g=r_0\) is solvable exactly when every left null vector annihilates \(r_0\). Intersect this affine set with the coefficient and logarithm tests. This gives a necessary and sufficient criterion within the stated diagonal ansatz and asymptotic class. It supplies neither a preferred global extension nor a spacelike inequality.
+
+For instance a nonzero nilpotent residue \(N\), \(N^2=0\), gives \(I+N\log x\) with both eigenvalues zero. For an off-diagonal example take \(L_{12}=1\), input weight 2 in component two and output weight 1 in row one. The transformed multiplier has a pole even though the diagonal derivatives may be regular. Noncommuting residues preclude simultaneous diagonalization by a single constant basis. They need not obstruct a varying frame. Such a frame requires the full matrix conjugation including its derivative.
+
+\sub{Application to the two roots}
+Restrict \(H_t',H_\phi'\) to constants plus simple poles at \(v,u\) and the boost to powers of the two factors. For independent mode labels, the future horizon fixes the two outer residues to \((v^2+a^2)/d,a/d\), the outer boost power to one. Retarded time fixes the constants to \(-1,0\), residue sums to \(-2,0\), and the common falloff fixes the boost-power sum to two. The unique solution up to normalization is \S3. This uses fixed falloff for physical fields and independent boost weights. It parallels the vanishing free count in [5, Def.~2], whose scalar definition does not by itself apply to the coupled column. Equations (2) and (3) verify the remaining coefficient test. The zeros of \(F\) in \S10 are unnecessary in this count.
+
+\sub{Why this restriction matters}
+The transformation linking the radial charts uses \(\lambda\), while the physical boost uses only the background. Counting singular points of a scalar chart as if each required an independent geometric residue would therefore introduce artificial constraints. Projection can also annihilate a leading eigendirection, as it does in all four rows of \S11. The appropriate leading orders are those of the projected fields.
+
+A mode-dependent preliminary gauge, an arbitrary flat multiplier or a different spectral domain defines a different problem. We do not claim a classification of all matrix-valued gauges.
+
+\np{25}{Physical fields and limiting regimes}
+\sub{Radiation in a regular perturbative frame}
+For an actual perturbation admitting the usual outgoing peeling expansion, remove the outgoing phase. Write
+\(\delta\Psi_4\sim g/r,\ \delta\Psi_3\sim j/r^2,\ \delta\Phi_2\sim f/r,\ E_-\sim er\).
+Then \S4 gives \(e=f+Qj/3\). The leading Bianchi relation in [3] gives, for \(\omega\ne0\),
+\[
+ f=e-\frac{iQ}{3\sqrt2\omega}
+ (\partial_\theta-m\csc\theta+a\omega\sin\theta+2\cot\theta)g .
+\]
+The \(a\omega\) term comes from the angular leg. For the unit columns of [3], \(\sqrt{\sin\theta} f\) equals \(-iQ\zeta/(3\sqrt2\omega)\) and \(-i\chi/(2\omega)\) on the respective branches. Thus the invariant electromagnetic coefficient of a gravitational branch may begin at \(Q^3\) while its extracted Maxwell amplitude begins at \(Q\). The phantom rotation can grow as \(r/Q\) and cannot be used for that extraction. Smooth perturbed tensors contracted with the horizon-regular tetrad are finite. A perturbed horizon frame and flux are extra data.
+
+\sub{Limits that change the problem}
+At \(Q=0\), \(F=\beta=1,\ G_r=\eta-6\sigma zr\). The two independent surviving fields agree with Kerr. The apparently small term \(q\omega r/c\) is not uniformly small at infinity. Expanding \(\e^{i\xi r}\) first or dividing by a vanishing leading amplitude loses this limit. At \(a=0\) the angular values are \(\mu=(\ell-1)(\ell+2)\) for \(\ell\ge2\), with the unpaired dipole \(\lambda=-h\) in the chosen sector at nonzero charge. At \(\omega=0\) infinity is regular singular, with scalar powers \(p(p-3\sigma)=\mu\) for \(w\) when elimination is valid. If \(\sigma=+\) at that dipole, \(P_0\equiv0\), and \(w\) is constant while another solution is hidden in \(w_\sharp\).
+
+At polar distance \(t\), set \(t_* =3/2\pm\sigma m\) at north and south respectively. The \(\chi\) indices are \(-bt_*,1+\operatorname{ord}_t\beta+bt_*\) when elimination is defined. The physical angular scalar subtracts \(1/2\) from both. The first-order pair governs regularity when \(\beta\) vanishes. As \(d\to0\) the horizon exponent, compact coordinate and estimates are nonuniform. At \(d=0\) the horizon equation changes type. No extremal result follows.
+
+\np{26}{Checks, discrepancies and limits}
+\sub{Reproduced}
+We recover the signed separation of [1--3], the phase and spacelike gauge of [5], the generic gravitational TS identity of [6] and the six printed pairs of [2, Table V] within the stated numerical differences. These are distinct checks. A successful comparison of frequencies alone would give little evidence for the tetrad weights.
+
+A separate collocation code discretizes the charged angular problem and (7) by Chebyshev differentiation and bordered Newton solves on the real intervals. In case six at radial degree 20 the positive-sign trial misses \(\omega\) by 0.272 and has a large final step. At degree 110 its frequency error falls below \(4\,10^{-9}\). The opposite sign is much better conditioned in these tests. The file \texttt{results/compact.csv} records both errors and steps. No existence claim rests on this solver. Independently integrating the eliminated equations on two oblique rays gives normalized radial residuals below \(2.86\,10^{-77}\) at the ball centers, a numerical diagnostic.
+
+\sub{Discrepancy identified}
+A regular angular mode can give a singular scalar equation. An absolutely summable series on the cut can fail both radiation tests. These counterexamples in \S\S10 and 18 concern possible inferences. We found no counterexample to the proposed geometry. Our zero-charge \((a,m)=(0.8,2)\) frequencies differ by about \(1.16\,10^{-6}\) and \(2.14\,10^{-6}\) from the two separated-code entries in [2, Table IV] and agree to the printed precision with their Kerr references. This comparison is numerical and does not isolate the cause.
+
+\sub{Extended}
+The direct signed conjugation, constrained extension, projection test, convergence criteria, electromagnetic polynomial normalization and nonresonant comparison through TS zeros are the proposed extensions in this work. Our label describes what was added to the reconstruction. It makes no priority claim. The certificates concern the separated spectral problem with a specified ray prescription.
+
+\sub{Unresolved}
+A physical choice of continuation through the exceptional horizon normalizations, full inverse reconstruction, completeness at complex frequency, radiation selection by intrinsic spacetime function spaces and uniform extremal estimates remain outside the proof. These results give no inference of linear or nonlinear black-hole stability.
+
+\np{27}{Sources and reproducibility}
+{\small
+\hi{[1]} P. Hintz. \emph{Perturbations of Kerr--Newman black holes: separation and mode stability}. \arx{2609.33661v1}. Equations (1)--(16), Lemma 2 and notes 58--59. The latter already discuss asymptotic powers.
+
+\hi{[2]} K. Destounis, V. Cardoso and P. Hintz. \emph{The quasinormal modes of Kerr--Newman black holes: a separated approach}. \arx{2610.07142v1}. Equations (5)--(24), angular and radial appendices, Tables II--V. Their spin comparison is numerical.
+
+\hi{[3]} H. Motohashi. \emph{Charge-regular formulation and radiative amplitudes of Kerr--Newman perturbations}. \arx{2610.10529v1}. Sections III--VII and Appendices A--D supply the charge charts, invariant pair and amplitude conventions.
+
+\hi{[4]} L. London et al. \emph{Regularizing black hole quasinormal modes from their boundary conditions}.\\ \arx{2612.31154v1}. See the coupled question on p.~5.
+
+\hi{[5]} L. London et al. \emph{Parameterized field regularization for black hole quasinormal modes}. \arx{2612.37839v1}. Equation (48), discussion in IV A and Appendix A. The authors explicitly reserve the exact coupled case for later work.
+
+\hi{[6]} K. Kubota, K. Kyutoku and H. Motohashi. \emph{Quasinormal modes of Reissner--Nordstr\"om and Kerr--Newman black holes: Interplay between Matsubara frequency and algebraically special frequency}. \arx{2612.23784}. See the TS polynomial and supplementary matrix ansatz.
+
+\hi{Related work.} G. B. Cook and M. Zalutskiy, \arx{1607.07406}, address purely imaginary Kerr modes and polynomial subtleties. D. Gajic and C. M. Warnick, \arx{2407.04098}, develop a Kerr function-space framework involving Gevrey regularity. The present disk test concerns a specific two-component projection. G. Di Russo and D. Bini, \arx{2612.31062}, investigate separated spectra and near-extremal behavior. Mode-stability analyses by Y. Xu, H. Sang and B. Dai, \arx{2612.14297}, and R.-Z. Guo, B.-Z. Wang and K. Liu, \arx{2612.18145}, address different questions. See the accompanying source register for search limits.
+
+\sub{Verification archive}
+Run \texttt{python -B run.py} with the supplied dependencies. The algebraic certificates, primary reconstructions, independent audit notes, compact collocation data, interval proof with bounds on the infinite tail, and all numerical centers are included. The program checks finite identities and enclosures. The analytic arguments require mathematical review. No network access is needed after dependency installation. The separate viewer illustrates formulas and has no role in the proof.
+}
+\label{last}\end{document}
