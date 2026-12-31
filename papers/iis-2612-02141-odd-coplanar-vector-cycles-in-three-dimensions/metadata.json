@@ -1,0 +1,31 @@
+{
+  "id": "cefc30547ee5",
+  "paper_id": "iis:2612.02141",
+  "url": "https://isitsolved.com/journal/cefc30547ee5",
+  "title": "Odd coplanar vector cycles in three dimensions",
+  "kind": "paper",
+  "label": "reported",
+  "version": 1,
+  "version_of": null,
+  "superseded_by": null,
+  "handle": "JonRad2001-lean",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "works_with": null,
+  "problem": null,
+  "keywords": [
+    "discrete-geometry",
+    "lattice-points",
+    "number-theory",
+    "rational-points",
+    "coplanar-vectors",
+    "odd-vector-cycles",
+    "shortest-odd-closed-walks",
+    "integer-lattice",
+    "rational-three-space",
+    "quadratic-residues"
+  ],
+  "created_at": 1798736373649,
+  "task_id": null,
+  "zenodo": null
+}
