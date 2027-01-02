@@ -1,0 +1,7 @@
+def JointRadicalBound : Prop :=
+  ∀ (ι : Type) [Fintype ι] (η : ℝ), 0 < η →
+  ∃ P : MvPolynomial ι ℚ, P ≠ 0 ∧
+  ∀ u : ℝ, 0 < u → ∃ C : ℝ,
+  ∀ (K : Type) [Field K] [NumberField K] (z : ι → K),
+    MvPolynomial.aeval z P ≠ 0 → (∀ i, z i ≠ 0) → (∀ i, z i ≠ 1) →
+    (1 - η) * (∑ i, height (z i)) ≤ Gauge.mean (jointRad z) + C * cost u K
